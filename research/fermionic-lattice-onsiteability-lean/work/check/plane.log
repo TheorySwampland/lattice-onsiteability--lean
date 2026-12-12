@@ -1,0 +1,38 @@
+Checking Onsiteability/Plane at 2026-12-12T03:47:21Z
+real 5.38
+user 3.49
+sys 0.96
+Checking AuditPlane at 2026-12-12T03:47:26Z
+@circuit_lightCone : ∀ {net : Site → Region} {arena : Set Site} {L r : ℕ},
+  Separated net →
+    ∀ {C : Circuit} {A : ℕ → Finset Site} {D : Finset Site} {X : Op},
+      (∀ l ∈ C, ValidLayer net arena L r l) →
+        LightCone L r arena D (List.length C) A →
+          X ∈ localAlg ((A 0).sup net) →
+            (conjugate (value C)) X ∈ localAlg ((A (List.length C)).sup net) ∧
+              (conjugate (value C)) X = (conjugate (value (cutoff D C))) X
+@cutoff_agree : ∀ {c : Cell} {r : Rule c} {L M N a k : ℕ} {C C' : Circuit},
+  ValidCircuit c.net (↑(torus L)) L N C →
+    raw C = instantiate L r →
+      ValidCircuit c.net (↑(torus M)) M N C' →
+        raw C' = instantiate M r →
+          FitsBox r a → Room c.q a k L → Room c.q a k M → value (cutoff (box k) C) = value (cutoff (box k) C')
+@Admissible.patch : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {F : Family G},
+  Admissible e F →
+    ∀ (g : G) (k : ℕ),
+      ∃ N m,
+        ∀ (L : ℕ),
+          Compatible F.cell.q N L →
+            ∀ X ∈ localAlg ((box k).sup F.cell.net),
+              (conjugate (F.op L g)) X ∈ localAlg ((box m).sup F.cell.net) ∧ PlaneValue F g X ((conjugate (F.op L g)) X)
+@regionParity_conjugate : ∀ {R : Region} {X : Op}, X ∈ localAlg R → (conjugate (regionParity R)) X = grade X
+@Admissible.unique_action : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {F : Family G},
+  Admissible e F → ∃! α, Induces e F α
+'Onsiteability.circuit_lightCone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.cutoff_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.regionParity_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.unique_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.66
+user 0.62
+sys 0.88

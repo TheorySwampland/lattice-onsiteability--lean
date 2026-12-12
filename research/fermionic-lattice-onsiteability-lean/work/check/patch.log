@@ -1,0 +1,12 @@
+Checking Onsiteability/PeriodicCut at 2026-12-12T03:41:33Z
+real 3.10
+user 0.82
+sys 0.98
+Checking Onsiteability/Patch at 2026-12-12T03:41:36Z
+real 3.57
+user 1.29
+sys 0.89
+Checking Onsiteability/PlaneLimit at 2026-12-12T03:41:40Z
+real 4.57
+user 2.18
+sys 0.98

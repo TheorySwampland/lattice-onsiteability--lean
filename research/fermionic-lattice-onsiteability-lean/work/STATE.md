@@ -19,3 +19,7 @@
 ## 真盘表示条件引理
 
 03:31。[ExactDisk](../output/Onsiteability/ExactDisk.lean) 的 `vanishing_of_exact_disks` 从同一族局域真表示出发，对任意规范截面构造空边界电路、空区间电路、恒等端点和常值三上链，逐条满足完整见证。它依赖 `HasExactDisks`，没有从 `StablyOnsite` 消去该前提。[实际类型与公理](check/exact-disk.log)保留三项定理和完整条件。原稿对应 necessity-route 的首节。
+
+## 平面作用
+
+03:47。已编译 7 个光锥、平移、宇称和完备化模块，新增 908 行。加上 ExactDisk 的 101 行，当前累计 2,641 行本地已编译主源码，不含审计和移植。由 `Admissible` 直接推出 `Admissible.unique_action`，无附加假设。证明先在固定盒中按层重排不交偶门，得到无标量误差的整个截断酉相等，再用光锥证明对盒上所有算符的作用最终相等，最后取等距共轭的稠密延拓。[实际类型与公理](check/plane.log)列出五个关键定理。由此，题面使用的 `PlaneValue` 在实际局域输入上指向唯一作用。没有用无限体积极限代替环面的严格群律。
