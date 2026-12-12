@@ -317,3 +317,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Quantum reduction · 标签寄存器与实际共轭
 
 [Quantum face controls](../input/supplement/face.md) and [vertex controls](../input/supplement/descent.md#顶点次数与偶门) map to [the register construction and exact column identity](Descent.md#quantum-reduction--量子标签与实际共轭), [`Vanishing.quantum_reduction`](Onsiteability/QuantumReduction.lean) and [audit](../work/check/quantum-reduction-audit.log). 每个周期向量均由非零投影支持。条件为同一强三类的原像，输出相位仍待下降。
+
+## Device and potential · 单设备与相位原像
+
+[Allowed stabilization and final scalar correction](../input/supplement/descent.md#标量的提升与消去) map to [the exact product and single-device return](Descent.md#returning-to-one-device--合并为题面设备), [`Potential.stable`](Onsiteability/ProgramTail.lean) and [audit](../work/check/program-tail-audit.log). 保留 `Erases` 和同一物理标量上给定的跨体积原像。结论为题面的精确稳定现场化。

@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T15:19:12Z
-real 1.37
-user 0.45
+Checking Onsiteability at 2026-12-12T15:31:14Z
+real 1.33
+user 0.44
 sys 0.82
-Checking AuditResult at 2026-12-12T15:19:19Z
+Checking AuditResult at 2026-12-12T15:31:18Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -3084,6 +3084,96 @@ Face.schedulable : ∀ (n a d M : ℕ) [NeZero d],
 'Onsiteability.Face.schedulable' depends on axioms: [propext]
 'Onsiteability.Admissible.quantum_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Vanishing.quantum_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 2.25
-user 1.27
+@Face.Mesh.ref_product : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M D j r k m n : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  (S : Face.Mesh s f D j r k m pn v R X M) (g : G), S.T g = onsiteProduct (torus (2 * n * M)).toList S.ref g
+@Face.Setup.products : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {I : Type} [inst_2 : Fintype I]
+  [inst_3 : Fintype B] (L : Face.Setup S q b C N),
+  Face.RegularCopy e q →
+    ∀ (p : Face.Letters e (2 * n * N) I),
+      Face.Products e f D (2 * n * N) (fun g => L.A g * p.action g) fun g => L.T g * p.action g
+@Reindexes.fermion : ∀ {x y : Address},
+  x ≠ y → ∃ u, LocalEven (Majorana.port x ⊔ Majorana.port y) u ∧ Reindexes u (Majorana.port x) (Majorana.port y)
+@Face.Bundle.unitary : ∀ {D : ℕ},
+  0 < D →
+    ∀ (B : Type) [Finite B] [Nonempty B] (x : Site),
+      ∃ w, LocalEven (Face.Bundle.area D B x) w ∧ Reindexes w (Face.spare D B x) (Face.Bundle.put D (Nat.card B) x)
+@Face.Bundle.global : ∀ {D : ℕ},
+  0 < D →
+    ∀ (B : Type) [Finite B] [Nonempty B] (L : ℕ) (c : Cell),
+      have b := Face.Bundle.single L D (Nat.card B);
+      ∃ w,
+        IsEven ↑w ∧
+          (∀ X ∈ localAlg ((torus L).sup c.net), (conjugate w) X = X) ∧
+            ∀ x ∈ torus L,
+              Reindexes w (Face.spare D B x) (b.auxiliary x) ∧
+                Reindexes w (Face.recorded c D B x) (b.enlarged c x) ∧ Carries w (Face.recorded c D B x) (b.net c x)
+@ValidCircuit.change_slots : ∀ {n t : Site → Region} {A : Finset Site} {L r : ℕ} {C : Circuit} {w : U},
+  ValidCircuit n (↑A) L r C → IsEven ↑w → (∀ x ∈ A, Carries w (n x) (t x)) → ValidCircuit t (↑A) L r (recodeCircuit w C)
+@Face.Products.return_ad : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {L D r : ℕ} {A T : G → U} {C : Circuit} [Finite B],
+  Face.Products e f D L A T →
+    0 < D →
+      (∀ (g : G), LocalEven ((torus L).sup f.cell.net) (f.op L g)) →
+        ValidCircuit (Face.recorded f.cell D B) (↑(torus L)) L r C →
+          (∀ (g : G), ∃ z, value C * A g * (value C)⁻¹ = phase (Additive.toMul z) * T g) →
+            OnsiteAdAt e f (max r (Face.Bundle.device D (Nat.card B)).dim) L
+@Face.Setup.QuantumAt.finish : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  {V : Face.VertexRule B} {L : Face.Setup S q b C (d * N)} [inst_3 : NeZero d] {u t : Density.Texture.Bits B} {I : Type}
+  [inst_4 : Fintype I] [inst_5 : Fintype B] {p : Face.Letters e (2 * n * (d * N)) I} {W : Circuit}
+  {δ : B → (Grid (d * N) → B) → Phase},
+  L.QuantumAt V u t a p W δ →
+    Face.RegularCopy e q →
+      0 < D →
+        (∀ (g : G), LocalEven ((torus (2 * n * (d * N))).sup f.cell.net) (f.op (2 * n * (d * N)) g)) →
+          ∀ {C_1 : Circuit} {r' : ℕ},
+            ValidCircuit (Face.recorded f.cell D B) (↑(torus (2 * n * (d * N)))) (2 * n * (d * N)) r' C_1 →
+              (∀ (g : G),
+                  ∃ y,
+                    (value C_1)⁻¹ * ((value W)⁻¹ * (L.A g * p.action g) * value W) * (value C_1)⁻¹⁻¹ =
+                      phase (Additive.toMul y) * (L.T g * p.action g)) →
+                OnsiteAdAt e f (Face.price B D n a d r') (2 * n * (d * N))
+@Face.Setup.QuantumAt.potential : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  {V : Face.VertexRule B} {L : Face.Setup S q b C (d * N)} [inst_3 : NeZero d] {u t : Density.Texture.Bits B} {I : Type}
+  [inst_4 : Fintype I] [inst_5 : Fintype B] {p : Face.Letters e (2 * n * (d * N)) I} {W : Circuit}
+  {δ : B → (Grid (d * N) → B) → Phase},
+  L.QuantumAt V u t a p W δ →
+    Face.RegularCopy e q →
+      0 < D →
+        (∀ (g : G), LocalEven ((torus (2 * n * (d * N))).sup f.cell.net) (f.op (2 * n * (d * N)) g)) →
+          ∀ {F : Density.Rule B Angle} {l : ℕ},
+            (∀ (x y : Density.Config B), (∀ z ∈ box l, x z = y z) → (Density.evaluate x) F = (Density.evaluate y) F) →
+              2 * (2 * n * l) + 1 ∣ 2 * n * (d * N) →
+                (∀ (g : B),
+                    ∃ y,
+                      ∀ (x : Density.Config B),
+                        Density.Periodic (d * N) x →
+                          Additive.ofMul (Face.inputPhase δ g (Face.onGrid (d * N) x)) =
+                            y + (Density.blocked d N (g • x) F - Density.blocked d N x F)) →
+                  OnsiteAdAt e f (Face.price B D n a d (coloringBound (2 * n * l))) (2 * n * (d * N))
+@Face.Potential.stable : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} [Finite B] {F : Density.Rule B Angle},
+  Face.Potential s S q b C V α u t d F →
+    Admissible e f →
+      Central e → Face.RegularCopy e q → 0 < D → Face.vertexSize b r j m ≤ n → Face.Erases V d u t → StablyOnsite e f
+'Onsiteability.Face.Mesh.ref_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Reindexes.fermion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Bundle.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Bundle.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ValidCircuit.change_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Products.return_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.QuantumAt.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.QuantumAt.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Potential.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.27
+user 1.29
 sys 0.83

@@ -606,3 +606,24 @@ open Onsiteability
 #print axioms Face.schedulable
 #print axioms Admissible.quantum_reduction
 #print axioms Vanishing.quantum_reduction
+
+#check @Face.Mesh.ref_product
+#check @Face.Setup.products
+#check @Reindexes.fermion
+#check @Face.Bundle.unitary
+#check @Face.Bundle.global
+#check @ValidCircuit.change_slots
+#check @Face.Products.return_ad
+#check @Face.Setup.QuantumAt.finish
+#check @Face.Setup.QuantumAt.potential
+#check @Face.Potential.stable
+#print axioms Face.Mesh.ref_product
+#print axioms Face.Setup.products
+#print axioms Reindexes.fermion
+#print axioms Face.Bundle.unitary
+#print axioms Face.Bundle.global
+#print axioms ValidCircuit.change_slots
+#print axioms Face.Products.return_ad
+#print axioms Face.Setup.QuantumAt.finish
+#print axioms Face.Setup.QuantumAt.potential
+#print axioms Face.Potential.stable

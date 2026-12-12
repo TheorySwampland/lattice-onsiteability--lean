@@ -299,3 +299,7 @@
 ## 量子标签与共轭
 
 15:10–15:19 UTC。六模块净增 412 行，累计 46,475 行。`Vanishing.quantum_reduction` 将真表示玻色读出与四段电路相接。实际逐列共轭仍需同一强三类的原像，见[条件说明](../output/Descent.md#quantum-reduction--量子标签与实际共轭)。[专项 22 项](check/quantum-reduction-audit.log)和[根报告 280 项](check/result.log)限标准三项公理的子集。复用本单元 `regularRep`、`Pack.regular_projection`、`joint_readout` 和 `OnColumn`，无新依赖。
+
+## 设备与原像
+
+15:20–15:31 UTC。十模块净增 597 行，累计 47,072 行。`Setup.products`、`Bundle.global` 和 `Products.return_ad` 把原算符、三类辅助槽及全部门装入每格点一个设备，`Potential.stable` 在 `Erases` 和同一标量原像条件下得到原题精确结论。见[前提和映射](../output/Descent.md#returning-to-one-device--合并为题面设备)、[专项 31 项](check/program-tail-audit.log)和[根报告 290 项](check/result.log)。公理限标准三项的子集。调用同一批已有物理代数接口，无新依赖。

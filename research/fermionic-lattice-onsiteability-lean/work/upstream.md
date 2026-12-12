@@ -216,3 +216,7 @@
 ## 分块和边门
 
 14:32–14:46 UTC。沿用上述群上同调与 KitaevOpenMajorana 查重。实际分块调用 Mathlib [`finProdFinEquiv`](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Logic/Equiv/Fin/Basic.lean#L330) 和 [`Equiv.prodProdProdComm`](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Logic/Equiv/Prod.lean)，空间提升和符号分别复用本单元 `Degree.average_spec`、`Texture.period_shift`、`Texture.unit_rotates`、`SignWord.step_op` 与 `EndDegree`。无依赖变动。
+
+## 读出与单设备
+
+15:10–15:31 UTC。继续使用本机已查分次代数和量子电路项目的适用性结论。实际需要本工程的指定生成元、完整宇称、偶不变参考射线和逐列等式。直接调用 `Pack.regular_projection`、`joint_readout`、`Majorana.exchange`、`exchange_boson`、`Reference.tensor`、`local_product_action`、`Readout.circuit`、`scalar_lift`，以及锁定 Mathlib 的 `List.Perm.prod_eq'`。仅增加这些接口之间的证明。未导入新依赖。

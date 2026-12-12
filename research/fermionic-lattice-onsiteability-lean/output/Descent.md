@@ -73,3 +73,20 @@ $$
 The right side lands in a column whose field is $\bar g z_i$. The input phase $\lambda_h(z)=\delta_h(hz)$ has the exact law $\lambda_{hk}(z)=\lambda_k(z)\lambda_h(kz)$. [QuantumReduction](Onsiteability/QuantumReduction.lean) retains the first vertex lift, the strong-class premise, the edge primitive and one bound on its label support, in that order. Divisibility of the coarse side by the color period suffices and gives a tail within one fixed period.
 
 [对应补稿](../input/supplement/descent.md#顶点次数与偶门)中的面寄存器由每个物理格点上的玻色真表示实现。实际只读各面原点。完整性涵盖所有周期标签，并保留逐列共轭中的相位。这里仍以同一顶点次数的强三类有原像为条件，未由盘检验推出。尚需把三个辅助槽装入题面的一个设备，并提取、匹配和消去第四层。见[专项报告](../work/check/quantum-reduction-audit.log)。
+
+## Returning to one device · 合并为题面设备
+
+[PatchProduct](Onsiteability/PatchProduct.lean) proves equality of the product over the tiled reference and the product over sites. [SiteTensor](Onsiteability/SiteTensor.lean) and [RecordedProduct](Onsiteability/RecordedProduct.lean) group the actual representations and even reference rays at each site. In particular the input product still contains the given physical $F_L(g)$.
+
+[SlotTransfer](Onsiteability/SlotTransfer.lean), [SpareShape](Onsiteability/SpareShape.lean) and [SpareUnitary](Onsiteability/SpareUnitary.lean) transfer both local algebras and their specified parity. The device has two complex modes and a bosonic factor of dimension $D|B|^2$. A temporary fourth tag mediates the boson coordinate change so that coincident source and target addresses when $|B|=1$ pose no problem. [SingleDevice](Onsiteability/SingleDevice.lean) and [DeviceReturn](Onsiteability/DeviceReturn.lean) apply the same coordinate change at all sites to every gate and both products. The change fixes the physical algebra. Only the new device occurs in the resulting singleton blocking.
+
+[ProgramReturn](Onsiteability/ProgramReturn.lean) and [ProgramTail](Onsiteability/ProgramTail.lean) prove a sufficient condition in terms of the actual residual phase. Suppose the same finite-support function $F$ on the face labels works for all sufficiently large coarse sizes $N$ under consideration. For every periodic field $x$ of side $dN$, in additive notation, the required equation is
+
+$$
+\lambda_g(x)=c_{g,N}+\sum_{v\in(\mathbb Z/N)^2}
+\big(F(\tau_{dv}(gx))-F(\tau_{dv}x)\big).
+$$
+
+Here $c_{g,N}$ may depend on the size. `Potential.stable` takes this equation and `Erases` with the original mesh, its rule and the two edge functions. It constructs the diagonal circuit, returns all gates to the single-device format, chooses one period and uniform bound, and invokes `scalar_lift` to absorb the final character.
+
+[专项报告](../work/check/program-tail-audit.log)列出了完整前提和传递公理。对应[补稿的末次标量消去](../input/supplement/descent.md#标量的提升与消去)。这里处理已有同一有限原像的情形。原盘没有提供这个原像。一般情形还要完成有限增量的提取、盘上三类和四类比较，以及可能的二上链修正。

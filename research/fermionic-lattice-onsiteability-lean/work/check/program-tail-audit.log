@@ -1,0 +1,244 @@
+Checking AuditProgramTail at 2026-12-12T15:31:03Z
+def Onsiteability.Based : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → Extension G B → Finset Site → (Site → Region) → (Site → G →* U) → Prop :=
+fun {G B} [Group G] [Group B] e A n v => ∀ i ∈ A, Onsite e (n i) (v i) ∧ Reference e (n i) (v i)
+def Onsiteability.Face.Products : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → Extension G B → Family G → ℕ → ℕ → (G → U) → (G → U) → Prop :=
+fun {G B} [Group G] [Group B] e f D L A T =>
+  ∃ v w,
+    Based e (torus L) (Face.spare D B) v ∧
+      Based e (torus L) (Face.recorded f.cell D B) w ∧
+        (∀ (g : G), A g = Face.stabilized f L v g) ∧ ∀ (g : G), T g = onsiteProduct (torus L).toList w g
+def Onsiteability.Face.Bundle.device : ℕ → ℕ → Device :=
+fun D d => { modes := 2, levels := D * d * d - 1 }
+def Onsiteability.Face.Bundle.single : (L : ℕ) → ℕ → ℕ → Blocking L :=
+fun L D d =>
+  { anchor := torus L, block := fun x => {x}, covers := ⋯, separate := ⋯, rooted := ⋯,
+    extra := fun x => Face.Bundle.device D d }
+def Onsiteability.Face.Potential : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {f : Family G} →
+          {M D j r k m n : ℕ} →
+            {pn : 0 < n} →
+              {v R : Site → G →* U} →
+                {X : G → U} →
+                  (s : Section e) →
+                    Face.Mesh s f D j r k m pn v R X M →
+                      (Site → G →* U) →
+                        ℕ →
+                          Face.EdgeRule B →
+                            Face.VertexRule B →
+                              Face.VertexPhase B →
+                                Density.Texture.Bits B →
+                                  Density.Texture.Bits B → (d : ℕ) → [NeZero d] → Density.Rule B Angle → Prop :=
+fun {G B} [Group G] [Group B] {e} {f} {M D j r k m n} {pn} {v R} {X} s S q b C V α u t d [NeZero d] F =>
+  ∀ (N : ℕ) [inst_3 : NeZero N],
+    M ≤ N →
+      2 ≤ N →
+        ∃ L δ,
+          L.Uses V α ∧
+            Face.ScalarLaw s L.A L.T (L.explicitControl V u t) δ ∧
+              ∀ (g : B),
+                ∃ y,
+                  ∀ (x : Density.Config B),
+                    Density.Periodic (d * N) x →
+                      Additive.ofMul (Face.inputPhase δ g (Face.onGrid (d * N) x)) =
+                        y + (Density.blocked d N (g • x) F - Density.blocked d N x F)
+def Onsiteability.Face.price : Type → ℕ → ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun B D n a d t => max (t + Face.totalCost n 0 a d) (Face.Bundle.device D (Nat.card B)).dim
+@Parallel.over_partition : ∀ {ι κ : Type} [inst : DecidableEq κ] {A : Finset ι} {B : Finset κ} {patch : ι → Finset κ}
+  {t : κ → Region} {u : κ → U},
+  A.biUnion patch = B →
+    (∀ i ∈ A, ∀ j ∈ A, i ≠ j → Disjoint (patch i) (patch j)) →
+      (∀ i ∈ B, ∀ j ∈ B, i ≠ j → Disjoint (t i) (t j)) →
+        (∀ i ∈ B, LocalEven (t i) (u i)) → (Parallel.over A fun i => Parallel.over (patch i) u) = Parallel.over B u
+@Face.Mesh.ref_product : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M D j r k m n : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  (S : Face.Mesh s f D j r k m pn v R X M) (g : G), S.T g = onsiteProduct (torus (2 * n * M)).toList S.ref g
+@Based.pair : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {A : Finset Site}
+  {n t : Site → Region} {v w : Site → G →* U},
+  Based e A n v →
+    Based e A t w →
+      Geometric (n ⊔ t) →
+        (∀ (i : Site), Disjoint (n i) (t i)) →
+          ∃ u,
+            Based e A (n ⊔ t) u ∧
+              ∀ (g : G), onsiteProduct A.toList u g = onsiteProduct A.toList v g * onsiteProduct A.toList w g
+Face.recorded_eq : ∀ (c : Cell) (D : ℕ) (B : Type), Face.recorded c D B = c.net ⊔ Face.spare D B
+Face.spare_fresh : ∀ (c : Cell) (D : ℕ) (B : Type) (x y : Site), Disjoint (c.net x) (Face.spare D B y)
+@Face.Setup.products : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {I : Type} [inst_2 : Fintype I]
+  [inst_3 : Fintype B] (L : Face.Setup S q b C N),
+  Face.RegularCopy e q →
+    ∀ (p : Face.Letters e (2 * n * N) I),
+      Face.Products e f D (2 * n * N) (fun g => L.A g * p.action g) fun g => L.T g * p.action g
+@Reindexes.congr : ∀ {u w : U} {R S : Region}, Reindexes u R S → IsEven ↑w → Cut.AgreesOn w u R → Reindexes w R S
+@Reindexes.fixed : ∀ {w : U} {R : Region}, IsEven ↑w → (∀ X ∈ localAlg R, (conjugate w) X = X) → Reindexes w R R
+@Reindexes.after : ∀ {u w : U} {R S T : Region}, Reindexes w S T → Reindexes u R S → Reindexes (w * u) R T
+@Reindexes.bosons : ∀ {R S : Region},
+  R.1 = ∅ → S.1 = ∅ → Disjoint R S → states R = states S → ∃ u, LocalEven (R ⊔ S) u ∧ Reindexes u R S
+@Reindexes.port_carries : ∀ {w : U} {x y : Address},
+  (conjugate w) (create x) = create y → Carries w (Majorana.port x) (Majorana.port y)
+@Reindexes.fermion : ∀ {x y : Address},
+  x ≠ y → ∃ u, LocalEven (Majorana.port x ⊔ Majorana.port y) u ∧ Reindexes u (Majorana.port x) (Majorana.port y)
+@Face.Bundle.dim : ∀ {D d : ℕ}, 0 < D → 0 < d → (Face.Bundle.device D d).dim = 4 * (D * d * d)
+@Face.Bundle.size : ∀ {D d : ℕ}, 0 < D → 0 < d → ∀ (x : Site), states (Face.Bundle.boson D d x) = D * d * d
+Face.Bundle.raw : ∀ (D : ℕ) (B : Type) (x : Site),
+  Face.spare D B x = Face.Bundle.start x ⊔ Face.Bundle.boson D (Nat.card B) x
+Face.Bundle.target : ∀ (D d : ℕ) (x : Site),
+  Face.Bundle.put D d x = Face.Bundle.finish x ⊔ Tangent.Carrier.pure (D * d * d) 1 x
+Face.Bundle.geometric : ∀ (D : ℕ) (B : Type), Geometric (Face.Bundle.area D B)
+Face.Bundle.fresh : ∀ (c : Cell) (D : ℕ) (B : Type) (x y : Site), Disjoint (c.net x) (Face.Bundle.area D B y)
+Face.Bundle.modes : ∀ (x : Site),
+  ∃ w,
+    LocalEven (Face.Bundle.start x ⊔ Face.Bundle.finish x) w ∧ Reindexes w (Face.Bundle.start x) (Face.Bundle.finish x)
+@Face.Bundle.labels : ∀ {D d : ℕ},
+  0 < D →
+    0 < d →
+      ∀ (x : Site),
+        ∃ w,
+          LocalEven (Face.Bundle.boson D d x ⊔ Tangent.Carrier.pure (D * d * d) 1 x ⊔ Face.Bundle.temporary D d x) w ∧
+            Reindexes w (Face.Bundle.boson D d x) (Tangent.Carrier.pure (D * d * d) 1 x)
+@Face.Bundle.unitary : ∀ {D : ℕ},
+  0 < D →
+    ∀ (B : Type) [Finite B] [Nonempty B] (x : Site),
+      ∃ w, LocalEven (Face.Bundle.area D B x) w ∧ Reindexes w (Face.spare D B x) (Face.Bundle.put D (Nat.card B) x)
+@ValidCircuit.change_slots : ∀ {n t : Site → Region} {A : Finset Site} {L r : ℕ} {C : Circuit} {w : U},
+  ValidCircuit n (↑A) L r C → IsEven ↑w → (∀ x ∈ A, Carries w (n x) (t x)) → ValidCircuit t (↑A) L r (recodeCircuit w C)
+@Face.Bundle.bounded : ∀ {r : ℕ} (L D d : ℕ), (Face.Bundle.device D d).dim ≤ r → (Face.Bundle.single L D d).Bounded r
+@Face.Bundle.global : ∀ {D : ℕ},
+  0 < D →
+    ∀ (B : Type) [Finite B] [Nonempty B] (L : ℕ) (c : Cell),
+      have b := Face.Bundle.single L D (Nat.card B);
+      ∃ w,
+        IsEven ↑w ∧
+          (∀ X ∈ localAlg ((torus L).sup c.net), (conjugate w) X = X) ∧
+            ∀ x ∈ torus L,
+              Reindexes w (Face.spare D B x) (b.auxiliary x) ∧
+                Reindexes w (Face.recorded c D B x) (b.enlarged c x) ∧ Carries w (Face.recorded c D B x) (b.net c x)
+@Face.Bundle.turned : ∀ {G : Type} [inst : Group G] (L D d : ℕ) (w : U) (v : Site → G →* U) (g : G),
+  (Face.Bundle.single L D d).product (Pack.turn w v) g = act w (onsiteProduct (torus L).toList v g)
+@Face.Products.return_ad : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {L D r : ℕ} {A T : G → U} {C : Circuit} [Finite B],
+  Face.Products e f D L A T →
+    0 < D →
+      (∀ (g : G), LocalEven ((torus L).sup f.cell.net) (f.op L g)) →
+        ValidCircuit (Face.recorded f.cell D B) (↑(torus L)) L r C →
+          (∀ (g : G), ∃ z, value C * A g * (value C)⁻¹ = phase (Additive.toMul z) * T g) →
+            OnsiteAdAt e f (max r (Face.Bundle.device D (Nat.card B)).dim) L
+@Face.potential_circuit : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {N n d : ℕ} [NeZero d]
+  {I : Type} [inst_3 : Fintype I] {δ : B → (Grid (d * N) → B) → Phase} {net : Site → Region} {A T : G → U}
+  (P : Readout B I net (2 * n * (d * N)) (2 * n) (d * N) 0),
+  0 < n →
+    0 < d * N →
+      (∀ (g : G) (i : I),
+          ∃ j,
+            P.label j = e.rightHom g • P.label i ∧
+              P.P j * (↑(T g) * P.P i) = ↑(T g) * P.P i ∧
+                SignWord.OnColumn (P.P i) (A g)
+                  (phase (Face.inputPhase δ (e.rightHom g) (Face.onGrid (d * N) (P.label i))) * T g)) →
+        ∀ {F : Density.Rule B Angle} {l : ℕ},
+          (∀ (x y : Density.Config B), (∀ z ∈ box l, x z = y z) → (Density.evaluate x) F = (Density.evaluate y) F) →
+            2 * (2 * n * l) + 1 ∣ 2 * n * (d * N) →
+              (∀ (g : B),
+                  ∃ y,
+                    ∀ (x : Density.Config B),
+                      Density.Periodic (d * N) x →
+                        Additive.ofMul (Face.inputPhase δ g (Face.onGrid (d * N) x)) =
+                          y + (Density.blocked d N (g • x) F - Density.blocked d N x F)) →
+                ∃ C,
+                  ValidCircuit net (↑(torus (2 * n * (d * N)))) (2 * n * (d * N)) (coloringBound (2 * n * l)) C ∧
+                    ∀ (g : G), ∃ z, (value C)⁻¹ * A g * (value C)⁻¹⁻¹ = phase (Additive.toMul z) * T g
+@Face.Setup.QuantumAt.finish : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  {V : Face.VertexRule B} {L : Face.Setup S q b C (d * N)} [inst_3 : NeZero d] {u t : Density.Texture.Bits B} {I : Type}
+  [inst_4 : Fintype I] [inst_5 : Fintype B] {p : Face.Letters e (2 * n * (d * N)) I} {W : Circuit}
+  {δ : B → (Grid (d * N) → B) → Phase},
+  L.QuantumAt V u t a p W δ →
+    Face.RegularCopy e q →
+      0 < D →
+        (∀ (g : G), LocalEven ((torus (2 * n * (d * N))).sup f.cell.net) (f.op (2 * n * (d * N)) g)) →
+          ∀ {C_1 : Circuit} {r' : ℕ},
+            ValidCircuit (Face.recorded f.cell D B) (↑(torus (2 * n * (d * N)))) (2 * n * (d * N)) r' C_1 →
+              (∀ (g : G),
+                  ∃ y,
+                    (value C_1)⁻¹ * ((value W)⁻¹ * (L.A g * p.action g) * value W) * (value C_1)⁻¹⁻¹ =
+                      phase (Additive.toMul y) * (L.T g * p.action g)) →
+                OnsiteAdAt e f (Face.price B D n a d r') (2 * n * (d * N))
+@Face.Setup.QuantumAt.potential : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  {V : Face.VertexRule B} {L : Face.Setup S q b C (d * N)} [inst_3 : NeZero d] {u t : Density.Texture.Bits B} {I : Type}
+  [inst_4 : Fintype I] [inst_5 : Fintype B] {p : Face.Letters e (2 * n * (d * N)) I} {W : Circuit}
+  {δ : B → (Grid (d * N) → B) → Phase},
+  L.QuantumAt V u t a p W δ →
+    Face.RegularCopy e q →
+      0 < D →
+        (∀ (g : G), LocalEven ((torus (2 * n * (d * N))).sup f.cell.net) (f.op (2 * n * (d * N)) g)) →
+          ∀ {F : Density.Rule B Angle} {l : ℕ},
+            (∀ (x y : Density.Config B), (∀ z ∈ box l, x z = y z) → (Density.evaluate x) F = (Density.evaluate y) F) →
+              2 * (2 * n * l) + 1 ∣ 2 * n * (d * N) →
+                (∀ (g : B),
+                    ∃ y,
+                      ∀ (x : Density.Config B),
+                        Density.Periodic (d * N) x →
+                          Additive.ofMul (Face.inputPhase δ g (Face.onGrid (d * N) x)) =
+                            y + (Density.blocked d N (g • x) F - Density.blocked d N x F)) →
+                  OnsiteAdAt e f (Face.price B D n a d (coloringBound (2 * n * l))) (2 * n * (d * N))
+@Face.on_grid : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G} {M r l P : ℕ},
+  Admissible e f →
+    0 < l →
+      f.cell.q ∣ l →
+        0 < P →
+          (∀ (N : ℕ),
+              M ≤ N →
+                2 ≤ N →
+                  P ∣ l * N →
+                    (∀ (g : G), LocalEven ((torus (l * N)).sup f.cell.net) (f.op (l * N) g)) →
+                      OnsiteAdAt e f r (l * N)) →
+            StablyOnsite e f
+@Face.Potential.stable : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} [Finite B] {F : Density.Rule B Angle},
+  Face.Potential s S q b C V α u t d F →
+    Admissible e f →
+      Central e → Face.RegularCopy e q → 0 < D → Face.vertexSize b r j m ≤ n → Face.Erases V d u t → StablyOnsite e f
+'Onsiteability.Parallel.over_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Mesh.ref_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Based.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.recorded_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.spare_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Reindexes.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Reindexes.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Reindexes.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Reindexes.bosons' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Reindexes.port_carries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Reindexes.fermion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Bundle.dim' depends on axioms: [propext]
+'Onsiteability.Face.Bundle.size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Bundle.raw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Bundle.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Bundle.geometric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Bundle.fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Bundle.modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Bundle.labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Bundle.unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ValidCircuit.change_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Bundle.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Bundle.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Bundle.turned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Products.return_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.potential_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.QuantumAt.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.QuantumAt.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.on_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Potential.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.36
+user 0.51
+sys 0.81
