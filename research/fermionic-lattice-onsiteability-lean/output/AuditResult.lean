@@ -304,3 +304,22 @@ open Onsiteability
 #print axioms Admissible.common_cut_phase
 #print axioms Admissible.transfer_cut
 #print axioms vanishing_iff_common_cut
+
+#check @Passage.Input.lifted_degree
+#check @Passage.Bridge.third_change
+#check @Admissible.common_cut_degree
+#check @Admissible.transfer_degree
+#check @RegularNet.Band.exists_band
+#check @Admissible.common_even
+#check @Admissible.complete_cut
+#check @vanishing_iff_arcwise
+#check @vanishing_iff_arc_correction
+#print axioms Passage.Input.lifted_degree
+#print axioms Passage.Bridge.third_change
+#print axioms Admissible.common_cut_degree
+#print axioms Admissible.transfer_degree
+#print axioms RegularNet.Band.exists_band
+#print axioms Admissible.common_even
+#print axioms Admissible.complete_cut
+#print axioms vanishing_iff_arcwise
+#print axioms vanishing_iff_arc_correction

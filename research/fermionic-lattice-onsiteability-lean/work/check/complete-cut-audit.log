@@ -1,0 +1,260 @@
+Checking AuditCompleteCut at 2026-12-12T11:10:15Z
+structure Onsiteability.RegularNet.Band {G B : Type} [Group G] [Group B] (e : Extension G B) (d : Cut) (D : Disk)
+  (r R : ℕ) (c : Cell) : Type
+number of parameters: 10
+fields:
+  Onsiteability.RegularNet.Band.q : Collar (d.retain D r) D R c
+  Onsiteability.RegularNet.Band.site : Site → G →* U
+  Onsiteability.RegularNet.Band.total : G →* U
+  Onsiteability.RegularNet.Band.bound : regularBound B r ≤ R
+  Onsiteability.RegularNet.Band.sub : innerBand D r ⊆ d.belt D R
+  Onsiteability.RegularNet.Band.net : self.q.add = RegularNet.partialNet B (innerBand D r)
+  Onsiteability.RegularNet.Band.localAction : ∀ (i : Site),
+      Onsite e (self.q.add i) (self.site i) ∧ Reference e (self.q.add i) (self.site i)
+  Onsiteability.RegularNet.Band.product : ∀ (g : G), self.total g = onsiteProduct d.inside.toList self.site g
+  Onsiteability.RegularNet.Band.onsite : Onsite e (d.inside.sup self.q.add) self.total
+  Onsiteability.RegularNet.Band.spread : ∀ (g : G), DiskQCA self.q.add d.inside R (self.total g)
+  Onsiteability.RegularNet.Band.twist : ∀ i ∈ innerBand D r,
+      SpinTwist self.total (RegularNet.mode 1 i) (RegularNet.label B 1 i)
+constructor:
+  Onsiteability.RegularNet.Band.mk {G B : Type} [Group G] [Group B] {e : Extension G B} {d : Cut} {D : Disk} {r R : ℕ}
+    {c : Cell} (q : Collar (d.retain D r) D R c) (site : Site → G →* U) (total : G →* U) (bound : regularBound B r ≤ R)
+    (sub : innerBand D r ⊆ d.belt D R) (net : q.add = RegularNet.partialNet B (innerBand D r))
+    (localAction : ∀ (i : Site), Onsite e (q.add i) (site i) ∧ Reference e (q.add i) (site i))
+    (product : ∀ (g : G), total g = onsiteProduct d.inside.toList site g) (onsite : Onsite e (d.inside.sup q.add) total)
+    (spread : ∀ (g : G), DiskQCA q.add d.inside R (total g))
+    (twist : ∀ i ∈ innerBand D r, SpinTwist total (RegularNet.mode 1 i) (RegularNet.label B 1 i)) :
+    RegularNet.Band e d D r R c
+def Onsiteability.RegularNet.Band.extend : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {D : Disk} →
+          {d : Cut} →
+            {r R : ℕ} → {c : Cell} → RegularNet.Band e d D r R c → Section e → Restriction B → Restriction B :=
+fun {G B} [Group G] [Group B] {e} {D} {d} {r R} {c} p s a => a.backed p.q.result s p.total
+def Onsiteability.Restriction.backed : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] → {e : Extension G B} → Restriction B → Cut → Section e → (G →* U) → Restriction B :=
+fun {G B} [Group G] [Group B] {e} a d s V => { cut := d, disk := padLift s a.disk V, boundary := a.boundary }
+def Onsiteability.Vanishing : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} s F =>
+  ∃ r,
+    0 < r ∧
+      ∀ (D : Disk),
+        D.Large r →
+          ∃ a, a.Agrees D r F s ∧ a.BoundaryValid D r F s ∧ ∀ (I : Arc), D.Long r I → ∃ i, i.Valid a D r I F.cell
+@RegularNet.product_action : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B} {d : Cut}
+  {D : Disk} {r : ℕ} {A : Finset Site} (s : Section e),
+  Central e →
+    ∀ (c : Cell),
+      d.Valid D r →
+        A ⊆ d.belt D r →
+          (∀ i ∈ A, d.pad i = none) →
+            2 * Nat.card B ≤ r →
+              ∃ p w V,
+                (∀ (i : Site), Onsite e (p.add i) (w i) ∧ Reference e (p.add i) (w i)) ∧
+                  (∀ (g : G), V g = onsiteProduct d.inside.toList w g) ∧
+                    p.add = RegularNet.partialNet B A ∧
+                      Onsite e (d.inside.sup p.add) V ∧
+                        (∀ (g : G), DiskQCA p.add d.inside r (V g)) ∧
+                          ∀ i ∈ A, SpinTwist V (RegularNet.mode 1 i) (RegularNet.label B 1 i)
+@Restriction.retained_choice : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {D : Disk} {r R : ℕ} {a : Restriction B},
+  D.Large R →
+    beltBound r ≤ R →
+      a.Agrees D r f s →
+        a.BoundaryValid D r f s →
+          have b := a.retained D r a.boundary;
+          b.Agrees D R f s ∧
+            b.BoundaryValid D R f s ∧
+              (∀ (g k : B), b.omegaBoundary D R f s g k = a.omegaBoundary D r f s g k) ∧
+                ∀ (I : Arc),
+                  D.Long R I →
+                    (∃ j, j.Factors b D R I f.cell ∧ ∀ (g k : B), j.adjustL g k = 1 ∧ j.adjustR g k = 1) ∧
+                      ∀ (i : IntervalChoice B), i.Valid a D r I f.cell → ∃ j, j.Valid b D R I f.cell
+@RegularNet.Band.exists_band : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {D : Disk}
+  {d : Cut} {r R : ℕ} [Finite B] (s : Section e),
+  Central e → ∀ (c : Cell), d.Valid D r → regularBound B r ≤ R → Nonempty (RegularNet.Band e d D r R c)
+@RegularNet.Band.disk : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {D : Disk} {d : Cut}
+  {r R : ℕ} {c : Cell} (p : RegularNet.Band e d D r R c) (s : Section e) (a : Restriction B) (g : B),
+  (p.extend s a).disk g = a.disk g * onsiteProduct d.inside.toList p.site (lift s g)
+@RegularNet.Band.preserves : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {D : Disk} {d : Cut}
+  {r R : ℕ} {f : Family G} {s : Section e} {a : Restriction B} (p : RegularNet.Band e d D r R f.cell),
+  D.Large R →
+    a.cut = d →
+      a.Agrees D r f s →
+        a.BoundaryValid D r f s →
+          (p.extend s a).Agrees D R f s ∧
+            (p.extend s a).BoundaryValid D R f s ∧
+              ∀ (g k : B), (p.extend s a).omegaBoundary D R f s g k = a.omegaBoundary D r f s g k
+@RegularNet.Band.valid : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {D : Disk} {d : Cut}
+  {r R : ℕ} {f : Family G} {s : Section e} {a : Restriction B} {I : Arc} (p : RegularNet.Band e d D r R f.cell),
+  D.Large R →
+    a.cut = d →
+      a.Agrees D r f s →
+        a.BoundaryValid D r f s →
+          D.Long R I → ∀ {i : IntervalChoice B}, i.Valid a D r I f.cell → ∃ j, j.Valid (p.extend s a) D R I f.cell
+@RegularNet.Band.zero : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {D : Disk} {d : Cut} {r R : ℕ} {I : Arc} {a : Restriction B} {i : IntervalChoice B}
+  (p : RegularNet.Band e d D r R f.cell),
+  Central e →
+    D.Large R →
+      a.cut = d →
+        a.Agrees D r f s →
+          a.BoundaryValid D r f s →
+            D.Long R I →
+              i.Factors a D r I f.cell →
+                ∀ {χ : B → B → Bit},
+                  i.HasDegree a D r I f.cell (binaryBoundary χ) →
+                    ∃ j,
+                      j.Factors (p.extend s a) D R I f.cell ∧ j.HasDegree (p.extend s a) D R I f.cell fun x x_1 x_2 => 1
+@RegularNet.Band.correct : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {D : Disk} {d : Cut} {r R : ℕ} {I : Arc} {a : Restriction B} {i : IntervalChoice B}
+  (p : RegularNet.Band e d D r R f.cell),
+  Central e →
+    D.Large R →
+      a.cut = d →
+        a.Agrees D r f s →
+          a.BoundaryValid D r f s →
+            D.Long R I →
+              i.Factors a D r I f.cell →
+                i.EvenAssociators a D r I f.cell →
+                  ∀ {χ : B → B → Bit},
+                    OddEndpoint.Closed χ →
+                      ∀ {z : B → B → B → Phase},
+                        (∀ (g h k l : B),
+                            i.four a D r I g h k l * phase (OddEndpoint.correction s χ g h k l) =
+                              phase (d3 z g h k l)) →
+                          ∃ j, j.Valid (p.extend s a) D R I f.cell ∧ j.split = I.length / 2 ∧ j.cochain = z
+@Admissible.common_even : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {f : Family G},
+  Admissible e f →
+    Central e →
+      ∀ (s : Section e) (r : ℕ),
+        ∃ L ≥ r,
+          ∃ R ≥ L,
+            ∃ S ≥ R,
+              ∀ (D : Disk),
+                D.Large S →
+                  ∀ (d : Cut),
+                    d.Valid D r →
+                      ∃ p,
+                        ∀ (b : Restriction B),
+                          b.cut = d →
+                            b.Agrees D r f s →
+                              b.BoundaryValid D r f s →
+                                have b' := b.backed (p.q.result.retain D R) s p.total;
+                                b'.Agrees D S f s ∧
+                                  b'.BoundaryValid D S f s ∧
+                                    (∀ (g k : B), b'.omegaBoundary D S f s g k = b.omegaBoundary D r f s g k) ∧
+                                      ∀ (I : Arc),
+                                        D.Long S I →
+                                          (∀ (i : IntervalChoice B),
+                                              i.Valid b D r I f.cell → ∃ j, j.Valid b' D S I f.cell) ∧
+                                            ∀ (a : Restriction B),
+                                              a.cut = d →
+                                                a.Agrees D r f s →
+                                                  a.BoundaryValid D r f s →
+                                                    ∀ (i : IntervalChoice B),
+                                                      i.Factors a D r I f.cell →
+                                                        i.EvenAssociators a D r I f.cell →
+                                                          ∃ j,
+                                                            j.Factors b' D S I f.cell ∧
+                                                              j.EvenAssociators b' D S I f.cell ∧
+                                                                j.EndpointSupport b' D S I f.cell
+@Admissible.complete_cut : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {f : Family G},
+  Admissible e f →
+    Central e →
+      ∀ (s : Section e) (r : ℕ),
+        ∃ L ≥ r,
+          ∃ R ≥ L,
+            ∃ S ≥ R,
+              ∃ T ≥ S,
+                ∀ (D : Disk),
+                  D.Large T →
+                    ∀ (d : Cut),
+                      d.Valid D r →
+                        ∃ p q,
+                          ∀ (b : Restriction B),
+                            b.cut = d →
+                              b.Agrees D r f s →
+                                b.BoundaryValid D r f s →
+                                  have b' := q.extend s (b.backed (p.q.result.retain D R) s p.total);
+                                  b'.cut.inside = b.cut.inside ∧
+                                    b'.boundary = b.boundary ∧
+                                      (∀ (g : B),
+                                          b'.disk g =
+                                            b.disk g * onsiteProduct b.cut.inside.toList p.site (lift s g) *
+                                              onsiteProduct b.cut.inside.toList q.site (lift s g)) ∧
+                                        b'.Agrees D T f s ∧
+                                          b'.BoundaryValid D T f s ∧
+                                            (∀ (g k : B), b'.omegaBoundary D T f s g k = b.omegaBoundary D r f s g k) ∧
+                                              ∀ (I : Arc),
+                                                D.Long T I →
+                                                  ∀ (a : Restriction B),
+                                                    a.cut = d →
+                                                      a.Agrees D r f s →
+                                                        a.BoundaryValid D r f s →
+                                                          ∀ (i : IntervalChoice B),
+                                                            i.Valid a D r I f.cell →
+                                                              ∃ j, j.Valid b' D T I f.cell ∧ j.split = I.length / 2
+@Disk.Large.long_arc : ∀ {D : Disk} {r : ℕ}, D.Large r → ∃ I, D.Long r I
+@vanishing_iff_arcwise : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {f : Family G},
+  Central e →
+    Admissible e f →
+      (Vanishing s f ↔
+        ∃ r,
+          0 < r ∧
+            ∀ (D : Disk),
+              D.Large r →
+                ∃ d,
+                  ∀ (I : Arc),
+                    D.Long r I →
+                      ∃ a, a.cut = d ∧ a.Agrees D r f s ∧ a.BoundaryValid D r f s ∧ ∃ i, i.Valid a D r I f.cell)
+@vanishing_iff_arc_correction : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {f : Family G},
+  Central e →
+    Admissible e f →
+      (Vanishing s f ↔
+        ∃ r,
+          0 < r ∧
+            ∀ (D : Disk),
+              D.Large r →
+                ∃ d,
+                  ∀ (I : Arc),
+                    D.Long r I →
+                      ∃ a,
+                        a.cut = d ∧
+                          a.Agrees D r f s ∧
+                            (∀ (g k : B),
+                                ValidCircuit (a.cut.net D r f.cell) (↑(a.cut.belt D r)) 0 r (a.boundary g k) ∧
+                                  value (a.boundary g k) = a.omegaBoundary D r f s g k) ∧
+                              ∃ i,
+                                i.Factors a D r I f.cell ∧
+                                  i.EvenAssociators a D r I f.cell ∧
+                                    ∃ χ,
+                                      OddEndpoint.Closed χ ∧
+                                        ∃ z,
+                                          ∀ (g h k l : B),
+                                            i.four a D r I g h k l * phase (OddEndpoint.correction s χ g h k l) =
+                                              phase (d3 z g h k l))
+'Onsiteability.RegularNet.product_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.retained_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.RegularNet.Band.exists_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.RegularNet.Band.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.RegularNet.Band.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.RegularNet.Band.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.RegularNet.Band.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.RegularNet.Band.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.common_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.complete_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Disk.Large.long_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.vanishing_iff_arcwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.vanishing_iff_arc_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.45
+user 0.55
+sys 0.83

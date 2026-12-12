@@ -162,3 +162,15 @@ All bounds are uniform in the disk, the two choices and the arc. [Transfer](Onsi
 [Input](Onsiteability/PassageInput.lean) isolates the original predicates needed for the quotient calculation. At the old cut the homogeneous factors can occupy a full buffer. [Backing](Onsiteability/BackingDegree.lean) keeps their values and places them in the expanded physical end caps. [Edge parity](Onsiteability/PassageParity.lean) and [lifted degree](Onsiteability/PassageLiftDegree.lean) use ordinary commutation only with an even multiplier of disjoint support. [Third change](Onsiteability/PassageThird.lean) computes the bit using all four transported quotient factors. [Audit](../work/check/lift-degree.log).
 
 对应[比较补稿式 (2)–(3)](../input/supplement/comparison.md#指标和端点次数)。两套提升各自可以有非平凡的第三层。此时相对二上链无须闭。固定比较电路及宽度时，`relative_degree` 给出相对商的唯一次数。`common_cut_degree` 只主张存在给出变化式的上链。
+
+## Completion · 同切口逐弧数据的统一实现
+
+[Admissible.complete_cut](Onsiteability/CompleteCut.lean) applies to a fixed cut with any table of boundary circuits realizing the target disk defects. Four larger bounds are chosen before the disk. Two [bands](Onsiteability/RegularBand.lean) of fresh regular devices with their sitewise reference actions are then fixed before any lift, table or arc. The target keeps its physical sites and every boundary gate. Its lift is the old lift multiplied by the two actual onsite products at the chosen section. Its defects are unchanged.
+
+* [Retained choice](Onsiteability/RetainedChoice.lean) produces a direct interval representative for the target gates and retains a valid source.
+* [Common even choice](Onsiteability/CommonEven.lean) uses the measured third coboundary and [the first adjustment](Onsiteability/BandAdjustment.lean) on the inner band. It supplies an actual even target interval and keeps a valid source on that same cut.
+* The second comparison uses those enlarged lifts and the resulting even choice. The second band realizes the closed binary correction and the scalar coboundary. A valid target interval is produced at the midpoint. The two operations need separate space and need not use the same binary cochain.
+
+[vanishing_iff_arcwise](Onsiteability/Arcwise.lean) proves that for an admissible family one may start with different lifts and boundary tables for different arcs, provided the cut is fixed and **each individual arc has a compatible witness**. The reverse direction chooses a target table from one long arc of length $4B_r$ and completes it for all long arcs with one uniform extension. [vanishing_iff_arc_correction](Onsiteability/ArcCorrection.lean) also allows a per-arc corrected phase test. All these statements use the disk-level full parity convention. [Types, operators and axioms](../work/check/complete-cut-audit.log).
+
+同一切口上，先固定两圈逐点正则表示。对每个给定的合格目标表，第三层及四相位的调整都在这套扩充盘内实现。区间可以各有来源，但每条弧上仍须用同一组数据算出所有量。`vanishing_iff_arcwise` 的逆向由实际构造给出。完整判据 `Vanishing` 的量词顺序保持不变。不同盘切口的比较还需补齐缺失因子。

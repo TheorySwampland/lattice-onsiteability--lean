@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T10:52:42Z
-real 1.98
-user 0.50
-sys 0.91
-Checking AuditResult at 2026-12-12T10:52:49Z
+Checking Onsiteability at 2026-12-12T11:10:58Z
+real 6.68
+user 0.53
+sys 1.33
+Checking AuditResult at 2026-12-12T11:11:05Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -1654,6 +1654,199 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.Admissible.common_cut_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Admissible.transfer_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.vanishing_iff_common_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 1.90
-user 0.91
-sys 0.85
+@Passage.Input.lifted_degree : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {p : Passage}
+  {s : Section e} {f : Family G} {a : Restriction B} {i : IntervalChoice B},
+  p.Input s f a i →
+    ∀ {w l r : B → U},
+      (∀ (g : B), p.Division (w g) (l g) (r g)) →
+        ∀ {u v : U} {b : Bit} (g h k : B),
+          EndpointPair (p.d.endRegion p.D p.r p.c p.a) (p.d.endRegion p.D p.r p.c p.b) u v →
+            gamma a.disk (p.op a i) g h k = u * v →
+              EndDegree (p.d.endRegion p.D p.r p.c p.a) (u * v) b →
+                EndDegree (p.region 31 p.a p.a)
+                  (gamma (Pentagon.lifts a.disk w) (Pentagon.lifted a.disk (p.op a i) w) g h k) b
+@Passage.Bridge.third_change : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {p : Passage} {a b : Restriction B} {i t : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Input s f a i →
+      p.Input s f b t →
+        ∀ {l r : B → U},
+          (∀ (g : B), p.Division (p.part C g) (l g) (r g)) →
+            ∀ {χ : B → B → Bit},
+              (∀ (g k : B), EndDegree (p.region 30 p.a p.a) (p.difference a b i t C g k) (χ g k)) →
+                ∀ (g k m : B) {u v : U} {d : Bit},
+                  EndpointPair (p.d.endRegion p.D p.r p.c p.a) (p.d.endRegion p.D p.r p.c p.b) u v →
+                    gamma a.disk (p.op a i) g k m = u * v →
+                      EndDegree (p.d.endRegion p.D p.r p.c p.a) (u * v) d →
+                        EndDegree (p.region 31 p.a p.a) (gamma b.disk (p.op b t) g k m) (d * binaryBoundary χ g k m)
+@Admissible.common_cut_degree : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {f : Family G},
+  Admissible e f →
+    Central e →
+      ∀ (s : Section e) (r : ℕ),
+        ∃ N ≥ r,
+          ∀ (D : Disk),
+            D.Large N →
+              ∀ (a b : Restriction B),
+                b.cut = a.cut →
+                  a.Agrees D r f s →
+                    a.BoundaryValid D r f s →
+                      b.Agrees D r f s →
+                        b.BoundaryValid D r f s →
+                          ∀ (I : Arc),
+                            D.Long N I →
+                              ∀ (i t : IntervalChoice B),
+                                i.Factors a D r I f.cell →
+                                  t.Factors b D r I f.cell →
+                                    ∀ (c d : B → B → B → Bit),
+                                      i.HasDegree a D r I f.cell c →
+                                        t.HasDegree b D r I f.cell d →
+                                          ∃ χ, ∀ (g h k : B), d g h k = c g h k * binaryBoundary χ g h k
+@Admissible.transfer_degree : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {f : Family G},
+  Admissible e f →
+    Central e →
+      ∀ (s : Section e) (r : ℕ),
+        ∃ N ≥ r,
+          ∀ (D : Disk),
+            D.Large N →
+              ∀ (a b : Restriction B),
+                b.cut = a.cut →
+                  a.Agrees D r f s →
+                    a.BoundaryValid D r f s →
+                      b.Agrees D r f s →
+                        b.BoundaryValid D r f s →
+                          ∀ (I : Arc),
+                            D.Long N I →
+                              ∀ (i t : IntervalChoice B),
+                                i.Factors a D r I f.cell →
+                                  i.EvenAssociators a D r I f.cell →
+                                    t.Factors b D r I f.cell → ∃ χ, t.HasDegree b D r I f.cell (binaryBoundary χ)
+@RegularNet.Band.exists_band : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {D : Disk}
+  {d : Cut} {r R : ℕ} [Finite B] (s : Section e),
+  Central e → ∀ (c : Cell), d.Valid D r → regularBound B r ≤ R → Nonempty (RegularNet.Band e d D r R c)
+@Admissible.common_even : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {f : Family G},
+  Admissible e f →
+    Central e →
+      ∀ (s : Section e) (r : ℕ),
+        ∃ L ≥ r,
+          ∃ R ≥ L,
+            ∃ S ≥ R,
+              ∀ (D : Disk),
+                D.Large S →
+                  ∀ (d : Cut),
+                    d.Valid D r →
+                      ∃ p,
+                        ∀ (b : Restriction B),
+                          b.cut = d →
+                            b.Agrees D r f s →
+                              b.BoundaryValid D r f s →
+                                have b' := b.backed (p.q.result.retain D R) s p.total;
+                                b'.Agrees D S f s ∧
+                                  b'.BoundaryValid D S f s ∧
+                                    (∀ (g k : B), b'.omegaBoundary D S f s g k = b.omegaBoundary D r f s g k) ∧
+                                      ∀ (I : Arc),
+                                        D.Long S I →
+                                          (∀ (i : IntervalChoice B),
+                                              i.Valid b D r I f.cell → ∃ j, j.Valid b' D S I f.cell) ∧
+                                            ∀ (a : Restriction B),
+                                              a.cut = d →
+                                                a.Agrees D r f s →
+                                                  a.BoundaryValid D r f s →
+                                                    ∀ (i : IntervalChoice B),
+                                                      i.Factors a D r I f.cell →
+                                                        i.EvenAssociators a D r I f.cell →
+                                                          ∃ j,
+                                                            j.Factors b' D S I f.cell ∧
+                                                              j.EvenAssociators b' D S I f.cell ∧
+                                                                j.EndpointSupport b' D S I f.cell
+@Admissible.complete_cut : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {f : Family G},
+  Admissible e f →
+    Central e →
+      ∀ (s : Section e) (r : ℕ),
+        ∃ L ≥ r,
+          ∃ R ≥ L,
+            ∃ S ≥ R,
+              ∃ T ≥ S,
+                ∀ (D : Disk),
+                  D.Large T →
+                    ∀ (d : Cut),
+                      d.Valid D r →
+                        ∃ p q,
+                          ∀ (b : Restriction B),
+                            b.cut = d →
+                              b.Agrees D r f s →
+                                b.BoundaryValid D r f s →
+                                  have b' := q.extend s (b.backed (p.q.result.retain D R) s p.total);
+                                  b'.cut.inside = b.cut.inside ∧
+                                    b'.boundary = b.boundary ∧
+                                      (∀ (g : B),
+                                          b'.disk g =
+                                            b.disk g * onsiteProduct b.cut.inside.toList p.site (lift s g) *
+                                              onsiteProduct b.cut.inside.toList q.site (lift s g)) ∧
+                                        b'.Agrees D T f s ∧
+                                          b'.BoundaryValid D T f s ∧
+                                            (∀ (g k : B), b'.omegaBoundary D T f s g k = b.omegaBoundary D r f s g k) ∧
+                                              ∀ (I : Arc),
+                                                D.Long T I →
+                                                  ∀ (a : Restriction B),
+                                                    a.cut = d →
+                                                      a.Agrees D r f s →
+                                                        a.BoundaryValid D r f s →
+                                                          ∀ (i : IntervalChoice B),
+                                                            i.Valid a D r I f.cell →
+                                                              ∃ j, j.Valid b' D T I f.cell ∧ j.split = I.length / 2
+@vanishing_iff_arcwise : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {f : Family G},
+  Central e →
+    Admissible e f →
+      (Vanishing s f ↔
+        ∃ r,
+          0 < r ∧
+            ∀ (D : Disk),
+              D.Large r →
+                ∃ d,
+                  ∀ (I : Arc),
+                    D.Long r I →
+                      ∃ a, a.cut = d ∧ a.Agrees D r f s ∧ a.BoundaryValid D r f s ∧ ∃ i, i.Valid a D r I f.cell)
+@vanishing_iff_arc_correction : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {f : Family G},
+  Central e →
+    Admissible e f →
+      (Vanishing s f ↔
+        ∃ r,
+          0 < r ∧
+            ∀ (D : Disk),
+              D.Large r →
+                ∃ d,
+                  ∀ (I : Arc),
+                    D.Long r I →
+                      ∃ a,
+                        a.cut = d ∧
+                          a.Agrees D r f s ∧
+                            (∀ (g k : B),
+                                ValidCircuit (a.cut.net D r f.cell) (↑(a.cut.belt D r)) 0 r (a.boundary g k) ∧
+                                  value (a.boundary g k) = a.omegaBoundary D r f s g k) ∧
+                              ∃ i,
+                                i.Factors a D r I f.cell ∧
+                                  i.EvenAssociators a D r I f.cell ∧
+                                    ∃ χ,
+                                      OddEndpoint.Closed χ ∧
+                                        ∃ z,
+                                          ∀ (g h k l : B),
+                                            i.four a D r I g h k l * phase (OddEndpoint.correction s χ g h k l) =
+                                              phase (d3 z g h k l))
+'Onsiteability.Passage.Input.lifted_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.third_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.common_cut_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.transfer_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.RegularNet.Band.exists_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.common_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.complete_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.vanishing_iff_arcwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.vanishing_iff_arc_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.07
+user 0.98
+sys 0.90

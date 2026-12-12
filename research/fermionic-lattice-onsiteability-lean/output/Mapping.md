@@ -215,3 +215,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Third comparison · 第三层在更换盘提升下的变化
 
 [Comparison (2)–(3)](../input/supplement/comparison.md#指标和端点次数) maps to the [homogeneous transport](Interval.md#third-comparison--同切口任意提升的第三层比较), [uniform comparison](Onsiteability/CommonCutDegree.lean) and [audit](../work/check/lift-degree.log). 只要一边有偶结合子，另一边的第三层就是余边界。比较本身允许两边都有奇因子。
+
+## Completion · 从单弧比较到同一套盘见证
+
+[Comparison (3)–(7)](../input/supplement/comparison.md) and the original requirement of [one compatible witness](Statement.md) map to the [two successive adjustments](Interval.md#completion--同切口逐弧数据的统一实现), [disk completion](Onsiteability/CompleteCut.lean), [arcwise criterion](Onsiteability/Arcwise.lean) and [audit](../work/check/complete-cut-audit.log). 明确构造两套共同的真表示和各自的乘积。逐弧相容数据在同一切口上可统一。该推论的证明依赖第三层和四相位两次实际比较。

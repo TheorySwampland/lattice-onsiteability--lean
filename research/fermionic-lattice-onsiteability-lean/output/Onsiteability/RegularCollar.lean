@@ -72,23 +72,31 @@ def collar (B : Type) [Group B] [Finite B] (c : Cell)
   geometric := partial_geometric B A
   disjoint := disjoint B c ha
 
-theorem action (s : Section e) (he : Central e) (c : Cell)
+theorem product_action (s : Section e) (he : Central e) (c : Cell)
     (hd : d.Valid D r) (hs : A ⊆ d.belt D r)
     (ha : ∀ i ∈ A, d.pad i = none) (hr : 2 * Nat.card B ≤ r) :
-    ∃ p : Collar d D r c, ∃ V : G →* U,
+    ∃ p : Collar d D r c, ∃ (w : Site → G →* U) (V : G →* U),
+      (∀ i, Onsite e (p.add i) (w i) ∧ Reference e (p.add i) (w i)) ∧
+      (∀ g, V g = onsiteProduct d.inside.toList w g) ∧
       p.add = partialNet B A ∧ Onsite e (d.inside.sup p.add) V ∧
       (∀ g, DiskQCA p.add d.inside r (V g)) ∧
       ∀ i ∈ A, SpinTwist V (mode 1 i) (label B 1 i) := by
-  choose v hv _ ht using single s he 1
+  choose v hv href ht using single s he 1
   let w (i : Site) : G →* U := if i ∈ A then v i else 1
   have hw (i : Site) : Onsite e (partialNet B A i) (w i) := by
     by_cases hi : i ∈ A
     · simpa only [partialNet,w,ite_eq_left hi] using hv i
     · rw [partialNet,ite_eq_right hi,show w i = 1 from ite_eq_right hi]
       exact ⟨fun _ ↦ LocalEven.one _,(parity_bosonic (by rfl)).symm⟩
+  have ref (i : Site) : Reference e (partialNet B A i) (w i) := by
+    by_cases hi : i ∈ A
+    · simpa only [partialNet,w,ite_eq_left hi] using href i
+    · simp only [partialNet,w,ite_eq_right hi]
+      obtain ⟨⟨hm,hn,ha,hi,hs⟩,hp⟩ := empty_even_ray
+      exact ⟨1,hm,hn,ha,hi,hs,hp,one_mul _,fun _ ↦ one_mul _⟩
   obtain ⟨V,hV,hp,hq⟩ := onsite_product_disk (A := d.inside) (partial_geometric B A)
     (fun i _ ↦ hw i) r
-  refine ⟨collar B c hd hs ha hr,V,rfl,hV,hq,fun i hi g ↦ ?_⟩
+  refine ⟨collar B c hd hs ha hr,w,V,fun i ↦ ⟨hw i,ref i⟩,hp,rfl,hV,hq,fun i hi g ↦ ?_⟩
   have hn : i ∈ d.inside := (Finset.mem_inter.mp (hs hi)).1
   have hm : mode 1 i ∈ (partialNet B A i).1 := by simp [partialNet,hi,slot]
   have heq : act (V g) (majorana (mode 1 i)) = act (v i g) (majorana (mode 1 i)) := by
@@ -97,5 +105,15 @@ theorem action (s : Section e) (he : Central e) (c : Cell)
       (Finset.nodup_toList _) (Finset.mem_toList.mpr hn) g (majorana_mem hm))
   rw [majoranaTwist,heq]
   exact ht i g
+
+theorem action (s : Section e) (he : Central e) (c : Cell)
+    (hd : d.Valid D r) (hs : A ⊆ d.belt D r)
+    (ha : ∀ i ∈ A, d.pad i = none) (hr : 2 * Nat.card B ≤ r) :
+    ∃ p : Collar d D r c, ∃ V : G →* U,
+      p.add = partialNet B A ∧ Onsite e (d.inside.sup p.add) V ∧
+      (∀ g, DiskQCA p.add d.inside r (V g)) ∧
+      ∀ i ∈ A, SpinTwist V (mode 1 i) (label B 1 i) := by
+  obtain ⟨p,_,V,_,_,t⟩ := product_action s he c hd hs ha hr
+  exact ⟨p,V,t⟩
 
 end Onsiteability.RegularNet
