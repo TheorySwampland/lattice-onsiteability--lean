@@ -200,3 +200,7 @@
 ## 开边
 
 13:25–13:34 UTC。沿用有限边与双份系统查重，没有找到可直接用于混合分次的开边有限链正规形。实际调用 `Cut.four_open`、`CircleNet.Range.segment`、`Near` 和 Mathlib 的 [`Nat.floor_le`](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Algebra/Order/Floor/Semiring.lean)。两个端点合为一个圆周坐标，只在不经过该点的弧窗上安排物理门。无新依赖。
+
+## 顶点支撑
+
+13:37–13:47 UTC。沿用上文 CAR、分次 QCA 与有限电路查重，复用本工程 `Parallel.circuit`、`Parallel.on_one`、`onsite_pair`、`output_mul`、`LocalEven.trim` 和 `Cut.local_relative`，通过 [Mathlib 的有限自映射定理](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Data/Fintype/Card.lean) 取得各方向逆邻接。新增槽表示与全宇称仍由本单元 `RegularNet` 构造。无新依赖。

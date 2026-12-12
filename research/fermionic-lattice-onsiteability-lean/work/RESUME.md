@@ -34,3 +34,5 @@
 13:24 UTC。`efe8401` 的[面缺陷并行四层](check/grid-circuit-audit.log)和[环境共轭](check/ambient-flow-audit.log)已验。`Face.TileData.edge_index` 仍需一个坐标见证，其活动集为加宽格网，步长有界，周期足够大。当前 39,431 行，根审计在 197 项阶段。下一步让每条边的中段单独绕圆一周，其余支路收在同一坐标，再从开边四层构造取得中段实际实现。
 
 13:34 UTC。[开边四层实现](../output/Grid.md#open-edge--真实开边上的四层偶电路)现已通过 `Vanishing.edge_table` 接到主候选。[展开报告](check/edge-table-audit.log)含实际矩形与新增分次正则槽。正式模块 40,215 行，根审计 210 项。`OpenGates` 中的选择依边及环面，仍需固定模式。下一步将相离的开边电路并放，按式 (10) 消去中段，处理顶点、控制、跨体积局域下降与原盘匹配。
+
+13:47 UTC。主路径到 [`Vanishing.vertex_table`](../output/Grid.md#vertex-support--顶点支撑与精确群律)。[专项报告](check/vertex-table-audit.log)和[根报告](check/result.log)已验。共 41,008 行，根报告 219 项。固定标签时的中段共轭消去及各顶点代数正规化已证。下一步从 `Cut.Normalizes.split_homogeneous` 和 `Face.corner_split` 取式 (11)–(12) 的分次因子。跨体积原型、控制、下降、匹配和一般充分性未证。

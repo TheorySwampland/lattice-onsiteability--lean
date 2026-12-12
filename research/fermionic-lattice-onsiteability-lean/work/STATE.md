@@ -251,3 +251,7 @@
 ## 开边
 
 13:25–13:34 UTC。十模块净增 784 行，累计 40,215 行。`CircleNet.Straight.four`、`Face.TileData.straight_index`、`Admissible.edge_table` 和 `Vanishing.edge_table` 均已核。见[格网](../output/Grid.md#open-edge--真实开边上的四层偶电路)、[专项 22 项](check/edge-table-audit.log)及[根审计 210 项](check/result.log)。公理限于标准三项的子集。后续需将这些边电路放到同一套现场作用上，证明顶点支撑和跨体积原型，再处理下降及匹配。
+
+## 顶点支撑
+
+13:37–13:47 UTC。九模块净增 793 行，累计 41,008 行。[`Vanishing.vertex_table`](../output/Onsiteability/VertexTable.lean) 已给出同一环面上所有边的四层并放、共用完整宇称的真实表示、中段代数消去和顶点正规化。[专项 26 项](check/vertex-table-audit.log)与[根审计 219 项](check/result.log)通过，公理限于标准三项的子集。仍须取得顶点齐次因子，处理固定边原型、寄存器控制、下降与盘匹配。

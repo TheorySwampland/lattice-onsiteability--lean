@@ -51,3 +51,17 @@ The [localized swap](Onsiteability/LocalizedSwap.lean) only copies the supported
 [OpenMesh](Onsiteability/OpenMesh.lean) uses blocks of length $4w$, with $w=J^2$ and $J$ given by `Face.radius`. The first block buffers the parity correction. [OpenCircuit](Onsiteability/OpenCircuit.lean) applies the cut alignment and the parity sweep only to the non-wrapping chain. [EdgeImplementation](Onsiteability/EdgeImplementation.lean) returns a circuit with gate bound $4+2b+16J^2$ in the periodic metric.
 
 [面补稿式 (10) 后](../input/supplement/face.md#消去边的作用)要求的开边正规形现有统一的量词界。边带保留半宽 $b$，端部先减去 $b+J$，在再减去 $6J^2$ 的中段上对整个扩大代数实现规定共轭。所有常数均先于面边长选取。当前 `OpenGates` 允许在不同边和不同环面选不同电路。仍须落实固定原型复用和受控调度，继续处理角点及下降。
+
+## Vertex support · 顶点支撑与精确群律
+
+[VertexTable](Onsiteability/VertexTable.lean) gives one simultaneous construction for every sufficiently large grid in the quantified family. The proof uses the initial test on the same disk restriction that agrees on the core. The stronger vanishing hypothesis is used through that test. See the [printed definitions, theorem types and transitive axioms](../work/check/vertex-table-audit.log).
+
+[EdgeSeparation](Onsiteability/EdgeSeparation.lean) recovers the orientation and incident face from the half-open coordinate of a site. The open rectangles are disjoint even at the periodic seams. [EdgeParallel](Onsiteability/EdgeParallel.lean) combines them in four layers at fixed labels, retaining the gate bound and the induced action on each smaller rectangle.
+
+[EdgePadding](Onsiteability/EdgePadding.lean) assembles the genuine product $Q$ on the added regular slots. Both $A'=AQ$ and $T'=TQ$ have the full physical parity. [EdgeResidue](Onsiteability/EdgeResidue.lean) identifies the residue of $C_0(z)C_1(z)$ exactly with
+$$
+D_g(z)=C_1(z)^{-1}D_g^0(z)\,{}^{T'(s(g))}C_1(g^{-1}z).
+$$
+The conjugation by the added action cancels on the old operators. It remains on the actual edge gates. [MiddleCancellation](Onsiteability/MiddleCancellation.lean) uses (10) on the old algebra and identity on all new modes, then compares both actual implementers on the enlarged algebra. The proof uses the stationary inverse reference and includes odd inputs.
+
+[顶点盒](Onsiteability/VertexBox.lean)是面内区整体平移得到的半开正方形。令 $a=b+J+6J^2$，$p=(4+2b+16J^2)^2$。由[覆盖](Onsiteability/VertexCover.lean)和[传播](Onsiteability/VertexSupport.lean)，只要 $n$ 达到开边门槛且 $a+2p+2j+m\le n$，余量就支撑在半边长 $a$ 的顶点盒并集，且保持各盒的整个矩阵代数。这里 $2n$ 是面边长。所有界先于 $n$ 选定。仍需分次顶点分解、跨环面固定原型、量子控制、局域下降和原盘匹配。

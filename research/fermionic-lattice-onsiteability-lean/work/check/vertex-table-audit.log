@@ -1,0 +1,336 @@
+Checking AuditVertexTable at 2026-12-12T13:47:01Z
+def Onsiteability.Face.select : {B : Type} →
+  {N : ℕ} → (Face.Side → Grid N → B → B → Circuit) → (Grid N → B) → Face.Bond N → Circuit :=
+fun {B} {N} E z l => E l.1 l.2 (z l.2) (z (Face.Side.next l.2 l.1))
+def Onsiteability.Face.second : {B : Type} → {N : ℕ} → (Face.Side → Grid N → B → B → Circuit) → (Grid N → B) → U :=
+fun {B} {N} E z => Parallel.over (Face.bonds N) fun l => value (Face.select E z l)
+structure Onsiteability.Face.CommonPad {G B : Type} [Group G] [Group B] (e : Extension G B) (c : Cell) (D L m : ℕ)
+  (q : Site → G →* U) (A T Q A' T' : G →* U) : Prop
+number of parameters: 15
+fields:
+  Onsiteability.Face.CommonPad.slot : Onsite e ((torus L).sup (RegularNet.slot B 2)) Q
+  Onsiteability.Face.CommonPad.product : ∀ (g : G), Q g = onsiteProduct (torus L).toList q g
+  Onsiteability.Face.CommonPad.input : Onsite e ((torus L).sup (Face.balanced c D B)) A'
+  Onsiteability.Face.CommonPad.ref : Onsite e ((torus L).sup (Face.balanced c D B)) T'
+  Onsiteability.Face.CommonPad.input_eq : ∀ (g : G), A' g = A g * Q g
+  Onsiteability.Face.CommonPad.ref_eq : ∀ (g : G), T' g = T g * Q g
+  Onsiteability.Face.CommonPad.motion : ∀ (g : G), Mobile (Face.balanced c D B) (torus L) L m (A' g)
+  Onsiteability.Face.CommonPad.stationary : ∀ (g : G), Mobile (Face.balanced c D B) (torus L) L 0 (T' g)
+constructor:
+  Onsiteability.Face.CommonPad.mk {G B : Type} [Group G] [Group B] {e : Extension G B} {c : Cell} {D L m : ℕ}
+    {q : Site → G →* U} {A T Q A' T' : G →* U} (slot : Onsite e ((torus L).sup (RegularNet.slot B 2)) Q)
+    (product : ∀ (g : G), Q g = onsiteProduct (torus L).toList q g)
+    (input : Onsite e ((torus L).sup (Face.balanced c D B)) A')
+    (ref : Onsite e ((torus L).sup (Face.balanced c D B)) T') (input_eq : ∀ (g : G), A' g = A g * Q g)
+    (ref_eq : ∀ (g : G), T' g = T g * Q g) (motion : ∀ (g : G), Mobile (Face.balanced c D B) (torus L) L m (A' g))
+    (stationary : ∀ (g : G), Mobile (Face.balanced c D B) (torus L) L 0 (T' g)) : Face.CommonPad e c D L m q A T Q A' T'
+def Onsiteability.Face.combined : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {N : ℕ} →
+          Section e →
+            (Grid N → G → U) → (Grid N → G →* U) → (Face.Side → Grid N → B → B → Circuit) → (Grid N → B) → U :=
+fun {G B} [Group G] [Group B] {e} {N} s Y P E z => Face.control s Y P z * Face.second E z
+def Onsiteability.Face.reduced : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {N : ℕ} →
+          Section e →
+            (G →* U) →
+              (G →* U) →
+                (Grid N → G → U) → (Grid N → G →* U) → (Face.Side → Grid N → B → B → Circuit) → B → (Grid N → B) → U :=
+fun {G B} [Group G] [Group B] {e} {N} s A' T' Y P E => Face.output s A' T' (Face.combined s Y P E)
+def Onsiteability.Face.corner : ℕ → ℕ → {N : ℕ} → Grid N → Finset Site :=
+fun n a {N} i => Finset.image (Relabel.move (2 * n * N) (Face.cornerShift n)) (Face.inner n (n - a) i)
+def Onsiteability.Face.vertexSize : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun b r j m =>
+  max (Face.edgeSize r b (Face.radius r j m)) (Face.edgeLoss b (Face.radius r j m) + Face.residualRange b r j m)
+def Onsiteability.Face.VertexEquations : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {N : ℕ} →
+          Section e →
+            Cell →
+              ℕ →
+                ℕ →
+                  ℕ →
+                    ℕ →
+                      ℕ →
+                        ℕ →
+                          (G →* U) →
+                            (G →* U) →
+                              (G →* U) →
+                                (G →* U) →
+                                  (Grid N → G → U) →
+                                    (Grid N → G →* U) → (Face.Side → Grid N → B → B → Circuit) → Prop :=
+fun {G B} [Group G] [Group B] {e} {N} s c D n b r j m A T A' T' Y P E =>
+  have t := Face.balanced c D B;
+  have a := Face.edgeLoss b (Face.radius r j m);
+  have L := 2 * n * N;
+  have U := Face.reduced s A' T' Y P E;
+  have C := Face.combined s Y P E;
+  (∀ (z : Grid N → B),
+      ∃ X,
+        List.length X = 4 ∧
+          ValidCircuit t (↑(Face.strip n N b)) L (Face.gateBound b (Face.radius r j m)) X ∧ value X = Face.second E z) ∧
+    (∀ (z : Grid N → B), Mobile t (torus L) L (j + Face.edgeRange b (Face.radius r j m)) (C z)) ∧
+      (∀ (g : G) (z : Grid N → B), U (e.rightHom g) z = (C z)⁻¹ * A' g * C ((e.rightHom g)⁻¹ • z) * (T' g)⁻¹) ∧
+        (∀ (g : B) (z : Grid N → B),
+            U g z = (Face.second E z)⁻¹ * Face.initial s A T Y P g z * act (T' (lift s g)) (Face.second E (g⁻¹ • z))) ∧
+          (∀ (g h : B) (z : Grid N → B), U (g * h) z = U g z * act (T' (lift s g)) (U h (g⁻¹ • z))) ∧
+            (∀ (g : B) (z : Grid N → B) (d : Face.Side) (i : Grid N),
+                ∀ X ∈ localAlg ((Face.Side.middle n b a i d).sup t), (conjugate (U g z)) X = X) ∧
+              ∀ (g : B) (z : Grid N → B),
+                LocalEven ((Face.vertices n N a).sup t) (U g z) ∧
+                  Mobile t (torus L) L (Face.residualRange b r j m) (U g z) ∧
+                    ∀ (i : Grid N), Cut.Normalizes (U g z) ((Face.corner n a i).sup t)
+def Onsiteability.VertexTable : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} s f =>
+  ∃ q,
+    (∀ (x : Site), Onsite e (RegularNet.slot B 2 x) (q x) ∧ Reference e (RegularNet.slot B 2 x) (q x)) ∧
+      ∃ D j r k m J,
+        0 < D ∧
+          ∀ b ≥ Face.gridWidth r k j,
+            ∀ n ≥ max J (Face.vertexSize b r j m),
+              ∀ (pn : 0 < n),
+                f.cell.q ∣ 2 * n →
+                  ∃ v R X a,
+                    ∀ N ≥ a,
+                      3 ≤ N →
+                        ∃ W v' R' A T P E Q A' T',
+                          Face.Tiling f.cell (Tangent.Carrier.device D) n W ∧
+                            Face.TileData e f D j r k pn v' R' (Face.copy W X) ∧
+                              Face.KernelLaw e (Face.copy W X) ∧
+                                (∀ (i : Grid N),
+                                    ∀ y ∈ Tangent.square n,
+                                      v' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (v y) ∧
+                                        R' (Face.placeAt n i y) =
+                                          (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (R y)) ∧
+                                  Face.GridEquations s f n D j r k m (Face.copy W X) v' R' A T P ∧
+                                    Face.OpenGates s f.cell D n b (Face.radius r j m) A T (Face.copy W X) P E ∧
+                                      Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T' ∧
+                                        Face.VertexEquations s f.cell D n b r j m A T A' T' (Face.copy W X) P E
+@Face.Side.locate : ∀ {n N a b : ℕ} {x : Site} {i : Grid N} {d : Face.Side},
+  b ≤ a →
+    a ≤ n →
+      x ∈ Face.Side.middle n b a i d →
+        ∃ y out, y ∈ Tangent.frame n b ∧ Face.Side.decode n b y = (d, out) ∧ Face.placeAt n (d.incident i out) y = x
+@Face.arena_disjoint : ∀ {n N a b : ℕ},
+  0 < n → b ≤ a → a ≤ n → ∀ {e f : Face.Bond N}, e ≠ f → Disjoint (Face.arena n b a e) (Face.arena n b a f)
+@Face.OpenGates.parallel : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N n D b J : ℕ} {c : Cell} {A T : G →* U} {Y : Grid N → G → U} {P : Grid N → G →* U}
+  {E : Face.Side → Grid N → B → B → Circuit},
+  Face.OpenGates s c D n b J A T Y P E →
+    0 < n →
+      Face.edgeMargin b J ≤ n →
+        ∀ (z : Grid N → B),
+          ∃ C,
+            List.length C = 4 ∧
+              ValidCircuit (Face.balanced c D B) (↑(Face.strip n N b)) (2 * n * N) (Face.gateBound b J) C ∧
+                value C = Face.second E z
+@Face.OpenGates.physical : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N n D b J : ℕ} {c : Cell} {A T : G →* U} {Y : Grid N → G → U} {P : Grid N → G →* U}
+  {E : Face.Side → Grid N → B → B → Circuit},
+  Face.OpenGates s c D n b J A T Y P E →
+    0 < n →
+      Face.edgeMargin b J ≤ n →
+        0 < N →
+          ∀ (z : Grid N → B),
+            LocalEven ((Face.strip n N b).sup (Face.balanced c D B)) (Face.second E z) ∧
+              Mobile (Face.balanced c D B) (torus (2 * n * N)) (2 * n * N) (Face.edgeRange b J) (Face.second E z)
+@Face.OpenGates.at_middle : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N n D b J : ℕ} {c : Cell} {A T : G →* U} {Y : Grid N → G → U} {P : Grid N → G →* U}
+  {E : Face.Side → Grid N → B → B → Circuit},
+  Face.OpenGates s c D n b J A T Y P E →
+    0 < n →
+      Face.edgeMargin b J ≤ n →
+        ∀ (z : Grid N → B) (d : Face.Side) (i : Grid N),
+          Cut.AgreesOn (Face.second E z) (Face.edge s A T Y P i (Face.Side.next i d) (z i) (z (Face.Side.next i d)))
+            ((Face.Side.middle n b (Face.edgeLoss b J) i d).sup (Face.balanced c D B))
+@Face.GridEquations.pad : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N n D j k r m : ℕ} {f : Family G} {v R q : Site → G →* U} {A T : G →* U} {Y : Grid N → G → U} {P : Grid N → G →* U},
+  Face.GridEquations s f n D j r k m Y v R A T P →
+    (∀ (x : Site), Onsite e (RegularNet.slot B 2 x) (q x)) →
+      ∃ Q A' T', Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T'
+@Face.CommonPad.reference_act : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {D m : ℕ}
+  {q : Site → G →* U} {A T Q A' T' : G →* U} {c : Cell} {L : ℕ} {u : U},
+  Face.CommonPad e c D L m q A T Q A' T' →
+    ∀ (g : G), LocalEven ((torus L).sup (Face.enlarged c D)) u → act (T' g) u = act (T g) u
+@Face.GridEquations.after_edge : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N n D j k r m : ℕ} {f : Family G} {v R q : Site → G →* U} {A T Q A' T' : G →* U} {Y : Grid N → G → U}
+  {P : Grid N → G →* U},
+  Face.GridEquations s f n D j r k m Y v R A T P →
+    Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T' →
+      ∀ (E : Face.Side → Grid N → B → B → Circuit) (g : B) (z : Grid N → B),
+        Face.reduced s A' T' Y P E g z =
+          (Face.second E z)⁻¹ * Face.initial s A T Y P g z * act (T' (lift s g)) (Face.second E (g⁻¹ • z))
+@Face.GridEquations.combined_motion : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {N n D j k r m b : ℕ} {f : Family G} {v R : Site → G →* U} {A T : G →* U} {Y : Grid N → G → U}
+  {P : Grid N → G →* U} {E : Face.Side → Grid N → B → B → Circuit},
+  Face.GridEquations s f n D j r k m Y v R A T P →
+    Face.OpenGates s f.cell D n b (Face.radius r j m) A T Y P E →
+      0 < n →
+        0 < N →
+          Face.edgeMargin b (Face.radius r j m) ≤ n →
+            ∀ (z : Grid N → B),
+              Mobile (Face.balanced f.cell D B) (torus (2 * n * N)) (2 * n * N)
+                (j + Face.edgeRange b (Face.radius r j m)) (Face.combined s Y P E z)
+@Face.GridEquations.reduced_value : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {N n D j k r m b : ℕ} {f : Family G} {v R q : Site → G →* U} {A T Q A' T' : G →* U}
+  {Y : Grid N → G → U} {P : Grid N → G →* U} {E : Face.Side → Grid N → B → B → Circuit},
+  Face.GridEquations s f n D j r k m Y v R A T P →
+    Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T' →
+      Face.OpenGates s f.cell D n b (Face.radius r j m) A T Y P E →
+        0 < n →
+          0 < N →
+            Face.edgeMargin b (Face.radius r j m) ≤ n →
+              ∀ (a : G) (z : Grid N → B),
+                Face.reduced s A' T' Y P E (e.rightHom a) z =
+                  (Face.combined s Y P E z)⁻¹ * A' a * Face.combined s Y P E ((e.rightHom a)⁻¹ • z) * (T' a)⁻¹
+@Face.GridEquations.reduced_mul : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N n D j k r m b : ℕ} {f : Family G} {v R q : Site → G →* U} {A T Q A' T' : G →* U} {Y : Grid N → G → U}
+  {P : Grid N → G →* U} {E : Face.Side → Grid N → B → B → Circuit},
+  Face.GridEquations s f n D j r k m Y v R A T P →
+    Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T' →
+      Face.OpenGates s f.cell D n b (Face.radius r j m) A T Y P E →
+        0 < n →
+          0 < N →
+            Face.edgeMargin b (Face.radius r j m) ≤ n →
+              ∀ (g h : B) (z : Grid N → B),
+                Face.reduced s A' T' Y P E (g * h) z =
+                  Face.reduced s A' T' Y P E g z * act (T' (lift s g)) (Face.reduced s A' T' Y P E h (g⁻¹ • z))
+@Face.GridEquations.reduced_grid : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {N n D j k r m b : ℕ} {f : Family G} {v R q : Site → G →* U} {A T Q A' T' : G →* U}
+  {Y : Grid N → G → U} {P : Grid N → G →* U} {E : Face.Side → Grid N → B → B → Circuit},
+  Face.GridEquations s f n D j r k m Y v R A T P →
+    Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T' →
+      Face.OpenGates s f.cell D n b (Face.radius r j m) A T Y P E →
+        0 < n →
+          0 < N →
+            Face.edgeMargin b (Face.radius r j m) ≤ n →
+              Face.gridWidth r k j ≤ b →
+                ∀ (g : B) (z : Grid N → B),
+                  LocalEven ((Face.strip n N b).sup (Face.balanced f.cell D B)) (Face.reduced s A' T' Y P E g z) ∧
+                    Mobile (Face.balanced f.cell D B) (torus (2 * n * N)) (2 * n * N) (Face.residualRange b r j m)
+                      (Face.reduced s A' T' Y P E g z)
+@Cut.AgreesOn.cancel_edge : ∀ {R : Region} {d w u v x y : U},
+  Cut.AgreesOn (d * act w v) u R →
+    Cut.AgreesOn x u R → Cut.AgreesOn y v R → Carries w⁻¹ R R → ∀ X ∈ localAlg R, (conjugate (x⁻¹ * d * act w y)) X = X
+@Face.GridEquations.middle_law : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N n D j k r m b : ℕ} {f : Family G} {v R q : Site → G →* U} {A T Q A' T' : G →* U} {Y : Grid N → G → U}
+  {P : Grid N → G →* U},
+  Face.GridEquations s f n D j r k m Y v R A T P →
+    Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T' →
+      ∀ (d : Face.Side) (i : Grid N) {a : ℕ},
+        m + j ≤ a →
+          b + (m + j) ≤ 2 * n →
+            ∀ (g : B) (z : Grid N → B),
+              have F := Face.edge s A T Y P i (Face.Side.next i d);
+              Cut.AgreesOn
+                (Face.initial s A T Y P g z * act (T' (lift s g)) (F (g⁻¹ * z i) (g⁻¹ * z (Face.Side.next i d))))
+                (F (z i) (z (Face.Side.next i d))) ((Face.Side.middle n b a i d).sup (Face.balanced f.cell D B))
+@Face.GridEquations.middle_cancel : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {N n D j k r m b : ℕ} {f : Family G} {v R q : Site → G →* U} {A T Q A' T' : G →* U}
+  {Y : Grid N → G → U} {P : Grid N → G →* U} {E : Face.Side → Grid N → B → B → Circuit},
+  Face.GridEquations s f n D j r k m Y v R A T P →
+    Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T' →
+      Face.OpenGates s f.cell D n b (Face.radius r j m) A T Y P E →
+        0 < n →
+          0 < N →
+            Face.edgeLoss b (Face.radius r j m) ≤ n →
+              ∀ (g : B) (z : Grid N → B) (d : Face.Side) (i : Grid N),
+                ∀
+                  X ∈
+                    localAlg
+                      ((Face.Side.middle n b (Face.edgeLoss b (Face.radius r j m)) i d).sup (Face.balanced f.cell D B)),
+                  (conjugate (Face.reduced s A' T' Y P E g z)) X = X
+@Face.corner_apart : ∀ {N n a b : ℕ} {i l : Grid N},
+  0 < n → 0 < N → i ≠ l → Disjoint (Face.corner n a i) (Face.corner n b l)
+@Face.full_vertices : ∀ {N n : ℕ}, 0 < n → 0 < N → Face.vertices n N n = torus (2 * n * N)
+@Face.corner_cone : ∀ {N n a j : ℕ} {i : Grid N} {x y : Site},
+  0 < n →
+    0 < N →
+      a + j ≤ n → x ∈ Face.corner n a i → y ∈ torus (2 * n * N) → Near (2 * n * N) j x y → y ∈ Face.corner n (a + j) i
+@Face.strip_cover : ∀ {n N a b : ℕ} {x : Site},
+  b ≤ a → a ≤ n → x ∈ Face.strip n N b → x ∈ Face.vertices n N a ∨ ∃ d l, x ∈ Face.Side.middle n b a l d
+@Face.strip_to_vertices : ∀ {n N a b : ℕ} {t : Site → Region} {u : U},
+  b ≤ a →
+    a ≤ n →
+      LocalEven ((Face.strip n N b).sup t) u →
+        (∀ (d : Face.Side) (i : Grid N), ∀ X ∈ localAlg ((Face.Side.middle n b a i d).sup t), (conjugate u) X = X) →
+          LocalEven ((Face.vertices n N a).sup t) u
+@Face.corner_normalizes : ∀ {N n a w : ℕ} {u : U} {t : Site → Region},
+  0 < n →
+    0 < N →
+      Separated t →
+        a + w ≤ n →
+          Mobile t (torus (2 * n * N)) (2 * n * N) w u →
+            LocalEven ((Face.vertices n N a).sup t) u → ∀ (i : Grid N), Cut.Normalizes u ((Face.corner n a i).sup t)
+@Face.GridEquations.vertex_support : ∀ {N n : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {D j k r m b : ℕ} {f : Family G} {v R q : Site → G →* U} {A T Q A' T' : G →* U} {Y : Grid N → G → U}
+  {P : Grid N → G →* U} {E : Face.Side → Grid N → B → B → Circuit},
+  Face.GridEquations s f n D j r k m Y v R A T P →
+    Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T' →
+      Face.OpenGates s f.cell D n b (Face.radius r j m) A T Y P E →
+        0 < n →
+          0 < N →
+            Face.gridWidth r k j ≤ b →
+              Face.vertexSize b r j m ≤ n →
+                ∀ (g : B) (z : Grid N → B),
+                  have t := Face.balanced f.cell D B;
+                  have a := Face.edgeLoss b (Face.radius r j m);
+                  have U := Face.reduced s A' T' Y P E g z;
+                  LocalEven ((Face.vertices n N a).sup t) U ∧
+                    Mobile t (torus (2 * n * N)) (2 * n * N) (Face.residualRange b r j m) U ∧
+                      ∀ (i : Grid N), Cut.Normalizes U ((Face.corner n a i).sup t)
+@Face.GridEquations.vertex_equations : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {N n D j k r m b : ℕ} {f : Family G} {v R q : Site → G →* U} {A T Q A' T' : G →* U}
+  {Y : Grid N → G → U} {P : Grid N → G →* U} {E : Face.Side → Grid N → B → B → Circuit},
+  Face.GridEquations s f n D j r k m Y v R A T P →
+    Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T' →
+      Face.OpenGates s f.cell D n b (Face.radius r j m) A T Y P E →
+        0 < n →
+          0 < N →
+            Face.gridWidth r k j ≤ b →
+              Face.vertexSize b r j m ≤ n → Face.VertexEquations s f.cell D n b r j m A T A' T' Y P E
+@EdgeTable.vertex_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B], EdgeTable s f → Central e → VertexTable s f
+@Admissible.vertex_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B],
+  Admissible e f →
+    Central e → (∃ r, ∀ (D : Disk), D.Large r → ∃ a, a.Agrees D r f s ∧ After.Initial a D r f s) → VertexTable s f
+@Vanishing.vertex_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B], Vanishing s f → Central e → Admissible e f → VertexTable s f
+'Onsiteability.Face.Side.locate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.arena_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.OpenGates.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.OpenGates.physical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.OpenGates.at_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.GridEquations.pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.CommonPad.reference_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.GridEquations.after_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.GridEquations.combined_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.GridEquations.reduced_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.GridEquations.reduced_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.GridEquations.reduced_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.AgreesOn.cancel_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.GridEquations.middle_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.GridEquations.middle_cancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.corner_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.full_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.corner_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.strip_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.strip_to_vertices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.corner_normalizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.GridEquations.vertex_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.GridEquations.vertex_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.EdgeTable.vertex_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.vertex_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.vertex_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.50
+user 0.58
+sys 0.84

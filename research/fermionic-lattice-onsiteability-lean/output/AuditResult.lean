@@ -460,3 +460,22 @@ open Onsiteability
 #print axioms Face.TileData.open_gates
 #print axioms Admissible.edge_table
 #print axioms Vanishing.edge_table
+
+#check @Face.OpenGates.parallel
+#check @Face.GridEquations.pad
+#check @Face.GridEquations.after_edge
+#check @Face.GridEquations.reduced_mul
+#check @Face.GridEquations.middle_cancel
+#check @Face.corner_normalizes
+#check @Face.GridEquations.vertex_support
+#check @Admissible.vertex_table
+#check @Vanishing.vertex_table
+#print axioms Face.OpenGates.parallel
+#print axioms Face.GridEquations.pad
+#print axioms Face.GridEquations.after_edge
+#print axioms Face.GridEquations.reduced_mul
+#print axioms Face.GridEquations.middle_cancel
+#print axioms Face.corner_normalizes
+#print axioms Face.GridEquations.vertex_support
+#print axioms Admissible.vertex_table
+#print axioms Vanishing.vertex_table

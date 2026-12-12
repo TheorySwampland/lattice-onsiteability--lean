@@ -269,3 +269,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Open edge · 开边正规形
 
 [Face after (10)](../input/supplement/face.md#消去边的作用) and the [open parity-buffer construction](../input/supplement/cut.md#指标一的偶门构造) map to [one-edge coordinates and implementation](Grid.md#open-edge--真实开边上的四层偶电路), [the quantified table](Onsiteability/EdgeTable.lean) and [audit](../work/check/edge-table-audit.log). 已落实端部损失和门径界的先后顺序。仍待固定跨环面原型并完成控制和顶点拼接。
+
+## Vertex support · 顶点支撑
+
+[Face after (10) and before (11)](../input/supplement/face.md#消去边的作用) maps to the [simultaneous four layers, full enlarged parity, cancellation and vertex support](Grid.md#vertex-support--顶点支撑与精确群律). [VertexTable](Onsiteability/VertexTable.lean) and the [audit](../work/check/vertex-table-audit.log) retain the same gates, reference and exact twisted multiplication. 已证明固定标签下的并行实现，跨体积固定边原型及对量子寄存器的控制仍待处理。
