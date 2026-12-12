@@ -1,0 +1,49 @@
+# 固定周期标量充分性 · Periodic scalar sufficiency
+
+[Lean theorem](Onsiteability/FixedScalar.lean) · [Actual type and axioms](../work/check/fixed-scalar.log) · [Descent audit](../work/check/descent.log) · [Original argument](../input/manuscript/work/constructive-route.md#local-phase-module) · [Additional review](../input/patch/descent.md)
+
+## Result
+
+Let $B=G_b$ act on labels $X$. Assume a quotient coordinate $\lambda:X\to B$ satisfying $\lambda(gx)=g\lambda(x)$. A free regular coordinate is one way to supply it. Use one fixed local density $d_g$ with values in the additive unit circle. For all sufficiently large $m$, suppose the torus of physical side $qm$ has the following data.
+
+* An allowed blocking and honest ancillary representations with even invariant reference vectors, and honest target onsite representations. Write their products with the original input and over target blocks as $A_g,V_g$, respectively, for $g\in G_f$.
+* Even orthogonal projections $P_i$ summing to one in the enlarged algebra, with periodic label fields $x_i$ of side $m$. Any one-coordinate difference between two fields can be distinguished by an even operator in a fixed-radius physical window about the corresponding cell. The projectors may have multiplicity. In a product basis the local test can be the projector on the given letter at that cell.
+* For all $g$ there is a configuration-independent scalar angle $z_g$. For each $i$ there is $j$ with $x_j=\bar g x_i$ and $P_j V_gP_i=V_gP_i$, satisfying
+  $$
+  A_gP_i=\exp\!\left(2\pi i(z_g+S_m d_{\bar g}(x_i))\right)V_gP_i .
+  $$
+  Here $S_m$ sums a fixed density over all $m^2$ cell origins. Phases in Lean are unitaries in $\mathbb C$, written additively. The displayed exponential just identifies them with angles modulo one. The volume may change the constant.
+
+For these data, if the same prescribed density has the spatial lifts and vanishing strong class described below, [fixed_scalar_sufficient](Onsiteability/FixedScalar.lean) proves uniform stable onsiteability, with literal finite-volume equality. Neither a splitting of the extension nor a circuit conjugating these two actions is required by the hypothesis.
+
+## Cochain convention
+
+We read phases on the input configuration. Pullback is $\rho_h f(x)=f(hx)$, so $\rho_{gh}=\rho_h\rho_g$. In particular $\delta f(g)=\rho_g f-f$ and $\delta d(g,h)=d_h-d_{gh}+\rho_h d_g$. If a formula uses a phase on the output after a label permutation, its input phase is the output function evaluated at $\bar g x$. This convention fixes the sign of the final inverse circuit.
+
+Let $T_i$ translate coordinates, $D_i=T_i-1$. [Lifts](Onsiteability/ScalarDescent.lean) asks for two two-cochains $a,b$ and one three-cochain $c$ of local functions with
+
+$$
+\delta d=D_1 a+D_2 b,\qquad
+\delta a=-D_2c+r,\qquad
+\delta b=D_1c+s .
+$$
+
+Here $r,s$ are independent of the configuration. The condition **StrongZero** asks for a configuration-independent three-cochain $t$ with $\delta c=\delta t$. This keeps the same $c$. The proof needs no choice of inverse for a group order in the phase circle.
+
+[The primitives](Onsiteability/Density.lean) evaluate a cochain at the quotient label of the origin and the corresponding orbit representative. Their support is contained in a finite union over $B$. After subtracting $t$ from $c$ one contracts the closed lift. The remaining constant classes are removed after a fixed blocking by $N=|B|$ using a sum over the last argument. This gives one finite-coordinate $f$ such that
+
+$$
+S_{Nn}d_g(x)=S^{(N)}_n f(gx)-S^{(N)}_n f(x)
+$$
+
+for all periodic inputs of side $Nn$. The superscript restricts origins to the coarse sublattice. The equality follows by [exact telescoping](Onsiteability/ScalarDescent.lean).
+
+## Circuit
+
+Choose $k$ so that $f$ reads a square of radius $k$, and let $r$ bound the physical readout radius, blocking diameter and auxiliary dimensions. Each copy of $f$ is implemented by a diagonal spectral sum. If its phases differ on sectors $i,j$, some local test $Z$ separates them. For any external operator $Y$, one has $P_i YP_j=P_i ZYP_j=P_i YZP_j=0$. This proves exact localization using [supported_iff](Onsiteability/Support.lean), also for odd $Y$.
+
+Each gate is supported in a wrapped physical window of radius $a=r+qk$. Coloring centers by their coordinates modulo $2a+1$ gives disjoint supports within every layer, including at the seam. The proof uses the new period $qN(2a+1)$, diameter at most $2a$ and depth at most the number of sites in the radius-$a$ box. The [scheduled circuit](Onsiteability/Readout.lean) $C$ has phase $S_n^{(N)} f(x_i)$ on every sector. Consequently $C^{-1} A_g C$ and $V_g$ differ by $z_g$ only. [scalar_lift](Onsiteability/ScalarLift.lean) absorbs the remaining character at one target site.
+
+## 适用范围
+
+本定理从已给定的固定周期标量形式和指定强类证据出发。辅助真表示、逐点参照、局域标签、一个不随体积改变的有限支撑相位规则以及该规则的提升都需提供。分块选择和整体相位可以随环面改变。结论给出所有足够大的相容尺寸上的实际偶电路和精确共轭。它不要求相位是有理数，也不要求群扩张分裂。一般见证如何给出这样的标量形式、以及如何把指定强类与原题规定的四相位比较，仍是充分性证明的独立步骤。

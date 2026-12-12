@@ -1,0 +1,121 @@
+Checking Onsiteability/FixedScalar at 2026-12-12T04:45:06Z
+real 3.52
+user 1.25
+sys 0.99
+Checking AuditFixedScalar at 2026-12-12T04:45:09Z
+structure Onsiteability.Readout (X I : Type) [Fintype I] (net : Site → Region) (L q m r : ℕ) : Type
+number of parameters: 8
+parents:
+  Onsiteability.Readout.toResolution : Resolution ((torus L).sup net) I
+fields:
+  Onsiteability.Resolution.P : I → Op
+  Onsiteability.Resolution.mem : ∀ (i : I), self.P i ∈ localAlg ((torus L).sup net)
+  Onsiteability.Resolution.even : ∀ (i : I), IsEven (self.P i)
+  Onsiteability.Resolution.adj : ∀ (i : I), star (self.P i) = self.P i
+  Onsiteability.Resolution.idem : ∀ (i : I), self.P i * self.P i = self.P i
+  Onsiteability.Resolution.orthogonal : ∀ (i j : I), i ≠ j → self.P i * self.P j = 0
+  Onsiteability.Resolution.total : ∑ i, self.P i = 1
+  Onsiteability.Readout.label : I → Density.Config X
+  Onsiteability.Readout.periodic : ∀ (i : I), Density.Periodic m (self.label i)
+  Onsiteability.Readout.test : ∀ (z : Density.Point) (i j : I),
+      self.label i z ≠ self.label j z →
+        ∃ Z ∈ localAlg ((window L r (shift q z)).sup net), IsEven Z ∧ self.P i * Z = self.P i ∧ Z * self.P j = 0
+constructor:
+  Onsiteability.Readout.mk {X I : Type} [Fintype I] {net : Site → Region} {L q m r : ℕ}
+    (toResolution : Resolution ((torus L).sup net) I) (label : I → Density.Config X)
+    (periodic : ∀ (i : I), Density.Periodic m (label i))
+    (test :
+      ∀ (z : Density.Point) (i j : I),
+        label i z ≠ label j z →
+          ∃ Z ∈ localAlg ((window L r (shift q z)).sup net),
+            IsEven Z ∧ toResolution.P i * Z = toResolution.P i ∧ Z * toResolution.P j = 0) :
+    Readout X I net L q m r
+field notation resolution order:
+  Onsiteability.Readout, Onsiteability.Resolution
+def Onsiteability.ScalarAt : {G B X : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [MulAction B X] → Extension G B → Family G → (B → Density.Rule X Angle) → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun {G B X} [Group G] [Group B] [MulAction B X] e F d L q m r =>
+  ∃ b v u,
+    b.Bounded r ∧
+      (∀ x ∈ b.anchor,
+          Onsite e (b.auxiliary x) (v x) ∧ Reference e (b.auxiliary x) (v x) ∧ Onsite e (b.enlarged F.cell x) (u x)) ∧
+        ∃ n p,
+          ∀ (g : G),
+            ∃ z,
+              ∀ (i : Fin n),
+                ∃ j,
+                  p.label j = e.rightHom g • p.label i ∧
+                    p.P j * (↑(b.product u g) * p.P i) = ↑(b.product u g) * p.P i ∧
+                      ↑(F.op L g * b.product v g) * p.P i =
+                        scalar (z + Density.total m (p.label i) (d (e.rightHom g))) * (↑(b.product u g) * p.P i)
+def Onsiteability.FixedScalar : {G B X : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] → [MulAction B X] → Extension G B → Family G → (B → Density.Rule X Angle) → Prop :=
+fun {G B X} [Group G] [Group B] [MulAction B X] e F d =>
+  ∃ q M r, 0 < q ∧ F.cell.q ∣ q ∧ ∀ (m : ℕ), M ≤ m → ScalarAt e F d (q * m) q m r
+@Resolution.gate_on : ∀ {R : Region} {I : Type} [inst : Fintype I] (p : Resolution R I) {S : Region} {f : I → Angle},
+  p.Detectable S f → LocalEven S (p.gate f)
+@window_disjoint : ∀ {r L : ℕ} {p q : Site},
+  2 * r + 1 ∣ L → wrap L p ≠ wrap L q → wrap (2 * r + 1) p = wrap (2 * r + 1) q → Disjoint (window L r p) (window L r q)
+@schedule_valid : ∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq K] (keys : Finset K) (key : I → K)
+  (gates : I → Gate) {net : Site → Region} {arena : Set Site} {L r : ℕ},
+  keys.card ≤ r →
+    (∀ (i : I), (gates i).Valid net arena L r) →
+      (∀ (i j : I), i ≠ j → key i = key j → Disjoint (gates i).support (gates j).support) →
+        ValidCircuit net arena L r (schedule keys key gates)
+@schedule_eigen : ∀ {I K : Type} [inst : Fintype I] [inst_1 : DecidableEq K] (keys : Finset K) (key : I → K)
+  (gates : I → Gate),
+  (∀ (i : I), key i ∈ keys) →
+    ∀ {P : Op} {a : I → Angle},
+      (∀ (i : I), Eigen (gates i).op P (a i)) → Eigen (value (schedule keys key gates)) P (∑ i, a i)
+@Density.blocked_grid : ∀ {L A : Type} [inst : AddCommGroup A] (N n : ℕ) (x : Density.Config L) (f : Density.Rule L A),
+  Density.blocked N n x f = ∑ i, (Density.evaluate (Density.translate (shift N (gridPoint i)) x)) f
+@Readout.circuit : ∀ {X I : Type} [inst : Fintype I] {net : Site → Region} {L q r : ℕ} (f : Density.Rule X Angle)
+  {k N n t : ℕ} (p : Readout X I net L q (N * n) r),
+  (∀ (x y : Density.Config X), (∀ z ∈ box k, x z = y z) → (Density.evaluate x) f = (Density.evaluate y) f) →
+    0 < L →
+      L = q * N * n →
+        0 < q * N →
+          2 * (r + q * k) + 1 ∣ L →
+            coloringBound (r + q * k) ≤ t →
+              ∃ C,
+                ValidCircuit net (↑(torus L)) L t C ∧
+                  ∀ (i : I), Eigen (value C) (p.P i) (Density.blocked N n (p.label i) f)
+@Resolution.conjugate_diagonal : ∀ {I : Type} [inst : Fintype I] {R : Region} (p : Resolution R I) {A V C : U}
+  {f : I → Angle} {z : Angle},
+  (∀ (i : I), Eigen C (p.P i) (f i)) →
+    (∀ (i : I), ∃ j, p.P j * (↑V * p.P i) = ↑V * p.P i ∧ ↑A * p.P i = scalar (z + (f j - f i)) * (↑V * p.P i)) →
+      C⁻¹ * A * C⁻¹⁻¹ = phase (Additive.toMul z) * V
+@ScalarAt.onsite_ad : ∀ {G B X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B X] {e : Extension G B}
+  {F : Family G} {d : B → Density.Rule X Angle} {L q N n r k t : ℕ},
+  ScalarAt e F d L q (N * n) r →
+    ∀ {f : Density.Rule X Angle},
+      (∀ (x y : Density.Config X), (∀ z ∈ box k, x z = y z) → (Density.evaluate x) f = (Density.evaluate y) f) →
+        (∀ (x : Density.Config X),
+            Density.Periodic (N * n) x →
+              ∀ (g : B), Density.total (N * n) x (d g) = Density.blocked N n (g • x) f - Density.blocked N n x f) →
+          0 < L →
+            L = q * N * n →
+              0 < q * N → 2 * (r + q * k) + 1 ∣ L → r ≤ t → coloringBound (r + q * k) ≤ t → OnsiteAdAt e F t L
+@fixed_scalar_sufficient : ∀ {G B X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B X]
+  {e : Extension G B} {F : Family G} {d : B → Density.Rule X Angle} [Fintype B],
+  Admissible e F →
+    FixedScalar e F d →
+      ∀ (base : X → B),
+        (∀ (g : B) (x : X), base (g • x) = g * base x) →
+          ∀ {a b : B → B → Density.Rule X Angle} {c : B → B → B → Density.Rule X Angle},
+            Density.Lifts d a b c → Density.StrongZero c → StablyOnsite e F
+'Onsiteability.Resolution.gate_on' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.window_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.schedule_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.schedule_eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.blocked_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Readout.circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Resolution.conjugate_diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ScalarAt.onsite_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.fixed_scalar_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.59
+user 0.53
+sys 0.94

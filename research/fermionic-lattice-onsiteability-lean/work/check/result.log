@@ -1,0 +1,48 @@
+Checking Onsiteability at 2026-12-12T04:47:33Z
+real 2.23
+user 0.58
+sys 1.00
+Checking AuditResult at 2026-12-12T04:47:35Z
+def Onsiteability.Atlas96 : Prop :=
+∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+  Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
+def Onsiteability.Sufficiency : Prop :=
+∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+  Central e → ∀ (s : Section e) (F : Family G), Admissible e F → Vanishing s F → StablyOnsite e F
+def Onsiteability.Necessity : Prop :=
+∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+  Central e → ∀ (s : Section e) (F : Family G), Admissible e F → StablyOnsite e F → Vanishing s F
+necessity : Necessity
+atlas96_iff_sufficiency : Atlas96 ↔ Sufficiency
+@Admissible.unique_action : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {F : Family G},
+  Admissible e F → ∃! α, Induces e F α
+@supported_iff : ∀ {R : Region} {u : U}, Supported R u ↔ LocalEven R u
+@scalar_lift : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {F : Family G},
+  Admissible e F → (StablyAd e F ↔ StablyOnsite e F)
+@has_regular_padding : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B},
+  Central e →
+    ∃ d,
+      d + 1 = Nat.card B ∧
+        ∀ (R : Region) (x : Address),
+          level x = d → x ∉ R.2 → ∃ V, Onsite e (R ⊔ (∅, {x})) V ∧ Reference e (R ⊔ (∅, {x})) V
+@fixed_scalar_sufficient : ∀ {G B X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B X]
+  {e : Extension G B} {F : Family G} {d : B → Density.Rule X Angle} [Fintype B],
+  Admissible e F →
+    FixedScalar e F d →
+      ∀ (base : X → B),
+        (∀ (g : B) (x : X), base (g • x) = g * base x) →
+          ∀ {a b : B → B → Density.Rule X Angle} {c : B → B → B → Density.Rule X Angle},
+            Density.Lifts d a b c → Density.StrongZero c → StablyOnsite e F
+def Onsiteability.Late.Claim : Prop :=
+∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+  Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Late.Vanishing s F ↔ StablyOnsite e F)
+'Onsiteability.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.atlas96_iff_sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.unique_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.supported_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.scalar_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.has_regular_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.fixed_scalar_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.31
+user 0.58
+sys 0.95

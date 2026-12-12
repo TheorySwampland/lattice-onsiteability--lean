@@ -1,4 +1,25 @@
 import Onsiteability.Definition
-import Onsiteability.Locality
+import Onsiteability.Plane
+import Onsiteability.Necessity
+import Onsiteability.FixedScalar
+import Onsiteability.Reference
+import Onsiteability.Padding
+import Onsiteability.Majorana
+import Onsiteability.Late
+import Onsiteability.WallCoefficient
 
-/-! # Formalization of the periodic candidate in Atlas 96 -/
+/-!
+# Atlas 96, periodic fermionic onsiteability
+
+The main target uses collar matrices at disk level. The reverse implication
+is proved. The fixed scalar theorem has further hypotheses on a specified
+density and its lifts. The late-stabilization reading is separate.
+-/
+
+namespace Onsiteability
+
+/-- Precisely the outstanding implication for the disk-level candidate. -/
+theorem atlas96_iff_sufficiency : Atlas96 ↔ Sufficiency :=
+  split_target.trans ⟨And.left,fun h ↦ ⟨h,necessity⟩⟩
+
+end Onsiteability

@@ -52,3 +52,12 @@ In both predicates the input is the original action. The disk must agree on its 
 The [local wall analysis](../input/patch/wall.md) proposes separating the predicates by pulling back a purely bosonic wall-translation symmetry along the quotient from the cyclic group of order four to that of order two. The [coefficient proof](Onsiteability/WallCoefficient.lean) verifies the entire four-by-four cochain equation. If the original index is two on odd-odd label pairs and one otherwise, a strictly positive rational correction is impossible, while the odd-label value √2/2 works over the enlarged value group. The [audit](../work/check/convention.log) also checks the change of defect when an extra mode is merely counted in the grading. These results do not prove the microscopic wall model, its index or its onsiteability.
 
 必要性定理的适用范围是**选盘提升时已经可以使用普通边带矩阵因子**。若只在算出原缺陷后才开放费米因子，需改读 `Late.Claim`。它不共享必要性结论。必须分别复核原题所指、原文演算允许的扩充时点和畴壁构造。两种命题都没有把辅助真表示或给定盘见证写成输入系统的一部分。
+
+### Two post-defect conventions
+
+The paper-96 timing proposal (coordination note of 2026-12-12) and `Late.Vanishing` agree on evaluating the physical defect before adding new fermions. They use **different** disk conjugations after that evaluation.
+
+* In `Late.Vanishing` at `ad3ed7d`, `IntervalChoice.Valid` still uses the original `a.disk` on the enlarged system. An interval gate may contain an even product of one old and one new odd operator. The old parity alone need not commute with this product.
+* In the paper-96 timing proposal, one first computes the physical defect, then extends the disk lift by the section of an honest onsite action on new factors and uses the product of old and new parities. [defect_pad_disjoint](Onsiteability/Padding.lean) explains why the initial defect survives. Its companion `interval_pad` assumes that all old interval data are supported in the original region. This does not compare interval choices that already mix the old and new registers.
+
+The proposed separation by the first index layer applies to either timing of subsequent interval conjugations. We make no identification of the later tests, particularly in a nonsplit extension. The main `Vanishing` admits new collar factors when the disk lifts themselves are chosen.

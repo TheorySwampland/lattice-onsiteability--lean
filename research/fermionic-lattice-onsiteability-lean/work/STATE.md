@@ -55,3 +55,9 @@
 ## 扩充时点
 
 04:39–04:44。补读并保留 [atlas-96 的复核快照](../input/patch/ATTEMPT.md)，分开[两种盘谓词](../output/Statement.md#when-the-collar-is-enlarged--扩充时点)。Late、WallCoefficient、Majorana 新增 254 行。主源码累计通过 5,808 行，另有在建的实际标量电路。已核 `Late.Claim` 的陈述、直接补模式造成的缺陷差、四元循环群系数方程的有理解障碍与根号解、共同端点 Majorana 双线性对的负号及恒等盘作用时的式 (60)。[核验](check/convention.log)中 9 项仅依赖标准三项。未核整套畴壁反例，未把原稿的盘级必要性推广到晚扩充读法。
+
+## 固定周期标量充分性
+
+04:40–04:47。Grid、Tile、Diagonal、Schedule、Readout、FixedScalar 增加 619 行，累计 6,427 行本地主模块，不含入口、审计和外部移植。[电路层](check/readout.log)已编译，[定理审计](check/fixed-scalar.log)核实 9 个声明。[独立根入口](check/result.log)导入所有现有结果，检查 7 个传递公理集，均为标准三项。详见[标量定理](../output/FixedScalar.md)。电路作用于题目的混合代数，处理固定传播界下的环面接缝和所有体积相位。假设有固定周期密度、自由坐标、局部可分辨的配置、两次提升与同一强类消失。一般 `Vanishing` 尚未推出它们。`atlas96_iff_sufficiency` 只刻画余下证明目标。
+
+已按 paper-96 的核对，单列 `ad3ed7d` 的晚扩充区间共轭和其 timing 方案的差别。两版都先算物理缺陷，后续对混合门的演算不能直接等同。该项只更新映射与说明。

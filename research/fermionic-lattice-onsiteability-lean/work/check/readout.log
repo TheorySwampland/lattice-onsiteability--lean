@@ -1,0 +1,20 @@
+Checking Onsiteability/Grid at 2026-12-12T04:40:43Z
+real 8.44
+user 1.15
+sys 1.35
+Checking Onsiteability/Diagonal at 2026-12-12T04:40:55Z
+real 9.49
+user 3.08
+sys 1.12
+Checking Onsiteability/Schedule at 2026-12-12T04:41:04Z
+real 2.11
+user 0.74
+sys 1.03
+Checking Onsiteability/Tile at 2026-12-12T04:42:30Z
+real 3.33
+user 0.85
+sys 1.06
+Checking Onsiteability/Readout at 2026-12-12T04:42:34Z
+real 3.36
+user 1.37
+sys 1.01

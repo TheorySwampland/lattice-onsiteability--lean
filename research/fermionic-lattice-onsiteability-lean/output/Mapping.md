@@ -40,3 +40,9 @@ The [local sewing argument](../input/manuscript/work/local-sewing-route.md) stil
 
 * [Late.Claim](Onsiteability/Late.lean) formalizes the reading that withholds additional fermions until the boundary circuit stage. The old disk lifts use the old grading. `Late.extra_mode_changes_defect` shows why changing the grading without changing those lifts can fail. [Wall.Corrects](Onsiteability/WallCoefficient.lean) checks the two coefficient claims in the [local wall draft](../input/patch/wall.md#原盘检验不通过). It does not prove a separation of the two existence predicates.
 * [Majorana pair](Onsiteability/Majorana.lean) formalizes the shared-endpoint sign in [constructive-route](../input/manuscript/work/constructive-route.md). `pair_path` telescopes a chain in its stated order. `canonical_delta_pair` computes (60) with the same χ on the full interval and the left subinterval and with trivial disk action on these modes. The formula is conditional on that action. 非分裂的一般附加项及任意两套见证的比较不能从该符号单独推出。[Audit](../work/check/convention.log)
+
+**与 paper-96 的 timing 约定。** 两者均先算物理盘缺陷，因而初始指标检验和分离草案所用的障碍一致。`ad3ed7d` 的 `Late.Vanishing` 后续仍用原盘酉共轭。paper-96 则在算完物理缺陷后将盘提升乘以新增因子上的现场真表示截面，改用总宇称。非分裂时，旧宇称可能不与混合新旧模式的偶区间门和左半区间门交换。若旧区间数据已作用在新模式上，不能引用 `interval_pad` 推出等价。[Detailed convention](Statement.md#two-post-defect-conventions) 后两层暂不作等价主张。
+
+## Fixed periodic scalar theorem · 固定周期标量定理
+
+The [circuit construction](FixedScalar.md) uses [diagonal locality](Onsiteability/Diagonal.lean), [window geometry](Onsiteability/Grid.lean), [tiling](Onsiteability/Tile.lean), [color scheduling](Onsiteability/Schedule.lean) and [single-coordinate readout](Onsiteability/Readout.lean). [fixed_scalar_sufficient](Onsiteability/FixedScalar.lean) reaches the exact `StablyOnsite` predicate. It needs the fixed representation of the phase density, the free coordinate and the particular strong-class certificate. No conjugator is included in `FixedScalar`. [Audit](../work/check/fixed-scalar.log)
