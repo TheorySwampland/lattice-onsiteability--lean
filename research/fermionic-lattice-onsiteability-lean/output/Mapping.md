@@ -203,3 +203,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Auxiliary lifts · 截断提升的四相位
 
 [Pentagon (11)–(12)](../input/supplement/pentagon.md#传送盘提升) maps to the [physical division and lifted calculation](Interval.md#lift-transport--盘提升传送的辅助区间). [Independent types and axioms](../work/check/cutoff-four.log). 传送后的左半因子来自重新分段的实际截断，辅助盘共轭须与第二套真实盘另行核对。
+
+## Relative endpoint · 式 (13)–(16) 的实际盘比较
+
+[Pentagon (13)–(16)](../input/supplement/pentagon.md#换回真实共轭并比较端点) maps to the [physical comparison](Interval.md#relative-endpoint--不同盘提升的端点比较) and [audit](../work/check/even-lift.log). 两套盘及边界表可不同，需同一切口、给定商电路和中点分段。两个端点均偶的情形得四相位相差余边界，任意次数均得闭的相对二上链。

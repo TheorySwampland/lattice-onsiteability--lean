@@ -1,0 +1,136 @@
+Checking AuditEvenLift at 2026-12-12T10:45:33Z
+structure Onsiteability.Passage.Bridge {B : Type} (p : Passage) (a b : Restriction B) (C : B → Circuit) : Prop
+number of parameters: 5
+fields:
+  Onsiteability.Passage.Bridge.circuit : ∀ (g : B), ValidCircuit p.n (↑(p.d.belt p.D p.r)) 0 p.r (C g)
+  Onsiteability.Passage.Bridge.change : ∀ (g : B), b.disk g = value (C g) * a.disk g
+constructor:
+  Onsiteability.Passage.Bridge.mk {B : Type} {p : Passage} {a b : Restriction B} {C : B → Circuit}
+    (circuit : ∀ (g : B), ValidCircuit p.n (↑(p.d.belt p.D p.r)) 0 p.r (C g))
+    (change : ∀ (g : B), b.disk g = value (C g) * a.disk g) : p.Bridge a b C
+@Passage.cutoff_agrees : ∀ {j : ℕ} {X : Op} (p : Passage) {C : Circuit},
+  ValidCircuit p.n (↑(p.d.belt p.D p.r)) 0 p.r C →
+    j + 1 ≤ 10 → X ∈ localAlg (p.region j p.a p.b) → (conjugate (p.truncated C)) X = (conjugate (value C)) X
+@Passage.Bridge.target_gamma : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {p : Passage} {a b : Restriction B} {i j : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Reading s f a i →
+      p.Reading s f b j →
+        ∀ (g k l : B), j.gammaL g k l * j.gammaR g k l = gamma (Pentagon.lifts a.disk (p.part C)) (p.op b j) g k l
+@Passage.Bridge.target_four : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {p : Passage} {a b : Restriction B} {i j : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Reading s f a i →
+      p.Reading s f b j → nu (Pentagon.lifts a.disk (p.part C)) (p.op b j) j.leftPart j.gammaL = j.four b p.D p.r p.I
+@Passage.Bridge.full_defect : ∀ {p : Passage} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {a b : Restriction B} {i t : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Reading s f a i →
+      p.Reading s f b t →
+        ∀ (g k : B),
+          b.omegaBoundary p.D p.r f s g k =
+            Pentagon.lifted a.disk (a.omegaBoundary p.D p.r f s) (fun z => value (C z)) g k
+@Passage.Bridge.difference_support : ∀ {p : Passage} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {s : Section e} {f : Family G} {a b : Restriction B} {i t : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Reading s f a i →
+      p.Reading s f b t →
+        ∀ {u v : B → U},
+          (∀ (g : B), p.Division (p.part C g) (u g) (v g)) →
+            ∀ (g k : B),
+              LocalEven (p.region 30 p.a p.a ⊔ p.region 30 p.b p.b)
+                (p.op b t g k * (Pentagon.lifted a.disk (p.op a i) (p.part C) g k)⁻¹)
+@Passage.Bridge.split_difference : ∀ {p : Passage} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {a b : Restriction B} {i t : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Reading s f a i →
+      p.Reading s f b t →
+        ∀ {l r : B → U},
+          (∀ (g : B), p.Division (p.part C g) (l g) (r g)) →
+            ∀ (g k : B),
+              ∃ u v, EndpointPair (p.region 30 p.a p.a) (p.region 30 p.b p.b) u v ∧ p.difference a b i t C g k = u * v
+@Passage.Bridge.relative_cocycle : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {p : Passage} {a b : Restriction B} {i t : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Reading s f a i →
+      p.Reading s f b t →
+        ∃! χ, OddEndpoint.Closed χ ∧ ∀ (g k : B), EndDegree (p.region 30 p.a p.a) (p.difference a b i t C g k) (χ g k)
+@Passage.Bridge.joint_agreement : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {p : Passage} {a b : Restriction B} {i t : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Reading s f a i →
+      p.Reading s f b t →
+        ∀ (g k : B) {z : U},
+          p.Local 100 p.mid p.mid z →
+            have T := Pentagon.lifts a.disk (p.part C);
+            act (Pentagon.F T (p.op b t) g k) z = act (Pentagon.H T g k) z
+@Passage.Bridge.alternate_delta : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {p : Passage} {a b : Restriction B} {i t : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Reading s f a i →
+      p.Reading s f b t →
+        ∀ {L R : B → B → U},
+          (∀ (g k : B), p.Local 30 p.a p.mid (L g k)) →
+            (∀ (g k : B), p.Local 30 p.mid p.b (R g k)) →
+              (∀ (g k : B), p.op b t g k = L g k * R g k) →
+                have T := Pentagon.lifts a.disk (p.part C);
+                delta T (p.op b t) t.leftPart = delta T (p.op b t) L
+@Passage.compare_pair : ∀ {p : Passage} {B : Type} [inst : Group B] {T : B → U} {O P Q : B → B → U}
+  {γ β : B → B → B → U} {O' : B → B → U} {γ' β' : B → B → B → U},
+  (∀ (g : B), p.Motion 2 (T g)) →
+    (∀ (g h : B), p.Motion 7 (O g h)) →
+      (∀ (g h k : B),
+          SeparatedProduct (p.region 14 p.a p.a) (p.region 14 p.b p.b) (gamma T O g h k) (γ g h k) (β g h k)) →
+        (∀ (g h : B), p.Local 30 p.a p.a (P g h)) →
+          (∀ (g h : B), p.Local 30 p.b p.b (Q g h)) →
+            (O' = Pentagon.adjusted O fun a b => P a b * Q a b) →
+              (∀ (g h k : B), γ' g h k * β' g h k = gamma T O' g h k) →
+                (∀ (g h k : B), p.Local 1 p.a p.a (γ' g h k)) →
+                  (∀ (g h k : B), p.Local 1 p.b p.b (β' g h k)) →
+                    ∃ z,
+                      γ' = rephase phase z (Pentagon.redefine T O γ P) ∧
+                        ∀ (g h k : B), p.Local 1 p.a p.a (Pentagon.redefine T O γ P g h k)
+@Passage.change_ratio : ∀ {B : Type} [inst : Group B] {p : Passage} {T : B → U} {O P L : B → B → U}
+  {γ β : B → B → B → U},
+  (∀ (g : B), p.Motion 2 (T g)) →
+    (∀ (g h : B), p.Motion 7 (O g h)) →
+      (∀ (g h k : B),
+          SeparatedProduct (p.region 14 p.a p.a) (p.region 14 p.b p.b) (gamma T O g h k) (γ g h k) (β g h k)) →
+        (∀ (g h : B), p.Local 30 p.a p.a (P g h)) →
+          (∀ (a b : B), p.Local 15 p.mid p.b ((L a b)⁻¹ * O a b)) →
+            ∀ (g h k m : B),
+              Commute (Pentagon.ratio T O L γ g h k m) (Pentagon.targetChange O P g h k m) →
+                Pentagon.ratio T (Pentagon.adjusted O P) (Pentagon.adjusted L P) (Pentagon.redefine T O γ P) g h k m =
+                  Pentagon.ratio T O L γ g h k m
+@Passage.remove_ratio : ∀ {B : Type} [inst : Group B] {p : Passage} {T : B → U} {O Q L : B → B → U} {γ : B → B → B → U},
+  (∀ (g : B), p.Motion 2 (T g)) →
+    (∀ (g h : B), p.Motion 7 (O g h)) →
+      (∀ (g h : B), p.Local 30 p.b p.b (Q g h)) →
+        (∀ (g h : B), p.Local 30 p.a p.mid (L g h)) →
+          (∀ (g h k : B), p.Local 1 p.a p.a (γ g h k)) →
+            ∀ (P : B → B → U) (g h k m : B),
+              Pentagon.ratio T (Pentagon.adjusted O fun x y => P x y * Q x y) L γ g h k m =
+                Pentagon.ratio T (Pentagon.adjusted O P) L γ g h k m
+@Passage.Bridge.even_phase : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {p : Passage} {a b : Restriction B} {i t : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Reading s f a i →
+      p.Reading s f b t →
+        (∀ (g k : B), EndDegree (p.region 30 p.a p.a) (p.difference a b i t C g k) 1) →
+          ∃ z, ∀ (g h k l : B), t.four b p.D p.r p.I g h k l = phase (d3 z g h k l) * i.four a p.D p.r p.I g h k l
+'Onsiteability.Passage.cutoff_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.target_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.target_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.full_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.difference_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.split_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.relative_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.joint_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.alternate_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.compare_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.change_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.remove_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.even_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 13.59
+user 0.58
+sys 1.84

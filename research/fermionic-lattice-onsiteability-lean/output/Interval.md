@@ -122,3 +122,15 @@ $$
 [LiftPath](Onsiteability/LiftPath.lean) proves the transformed total associator and (12). [LiftPentagon](Onsiteability/LiftPentagon.lean) combines (10) for the third and fourth transformed objects. [PassageSplit](Onsiteability/PassageSplit.lean) splits each actual cutoff into two half circuits and each half into an endpoint part followed by an interior part. [PassageEdge](Onsiteability/PassageEdge.lean) removes the interior part using agreement on even inputs. [PassageLift](Onsiteability/PassageLift.lean) proves the two transported associator factors and the equality of the path ratios. [LiftHalves](Onsiteability/LiftHalves.lean) localizes the complementary half of $O^b$. The result for (57) uses the transformed left half, preserving the original four-operator exactly. [Audit](../work/check/cutoff-four.log).
 
 这是[补稿式 (11)–(12)](../input/supplement/pentagon.md#传送盘提升)的截断传送。此处只计算辅助提升的酉表达式。其区间代表尚未作为题面中第二套实际电路的直接截断使用。
+
+## Relative endpoint · 不同盘提升的端点比较
+
+Fix two midpoint [readings](Onsiteability/PassageReading.lean) on the same cut. A [bridge](Onsiteability/PassageAgreement.lean) consists of actual belt circuits $B_g$ and exact identities $D'_g=B_gD_g$. The truncated circuits $b_g$ supply the auxiliary data above. For the second interval $O'$ form
+$$
+E_{g,h}=O'_{g,h}(O^b_{g,h})^{-1}.
+$$
+[PassageTarget](Onsiteability/PassageTarget.lean) compares total associators and (57) on the target. [PassageQuotient](Onsiteability/PassageQuotient.lean) checks the action of $E$ on interior operators including odd inputs, using equality of the full physical defects under change of lift. The [factorization](Onsiteability/PassageDegree.lean) gives homogeneous endpoint factors in the two regions at level 30. [Relative cocycle](Onsiteability/PassageClosed.lean) reads their unique degree $\chi$ and proves closedness by transporting the degree of each factor to level 31.
+
+When $\chi=1$, [even_phase](Onsiteability/PassageEven.lean) gives $O'$'s four-operator as the original four-operator times a scalar coboundary. [PassageJoint](Onsiteability/PassageJoint.lean) verifies agreement at the joint for alternative half operators. [PassagePair](Onsiteability/PassagePair.lean) and [PassageRatio](Onsiteability/PassageRatio.lean) compare the endpoint factors and the two pentagon paths after including propagation. [Types and axioms](../work/check/even-lift.log).
+
+两套盘的比较电路只用于构造辅助提升。第二套区间仍取实际的原始截断。相对端点的次数由实际算子唯一决定。这里的偶分支要求逐点平凡，尚未抵消奇分支。

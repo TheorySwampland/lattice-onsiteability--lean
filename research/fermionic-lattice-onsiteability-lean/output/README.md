@@ -60,6 +60,7 @@ lake env lean AuditThirdCriterion.lean
 lake env lean AuditCommonDisk.lean
 lake env lean AuditLiftIndex.lean
 lake env lean AuditCutoffFour.lean
+lake env lean AuditEvenLift.lean
 lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```
