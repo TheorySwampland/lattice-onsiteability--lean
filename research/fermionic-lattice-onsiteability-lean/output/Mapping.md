@@ -349,3 +349,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Oriented scalar arc · 有向标量弧
 
 [Match (6)–(7)](../input/supplement/match.md#标量的圆盘计算) and the original (45), (57), (60) map to [the oriented scalar computation](Matching.md#oriented-scalar-arc--标量层与有向长弧), [the conditional two-step implication](Onsiteability/ColumnReduction.lean) and its [audit](../work/check/measured-scalar-audit.log). 左端取负号。两种检验分别使用原见证的次数比较和四相位比较。给定逐列实现才能据此结束一般充分性。
+
+## Transport to the working basis · 原盘和扩大盘
+
+[Transport of the witness](../input/supplement/comparison.md#运送原见证) maps to [removal of the deep genuine factors and transport of all measured operators](Matching.md#transport-to-the-working-basis--原盘与扩大盘之间的运送), [the remaining hypotheses](Onsiteability/LiftedTest.lean) and the [audit](../work/check/lifted-reduction-audit.log). 盘提升仍含有所有保留寄存器，缺陷使用完整宇称。

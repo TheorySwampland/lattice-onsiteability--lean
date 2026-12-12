@@ -64,3 +64,5 @@
 16:30 UTC。由 `b481c82` 接到[数字圆盘和端点次数](../output/Matching.md)，正式 50,617 行，[专项 37 项](check/measured-grade-audit.log)。`IntervalChoice.GradedColumns` 只涉及盘和区间，现有证明给出结合子次数与强三类。物理上要把分次门表示 (2) 截到内缩盘，证明 (4) 的实际边带电路并选一条半平面弧，运回原盘。标量层应继续作 (6)–(7) 以及同一半区间作用的精确四相位。
 
 16:41 UTC。由 `ef79875` 接到[标量端点和两次条件检验](../output/Matching.md#oriented-scalar-arc--标量层与有向长弧)。正式 51,223 行，根审计 347 项。两次检验已连到同一装配。续接请从 [ColumnReduction](../output/Onsiteability/ColumnReduction.lean) 和 [comparison](../input/supplement/comparison.md) 的扩大盘回到原盘。应先处理正则槽深部真表示的消去与盘级乘子，证明共轭把结合子、两半差异和四相位运回原盘。次数须在有余量的小帽上分解后用 `EndDegree.pair_transport`，不应假设整盘酉在固定题面帽上逐列齐次。实际 (2)、(4)、(7) 电路及弧几何、物理支撑和传播界仍待证。
+
+16:48 UTC。由 `04db3e0` 接到 [LiftedReduction](../output/Onsiteability/LiftedReduction.lean)，正式 51,661 行。[专项 20 项](check/lifted-reduction-audit.log)已验。原盘与工作基的恒等式已接通，下一步在 `Blocking` 上用 `ancillary_restriction`、`region_split` 和 `cutoff_on_disk` 实现 `Cut.withoutBulk_agrees`。然后构造 (7) 的对角边带电路和截弧、(2)–(4) 的受控门。`GradeDisks`、`ScalarDisks` 仍是未证前提。

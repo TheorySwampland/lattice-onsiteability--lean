@@ -21,3 +21,15 @@
 [LabelDiagonal](Onsiteability/LabelDiagonal.lean) and [DiagonalDelta](Onsiteability/DiagonalDelta.lean) use a single resolution of the identity. With the interval and its actual first part diagonal on that resolution, (60) gives the identity. [FourScore](Onsiteability/FourScore.lean) computes (57) as the phase of $-\kappa_4$. [ScalarColumns](Onsiteability/ScalarColumns.lean) also checks both endpoint supports and evenness as explicit premises. The comparison gives $-\kappa_4+T_\omega(\chi)=\delta z$ in additive notation. Negating the equality supplies the required primitive for $\kappa_4-T_\omega(\chi)$. The same closed $\chi$ is used throughout.
 
 [MeasuredScalar](Onsiteability/MeasuredScalar.lean) 和 [ColumnReduction](Onsiteability/ColumnReduction.lean) 将两种逐列检验连回同一个 `Vanishing` 和同一套装配。第一次的结论允许做次数修正，随后提取的实际密度才进入第二次检验。两次比较可以用不同的盘。每次都要求先固定统一余量，再选足够大的盘、边带和实际区间分解。参见[专项 37 项](../work/check/measured-scalar-audit.log)。这是条件充分性。物理盘上的局域截断、真实电路、边帽和基变换仍需构造。共轭前在某个块帽内的齐次性也不能直接当作共轭后在题面帽内的齐次性。
+
+## Transport to the working basis · 原盘与扩大盘之间的运送
+
+[Comparison](../input/supplement/comparison.md#运送原见证) is used in reverse to test a calculated disk against the physical witness. Write $R$ for the retained registers including collar pads, $T$ for the deep ancillary factors, $Z$ for their genuine representation and $W$ for the change to the working basis. The operator on the original cut is
+$$
+U_g=(W^{-1}Y_gW)\,Z(s(g))^{-1}.
+$$
+[UnpadLift](Onsiteability/UnpadLift.lean) checks agreement of the action on the whole algebra of $T$, including odd observables. This gives support on $R$. Padding back recovers the full conjugate exactly. The extension multiplier of $Z$ cancels against its part of the full parity in (41). No multiplicative law for $Y$ is imposed. [UnpadRange](Onsiteability/UnpadRange.lean) controls conjugation by $U_g$ and by its inverse. [PullDisk](Onsiteability/PullDisk.lean) supplies the resulting `Agrees` and `BoundaryValid` given the full computation on the core and the transported circuit on the collar. The latter uses the actual circuit to check the index.
+
+[LiftedFormula](Onsiteability/LiftedFormula.lean) transports the chosen interval, its own first half and the left associator together. [LiftedDegree](Onsiteability/LiftedDegree.lean) splits the original associator using the support theorem and then carries both factors to disjoint, possibly larger, regions. This permits a cap made of whole blocks in the working basis. [LiftedScalar](Onsiteability/LiftedScalar.lean) computes (60) and (57) there and uses injectivity of conjugation to recover the original operator identities.
+
+[LiftedTest](Onsiteability/LiftedTest.lean) 和 [LiftedReduction](Onsiteability/LiftedReduction.lean) 对应 [专项 20 项](../work/check/lifted-reduction-audit.log)。`GradeDisks` 和 `ScalarDisks` 这两个几何构造条件仍待证明。前者要求在两个分离区域分别容纳原帽的像，并在左区验每列次数。后者要求保留原端帽局域偶性，对同一次共轭后的盘、区间、左半及两端给出同一分辨率。两者都要求可在任意所需大尺度上取得物理检验。

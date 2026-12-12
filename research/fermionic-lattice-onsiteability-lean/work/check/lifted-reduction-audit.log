@@ -1,0 +1,299 @@
+Checking AuditLiftedReduction at 2026-12-12T16:48:19Z
+def Onsiteability.unpadLift : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → (B → U) → (G →* U) → B → U :=
+fun {G B} [Group G] [Group B] {e} s Y Z g => Y g * (Z (lift s g))⁻¹
+def Onsiteability.pullDisk : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → U → (B → U) → (G →* U) → B → U :=
+fun {G B} [Group G] [Group B] {e} s w Y Z => unpadLift s (fun g => act w⁻¹ (Y g)) Z
+def Onsiteability.Cut.withoutBulk : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} → Cut → Section e → U → (B → U) → (G →* U) → (B → B → Circuit) → Restriction B :=
+fun {G B} [Group G] [Group B] {e} b s w Y Z C => { cut := b, disk := pullDisk s w Y Z, boundary := C }
+def Onsiteability.raisedLift : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → U → (B → U) → (G →* U) → B → U :=
+fun {G B} [Group G] [Group B] {e} s w X Z g => act w (padLift s X Z g)
+def Onsiteability.Plaquette.GradeRead : {B : Type} →
+  [inst : Group B] →
+    {L : Type} → [MulAction B L] → (B → U) → (B → B → U) → Region → ℕ → (B → B → Density.Texture.Bits L) → Prop :=
+fun {B} [Group B] {L} [MulAction B L] Y C R d c =>
+  ∃ F l h S,
+    Plaquette.Column F l h ∧
+      l ≤ h ∧
+        Plaquette.lower l ∈ S ∧
+          Plaquette.upper h ∉ S ∧
+            ∃ T J x p x_1,
+              (∀ (g : B) (i : J),
+                  ∃ j z, x_1 j = g⁻¹ • x_1 i ∧ (conjugate (Y g)) (p.P j) = p.P i ∧ ColumnGrade R (p.P j) (Y g) z) ∧
+                ∀ (g k : B) (i : J),
+                  (conjugate (C g k)) (p.P i) = p.P i ∧
+                    ColumnGrade R (p.P i) (C g k) (Plaquette.score F d S c g k (x_1 i))
+def Onsiteability.Plaquette.ScalarRead : {B : Type} →
+  [inst : Group B] →
+    {L : Type} →
+      [MulAction B L] →
+        (B → U) →
+          (B → B → U) →
+            (B → B → U) →
+              (B → B → B → U) →
+                (B → B → B → U) →
+                  ℕ →
+                    (B → B → Density.Rule L Angle) →
+                      (B → B → Density.Rule L Angle) → (B → B → B → Density.Rule L Angle) → Prop :=
+fun {B} [Group B] {L} [MulAction B L] Y C H P Q d a t c =>
+  ∃ M l n,
+    Plaquette.Spans M l n ∧
+      ∃ T J x p x_1,
+        Plaquette.Shifts p x_1 Y ∧
+          (∀ (g h : B), Plaquette.Values p x_1 (C g h) (Plaquette.arcAngle M d a t g h)) ∧
+            (∀ (g h : B), Plaquette.Diagonal p x_1 (H g h)) ∧
+              ∀ (g h k : B),
+                (Plaquette.Values p x_1 (P g h k) fun y => -Plaquette.endpoint d (Plaquette.pole l) c g h k y) ∧
+                  Plaquette.Values p x_1 (Q g h k) (Plaquette.endpoint d (Plaquette.pole (l + ↑n)) c g h k)
+def Onsiteability.GradeDisks : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {L : Type} → [MulAction B L] → Section e → Family G → ℕ → (B → B → Density.Texture.Bits L) → Prop :=
+fun {G B} [Group G] [Group B] {e} {L} [MulAction B L] s f d c =>
+  CofinalTest s f fun i u D r I =>
+    ∃ T Z w R S,
+      Disjoint (u.cut.inside.sup (u.cut.net D r f.cell)) T ∧
+        Onsite e T Z ∧
+          Cut.Preserves w ∧
+            Disjoint R S ∧
+              Carries w (u.cut.capRegion D r f.cell I.start) R ∧
+                Carries w (u.cut.capRegion D r f.cell (I.start + I.length)) S ∧
+                  Plaquette.GradeRead (raisedLift s w u.disk Z) (pairIn w (i.interval u D r I)) R d c
+def Onsiteability.ScalarDisks : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {L : Type} →
+          [MulAction B L] →
+            Section e →
+              Family G →
+                ℕ →
+                  (B → B → Density.Rule L Angle) →
+                    (B → B → Density.Rule L Angle) → (B → B → B → Density.Rule L Angle) → Prop :=
+fun {G B} [Group G] [Group B] {e} {L} [MulAction B L] s f d a t c =>
+  CofinalTest s f fun i u D r I =>
+    ∃ T Z w,
+      Disjoint (u.cut.inside.sup (u.cut.net D r f.cell)) T ∧
+        Onsite e T Z ∧
+          (∀ (g h k : B),
+              LocalEven (u.cut.endRegion D r f.cell I.start) (i.gammaL g h k) ∧
+                LocalEven (u.cut.endRegion D r f.cell (I.start + I.length)) (i.gammaR g h k)) ∧
+            Plaquette.ScalarRead (raisedLift s w u.disk Z) (pairIn w (i.interval u D r I)) (pairIn w i.leftPart)
+              (tripleIn w i.gammaL) (tripleIn w i.gammaR) d a t c
+@pad_unpad : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e} {Z : G →* U}
+  {Y : B → U}, padLift s (unpadLift s Y Z) Z = Y
+@unpad_local : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e} {Z : G →* U}
+  {Y : B → U} {R T : Region},
+  Onsite e T Z →
+    (∀ (g : B), LocalEven (R ⊔ T) (Y g)) →
+      (∀ (g : B), ∀ X ∈ localAlg T, (conjugate (Y g)) X = (conjugate (Z (lift s g))) X) →
+        ∀ (g : B), LocalEven R (unpadLift s Y Z g)
+@unpad_defect : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e} {Z : G →* U}
+  {Y : B → U} {R T : Region},
+  Disjoint R T →
+    Onsite e T Z →
+      (∀ (g : B), LocalEven (R ⊔ T) (Y g)) →
+        (∀ (g : B), ∀ X ∈ localAlg T, (conjugate (Y g)) X = (conjugate (Z (lift s g))) X) →
+          ∀ (g h : B), defect s (regionParity R) (unpadLift s Y Z) g h = defect s (regionParity (R ⊔ T)) Y g h
+@unpad_action : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e} {Z : G →* U}
+  {Y : B → U} {R T : Region},
+  Disjoint R T →
+    Onsite e T Z →
+      (∀ (g : B), LocalEven R (unpadLift s Y Z g)) →
+        ∀ (g : B),
+          ∀ X ∈ localAlg R,
+            (conjugate (unpadLift s Y Z g)) X = (conjugate (Y g)) X ∧
+              (conjugate (unpadLift s Y Z g)⁻¹) X = (conjugate (Y g)⁻¹) X
+@unpad_range : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e} {Z : G →* U}
+  {Y : B → U} {T : Region} {A : Finset Site} {n m : Site → Region} {j : ℕ},
+  Onsite e T Z →
+    Disjoint (A.sup n) T →
+      (∀ (x : Site), n x ≤ m x) →
+        A.sup m = A.sup n ⊔ T →
+          (∀ (g : B), Bidirectional m A j (Y g)) →
+            (∀ (g : B), ∀ X ∈ localAlg T, (conjugate (Y g)) X = (conjugate (Z (lift s g))) X) →
+              ∀ (g : B), Bidirectional n A j (unpadLift s Y Z g)
+@pull_pad : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e} {Z : G →* U}
+  {Y : B → U} {w : U}, (fun g => act w (padLift s (pullDisk s w Y Z) Z g)) = Y
+@pull_defect : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e} {Z : G →* U}
+  {Y : B → U} {R T : Region} {w : U},
+  Onsite e T Z →
+    Disjoint R T →
+      LocalEven (R ⊔ T) w →
+        (∀ (g : B), LocalEven (R ⊔ T) (Y g)) →
+          (∀ (g : B), ∀ X ∈ localAlg T, (conjugate (act w⁻¹ (Y g))) X = (conjugate (Z (lift s g))) X) →
+            ∀ (g h : B),
+              defect s (regionParity R) (pullDisk s w Y Z) g h = act w⁻¹ (defect s (regionParity (R ⊔ T)) Y g h)
+@Cut.withoutBulk_agrees : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {Z : G →* U} {Y : B → U} {T : Region} {m : Site → Region} {j k r : ℕ} {w : U} {f : Family G} {D : Disk} {b : Cut}
+  {C : B → B → Circuit},
+  b.Valid D r →
+    Onsite e T Z →
+      Disjoint (b.inside.sup (b.net D r f.cell)) T →
+        (∀ (x : Site), b.net D r f.cell x ≤ m x) →
+          b.inside.sup m = b.inside.sup (b.net D r f.cell) ⊔ T →
+            Geometric m →
+              Bidirectional m b.inside j w →
+                (∀ (g : B), Bidirectional m b.inside k (Y g)) →
+                  j + k + j ≤ r * r →
+                    (∀ (g : B), ∀ X ∈ localAlg T, (conjugate (act w⁻¹ (Y g))) X = (conjugate (Z (lift s g))) X) →
+                      (∀ (g : B),
+                          ∀ X ∈ localAlg ((D.core r).sup f.cell.net),
+                            PlaneValue f (lift s g) X ((conjugate (act w⁻¹ (Y g))) X)) →
+                        (b.withoutBulk s w Y Z C).Agrees D r f s
+@Cut.withoutBulk_boundary : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {Z : G →* U} {Y : B → U} {T : Region} {m : Site → Region} {r : ℕ} {w : U} {f : Family G} {D : Disk} {b : Cut}
+  {C : B → B → Circuit},
+  D.Large r →
+    Onsite e T Z →
+      Disjoint (b.inside.sup (b.net D r f.cell)) T →
+        b.inside.sup m = b.inside.sup (b.net D r f.cell) ⊔ T →
+          LocalEven (b.inside.sup m) w →
+            (∀ (g : B), LocalEven (b.inside.sup m) (Y g)) →
+              (∀ (g : B), ∀ X ∈ localAlg T, (conjugate (act w⁻¹ (Y g))) X = (conjugate (Z (lift s g))) X) →
+                (∀ (g k : B),
+                    ValidCircuit (b.net D r f.cell) (↑(b.belt D r)) 0 r (C g k) ∧
+                      value (C g k) = act w⁻¹ (defect s (regionParity (b.inside.sup m)) Y g k)) →
+                  (b.withoutBulk s w Y Z C).BoundaryValid D r f s
+@raised_withoutBulk : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {Z : G →* U} {Y : B → U} {w : U} {b : Cut} {C : B → B → Circuit}, raisedLift s w (b.withoutBulk s w Y Z C).disk Z = Y
+@IntervalChoice.Factors.raised_gamma : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {Z : G →* U} {T : Region} {r : ℕ} {D : Disk} {I : Arc} {i : IntervalChoice B} {u : Restriction B} {c : Cell},
+  i.Factors u D r I c →
+    Disjoint (u.cut.inside.sup (u.cut.net D r c)) T →
+      Onsite e T Z →
+        ∀ (s : Section e) (w : U) (g h' k : B),
+          gamma (raisedLift s w u.disk Z) (pairIn w (i.interval u D r I)) g h' k =
+            act w (gamma u.disk (i.interval u D r I) g h' k)
+@IntervalChoice.Factors.raised_laws : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {Z : G →* U} {T : Region} {r : ℕ} {f : Family G} {D : Disk} {I : Arc} {i : IntervalChoice B}
+  {u : Restriction B},
+  i.Factors u D r I f.cell →
+    u.Agrees D r f s →
+      Disjoint (u.cut.inside.sup (u.cut.net D r f.cell)) T →
+        Onsite e T Z →
+          ∀ (w : U),
+            (∀ (g h k : B), LocalEven (u.cut.endRegion D r f.cell I.start) (i.gammaL g h k)) →
+              have Y := raisedLift s w u.disk Z;
+              have C := pairIn w (i.interval u D r I);
+              have H := pairIn w i.leftPart;
+              (∀ (g h k j : B), delta Y C H g h k j = act w (i.deltaL u D r I g h k j)) ∧
+                (∀ (g h k j : B),
+                    delta Y C C g h k j = act w (delta u.disk (i.interval u D r I) (i.interval u D r I) g h k j)) ∧
+                  ∀ (g h k j : B), nu Y C H (tripleIn w i.gammaL) g h k j = act w (i.four u D r I g h k j)
+@IntervalChoice.HasDegree.raised : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {Z : G →* U} {R T : Region} {r : ℕ} {w : U} {f : Family G} {D : Disk} {I : Arc} {i : IntervalChoice B}
+  {u : Restriction B} {S : Region} {c : B → B → B → Bit},
+  i.HasDegree u D r I f.cell c →
+    Central e →
+      D.Large r →
+        D.Long r I →
+          u.Agrees D r f s →
+            u.BoundaryValid D r f s →
+              i.Factors u D r I f.cell →
+                Disjoint (u.cut.inside.sup (u.cut.net D r f.cell)) T →
+                  Onsite e T Z →
+                    Cut.Preserves w →
+                      Disjoint R S →
+                        Carries w (u.cut.capRegion D r f.cell I.start) R →
+                          Carries w (u.cut.capRegion D r f.cell (I.start + I.length)) S →
+                            ∀ (g h k : B),
+                              EndDegree R (gamma (raisedLift s w u.disk Z) (pairIn w (i.interval u D r I)) g h k)
+                                (c g h k)
+@Bidirectional.carries_patch : ∀ {R : Region} {n m : Site → Region} {j : ℕ} {w : U} {b : Cut},
+  Bidirectional m b.inside j w →
+    Geometric m →
+      ∀ {S : Finset Site}, S ⊆ b.inside → (∀ x ∈ S, n x ≤ m x) → (patch b.inside S j).sup m ≤ R → Carries w (S.sup n) R
+act_inj : ∀ (w : U), Function.Injective (act w)
+@IntervalChoice.Factors.read_scalar : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {Z : G →* U} {T : Region} {r : ℕ} {w : U} {f : Family G} {D : Disk} {I : Arc} {i : IntervalChoice B}
+  {u : Restriction B} {L : Type} [inst_2 : MulAction B L] {d : ℕ} {v : B → Density.Rule L Angle}
+  {a a' t t' : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle},
+  i.Factors u D r I f.cell →
+    u.Agrees D r f s →
+      Disjoint (u.cut.inside.sup (u.cut.net D r f.cell)) T →
+        Onsite e T Z →
+          (∀ (g h k : B),
+              LocalEven (u.cut.endRegion D r f.cell I.start) (i.gammaL g h k) ∧
+                LocalEven (u.cut.endRegion D r f.cell (I.start + I.length)) (i.gammaR g h k)) →
+            Plaquette.ScalarRead (raisedLift s w u.disk Z) (pairIn w (i.interval u D r I)) (pairIn w i.leftPart)
+                (tripleIn w i.gammaL) (tripleIn w i.gammaR) d a t c →
+              Density.BlockLift d v a t c →
+                Density.Lifts v a' t' c →
+                  ∀ (o : L),
+                    i.EvenAssociators u D r I f.cell ∧
+                      (∀ (g h k j : B), i.deltaL u D r I g h k j = 1) ∧
+                        ∀ (g h k j : B), i.four u D r I g h k j = phase (Additive.toMul (-Density.strong o c g h k j))
+@Plaquette.GradeRead.degree : ∀ {B : Type} [inst : Group B] {Y : B → U} {R : Region} {L : Type} [inst_1 : MulAction B L]
+  {d : ℕ} {v a t : B → Density.Texture.Bits L} {c : B → B → Density.Texture.Bits L} {C : B → B → U},
+  Plaquette.GradeRead Y C R d c →
+    Density.Degree.Lifts v a t c →
+      ∀ (o : L) (g h k : B), EndDegree R (gamma Y C g h k) (Multiplicative.ofAdd (Density.Degree.strong o c g h k))
+@Vanishing.raised_grade : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {L : Type} [inst_2 : MulAction B L] {d : ℕ} {v a t : B → Density.Texture.Bits L}
+  {c : B → B → Density.Texture.Bits L} [Finite B],
+  Vanishing s f →
+    Central e →
+      Admissible e f → Density.Degree.Lifts v a t c → ∀ (o : L), GradeDisks s f d c → Density.Degree.StrongZero c
+@Vanishing.raised_scalar : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {L : Type} [inst_2 : MulAction B L] {d : ℕ} {v : B → Density.Rule L Angle}
+  {a a' t t' : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle} [Finite B],
+  Vanishing s f →
+    Central e →
+      Admissible e f →
+        Density.BlockLift d v a t c →
+          Density.Lifts v a' t' c → ∀ (o : L), ScalarDisks s f d a t c → InImage s (Density.strong o c)
+@Face.Setup.InstalledTail.sufficient_of_lifted : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {α : Face.VertexPhase B}
+  [inst_2 : Fintype B] [Finite G] {H : Face.Setup S q b C M},
+  H.InstalledTail α →
+    Admissible e f →
+      Central e →
+        Vanishing s f →
+          (have d := Nat.card B;
+            ∀ (x y : B → Density.Rule B Density.Texture.F₂) (c : B → B → Density.Rule B Density.Texture.F₂),
+              Density.Degree.Lifts (Face.inputBits H.rule) x y c →
+                ∀ (u t : B → Density.Rule B Density.Texture.F₂),
+                  Density.Degree.BlockLift d (Face.inputBits H.rule) u t c → GradeDisks s f d c) →
+            (let d := Nat.card B;
+              have x := ⋯;
+              ∀ (u t : Density.Texture.Bits B),
+                Face.Erases H.rule d u t →
+                  ∀ (F : B → Density.Rule (Grid d → B) Angle),
+                    Face.DensityTail s S q b C H.rule α u t d F →
+                      ∀ (Z : B → Angle) (x y : B → B → Density.Rule (Grid d → B) Angle)
+                        (c : B → B → B → Density.Rule (Grid d → B) Angle),
+                        Density.Lifts (Density.recenter F Z) x y c →
+                          ∀ (u' t' : B → B → Density.Rule (Grid d → B) Angle),
+                            Density.BlockLift d (Density.recenter F Z) u' t' c → ScalarDisks s f d u' t' c) →
+              StablyOnsite e f
+'Onsiteability.pad_unpad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.unpad_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.unpad_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.unpad_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.unpad_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.pull_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.pull_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.withoutBulk_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.withoutBulk_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.raised_withoutBulk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.Factors.raised_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.Factors.raised_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.HasDegree.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Bidirectional.carries_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.act_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.Factors.read_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.GradeRead.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.raised_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.raised_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.sufficient_of_lifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.78
+user 0.52
+sys 0.85

@@ -331,3 +331,7 @@
 ## 标量端点与同一装配
 
 16:31–16:41 UTC。十一模块净增 606 行，正式 51,223 行。[标量匹配](../output/Matching.md#oriented-scalar-arc--标量层与有向长弧)已从分块算到 `deltaL = 1`、左端负四相位及由比较读出的像条件。`InstalledTail.sufficient_of_columns` 以两套实际盘的逐列实现为前提。复用 `weakPrimitive_spec`、`Finset.sum_range_sub'`、`Finset.sum_sdiff_sub_sum_sdiff`、`Vanishing.measurements` 与 `DensityTail.single`。[专项 37 项](check/measured-scalar-audit.log)与[根报告 347 项](check/result.log)公理限标准三项的子集。
+
+## 原盘见证的运送
+
+16:42–16:48 UTC。八模块净增 438 行，累计 51,661 行。[专项 20 项](check/lifted-reduction-audit.log)全为标准三项。 `UnpadLift` 处理任意截面的深部真表示，正逆传播和非分裂乘子均已核。原端帽分解后运送两因子，左半区间从实际电路取值。复用 `supported_remove`、`defect_pad_disjoint`、`interval_pad`、`recode_nu`、`EndDegree.pair_transport` 及已有指标定理。根报告停在 347 项。
