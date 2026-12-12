@@ -28,7 +28,7 @@ for module in "$@"; do
     done
     if [ "$skip" = 0 ]; then
         echo "Checking $stem at $(date -u +%FT%TZ)"
-        if /usr/bin/time -p nice -n 8 lean -j1 -DmaxSynthPendingDepth=3 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$target" "$stem.lean"; then
+        if /usr/bin/time -p lean -j1 -DmaxSynthPendingDepth=3 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$target" "$stem.lean"; then
             continue
         fi
     fi
