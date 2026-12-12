@@ -151,3 +151,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Matrix block · 单块与双块分类
 
 [Cut after (1) and first normalization layer](../input/supplement/cut.md) map to [CornerSplit](Onsiteability/CornerSplit.lean), [CornerExchange](Onsiteability/CornerExchange.lean), [CornerDimension](Onsiteability/CornerDimension.lean), [CutClassification](Onsiteability/CutClassification.lean) and [IndexClass](Onsiteability/IndexClass.lean). 给出完整指标值域和指标一的两个星代数同构，尚未把同构直接视为偶酉。See [scope](Cut.md#block-type--分次矩阵块分类) and [audit](../work/check/classification.log).
+
+## First normalization layer · 首层正规化
+
+[Cut, index-one construction](../input/supplement/cut.md) maps to [Cut.index_one_gate](Onsiteability/CutAlign.lean). The Lean proof uses an ordinary alignment and two parity switches to implement an even gate after adding the two auxiliary regions. [Detailed proof](Cut.md#first-layer--指标一的单切口偶门) and [audit](../work/check/alignment.log) distinguish the ordinary intertwiner from the final physical gate. 单带结论同时使用并送对两个原支撑因子。

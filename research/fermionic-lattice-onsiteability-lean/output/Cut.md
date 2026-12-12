@@ -79,3 +79,20 @@ The product and sum of a minimal central projection $z$ and its graded image det
 For the very same windows of (5), [Cut.index_values and Cut.index_one_blocks](Onsiteability/IndexClass.lean) give the value in $\mathbb Q_{>0}\cup\sqrt2\,\mathbb Q_{>0}$, and at index one a star isomorphism of each band factor with the full algebra on its corresponding half. The [audit](../work/check/classification.log) includes the imported and derived statements.
 
 分次不变中心幂等元的平凡性由前面证明的标量偶中心得出。平方维数排除双块，但单块上的分次尚可有不同的偶奇维数。要得到保持分次的酉共轭，还须处理辅助模式和奇偶性。
+
+## First layer · 指标一的单切口偶门
+
+[Cut.index_one_gate](Onsiteability/CutAlign.lean) starts with the same inverse-conjugation windows, disjoint halves $V,W$ of $I$, and the literal test `IndexOneAt`. Let $A,B$ be two fresh regions, disjoint from $I$ and each other, with at least one mode in each. Then one even local unitary $z$ in $I\cup A\cup B$ satisfies both equations
+$$
+\operatorname{Ad}_z(X\vee A_A)=A_{V\cup A},\qquad
+\operatorname{Ad}_z(Y\vee A_B)=A_{W\cup B}.
+$$
+
+Here $X,Y$ are the two support algebras of the original band. The hypotheses allow the auxiliary regions to include bosonic factors. In particular they can be chosen to host the true representations and invariant even rays constructed in [Reference](Onsiteability/Reference.lean). The gate theorem by itself does not choose sites or assign a group representation.
+
+1. [MatrixIntertwiner](Onsiteability/MatrixIntertwiner.lean) takes a nonzero product of a pair of diagonal projections from the two systems of matrix units. Summing the corresponding columns gives an intertwiner. Its square norm is scalar by completeness, and [TableUnitary](Onsiteability/TableUnitary.lean) normalizes it by the faithful trace. This proves [inner implementation](Onsiteability/TableMap.lean).
+2. The [quarter turn](Onsiteability/QuarterTurn.lean) by the unitary proportional to $1+iP_I$ sends each odd right element $y$ to $iP_I y$ and fixes even elements. The two resulting tables commute in the ordinary sense. [OrdinaryAlign](Onsiteability/OrdinaryAlign.lean) thus maps $X$ to $A_V$ by an ordinary local unitary $w$. Its parity is unrestricted.
+3. Write $p\in X$ for an even internal implementation of the grading, with $p^2=1$. [FactorParity](Onsiteability/FactorParity.lean) supplies it by exact phase correction. Let $S(s,t)=(1+s+t-st)/2$ for commuting self-adjoint unitaries. Sandwich $w$ between two copies of $S(P_I,P_A)$. [KleinTransport](Onsiteability/KleinTransport.lean) shows this fixes every spectator in $A$ and transports the joint left factor, even for an inhomogeneous $w$.
+4. With Majoranas $a\in A_A$ and $b\in A_B$, [ParitySwitch](Onsiteability/ParitySwitch.lean) uses $S(p,a)$ inside the joint factor and $S(P_I p,pP_A b)$ in its ordinary commutant. Their composite preserves the joint factor and sends $P_I P_A P_B$ to $P_A P_B$. Do this on the source and target. [ParityBalance](Onsiteability/ParityBalance.lean) composes the inverse target change, the spectator transport, and the source change. The resulting single gate fixes total parity. Uniqueness of graded commutants forces the right factor equation too.
+
+中间换基算符可以没有确定宇称。真正用作门的只有最终复合酉，它是偶的，且同一扇门同时校正两侧。[审计](../work/check/alignment.log)列出实际类型、额外模式假设及传递公理。这一步尚未给出整圈或开边的分层电路。

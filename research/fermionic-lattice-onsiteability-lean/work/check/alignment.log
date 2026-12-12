@@ -1,0 +1,112 @@
+Checking AuditAlignment at 2026-12-12T08:10:09Z
+@Cut.Table.exists_intertwiner : ∀ {I : Type} [inst : Fintype I] {R : Region} (p q : Cut.Table R I),
+  ∃ X ∈ localAlg R, X ≠ 0 ∧ p.Intertwines q X
+@Cut.Table.conjugator : ∀ {R : Region} {I : Type} [inst : Fintype I] (p q : Cut.Table R I),
+  Fintype.card I = states R → ∃ w, ↑w ∈ localAlg R ∧ ∀ (i j : I), (conjugate w) (p.E i j) = q.E i j
+@Cut.inner : ∀ {R : Region} (f : ↥(localAlg R) ≃⋆ₐ[ℂ] ↥(localAlg R)),
+  ∃ u, ↑u ∈ localAlg R ∧ ∀ (X : ↥(localAlg R)), (conjugate u) ↑X = ↑(f X)
+@Cut.turn_odd : ∀ {R : Region} {X : Op},
+  X ∈ localAlg R → IsOdd X → (conjugate (Cut.turnUnitary R)) X = Complex.I • (↑(regionParity R) * X)
+@Cut.ordinary_align : ∀ {C D : Cut.Algebra} {R V W : Region},
+  C ⊔ D = localAlg R →
+    Cut.Graded D →
+      Cut.Supercommute C D →
+        R = V ⊔ W →
+          Disjoint V W →
+            ∀ (f : ↥(localAlg V) ≃⋆ₐ[ℂ] ↥C) (g : ↥(localAlg W) ≃⋆ₐ[ℂ] ↥D),
+              ∃ w, ↑w ∈ localAlg R ∧ ∀ (X : ↥(localAlg V)), (conjugate w) ↑(f X) = ↑X
+@Cut.inner_involution : ∀ {R : Region} (f : ↥(localAlg R) ≃⋆ₐ[ℂ] ↥(localAlg R)),
+  Function.Involutive ⇑f → ∃ u, ↑u ∈ localAlg R ∧ u * u = 1 ∧ ∀ (X : ↥(localAlg R)), (conjugate u) ↑X = ↑(f X)
+@Cut.factor_parity : ∀ {R V : Region} {C : Cut.Algebra},
+  C ≤ localAlg R →
+    Cut.Graded C → ∀ (f : ↥(localAlg V) ≃⋆ₐ[ℂ] ↥C), ∃ p, ↑p ∈ C ∧ IsEven ↑p ∧ p * p = 1 ∧ ∀ X ∈ C, ↑p * X = grade X * ↑p
+@Cut.Switch.toggle : ∀ {s t : U} (h : Cut.Switch s t) {X : Op},
+  Commute (↑s) X → X * ↑t = -(↑t * X) → (conjugate h.gate) X = ↑s * X
+@Cut.carry_fixed : ∀ {R A : Region} {u : U} (h : Disjoint R A),
+  ↑u ∈ localAlg R → ∀ X ∈ localAlg A, (conjugate (Cut.carry h u)) X = X
+@Cut.carry_image : ∀ {R A : Region} {C D : Cut.Algebra} {u : U} (h : Disjoint R A),
+  ↑u ∈ localAlg R →
+    C ≤ localAlg R →
+      D ≤ localAlg R →
+        Cut.Graded C → Cut.Graded D → Cut.image u C = D → Cut.image (Cut.carry h u) (C ⊔ localAlg A) = D ⊔ localAlg A
+@Cut.InternalParity.balance : ∀ {C : Cut.Algebra} {R A B : Region} {p : U},
+  C ≤ localAlg R →
+    Cut.InternalParity C p →
+      Disjoint R A →
+        Disjoint (R ⊔ A) B →
+          A.1.Nonempty →
+            B.1.Nonempty →
+              ∃ z,
+                ↑z ∈ localAlg (R ⊔ A ⊔ B) ∧
+                  Cut.image z (C ⊔ localAlg A) = C ⊔ localAlg A ∧
+                    (conjugate z) ↑(regionParity (R ⊔ A ⊔ B)) = ↑(regionParity A) * ↑(regionParity B)
+@Cut.stabilize_alignment : ∀ {C D : Cut.Algebra} {R A B : Region} {p w : U},
+  Disjoint R A →
+    Disjoint (R ⊔ A) B →
+      A.1.Nonempty →
+        B.1.Nonempty →
+          C ≤ localAlg R →
+            D ≤ localAlg R →
+              Cut.Graded C →
+                Cut.Graded D →
+                  ∀ {q : U},
+                    Cut.InternalParity C p →
+                      Cut.InternalParity D q →
+                        ↑w ∈ localAlg R →
+                          Cut.image w C = D →
+                            ∃ z, LocalEven (R ⊔ A ⊔ B) z ∧ Cut.image z (C ⊔ localAlg A) = D ⊔ localAlg A
+@Cut.right_forced : ∀ {C D : Cut.Algebra} {S V W : Region} {u : U},
+  C ⊔ D = localAlg S →
+    Cut.Graded C →
+      Cut.Graded D →
+        Cut.Supercommute C D →
+          S = V ⊔ W → Disjoint V W → LocalEven S u → Cut.image u C = localAlg V → Cut.image u D = localAlg W
+@Cut.align_pair : ∀ {C D : Cut.Algebra} {I V W A B : Region},
+  C ⊔ D = localAlg I →
+    Cut.Graded C →
+      Cut.Graded D →
+        Cut.Supercommute C D →
+          I = V ⊔ W →
+            Disjoint V W →
+              ∀ (f : ↥(localAlg V) ≃⋆ₐ[ℂ] ↥C) (g : ↥(localAlg W) ≃⋆ₐ[ℂ] ↥D),
+                Disjoint I A →
+                  Disjoint (I ⊔ A) B →
+                    A.1.Nonempty →
+                      B.1.Nonempty →
+                        ∃ z,
+                          LocalEven (I ⊔ A ⊔ B) z ∧
+                            Cut.image z (C ⊔ localAlg A) = localAlg (V ⊔ A) ∧
+                              Cut.image z (D ⊔ localAlg B) = localAlg (W ⊔ B)
+@Cut.index_one_gate : ∀ {S I V W A B K J L R O P : Region} {u : U},
+  ↑u ∈ localAlg S →
+    Cut.Window u⁻¹ S K J I W L R O P →
+      Cut.Window u⁻¹ S J K I V R L P O →
+        I = V ⊔ W →
+          Disjoint V W →
+            IndexOneAt S K J u →
+              Disjoint I A →
+                Disjoint (I ⊔ A) B →
+                  A.1.Nonempty →
+                    B.1.Nonempty →
+                      ∃ z,
+                        LocalEven (I ⊔ A ⊔ B) z ∧
+                          Cut.image z (Cut.edge u⁻¹ L I O ⊔ localAlg A) = localAlg (V ⊔ A) ∧
+                            Cut.image z (Cut.edge u⁻¹ R I P ⊔ localAlg B) = localAlg (W ⊔ B)
+'Onsiteability.Cut.Table.exists_intertwiner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Table.conjugator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.turn_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.ordinary_align' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.inner_involution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.factor_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Switch.toggle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.carry_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.carry_image' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.InternalParity.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.stabilize_alignment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.right_forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.align_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.index_one_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.81
+user 0.56
+sys 0.89

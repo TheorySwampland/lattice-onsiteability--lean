@@ -143,3 +143,12 @@ open Onsiteability
 #print axioms Cut.graded_full
 #print axioms Cut.index_values
 #print axioms Cut.index_one_blocks
+
+#check @Cut.inner
+#check @Cut.factor_parity
+#check @Cut.align_pair
+#check @Cut.index_one_gate
+#print axioms Cut.inner
+#print axioms Cut.factor_parity
+#print axioms Cut.align_pair
+#print axioms Cut.index_one_gate

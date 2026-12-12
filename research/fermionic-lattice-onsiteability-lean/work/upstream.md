@@ -96,3 +96,7 @@
 ## 有限维 C* 代数分类
 
 07:46–07:54 UTC。新增实际复用 Google DeepMind [FiniteDimensional](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/CStarAlgebra/FiniteDimensional.lean) 的四段以及其锁定依赖 TauCeti [Projection](https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Projection.lean) 的两个谱投影证明。与依赖 GroupVonNeumann 的 FiberMatrixUnits 路线逐项比较后，选用此最小依赖链。原命题适用于任意有限维复 C* 代数，单块结论要求简单环。对当前对象从有限维闭合和局域中心性质导出所需条件。截取了中心角简单性定理，分次置换另证。[输入、哈希、两项 Apache 许可和移植方式](../output/PaperLib/README.md#finite-matrix-decomposition)及[公理](check/classification.log)已落盘。
+
+## 单切口的偶实现
+
+07:54–08:11 UTC。核对 Mathlib 的复矩阵及 C* 自同构相关声明和 GDM 的 [ApproxUnitaryEquiv](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/OperatorAlgebraClassification/Kirchberg/ApproxUnitaryEquiv.lean) 题录，未检得此有限分次带的精确偶门。继续使用已移植的极小中心角与单矩阵块定理、工程中源于 PaperLib 的局域矩阵单位、Mathlib 的星代数等价与特征指数取根。未引入近似共轭公理或把代数同构视为已给定的物理门。

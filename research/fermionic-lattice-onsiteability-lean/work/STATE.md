@@ -131,3 +131,7 @@
 ## 指标值域和两侧矩阵块
 
 07:46–07:54 UTC。五个主模块新增 350 行，累计 19,401 行。另实际复用五份移植件 946 行，均经原单队列增量编译。[谱投影](check/finite-projection.log)、[矩阵单位](check/finite-units.log)、[单块与角](check/finite-simple.log)直接复用。[分类审计](check/classification.log)十五项和[根审计](check/result.log)六十二项均在标准三项公理内。已核整个窗口指标值域，指标一给出两个星同构，下一步处理分次保持及酉实现。
+
+## 从原指标到单个偶门
+
+07:54–08:11 UTC。十六模块增编 1,084 行，累计 20,485 行。已核普通局域酉实现、分次算符、辅助奇元校正与 `Cut.index_one_gate`。见[专题](../output/Cut.md#first-layer--指标一的单切口偶门)、[独立十五项审计](check/alignment.log)及[六十六项根审计](check/result.log)，只用标准三项公理。此结论假定相容窗口和左右各一个可用的辅助模式。需要把这些门放上所有块界，同时解决各块可能翻转宇称时的偶门调度。
