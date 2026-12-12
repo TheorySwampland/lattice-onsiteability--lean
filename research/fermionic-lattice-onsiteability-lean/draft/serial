@@ -1,0 +1,38 @@
+#!/bin/sh
+# From output/, pass paths in dependency order, with or without the .lean suffix.
+# A failed import blocks descendants but does not suppress independent diagnostics.
+set -eu
+export LEAN_NUM_THREADS=1
+mkdir -p .lake/build/lib/lean
+if ! mkdir .lake/serial-check 2>/dev/null; then
+    echo "Another check owns .lake/serial-check" >&2
+    exit 1
+fi
+trap 'rmdir .lake/serial-check' EXIT
+if [ ! -s .lake/leanpath ] || [ lakefile.toml -nt .lake/leanpath ] || [ .lake/package-overrides.json -nt .lake/leanpath ]; then
+    lake env printenv LEAN_PATH > .lake/leanpath
+fi
+export LEAN_PATH=$(cat .lake/leanpath)
+failed=0
+blocked=' '
+for module in "$@"; do
+    stem=${module%.lean}
+    name=$(echo "$stem" | tr '/' '.')
+    target=.lake/build/lib/lean/$stem.olean
+    mkdir -p "$(dirname "$target")"
+    skip=0
+    for dep in $(awk '$1=="import" {print $2} $1=="public" && $2=="import" {print $3}' "$stem.lean"); do
+        case "$blocked" in
+            *" $dep "*) echo "Skipping $stem after failed $dep"; skip=1; break;;
+        esac
+    done
+    if [ "$skip" = 0 ]; then
+        echo "Checking $stem at $(date -u +%FT%TZ)"
+        if /usr/bin/time -p nice -n 8 lean -j1 -DmaxSynthPendingDepth=3 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$target" "$stem.lean"; then
+            continue
+        fi
+    fi
+    failed=1
+    blocked="$blocked$name "
+done
+exit "$failed"

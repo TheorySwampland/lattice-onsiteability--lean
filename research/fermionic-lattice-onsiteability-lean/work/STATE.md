@@ -5,3 +5,9 @@
 ## 初始化
 
 2026-12-12 02:51 起。新建单元，原仓初始提交 `ae43d41`，无待提交改动。根据本仓 Lean 初始化流程和中文模板写入入口。已比对原题、原稿、文献和[上游](upstream.md)。锁定 Lean 4.37.0-rc1 与 Mathlib `31ce06ea`。准备按依赖顺序检验三个 PaperLib 文件，共 3,608 行外部源码。
+
+## 基础核验
+
+2026-12-12 03:22。12 个本地 Lean 模块共 1,318 行，另有 AuditFoundation.lean。已顺序生成 olean。两份上游源码原计 2,162 行，移植差异在 [port.patch](../output/PaperLib/port.patch)。[核验记录](check/foundation.log)中 24 个声明只使用标准三公理的子集。已证混合局域网中的 CAR 和偶门外部平凡性、无绕回单门相容、非分裂扩张的截面恒等式、全区间非交换恒等式及固定左因子的重定相公式。已定义周期精确规则、稳定化、有限环双侧重叠。单门相容尚需推广到整条光锥。未完成盘见证和等价证明。
+
+本机下一次核验统一由协调端的 proof.lock 串行化，实际命令前加 `/usr/bin/lockf -k /Users/Reiko/Project/Research/research-discussion/zoo/resource/proof.lock /usr/bin/env LEAN_NUM_THREADS=1`，不在脚本内重复加锁。从 output 中运行 `../draft/serial Onsiteability/<模块>`，按导入顺序传文件，复用 `.lake/package-overrides.json`。该锁只用于本次共用主机。

@@ -1,0 +1,50 @@
+Checking Onsiteability/Phase at 2026-12-12T03:22:20Z
+real 5.39
+user 1.88
+sys 1.10
+Checking Onsiteability/Locality at 2026-12-12T03:22:26Z
+real 3.82
+user 1.73
+sys 0.93
+Checking AuditFoundation at 2026-12-12T03:22:30Z
+'CStarAlgebra.localBlockEmbed_range_eq_adjoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CStarAlgebra.localBlockEmbed_comp_inclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Boson.matrixUnit_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Boson.star_matrixUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Boson.matrixUnit_commute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.create_anticomm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.create_star_anticomm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.grade_create' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.grade_spin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LocalEven.fixes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.regionParity_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Pattern.no_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.PlaneValue.unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.cutoff_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Onsite.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.section_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.omega_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.coordinates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.defect_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.nonabelian_identity' depends on axioms: [propext]
+'Onsiteability.nu_rephase_trivial_iff' depends on axioms: [propext, Quot.sound]
+'Onsiteability.d4_d3' depends on axioms: [propext, Quot.sound]
+'Onsiteability.phase_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.operatorUnit_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+@LocalEven.fixes : ∀ {R S : Region} {u : U},
+  LocalEven R u → Separate R S → ∀ {X : Op}, X ∈ localAlg S → (conjugate u) X = X
+@Pattern.no_wrap : ∀ {c : Cell} (p : Pattern c) {L : ℕ} {z : Site},
+  (∀ x ∈ p.support, x + shift c.q z ∈ torus L) →
+    Formula.eval (fun x => wrap L (x + shift c.q z)) p.formula = Formula.eval (fun x => x + shift c.q z) p.formula
+@nonabelian_identity : ∀ {A B : Type} [inst : Group A] [inst_1 : Group B] (U : B → A) (O : B → B → A) (g h k l : B),
+  numerator U O (gamma U O) g h k l = denominator U O O (gamma U O) g h k l
+@nu_rephase_trivial_iff : ∀ {A B C : Type} [inst : Group A] [inst_1 : Group B] [inst_2 : CommGroup C] (ι : C →* A),
+  ScalarMap ι →
+    ∀ (U : B → A) (O L : B → B → A) (γ : B → B → B → A) (c : B → B → B → C),
+      (∀ (g h k l : B), nu U O L γ g h k l = ι (d3 c g h k l)) ↔
+        ∀ (g h k l : B), nu U O L (rephase ι (fun g h k => (c g h k)⁻¹) γ) g h k l = 1
+@Onsite.factors : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {R : Region} {v : G →* U},
+  Onsite e R v → R.1 = ∅ → ∀ {g k : G}, e.rightHom g = e.rightHom k → v g = v k
+real 1.87
+user 0.63
+sys 0.94

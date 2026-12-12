@@ -19,3 +19,9 @@
 ## 复用
 
 [PaperLib 副本](../output/PaperLib/Analysis/CStarAlgebra/)取自上述固定提交，原版 Lean 4.36.0 与 Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`。三个模块的外部导入限于 Mathlib。[许可](../output/PaperLib/LICENSE)为 Apache-2.0，[校验和](../output/PaperLib/SHA256)相对于 output。首两份来自 Owner 提供的本机公开源码索引，第三份从固定提交直接下载。重点核对有限区块映射、区域代数、规范作用与偶元对外部的交换定理。后者必须允许外部算符为奇。条件期望不会给出酉截断，故暂不引入。PaperLib 的 QuasiLocalSpin 还依赖 TauCeti，作用于普通自旋系统。
+
+## 移植核验
+
+单线程直接调用 Lean 时，默认 `maxSynthPendingDepth = 1` 在原始 Fock 文件三处、区块两处和 CAR 文件多处报错。当前在前两份文件做过少量显式化并加入玻色寄存器接口。原包 [lakefile.toml](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/lakefile.toml) 设为 3，复核小例后本单元也采用 3。[原始 CARAlgebra](../draft/upstream/CARAlgebra.lean) 暂存于草稿，失败覆盖类型类超时与改写，不能把先前的另一端试编扩大到这个文件。完整局域网使用已移植的 Fock、registerAmplify 和 Mathlib 的星子代数闭包。
+
+费米指标改用 [Fidkowski–Po–Potter–Vishwanath](https://arxiv.org/pdf/1703.07360#page=6) 式 (26)、(28) 与附录 A 的有限环重叠表达式，按 [Shirley–Zhang–Ji–Levin 补充材料](../input/manuscript/input/arxiv-2507.21267v1/source/supplement.tex) 的双侧约定比较。该定义直接测试完整费米指标是否为一，避免依赖普通自旋链中只有正有理数值的定理。另一种支撑代数定义见 [Kwan–Long–Haah 式 (5.62)](https://arxiv.org/html/2609.09317v1#S5.SS5)，本工程不把两种表示的等价性当作已证引理。

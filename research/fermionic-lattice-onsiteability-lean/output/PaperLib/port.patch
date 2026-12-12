@@ -1,0 +1,86 @@
+--- a/PaperLib/Analysis/CStarAlgebra/FermionicFock.lean
++++ b/PaperLib/Analysis/CStarAlgebra/FermionicFock.lean
+@@ -1,3 +1,5 @@
++/- Adapted for Lean 4.37.0-rc1 in the Atlas 96 unit. Three proofs below give explicit arguments
++   for the adjoint star instance. All declarations and mathematical statements are unchanged. -/
+ module
+ 
+ public import Mathlib.Analysis.CStarAlgebra.Classes
+@@ -671,7 +673,11 @@
+     fermionicAnnihilation Γ n x i * fermionicAnnihilation Γ n y j +
+         fermionicAnnihilation Γ n y j * fermionicAnnihilation Γ n x i = 0 := by
+   have h := congrArg star (fermionicCreation_mul_fermionicCreation_add_comm Γ n y x j i)
+-  simpa [star_add, star_mul, add_comm] using h
++  let X := fermionicCreation Γ n x i
++  let Y := fermionicCreation Γ n y j
++  rw [star_add (Y * X) (X * Y), star_mul Y X, star_mul X Y,
++    star_zero (FermionicFockSpace Γ n →L[ℂ] FermionicFockSpace Γ n)] at h
++  exact h
+ 
+ /-- Every fermionic creation operator has operator norm `1`. -/
+ @[simp]
+@@ -735,12 +741,13 @@
+ @[simp]
+ theorem norm_fermionicAnnihilation (x : Γ) (i : Fin n) :
+     ‖fermionicAnnihilation Γ n x i‖ = 1 := by
+-  rw [fermionicAnnihilation, norm_star, norm_fermionicCreation]
++  exact (norm_star (fermionicCreation Γ n x i)).trans (norm_fermionicCreation Γ n x i)
+ 
+ /-- Every site number operator $n_x$ is self-adjoint. -/
+ theorem isSelfAdjoint_fermionicNumberOp (x : Γ) :
+     IsSelfAdjoint (fermionicNumberOp Γ n x) := by
+-  rw [fermionicNumberOp, IsSelfAdjoint, star_sum]
++  rw [fermionicNumberOp, IsSelfAdjoint,
++    star_sum Finset.univ (fun i ↦ fermionicCreation Γ n x i * fermionicAnnihilation Γ n x i)]
+   refine Finset.sum_congr rfl fun i _ ↦ ?_
+   simp [star_mul]
+ 
+--- a/PaperLib/Analysis/CStarAlgebra/FermionicLocalBlock.lean
++++ b/PaperLib/Analysis/CStarAlgebra/FermionicLocalBlock.lean
+@@ -1,3 +1,5 @@
++/- Atlas 96 extension for Lean 4.37.0-rc1. Expose the diagonal amplification on an additional
++   configuration register and its pointwise action. Factor out two self-adjointness proofs. -/
+ module
+ 
+ public import PaperLib.Analysis.CStarAlgebra.FermionicFock
+@@ -368,6 +370,22 @@
+       rw [ContinuousLinearMap.star_eq_adjoint, ContinuousLinearMap.adjoint_inner_right]
+     rw [lp.inner_eq_tsum, lp.inner_eq_tsum]
+     exact tsum_congr hterm
++
++/-- Diagonal amplification on a configuration register, from the block decomposition above. -/
++def registerAmplify (ι E : Type u) [NormedAddCommGroup E] [InnerProductSpace ℂ E]
++    [CompleteSpace E] :
++    (E →L[ℂ] E) →⋆ₐ[ℂ] (lp (fun _ : ι ↦ E) 2 →L[ℂ] lp (fun _ : ι ↦ E) 2) :=
++  diagMapLp ι E
++
++/-- The same operator acts in each configuration. -/
++@[simp] theorem registerAmplify_apply {ι E : Type u} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
++    [CompleteSpace E] (T : E →L[ℂ] E) (ψ : lp (fun _ : ι ↦ E) 2) (i : ι) :
++    registerAmplify ι E T ψ i = T (ψ i) := by
++  exact Eq.trans (Eq.refl (T (ψ i))) (Eq.refl _)
++
++private lemma star_one_sub_mul_star {R : Type*} [Ring R] [StarRing R] (x : R) :
++    star (1 - x * star x) = 1 - x * star x := by
++  rw [star_sub, star_one, star_mul, star_star]
+ 
+ private lemma diagMapLp_apply_single {ι : Type u} [DecidableEq ι] {E : Type u}
+     [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
+@@ -695,7 +713,7 @@
+                       simp [hps, hne, hsr]
+                     · simp [hps, hsr]
+                 have hqp_zero : star Qp (eBasis r) = 0 := by
+-                  have hQp_sa : star Qp = Qp := by simp [Qp, star_sub, star_mul]
++                  have hQp_sa : star Qp = Qp := star_one_sub_mul_star (localCreationOp n Λ p.1 p.2)
+                   rw [hQp_sa]
+                   dsimp only [Qp]
+                   rw [sub_apply, one_apply_eq_self, ← hstar_e, mul_apply_eq_comp]
+@@ -737,7 +755,7 @@
+                   simp [hsr]
+                 · intro hr_mem; exact (hr_mem (Finset.mem_univ r)).elim
+               have hqp_self : star Qp (eBasis r) = eBasis r := by
+-                have hQp_sa : star Qp = Qp := by simp [Qp, star_sub, star_mul]
++                have hQp_sa : star Qp = Qp := star_one_sub_mul_star (localCreationOp n Λ p.1 p.2)
+                 rw [hQp_sa]
+                 dsimp only [Qp]
+                 rw [sub_apply, one_apply_eq_self, mul_apply_eq_comp, hstar_zero, map_zero, sub_zero]
