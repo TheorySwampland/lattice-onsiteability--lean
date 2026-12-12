@@ -1,0 +1,106 @@
+Checking Onsiteability/CutWiden at 2026-12-12T07:33:09Z
+real 2.98
+user 1.43
+sys 0.94
+Checking AuditSegment at 2026-12-12T07:33:12Z
+structure Onsiteability.Cut.Segment (u : U) (K M L A I O P R B J Q T : Region) : Prop
+number of parameters: 13
+fields:
+  Onsiteability.Cut.Segment.first : Cut.Band u L A I O P
+  Onsiteability.Cut.Segment.last : Cut.Band u R B J Q T
+  Onsiteability.Cut.Segment.endpoints : Disjoint I J
+  Onsiteability.Cut.Segment.middle : Disjoint (I ⊔ J) M
+  Onsiteability.Cut.Segment.input : Disjoint K (L ⊔ R)
+  Onsiteability.Cut.Segment.output : Disjoint (I ⊔ J ⊔ M) (O ⊔ Q)
+  Onsiteability.Cut.Segment.front : Carries u K (I ⊔ J ⊔ M)
+  Onsiteability.Cut.Segment.back : Carries u⁻¹ (I ⊔ J ⊔ M) (K ⊔ (L ⊔ R))
+constructor:
+  Onsiteability.Cut.Segment.mk {u : U} {K M L A I O P R B J Q T : Region} (first : Cut.Band u L A I O P)
+    (last : Cut.Band u R B J Q T) (endpoints : Disjoint I J) (middle : Disjoint (I ⊔ J) M) (input : Disjoint K (L ⊔ R))
+    (output : Disjoint (I ⊔ J ⊔ M) (O ⊔ Q)) (front : Carries u K (I ⊔ J ⊔ M))
+    (back : Carries u⁻¹ (I ⊔ J ⊔ M) (K ⊔ (L ⊔ R))) : Cut.Segment u K M L A I O P R B J Q T
+def Onsiteability.Cut.ratio : U → Region → Region → Region → Region → ℚ :=
+fun u L I O V => ↑(Module.finrank ℂ ↥(Cut.edge u L I O)) / ↑(states V) ^ 2
+@Cut.dimension_disjoint : ∀ {C D : Cut.Algebra} {I J : Region},
+  Disjoint I J →
+    C ≤ localAlg I →
+      D ≤ localAlg J →
+        Cut.Graded C → Cut.Graded D → Module.finrank ℂ ↥(C ⊔ D) = Module.finrank ℂ ↥C * Module.finrank ℂ ↥D
+@Cut.exterior : ∀ {C : Cut.Algebra} {K S H E : Region} {u : U},
+  Cut.Preserves u →
+    Disjoint K S →
+      Disjoint H E →
+        Carries u K H →
+          Carries u⁻¹ H (K ⊔ S) →
+            C ≤ localAlg H →
+              Cut.Graded C →
+                C ⊔ localAlg E = Cut.image u (localAlg S) ⊔ localAlg E → Cut.image u (localAlg K) = Cut.relative H C
+@Cut.Segment.interval : ∀ {u : U} {K M L A I O P R B J Q T : Region},
+  Cut.Segment u K M L A I O P R B J Q T → Cut.image u (localAlg K) = Cut.edge u A I P ⊔ Cut.edge u B J T ⊔ localAlg M
+@Cut.Segment.dimensions : ∀ {u : U} {K M L A I O P R B J Q T : Region},
+  Cut.Segment u K M L A I O P R B J Q T →
+    states K ^ 2 = Module.finrank ℂ ↥(Cut.edge u A I P) * Module.finrank ℂ ↥(Cut.edge u B J T) * states M ^ 2
+@Cut.Band.reverse_ratio : ∀ {u : U} {L I O P R V W : Region},
+  Cut.Band u L R I O P → I = V ⊔ W → Disjoint V W → Cut.ratio u L I O V * Cut.ratio u R I P W = 1
+@Cut.Segment.ratio_eq : ∀ {u : U} {K M L A I O P R B J Q T V W Y : Region},
+  Cut.Segment u K M L A I O P R B J Q T →
+    I = V ⊔ W → Disjoint V W → Y ≤ J → K = W ⊔ Y ⊔ M → Cut.ratio u L I O V = Cut.ratio u B J T Y
+@Cut.Segment.last_factor : ∀ {I J K M : Region} {u : U} {L A O P R B Q T : Region},
+  Cut.Segment u K M L A I O P R B J Q T → Cut.image u (localAlg K) ⊓ localAlg J = Cut.edge u B J T
+@Cut.Segment.composite_factor : ∀ {u v : U}
+  {K N M L A I O P R B J Q T L₁ A₁ I₁ O₁ P₁ R₁ B₁ J₁ Q₁ T₁ L₂ A₂ I₂ O₂ P₂ R₂ B₂ J₂ Q₂ T₂ : Region},
+  Cut.Segment u N M L₁ A₁ I₁ O₁ P₁ R₁ B₁ J₁ Q₁ T₁ →
+    Cut.Segment v K N L₂ A₂ I₂ O₂ P₂ R₂ B₂ J₂ Q₂ T₂ →
+      Cut.Segment (u * v) K M L A I O P R B J Q T →
+        I₁ ≤ I →
+          J₁ ≤ J →
+            Carries u I₂ I →
+              Carries u J₂ J → Cut.edge (u * v) B J T = Cut.edge u B₁ J₁ T₁ ⊔ Cut.image u (Cut.edge v B₂ J₂ T₂)
+@Cut.Segment.composite_dimension : ∀ {u v : U}
+  {K N M L A I O P R B J Q T L₁ A₁ I₁ O₁ P₁ R₁ B₁ J₁ Q₁ T₁ L₂ A₂ I₂ O₂ P₂ R₂ B₂ J₂ Q₂ T₂ : Region},
+  Cut.Segment u N M L₁ A₁ I₁ O₁ P₁ R₁ B₁ J₁ Q₁ T₁ →
+    Cut.Segment v K N L₂ A₂ I₂ O₂ P₂ R₂ B₂ J₂ Q₂ T₂ →
+      Cut.Segment (u * v) K M L A I O P R B J Q T →
+        I₁ ≤ I →
+          J₁ ≤ J →
+            Carries u I₂ I →
+              Carries u J₂ J →
+                Module.finrank ℂ ↥(Cut.edge (u * v) B J T) =
+                  Module.finrank ℂ ↥(Cut.edge u B₁ J₁ T₁) * Module.finrank ℂ ↥(Cut.edge v B₂ J₂ T₂)
+@Cut.Segment.composite_ratio : ∀ {u v : U}
+  {K N M L A I O P R B J Q T L₁ A₁ I₁ O₁ P₁ R₁ B₁ J₁ Q₁ T₁ L₂ A₂ I₂ O₂ P₂ R₂ B₂ J₂ Q₂ T₂ : Region},
+  Cut.Segment u N M L₁ A₁ I₁ O₁ P₁ R₁ B₁ J₁ Q₁ T₁ →
+    Cut.Segment v K N L₂ A₂ I₂ O₂ P₂ R₂ B₂ J₂ Q₂ T₂ →
+      Cut.Segment (u * v) K M L A I O P R B J Q T →
+        I₁ ≤ I →
+          J₁ ≤ J →
+            Carries u I₂ I →
+              Carries u J₂ J →
+                ∀ {V V₁ V₂ : Region},
+                  Disjoint V₁ V₂ →
+                    V = V₁ ⊔ V₂ → Cut.ratio (u * v) B J T V = Cut.ratio u B₁ J₁ T₁ V₁ * Cut.ratio v B₂ J₂ T₂ V₂
+@Cut.Segment.widen_ratio : ∀ {u : U} {L I O V K M A P R B J Q T M' L' A' I' O' P' R' B' J' Q' T' D E : Region},
+  Cut.Segment u K M L A I O P R B J Q T →
+    Cut.Segment u K M' L' A' I' O' P' R' B' J' Q' T' →
+      J ≤ J' →
+        Disjoint J' I →
+          M = D ⊔ E → D ≤ J' → Disjoint J' E → Disjoint V D → Cut.ratio u B' J' T' (V ⊔ D) = Cut.ratio u B J T V
+Cut.ratio_pos : ∀ (u : U) (L I O V : Region), 0 < Cut.ratio u L I O V
+@Cut.ratio_fixed : ∀ {u : U} {L I O V W : Region},
+  (∀ X ∈ localAlg L, (conjugate u) X = X) → Disjoint I O → V ≤ I → W ≤ O → L = V ⊔ W → Cut.ratio u L I O V = 1
+'Onsiteability.Cut.dimension_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Segment.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Segment.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Band.reverse_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Segment.ratio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Segment.last_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Segment.composite_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Segment.composite_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Segment.composite_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Segment.widen_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.ratio_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.ratio_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.42
+user 0.53
+sys 0.83

@@ -43,6 +43,7 @@ lake env lean AuditImageChange.lean
 lake env lean AuditIncrement.lean
 lake env lean AuditCut.lean
 lake env lean AuditSingleCut.lean
+lake env lean AuditSegment.lean
 lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```

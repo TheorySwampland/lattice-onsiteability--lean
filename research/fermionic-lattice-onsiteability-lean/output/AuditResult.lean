@@ -112,3 +112,16 @@ open Onsiteability
 #print axioms Cut.Band.decompose
 #print axioms Cut.Band.dimension
 #print axioms Cut.Band.commutant
+
+#check @Cut.Segment.interval
+#check @Cut.Segment.ratio_eq
+#check @Cut.Segment.composite_factor
+#check @Cut.Segment.composite_ratio
+#check @Cut.Segment.widen_ratio
+#check @Cut.ratio_fixed
+#print axioms Cut.Segment.interval
+#print axioms Cut.Segment.ratio_eq
+#print axioms Cut.Segment.composite_factor
+#print axioms Cut.Segment.composite_ratio
+#print axioms Cut.Segment.widen_ratio
+#print axioms Cut.ratio_fixed

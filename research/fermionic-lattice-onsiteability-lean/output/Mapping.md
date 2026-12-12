@@ -139,3 +139,7 @@ The source is [descent.md](../input/continuation/descent.md) in the follow-up ma
 ## Internal product · 单切口内部张量分解
 
 The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompose](Onsiteability/SingleCut.lean). [Proof and scope](Cut.md) record the three actual support tests, exact extraction by intersection, minimality, graded multiplication, trace, dimension and mutual graded commutants. 这些是有限边正规形所需的局部代数结论。分次简单代数分类、统一电路以及沿圆盘的几何组织仍须另证。
+
+## Segment · 两切口区间
+
+[Cut equations (2)–(4)](../input/supplement/cut.md) map to [Segment.interval](Onsiteability/CutSegment.lean), [ratio_eq](Onsiteability/CutRatio.lean), [composite_factor](Onsiteability/CutComposition.lean) and [widen_ratio](Onsiteability/CutWiden.lean). 采用指标的平方。各条的几何前提见[专题](Cut.md#segment--两切口与指标平方)和[审计](../work/check/segment.log)。

@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T07:26:40Z
-real 2.20
-user 0.66
-sys 1.05
-Checking AuditResult at 2026-12-12T07:26:42Z
+Checking Onsiteability at 2026-12-12T07:33:28Z
+real 2.16
+user 0.51
+sys 0.95
+Checking AuditResult at 2026-12-12T07:33:30Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -367,6 +367,46 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.Cut.Band.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Cut.Band.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Cut.Band.commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 1.93
-user 0.79
-sys 0.96
+@Cut.Segment.interval : ∀ {u : U} {K M L A I O P R B J Q T : Region},
+  Cut.Segment u K M L A I O P R B J Q T → Cut.image u (localAlg K) = Cut.edge u A I P ⊔ Cut.edge u B J T ⊔ localAlg M
+@Cut.Segment.ratio_eq : ∀ {u : U} {K M L A I O P R B J Q T V W Y : Region},
+  Cut.Segment u K M L A I O P R B J Q T →
+    I = V ⊔ W → Disjoint V W → Y ≤ J → K = W ⊔ Y ⊔ M → Cut.ratio u L I O V = Cut.ratio u B J T Y
+@Cut.Segment.composite_factor : ∀ {u v : U}
+  {K N M L A I O P R B J Q T L₁ A₁ I₁ O₁ P₁ R₁ B₁ J₁ Q₁ T₁ L₂ A₂ I₂ O₂ P₂ R₂ B₂ J₂ Q₂ T₂ : Region},
+  Cut.Segment u N M L₁ A₁ I₁ O₁ P₁ R₁ B₁ J₁ Q₁ T₁ →
+    Cut.Segment v K N L₂ A₂ I₂ O₂ P₂ R₂ B₂ J₂ Q₂ T₂ →
+      Cut.Segment (u * v) K M L A I O P R B J Q T →
+        I₁ ≤ I →
+          J₁ ≤ J →
+            Carries u I₂ I →
+              Carries u J₂ J → Cut.edge (u * v) B J T = Cut.edge u B₁ J₁ T₁ ⊔ Cut.image u (Cut.edge v B₂ J₂ T₂)
+@Cut.Segment.composite_ratio : ∀ {u v : U}
+  {K N M L A I O P R B J Q T L₁ A₁ I₁ O₁ P₁ R₁ B₁ J₁ Q₁ T₁ L₂ A₂ I₂ O₂ P₂ R₂ B₂ J₂ Q₂ T₂ : Region},
+  Cut.Segment u N M L₁ A₁ I₁ O₁ P₁ R₁ B₁ J₁ Q₁ T₁ →
+    Cut.Segment v K N L₂ A₂ I₂ O₂ P₂ R₂ B₂ J₂ Q₂ T₂ →
+      Cut.Segment (u * v) K M L A I O P R B J Q T →
+        I₁ ≤ I →
+          J₁ ≤ J →
+            Carries u I₂ I →
+              Carries u J₂ J →
+                ∀ {V V₁ V₂ : Region},
+                  Disjoint V₁ V₂ →
+                    V = V₁ ⊔ V₂ → Cut.ratio (u * v) B J T V = Cut.ratio u B₁ J₁ T₁ V₁ * Cut.ratio v B₂ J₂ T₂ V₂
+@Cut.Segment.widen_ratio : ∀ {u : U} {L I O V K M A P R B J Q T M' L' A' I' O' P' R' B' J' Q' T' D E : Region},
+  Cut.Segment u K M L A I O P R B J Q T →
+    Cut.Segment u K M' L' A' I' O' P' R' B' J' Q' T' →
+      J ≤ J' →
+        Disjoint J' I →
+          M = D ⊔ E → D ≤ J' → Disjoint J' E → Disjoint V D → Cut.ratio u B' J' T' (V ⊔ D) = Cut.ratio u B J T V
+@Cut.ratio_fixed : ∀ {u : U} {L I O V W : Region},
+  (∀ X ∈ localAlg L, (conjugate u) X = X) → Disjoint I O → V ≤ I → W ≤ O → L = V ⊔ W → Cut.ratio u L I O V = 1
+'Onsiteability.Cut.Segment.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Segment.ratio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Segment.composite_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Segment.composite_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Segment.widen_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.ratio_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.69
+user 0.68
+sys 0.87
