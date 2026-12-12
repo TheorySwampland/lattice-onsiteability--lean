@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T12:30:36Z
-real 1.45
+Checking Onsiteability at 2026-12-12T12:50:56Z
+real 1.48
 user 0.48
-sys 0.86
-Checking AuditResult at 2026-12-12T12:30:54Z
+sys 0.88
+Checking AuditResult at 2026-12-12T12:51:16Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -2250,6 +2250,68 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.SquareTable.face_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Admissible.face_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Vanishing.face_table' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 2.08
+@Majorana.exchange : ∀ {x y : Address},
+  x ≠ y →
+    ∃ w,
+      LocalEven (Majorana.port x ⊔ Majorana.port y) w ∧
+        (conjugate w) (create x) = create y ∧ (conjugate w) (create y) = create x
+@Relabel.transport : ∀ {L : ℕ}, 0 < L → ∀ (c : Cell) (d : Device) (z : Site), ∃ u, Relabel.Transports c d L z u
+@Relabel.Transports.covariant : ∀ {c : Cell} {d : Device} {z : Site} {L : ℕ} {u : U},
+  0 < L →
+    c.q ∣ L →
+      Relabel.Transports c d L (shift c.q z) u →
+        ∀ {r : Rule c} {C : Circuit} {k : ℕ},
+          ValidCircuit c.net (↑(torus L)) L k C → raw C = instantiate L r → act u (value C) = value C
+@Face.tiled : ∀ {n N : ℕ}, 0 < n → 0 < N → Finset.univ.biUnion (Face.tile n) = torus (2 * n * N)
+@Cut.ratio_transport : ∀ {w : U} {L I O V A B C D : Region},
+  Reindexes w L A →
+    Reindexes w I B → Reindexes w O C → Reindexes w V D → ∀ (u : U), Cut.ratio (act w u) A B C D = Cut.ratio u L I O V
+@CircleNet.Reads.relocate : ∀ {t : Site → Region} {p : Site → Site} {s : CircleNet} {k : ℝ} {w u : U} {a : ℚ},
+  s.Reads u k a →
+    ∀ (g : Separated t) (h : Set.InjOn p ↑s.active),
+      (∀ A ⊆ s.active, Reindexes w (A.sup s.n) ((Finset.image p A).sup t)) → (s.relocated g h).Reads (act w u) k a
+@ValidCircuit.mobile : ∀ {L j : ℕ} {t : Site → Region} {A : Finset Site} {C : Circuit},
+  ValidCircuit t (↑A) L j C → Separated t → Mobile t A L (j * j) (value C)
+@Face.Tiling.realize : ∀ {n r D N j k : ℕ} {W : Grid N → U} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {f : Family G} {X : G → U},
+  Face.Tiling f.cell (Tangent.Carrier.device D) n W →
+    ∀ (pn : 0 < n),
+      0 < N →
+        f.cell.q ∣ 2 * n →
+          Tangent.square n ⊆ torus (2 * n * N) →
+            ∀ {v R : Site → G →* U},
+              (∀ (x : Site), Onsite e (Tangent.Carrier.net D x) (v x) ∧ Reference e (Tangent.Carrier.net D x) (v x)) →
+                (∀ (x : Site),
+                    Onsite e (Face.enlarged f.cell D x) (R x) ∧ Reference e (Face.enlarged f.cell D x) (R x)) →
+                  (∀ (i : Grid N) (g : G), act (W i) (f.op (2 * n * N) g) = f.op (2 * n * N) g) →
+                    X 1 = 1 →
+                      X (parity e) = regionParity ((Tangent.square n).sup (Face.enlarged f.cell D)) →
+                        (∀ (g : G), Bidirectional (Face.enlarged f.cell D) (Tangent.square n) j (X g)) →
+                          (∀ (g l : G),
+                              (Tangent.belt n (r + 1) ⋯ pn).Reads (Face.fault X g l) (6 * Tangent.width r) 1) →
+                            (∀ (g : G),
+                                Cut.AgreesOn (X g) (Face.stabilized f (2 * n * N) v g)
+                                  ((Tangent.inset n (k + 1)).sup (Face.enlarged f.cell D))) →
+                              ∃ v' R',
+                                Face.TileData e f D j r k pn v' R' (Face.copy W X) ∧
+                                  ∀ (i : Grid N),
+                                    ∀ y ∈ Tangent.square n,
+                                      v' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (v y) ∧
+                                        R' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (R y)
+@FaceTable.tiled_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {s : Section e}, FaceTable s f → Admissible e f → TiledTable e f
+@Vanishing.tiled_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {s : Section e} [Finite B], Vanishing s f → Central e → Admissible e f → TiledTable e f
+'Onsiteability.Majorana.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.Transports.covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.tiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.ratio_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Reads.relocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ValidCircuit.mobile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Tiling.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.FaceTable.tiled_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.tiled_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 3.02
 user 1.07
-sys 0.86
+sys 0.96

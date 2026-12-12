@@ -393,3 +393,24 @@ open Onsiteability
 #print axioms SquareTable.face_table
 #print axioms Admissible.face_table
 #print axioms Vanishing.face_table
+
+#check @Majorana.exchange
+#check @Relabel.transport
+#check @Relabel.Transports.covariant
+#check @Face.tiled
+#check @Cut.ratio_transport
+#check @CircleNet.Reads.relocate
+#check @ValidCircuit.mobile
+#check @Face.Tiling.realize
+#check @FaceTable.tiled_table
+#check @Vanishing.tiled_table
+#print axioms Majorana.exchange
+#print axioms Relabel.transport
+#print axioms Relabel.Transports.covariant
+#print axioms Face.tiled
+#print axioms Cut.ratio_transport
+#print axioms CircleNet.Reads.relocate
+#print axioms ValidCircuit.mobile
+#print axioms Face.Tiling.realize
+#print axioms FaceTable.tiled_table
+#print axioms Vanishing.tiled_table

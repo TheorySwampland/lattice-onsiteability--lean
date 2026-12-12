@@ -180,3 +180,7 @@
 ## 平移
 
 12:32–12:40 UTC。复查本机公开索引与 [TNLean 的平移议题](https://github.com/LionSR/TNLean/issues/6477)、[有限链周期实现](https://github.com/LionSR/TNLean/issues/7013)。这些接口面向自旋链，没有找到直接搬运此处混合分次环面中有序 CAR 门表并保留全部标量的定理。实际沿用本工程 `Majorana.rotation`、`Table.conjugator`、`Table.tensor`、`Cut.AgreesOn` 和 [Mathlib 的列表无重性](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Data/List/Nodup.lean#L195)。无新增依赖。
+
+## 半开覆盖和切口搬运
+
+12:40–12:51 UTC。沿用上述环面平移查重，实际引入的格点计数为 [Mathlib 的 `Int.card_Ico`](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Data/Int/Interval.lean)和 [`Finset.card_biUnion`](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean#L1011)。应用本工程 `grid_injective`、`wrap_smaller`、`Cut.image_dimension` 和 `circuit_lightCone`。没有新增外部包。

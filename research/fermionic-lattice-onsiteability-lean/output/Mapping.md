@@ -249,3 +249,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 [Face (7) to (8)](../input/supplement/face.md#消去边的作用). [ModeExchange](Onsiteability/ModeExchange.lean) corrects both real rotations by the parity of their negative output. [SpinExchange](Onsiteability/SpinExchange.lean) exchanges the specified matrix units by conjugating the two tensor tables. [DeviceRelabel](Onsiteability/DeviceRelabel.lean) transports the actual generators and full parity. [TorusCovariance](Onsiteability/TorusCovariance.lean) proves exact invariance of the input under every cell translation on every valid compatible torus, including phases and periodic seams. [Audit](../work/check/torus-move.log).
 
 平移的实现酉只作算符换坐标之用。实现可在有限个空闲地址上作用，所得算符的支撑须由实际器件生成元的映射另行确定。平移本身未列入稳定电路，也未将任意选出的辅助表示当成平移协变的输入。
+
+## Tiling · 半开面格网
+
+[Face after (7)](../input/supplement/face.md#消去边的作用) maps to the [tiled table](Grid.md#tiling--半开方形的同步搬运), [operator and quantifier statement](Onsiteability/TiledTable.lean) and [audit](../work/check/tiled-table-audit.log). 现已平移到整环面。每一块的面酉、现场作用、参考表示、乘法缺陷在同一坐标下搬运。

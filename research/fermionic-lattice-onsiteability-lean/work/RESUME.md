@@ -26,3 +26,5 @@
 12:21 UTC。[有向位移](../output/Cut.md#rim-shift--真实玻色与-majorana-位移)和[单器件整表](../output/Cut.md#shift-table--单个合规器件上的整表实现)已验。`Tangent.Carrier.stabilized_table` 在面尺度前固定单个器件、辅助真表示和扩大后的参考表示。根报告 171 项，正式模块 35,494 行。接下来按式 (7) 与物理门截断相乘，保留完整宇称并核算实际乘法缺陷。
 
 12:31 UTC。[方形面式 (7)](../output/Cut.md#face-lift--固定面的完整乘法缺陷)已在 `Vanishing.face_table`、`Admissible.face_table` 验收。固定面酉表在所有充分大相容环面上与同一真表示稳定化的输入在全分次内区相合，任意两群元的乘法缺陷沿面周界指标一。见[完整声明](check/face-table-audit.log)。正式模块 36,127 行，根审计 178 项。接下来处理补稿 face.md 的格网乘积、开边和式 (8)–(10)，随后仍需顶点、下降、盘匹配及总拼装。
+
+12:51 UTC。[格网面表](../output/Grid.md)和[精确平移](check/torus-move.log)已验。`Vanishing.tiled_table` 的[展开声明](check/tiled-table-audit.log)提供同一面原型及现场、参考表示在每个兼容环面上的全套搬移。根审计 188 项，正式模块 37,420 行。接续使用 `Face.TileData`、`Mobile` 和 `Parallel.over` 计算面乘积与格网余量。未证整题。

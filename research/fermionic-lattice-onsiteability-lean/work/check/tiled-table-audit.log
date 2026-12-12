@@ -1,0 +1,233 @@
+Checking AuditTiledTable at 2026-12-12T12:50:46Z
+def Onsiteability.Face.tile : ℕ → {N : ℕ} → Grid N → Finset Site :=
+fun n {N} i => Finset.image (Face.placeAt n i) (Tangent.square n)
+def Onsiteability.Face.placeAt : ℕ → {N : ℕ} → Grid N → Site → Site :=
+fun n {N} i => Relabel.move (2 * n * N) (shift (2 * n) (gridPoint i))
+def Onsiteability.Travels : (Site → Region) → Finset Site → ℕ → ℕ → U → Prop :=
+fun t A L j u => ∀ x ∈ A, Carries u (t x) ((Finset.filter (Near L j x) A).sup t)
+structure Onsiteability.Mobile (t : Site → Region) (A : Finset Site) (L j : ℕ) (u : U) : Prop
+number of parameters: 5
+fields:
+  Onsiteability.Mobile.localEven : LocalEven (A.sup t) u
+  Onsiteability.Mobile.forward : Travels t A L j u
+  Onsiteability.Mobile.backward : Travels t A L j u⁻¹
+constructor:
+  Onsiteability.Mobile.mk {t : Site → Region} {A : Finset Site} {L j : ℕ} {u : U} (localEven : LocalEven (A.sup t) u)
+    (forward : Travels t A L j u) (backward : Travels t A L j u⁻¹) : Mobile t A L j u
+def Onsiteability.CircleNet.relocated : (s : CircleNet) →
+  {t : Site → Region} → Separated t → {p : Site → Site} → Set.InjOn p ↑s.active → CircleNet :=
+fun s {t} g {p} h =>
+  { n := fun i => if i ∈ s.active then t (p i) else ⊥, separated := ⋯, active := s.active, coord := s.coord,
+    period := s.period, pos := ⋯ }
+def Onsiteability.Face.rimAt : {n N : ℕ} → Cell → ℕ → ℕ → 0 < n → Grid N → CircleNet :=
+fun {n N} c D r pn i => (Tangent.belt n (r + 1) ⋯ pn).relocated ⋯ ⋯
+def Onsiteability.Face.TileData : {n N : ℕ} →
+  {G B : Type} →
+    [inst : Group G] →
+      [inst_1 : Group B] →
+        Extension G B →
+          Family G → ℕ → ℕ → ℕ → ℕ → 0 < n → (Site → G →* U) → (Site → G →* U) → (Grid N → G → U) → Prop :=
+fun {n N} {G B} [Group G] [Group B] e f D j r k pn v R Y =>
+  (∀ x ∈ torus (2 * n * N), Onsite e (Tangent.Carrier.net D x) (v x) ∧ Reference e (Tangent.Carrier.net D x) (v x)) ∧
+    (∀ x ∈ torus (2 * n * N),
+        Onsite e (Face.enlarged f.cell D x) (R x) ∧ Reference e (Face.enlarged f.cell D x) (R x)) ∧
+      ∀ (i : Grid N),
+        Y i 1 = 1 ∧
+          Y i (parity e) = regionParity ((Face.tile n i).sup (Face.enlarged f.cell D)) ∧
+            (∀ (g : G), Mobile (Face.enlarged f.cell D) (Face.tile n i) (2 * n * N) j (Y i g)) ∧
+              (∀ (g l : G), (Face.rimAt f.cell D r pn i).Reads (Face.fault (Y i) g l) (6 * Tangent.width r) 1) ∧
+                ∀ (g : G),
+                  Cut.AgreesOn (Y i g) (Face.stabilized f (2 * n * N) v g)
+                    ((Finset.image (Face.placeAt n i) (Tangent.inset n (k + 1))).sup (Face.enlarged f.cell D))
+def Onsiteability.TiledTable : {G B : Type} → [inst : Group G] → [inst_1 : Group B] → Extension G B → Family G → Prop :=
+fun {G B} [Group G] [Group B] e f =>
+  ∃ D j r k m J,
+    0 < D ∧
+      ∀ n ≥ J,
+        ∀ (pn : 0 < n),
+          f.cell.q ∣ 2 * n →
+            ∃ v R X a,
+              ∀ N ≥ a,
+                0 < N →
+                  ∃ F W v' R',
+                    Onsite e ((torus (2 * n * N)).sup f.cell.net) F ∧
+                      (∀ (g : G),
+                          F g = f.op (2 * n * N) g ∧
+                            ValidCircuit f.cell.net (↑(torus (2 * n * N))) (2 * n * N) m (f.volume (2 * n * N) g)) ∧
+                        Face.Tiling f.cell (Tangent.Carrier.device D) n W ∧
+                          Face.TileData e f D j r k pn v' R' (Face.copy W X) ∧
+                            ∀ (i : Grid N),
+                              ∀ y ∈ Tangent.square n,
+                                v' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (v y) ∧
+                                  R' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (R y)
+@Face.unique_offset : ∀ {n N : ℕ} {i j : Grid N} {x y : Site},
+  x ∈ Tangent.square n → y ∈ Tangent.square n → Face.placeAt n i x = Face.placeAt n j y → x = y
+@Face.tiled_apart : ∀ {n N : ℕ} {i j : Grid N}, 0 < n → i ≠ j → Disjoint (Face.tile n i) (Face.tile n j)
+@Face.tiled : ∀ {n N : ℕ}, 0 < n → 0 < N → Finset.univ.biUnion (Face.tile n) = torus (2 * n * N)
+@Face.tiled_region : ∀ {n N : ℕ},
+  0 < n → 0 < N → ∀ (t : Site → Region), (Finset.univ.sup fun i => (Face.tile n i).sup t) = (torus (2 * n * N)).sup t
+@Reindexes.aggregate : ∀ {w : U} {A : Finset Site} {t m : Site → Region} {f : Site → Site},
+  (∀ i ∈ A, Reindexes w (t i) (m (f i))) →
+    IsEven ↑w → Separated t → Separated m → Set.InjOn f ↑A → Reindexes w (A.sup t) ((Finset.image f A).sup m)
+@Reindexes.reference : ∀ {w : U} {R S : Region} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {V : G →* U}, Reindexes w R S → Reference e R V → Reference e S ((MulEquiv.toMonoidHom (MulAut.conj w)).comp V)
+@Reindexes.agrees : ∀ {w u v : U} {R S : Region},
+  Reindexes w R S → Cut.AgreesOn u v R → Cut.AgreesOn (act w u) (act w v) S
+@Cut.ratio_transport : ∀ {w : U} {L I O V A B C D : Region},
+  Reindexes w L A →
+    Reindexes w I B → Reindexes w O C → Reindexes w V D → ∀ (u : U), Cut.ratio (act w u) A B C D = Cut.ratio u L I O V
+@CircleNet.Reads.transport : ∀ {w u : U} {s z : CircleNet} {k : ℝ} {a : ℚ},
+  s.Reads u k a →
+    Reindexes w s.whole z.whole → (∀ (x y : ℝ), Reindexes w (s.arc x y) (z.arc x y)) → z.Reads (act w u) k a
+@CircleNet.Reads.relocate : ∀ {t : Site → Region} {p : Site → Site} {s : CircleNet} {k : ℝ} {w u : U} {a : ℚ},
+  s.Reads u k a →
+    ∀ (g : Separated t) (h : Set.InjOn p ↑s.active),
+      (∀ A ⊆ s.active, Reindexes w (A.sup s.n) ((Finset.image p A).sup t)) → (s.relocated g h).Reads (act w u) k a
+@Near.chain : ∀ {L j k : ℕ} {x y z : Site}, Near L j x y → Near L k y z → Near L (j + k) x z
+@close.moved : ∀ {j : ℕ} {x y : Site},
+  close j x y → ∀ (L : ℕ) (p : Site), Near L j (Relabel.move L p x) (Relabel.move L p y)
+@Mobile.mul : ∀ {L j k : ℕ} {t : Site → Region} {A : Finset Site} {u v : U},
+  Mobile t A L j u → Mobile t A L k v → Mobile t A L (j + k) (u * v)
+@ValidCircuit.mobile : ∀ {L j : ℕ} {t : Site → Region} {A : Finset Site} {C : Circuit},
+  ValidCircuit t (↑A) L j C → Separated t → Mobile t A L (j * j) (value C)
+@Bidirectional.moved : ∀ {L j : ℕ} {t m : Site → Region} {A : Finset Site} {u w : U} {f : Site → Site},
+  Bidirectional t A j u →
+    Geometric t →
+      (∀ S ⊆ A, Reindexes w (S.sup t) ((Finset.image f S).sup m)) →
+        (∀ (x y : Site), close j x y → Near L j (f x) (f y)) → Mobile m (Finset.image f A) L j (act w u)
+@Face.paste : ∀ {n N : ℕ} {Y : Type} [Nonempty Y],
+  0 < n → ∀ (b : Grid N → Site → Y), ∃ v, ∀ (i : Grid N), ∀ x ∈ Tangent.square n, v (Face.placeAt n i x) = b i x
+@Face.Tiling.regions : ∀ {n N D : ℕ} {c : Cell} {W : Grid N → U},
+  Face.Tiling c (Tangent.Carrier.device D) n W →
+    c.q ∣ 2 * n →
+      Tangent.square n ⊆ torus (2 * n * N) →
+        ∀ (i : Grid N) {A : Finset Site},
+          A ⊆ Tangent.square n →
+            Reindexes (W i) (A.sup (c.net ⊔ Tangent.Carrier.net D))
+              ((Finset.image (Face.placeAt n i) A).sup (c.net ⊔ Tangent.Carrier.net D))
+@Face.Tiling.actions : ∀ {n N D : ℕ} {c : Cell} {W : Grid N → U} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B},
+  Face.Tiling c (Tangent.Carrier.device D) n W →
+    0 < n →
+      0 < N →
+        c.q ∣ 2 * n →
+          Tangent.square n ⊆ torus (2 * n * N) →
+            ∀ {v R : Site → G →* U},
+              (∀ (x : Site), Onsite e (Tangent.Carrier.net D x) (v x) ∧ Reference e (Tangent.Carrier.net D x) (v x)) →
+                (∀ (x : Site),
+                    Onsite e (c.net x ⊔ Tangent.Carrier.net D x) (R x) ∧
+                      Reference e (c.net x ⊔ Tangent.Carrier.net D x) (R x)) →
+                  ∃ v' R',
+                    (∀ x ∈ torus (2 * n * N),
+                        Onsite e (Tangent.Carrier.net D x) (v' x) ∧ Reference e (Tangent.Carrier.net D x) (v' x)) ∧
+                      (∀ x ∈ torus (2 * n * N),
+                          Onsite e (c.net x ⊔ Tangent.Carrier.net D x) (R' x) ∧
+                            Reference e (c.net x ⊔ Tangent.Carrier.net D x) (R' x)) ∧
+                        ∀ (i : Grid N),
+                          ∀ x ∈ Tangent.square n,
+                            v' (Face.placeAt n i x) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (v x) ∧
+                              R' (Face.placeAt n i x) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (R x)
+@Parallel.on_one : ∀ {ι : Type} {C : Finset ι} {t : ι → Region} {u : ι → U},
+  (∀ i ∈ C, ∀ j ∈ C, i ≠ j → Disjoint (t i) (t j)) →
+    (∀ i ∈ C, LocalEven (t i) (u i)) → ∀ {j : ι}, j ∈ C → Cut.AgreesOn (Parallel.over C u) (u j) (t j)
+@Parallel.mul : ∀ {ι : Type} {C : Finset ι} {t : ι → Region} {u v : ι → U},
+  (∀ i ∈ C, ∀ j ∈ C, i ≠ j → Disjoint (t i) (t j)) →
+    (∀ i ∈ C, LocalEven (t i) (u i)) →
+      (∀ i ∈ C, LocalEven (t i) (v i)) → (Parallel.over C fun i => u i * v i) = Parallel.over C u * Parallel.over C v
+@Parallel.inv : ∀ {ι : Type} {C : Finset ι} {t : ι → Region} {u : ι → U},
+  (∀ i ∈ C, ∀ j ∈ C, i ≠ j → Disjoint (t i) (t j)) →
+    (∀ i ∈ C, LocalEven (t i) (u i)) → (Parallel.over C fun i => (u i)⁻¹) = (Parallel.over C u)⁻¹
+@Face.Tiling.interior : ∀ {n N k D : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {f : Family G} {v v' : Site → G →* U} {W : Grid N → U} {X : G → U},
+  Face.Tiling f.cell (Tangent.Carrier.device D) n W →
+    0 < n →
+      0 < N →
+        f.cell.q ∣ 2 * n →
+          Tangent.square n ⊆ torus (2 * n * N) →
+            (∀ (x : Site), Onsite e (Tangent.Carrier.net D x) (v x)) →
+              (∀ x ∈ torus (2 * n * N), Onsite e (Tangent.Carrier.net D x) (v' x)) →
+                (∀ (i : Grid N),
+                    ∀ x ∈ Tangent.square n,
+                      v' (Face.placeAt n i x) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (v x)) →
+                  (∀ (i : Grid N) (g : G), act (W i) (f.op (2 * n * N) g) = f.op (2 * n * N) g) →
+                    (∀ (g : G),
+                        Cut.AgreesOn (X g) (Face.stabilized f (2 * n * N) v g)
+                          ((Tangent.inset n k).sup (f.cell.net ⊔ Tangent.Carrier.net D))) →
+                      ∀ (i : Grid N) (g : G),
+                        Cut.AgreesOn (act (W i) (X g)) (Face.stabilized f (2 * n * N) v' g)
+                          ((Finset.image (Face.placeAt n i) (Tangent.inset n k)).sup
+                            (f.cell.net ⊔ Tangent.Carrier.net D))
+@Face.Tiling.mobile : ∀ {n D N j : ℕ} {c : Cell} {W : Grid N → U} {G : Type} {X : G → U},
+  Face.Tiling c (Tangent.Carrier.device D) n W →
+    c.q ∣ 2 * n →
+      Tangent.square n ⊆ torus (2 * n * N) →
+        (∀ (g : G), Bidirectional (Face.enlarged c D) (Tangent.square n) j (X g)) →
+          ∀ (i : Grid N) (g : G), Mobile (Face.enlarged c D) (Face.tile n i) (2 * n * N) j (Face.copy W X i g)
+@Face.Tiling.reads : ∀ {n r D N : ℕ} {c : Cell} {W : Grid N → U} {G : Type} [inst : Group G] {X : G → U},
+  Face.Tiling c (Tangent.Carrier.device D) n W →
+    c.q ∣ 2 * n →
+      Tangent.square n ⊆ torus (2 * n * N) →
+        ∀ {pn : 0 < n},
+          (∀ (g l : G), (Tangent.belt n (r + 1) ⋯ pn).Reads (Face.fault X g l) (6 * Tangent.width r) 1) →
+            ∀ (i : Grid N) (g l : G),
+              (Face.rimAt c D r pn i).Reads (Face.fault (Face.copy W X i) g l) (6 * Tangent.width r) 1
+@Face.Tiling.realize : ∀ {n r D N j k : ℕ} {W : Grid N → U} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {f : Family G} {X : G → U},
+  Face.Tiling f.cell (Tangent.Carrier.device D) n W →
+    ∀ (pn : 0 < n),
+      0 < N →
+        f.cell.q ∣ 2 * n →
+          Tangent.square n ⊆ torus (2 * n * N) →
+            ∀ {v R : Site → G →* U},
+              (∀ (x : Site), Onsite e (Tangent.Carrier.net D x) (v x) ∧ Reference e (Tangent.Carrier.net D x) (v x)) →
+                (∀ (x : Site),
+                    Onsite e (Face.enlarged f.cell D x) (R x) ∧ Reference e (Face.enlarged f.cell D x) (R x)) →
+                  (∀ (i : Grid N) (g : G), act (W i) (f.op (2 * n * N) g) = f.op (2 * n * N) g) →
+                    X 1 = 1 →
+                      X (parity e) = regionParity ((Tangent.square n).sup (Face.enlarged f.cell D)) →
+                        (∀ (g : G), Bidirectional (Face.enlarged f.cell D) (Tangent.square n) j (X g)) →
+                          (∀ (g l : G),
+                              (Tangent.belt n (r + 1) ⋯ pn).Reads (Face.fault X g l) (6 * Tangent.width r) 1) →
+                            (∀ (g : G),
+                                Cut.AgreesOn (X g) (Face.stabilized f (2 * n * N) v g)
+                                  ((Tangent.inset n (k + 1)).sup (Face.enlarged f.cell D))) →
+                              ∃ v' R',
+                                Face.TileData e f D j r k pn v' R' (Face.copy W X) ∧
+                                  ∀ (i : Grid N),
+                                    ∀ y ∈ Tangent.square n,
+                                      v' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (v y) ∧
+                                        R' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (R y)
+@FaceTable.tiled_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {s : Section e}, FaceTable s f → Admissible e f → TiledTable e f
+@Vanishing.tiled_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {s : Section e} [Finite B], Vanishing s f → Central e → Admissible e f → TiledTable e f
+'Onsiteability.Face.unique_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.tiled_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.tiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.tiled_region' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Reindexes.aggregate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Reindexes.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Reindexes.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.ratio_transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Reads.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Reads.relocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Near.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.close.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Mobile.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ValidCircuit.mobile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Bidirectional.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.paste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Tiling.regions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Tiling.actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Parallel.on_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Parallel.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Parallel.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Tiling.interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Tiling.mobile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Tiling.reads' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Tiling.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.FaceTable.tiled_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.tiled_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.89
+user 0.55
+sys 0.99
