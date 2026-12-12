@@ -1,0 +1,160 @@
+Checking AuditCapResult at 2026-12-12T18:37:44Z
+def Onsiteability.touched : {J : Type} → [Fintype J] → ℕ → ℕ → (J → Site) → Finset Site → Finset J :=
+fun {J} [Fintype J] L p y A => {i | ¬Disjoint (window L p (y i)) A}
+@BlockAction.on_cap : ∀ {J : Type} [inst : Fintype J] {S : Region} {K : J → Region} {u : U} {T : Finset J}
+  {w₀ : J → Density.Texture.F₂},
+  BlockAction K u w₀ →
+    (∀ (i j : J), i ≠ j → Disjoint (K i) (K j)) →
+      T.sup K ≤ S → (∀ i ∉ T, Disjoint S (K i)) → EndDegree S u (Multiplicative.ofAdd (∑ i ∈ T, w₀ i))
+@Profile.cap : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R S : Region} {p : Resolution R I}
+  {K : J → Region} {u : U} {a : I → J → Density.Texture.F₂} {T : Finset J},
+  Profile p K u a →
+    (∀ (i j : J), i ≠ j → Disjoint (K i) (K j)) →
+      T.sup K ≤ S →
+        (∀ i ∉ T, Disjoint S (K i)) →
+          (∀ (x : I), (conjugate (regionParity S)) (p.P x) = p.P x) →
+            ∀ (x : I), ColumnGrade S (p.P x) u (∑ i ∈ T, a x i)
+@Cut.Normalizes.enlarge : ∀ {J : Type} [Fintype J] {S : Region} {K : J → Region} {u : U},
+  Cut.Normalizes u S → (∀ (i : J), Cut.Normalizes u (K i)) → ∀ (T : Finset J), Cut.Normalizes u (S ⊔ T.sup K)
+@Cut.Normalizes.has_degree : ∀ {S : Region} {u : U},
+  Cut.Normalizes u S → IsEven ↑u → ∃ b, EndDegree S u (Multiplicative.ofAdd b)
+@boson_fixed : ∀ {R : Region} {X : Op}, R.1 = ∅ → X ∈ localAlg R → ∀ (S : Region), (conjugate (regionParity S)) X = X
+@Profile.with_target : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R S : Region} {p : Resolution R I}
+  {K : J → Region} {u v : U} {a : I → J → Density.Texture.F₂} {T : Finset J},
+  Profile p K u a →
+    (∀ (i j : J), i ≠ j → Disjoint (K i) (K j)) →
+      T.sup K ≤ S →
+        (∀ i ∉ T, Disjoint S (K i)) →
+          R.1 = ∅ →
+            Cut.Normalizes v S →
+              IsEven ↑v →
+                ∀ (x y : I),
+                  (conjugate v) (p.P x) = p.P y →
+                    (conjugate (u * v)) (p.P x) = p.P y ∧ ∃ z, ColumnGrade S (p.P x) (u * v) z
+Face.register_boson : ∀ (B : Type) (S : Finset Site), (S.sup (Face.register B)).1 = ∅
+@Face.column_score : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d : ℕ} [inst_2 : NeZero N]
+  {aux : Site → Region} {K : Texture.Square N → Region}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {u t : B → Density.Texture.Bits B} {c₀ : B → B → Density.Texture.Bits B} {v : 0 < 2 * n * (d * N)} {l : ℕ}
+  {Z U₁ : B → U} {T : Finset (Texture.Square N)} {R : Region} {C : B → B → U},
+  ((torus (2 * n * (d * N))).sup aux).1 = ∅ →
+    (∀ (i j : Texture.Square N), i ≠ j → Disjoint (K i) (K j)) →
+      T.sup K ≤ R →
+        (∀ i ∉ T, Disjoint R (K i)) →
+          Plaquette.lower (-↑l) ∈ Finset.image Plaquette.coord T →
+            Plaquette.upper ↑l ∉ Finset.image Plaquette.coord T →
+              (∀ (g : B), Cut.Normalizes (Z g) R) →
+                (∀ (g : B), IsEven ↑(Z g)) →
+                  (∀ (g : B) (x : ↥(torus (2 * n * (d * N))) → B), (conjugate (Z g)) (P.P (g⁻¹ • x)) = P.P x) →
+                    (∀ (g : B), Profile P K (U₁ g) (Face.zoneBits v l u t g)) →
+                      (∀ (g h : B), Profile P K (C g h) (Face.arcBits v l Plaquette.east c₀ g h)) →
+                        Plaquette.GradeRead (fun g => U₁ g * Z g) C R d c₀
+@mem_touched : ∀ {J : Type} [inst : Fintype J] {L p : ℕ} {y : J → Site} {A : Finset Site} {i : J},
+  i ∈ touched L p y A ↔ ∃ x ∈ window L p (y i), x ∈ A
+@BlockChart.off : ∀ {J : Type} [inst : Fintype J] {K : J → Region} {n : Site → Region} {L p : ℕ} {y : J → Site}
+  {A : Finset Site} {i : J},
+  BlockChart K n L p y → Separated n → i ∉ touched L p y A → Disjoint (A.sup n ⊔ (touched L p y A).sup K) (K i)
+@BlockChart.selected : ∀ {J : Type} [inst : Fintype J] {K : J → Region} {n : Site → Region} {L p R r k : ℕ}
+  {y : J → Site} {D : Disk} {d : Cut} {a : ℝ},
+  BlockChart K n L p y →
+    FitsDisk D L R →
+      d.inside = D.sites 0 →
+        2 * p ≤ R →
+          0 < L →
+            r + 8 * (2 * p) ≤ k →
+              2 * ↑k ≤ D.radius →
+                (d.capSites D r a).sup n ⊔ (touched L p y (d.capSites D r a)).sup K ≤ (D.cap k a).sup n
+@Mobile.fixed_enlargement : ∀ {J : Type} [Fintype J] {K : J → Region} {n : Site → Region} {L : ℕ} {A : Finset Site}
+  {u : U},
+  Mobile n (torus L) L 0 u →
+    A ⊆ torus L → (∀ (i : J), Cut.Normalizes u (K i)) → ∀ (T : Finset J), Cut.Normalizes u (A.sup n ⊔ T.sup K)
+@Plaquette.Round.anchor_pair : ∀ {p w l : ℕ} {D : Disk} {d : Cut},
+  0 < p →
+    0 < l →
+      p ≤ w →
+        D = Plaquette.Round.disk p l w →
+          d.inside = D.sites 0 →
+            D.Large (Plaquette.Round.wide w) →
+              shift p (Plaquette.lower (-↑l)) ∈
+                  d.capSites D (Plaquette.Round.wide w) (Plaquette.Round.eastArc D).start ∧
+                shift p (Plaquette.upper ↑l) ∈
+                  d.capSites D (Plaquette.Round.wide w)
+                    ((Plaquette.Round.eastArc D).start + (Plaquette.Round.eastArc D).length)
+@Plaquette.Round.anchors : ∀ {p L N w r l R k : ℕ} [inst : NeZero N] {D : Disk} {d : Cut},
+  0 < p →
+    0 < l →
+      p ≤ w →
+        2 * (l + 1 + 1) < N →
+          L = p * N →
+            D = Plaquette.Round.disk p l w →
+              d.inside = D.sites 0 →
+                FitsDisk D L R →
+                  D.Large (Plaquette.Round.wide w) →
+                    Plaquette.Round.wide w ≤ k →
+                      Plaquette.Round.wide w ≤ 2 * bufferNat r →
+                        2 * p ≤ R →
+                          k + 8 * (2 * p) ≤ 2 * bufferNat r →
+                            2 * ↑(2 * bufferNat r) ≤ D.radius →
+                              D.Long r (Plaquette.Round.eastArc D) →
+                                have T :=
+                                  touched L p (fun i => shift p (Texture.rep i))
+                                    (d.capSites D k (Plaquette.Round.eastArc D).start);
+                                Plaquette.lower (-↑l) ∈ Finset.image Plaquette.coord T ∧
+                                  Plaquette.upper ↑l ∉ Finset.image Plaquette.coord T
+@Face.physical_score : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d r m : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {u t : B → Density.Texture.Bits B} {c₀ : B → B → Density.Texture.Bits B} {v : 0 < 2 * n * (d * N)} {l : ℕ} {Z : B → U}
+  {D₀ : Disk} {ρ : ℕ} {d₀ : Cut} {U₁ : B → U} {C : B → B → U} {w : ℕ},
+  0 < 2 * n * d →
+    0 < l →
+      2 * n * d ≤ w →
+        2 * (l + 1 + 1) < N →
+          D₀ = Plaquette.Round.disk (2 * n * d) l w →
+            d₀.inside = D₀.sites 0 →
+              FitsDisk D₀ (2 * n * (d * N)) ρ →
+                D₀.Large r →
+                  Plaquette.Round.wide w + 8 * m + 8 * (2 * (2 * n * d)) ≤ r →
+                    2 * (2 * n * d) ≤ ρ →
+                      (BlockChart K net (2 * n * (d * N)) (2 * n * d) fun i => shift (2 * n * d) (Texture.rep i)) →
+                        Separated net →
+                          ((torus (2 * n * (d * N))).sup aux).1 = ∅ →
+                            (∀ (g : B), Mobile net (torus (2 * n * (d * N))) (2 * n * (d * N)) 0 (Z g)) →
+                              (∀ (g : B) (x : ↥(torus (2 * n * (d * N))) → B),
+                                  (conjugate (Z g)) (P.P (g⁻¹ • x)) = P.P x) →
+                                (∀ (g : B) (i : Texture.Square N), Cut.Normalizes (Z g) (K i)) →
+                                  (∀ (g : B), Profile P K (U₁ g) (Face.zoneBits v l u t g)) →
+                                    (∀ (g h : B), Profile P K (C g h) (Face.arcBits v l Plaquette.east c₀ g h)) →
+                                      ∃ R S,
+                                        Disjoint R S ∧
+                                          (patch d₀.inside
+                                                    (d₀.capSites D₀ (bufferNat r) (Plaquette.Round.eastArc D₀).start)
+                                                    m).sup
+                                                net ≤
+                                              R ∧
+                                            (patch d₀.inside
+                                                      (d₀.capSites D₀ (bufferNat r)
+                                                        ((Plaquette.Round.eastArc D₀).start +
+                                                          (Plaquette.Round.eastArc D₀).length))
+                                                      m).sup
+                                                  net ≤
+                                                S ∧
+                                              Plaquette.GradeRead (fun g => U₁ g * Z g) C R d c₀
+'Onsiteability.BlockAction.on_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Profile.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Normalizes.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Normalizes.has_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.boson_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Profile.with_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.register_boson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.column_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.mem_touched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.BlockChart.off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.BlockChart.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Mobile.fixed_enlargement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.anchor_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.physical_score' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.32
+user 0.48
+sys 0.81

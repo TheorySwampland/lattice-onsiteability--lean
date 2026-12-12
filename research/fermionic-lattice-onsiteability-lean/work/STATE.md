@@ -393,3 +393,7 @@
 ## 2026-12-12 18:29 UTC 分次盘排程
 
 18:26–18:29 UTC。五模块净增 324 行，累计 57,524 行。已从整环面相对作用和标签装置的条件构造盘及三段带电路。真实几何使用 `Round.marked_sector`、`Round.disk`、`coord_at` 与 `FitsDisk`。独立[12 项](check/round-program-audit.log)均为三标准公理子集。
+
+## 2026-12-12 18:37 UTC 分次端帽
+
+18:32–18:37 UTC，ZoneScore 至 PhysicalScore 六模块净增 325 行，正式模块共 57,849 行。[独立导入](check/cap-result-audit.log) 15 项类型与公理逐名吻合，仅标准三项子集。ReferenceScore 有未使用节变量提示。以相交窗选完整块，证明弧次数在南帽总和给组合移动前的 score。已含真正端点、两帽分离与传播补量，尚待物理设备装配。

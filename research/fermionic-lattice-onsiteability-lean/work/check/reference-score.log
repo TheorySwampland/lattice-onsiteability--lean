@@ -1,0 +1,10 @@
+Checking Onsiteability/ReferenceScore at 2026-12-12T18:32:43Z
+Onsiteability/ReferenceScore.lean:15:0: warning: automatically included section variable(s) unused in theorem `Onsiteability.Cut.Normalizes.enlarge`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+real 1.66
+user 0.81
+sys 0.82

@@ -1,5 +1,9 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 18:37 UTC 分次端帽
+
+周余实测 1%。已编 `Face.physical_score`，输入 `round_program` 输出的两个 Profile 及 0 传播参考，给两端传播后所需的区域和 `GradeRead`。下一步 `Packing.products` + `Registers.select` 盘内外分割真表示，`TestFrame` 与 `sector_reading` 搬运，再补盘外真表示并解包，取 m=(initialCost n)^2。最后拼 `Setup` 全部接口与共尾数值界。
+
 ## 2026-12-12 18:29 UTC 分次盘排程
 
 周余 1%。已编至 `Wired.round_program`。下一步取 `Letters.array` + `actualPairs` + `zone_chart` + `Uses.relative_profile`，`Setup.relative_group/target_motion/target_zones`，代入此定理。设备用 `Packing.products`、`TestFrame`、`sector_reading`。读数时用 `GradeDisks` 所容许的额外 Z 补回外侧目标真表示，w 取解包乘物理基变换。端帽用南极点邻域扩充至完整 zones，求 `arcBits` 有限和，`GradeRead`。余下统一开销及总拼装。
