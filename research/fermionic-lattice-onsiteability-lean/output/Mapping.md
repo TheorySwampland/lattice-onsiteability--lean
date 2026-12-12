@@ -179,3 +179,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Endpoint scalar · 左右差异算子与实际标量
 
 [Pentagon (2), (3), (9)](../input/supplement/pentagon.md) map to [two support estimates](Onsiteability/DeltaSupport.lean), [scalarity and uniqueness](Onsiteability/EndpointScalar.lean) and [removal of derived tests in both equivalent criteria](Onsiteability/ComputedCriterion.lean). [Support bounds](Interval.md#endpoint-support--自动端点支撑与标量性) and [audit](../work/check/endpoint-geometry.log). 原区间算子不动，左右差异估计分别用两次重分。未假设分解自动给出偶关联子，未假设标量自动平凡。
+
+## Five labels · 四上闭链及同一区间的相位自由度
+
+[Pentagon (3)–(10) and the nine paths](../input/supplement/pentagon.md#五个对象) correspond to [the path identities and their geometric realization](Interval.md#pentagon--五对象闭性). [Actual theorem](Onsiteability/FourCocycle.lean) and [audit](../work/check/pentagon.log). 唯一四相位满足 `d4 = 1`。固定同一总区间时，左右偶关联子的全部自由度由唯一三上链给出，式 (57) 随之乘以三上链的余边界，见 [PhaseAmbiguity](Onsiteability/PhaseAmbiguity.lean)。

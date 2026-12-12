@@ -124,3 +124,7 @@
 ## 两端支撑与标量
 
 09:10–09:18 UTC。复用此前锁定实现中的 `DiskQCA.both`、`Spreads.patch`、`SeparatedProduct.mul`、`LocalEven.inf` 与 `scalar_unitary_of_empty`，结合原题非交换恒等式 `nu_total`。直接使用 Mathlib 的复范数、整数提升和有限集格。参照补稿 pentagon.md (2)、(9)，本轮未新增外部依赖。
+
+## 五对象的代数与几何
+
+09:20–09:32 UTC。重新排查所给源码索引中的 pentagon、associahedron。直接查阅 [GDM 2024 Pentagon](https://github.com/google-deepmind/formal-papers-2024/blob/ddfd8d4fc6153b3db68d4d48a269a10cba85e6a3/arxiv/2402.16682/Papers/arxiv_2402_16682/Pentagon.lean) 的 6j 符号恒等式、[GDM 2026 QuantumPentagon](https://github.com/google-deepmind/formal-papers-2026/blob/704d409a167f1834d9c4b31e8c03bba27373ed83/arxiv/2606.29190/Papers/arxiv_2606_29190/QuantumPentagon.lean) 的量子二重对数及 [TNLean MixedPentagon](https://github.com/LionSR/TNLean/blob/4be0153a42371d519310898e7af23385dd84d729/TNLean/MPS/MPDO/MPOAction/MixedPentagon.lean) 关于完全拉链融合的矩阵恒等式。三者对象及前提均不提供本题的算子路径、截断差和端点局域性，未移植。用锁定 Mathlib 的群消去、有限集和实数不等式，加本单元已核验的 `nu_rephase`、`LocalEven.inf`、`Spreads.patch`、左右因子的二侧传播。源论证在补稿 pentagon.md，九路径按其十四种括号编号逐面核验。

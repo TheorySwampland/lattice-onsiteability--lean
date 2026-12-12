@@ -54,6 +54,7 @@ lake env lean AuditBoundary.lean
 lake env lean AuditIntervalGeometry.lean
 lake env lean AuditCorrectionCriterion.lean
 lake env lean AuditEndpointGeometry.lean
+lake env lean AuditPentagon.lean
 lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```

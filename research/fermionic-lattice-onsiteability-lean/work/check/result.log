@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T09:17:20Z
-real 1.34
-user 0.49
-sys 0.80
-Checking AuditResult at 2026-12-12T09:17:21Z
+Checking Onsiteability at 2026-12-12T09:34:16Z
+real 1.58
+user 0.53
+sys 0.90
+Checking AuditResult at 2026-12-12T09:34:17Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -944,6 +944,88 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.IntervalChoice.automatic_support' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.vanishing_iff_computed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.vanishing_iff_computed_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 1.60
-user 0.74
-sys 0.78
+@Pentagon.nine_paths : ∀ {A C : Type} [inst : Group A] [inst_1 : CommGroup C] {ι : C →* A},
+  ScalarMap ι →
+    Function.Injective ⇑ι →
+      ∀ {a12 a13 a16 a24 a27 a35 a38 a45 a410 a511 a67 a69 a712 a89 a813 a914 a1011 a1012 a1113 a1214 a1314 : A}
+        {p q r s t u : C},
+        a1214 * a712 * a67 = ι p * (a914 * a69) →
+          a67 * a16 = a27 * a12 →
+            a1012 * a410 * a24 = ι q * (a712 * a27) →
+              a1314 * a1113 * a1011 = ι r * (a1214 * a1012) →
+                a1011 * a410 = a511 * a45 →
+                  a45 * a24 * a12 = ι s * (a35 * a13) →
+                    a1113 * a511 * a35 = ι t * (a813 * a38) →
+                      a914 * a89 = a1314 * a813 → a89 * a38 * a13 = ι u * (a69 * a16) → s * t * u = p * q * r
+@Pentagon.Base.closed_at : ∀ {A B C : Type} [inst : Group A] [inst_1 : Group B] [inst_2 : CommGroup C] {ι : C →* A}
+  {z : B → B → B → B → C} {D : B → A} {O L R : B → B → A} {γ β : B → B → B → A},
+  Pentagon.Base ι z D O L γ →
+    ScalarMap ι →
+      Function.Injective ⇑ι →
+        (∀ (x y : B), O x y = L x y * R x y) →
+          (∀ (x y t : B), γ x y t * β x y t = gamma D O x y t) →
+            ∀ (g h k l m : B),
+              act (Pentagon.F D O g h) ((γ k l m * Pentagon.right D L k l m)⁻¹ * Pentagon.left L k l m) =
+                  act (Pentagon.H D g h) ((γ k l m * Pentagon.right D L k l m)⁻¹ * Pentagon.left L k l m) →
+                Commute (act (Pentagon.H D g h) ((γ k l m * Pentagon.right D L k l m)⁻¹ * Pentagon.left L k l m))
+                    (γ g h (k * (l * m))) →
+                  Commute (act (Pentagon.H D g h) (R k l)) (act (act (D g) (O h (k * l))) (γ g (h * (k * l)) m)) →
+                    Commute (act (Pentagon.H D g h) (R k l)) (act (D g) (γ h (k * l) m)) →
+                      Commute (act (Pentagon.F D O g h) (R k l)) (act (O g h) (γ (g * h) (k * l) m)) →
+                        Commute (act (D g) (β h k l))
+                            (act (act (D g) (Pentagon.right D O h k l)) (γ g (h * (k * l)) m)) →
+                          Commute (β g h k) (act (Pentagon.right D O g h k) (γ (g * (h * k)) l m)) →
+                            Commute (β g h k) (act (Pentagon.right D O g h k) (act (D (g * (h * k))) (L l m))) →
+                              d4 z g h k l m = 1
+@IntervalChoice.quotient_located : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B} {a : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        i.Factors a D r I F.cell →
+          i.EvenAssociators a D r I F.cell →
+            ∀ (k l m : B),
+              LocalEven ((a.cut.capSites D (jointRadius r) (I.start + i.split)).sup (a.cut.net D r F.cell))
+                ((i.gammaL k l m * Pentagon.right a.disk i.leftPart k l m)⁻¹ * Pentagon.left i.leftPart k l m)
+@IntervalChoice.four_cocycle : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B} {a : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            i.EvenAssociators a D r I F.cell →
+              ∃! f,
+                (∀ (g h k l : B), i.four a D r I g h k l = phase (f g h k l)) ∧ ∀ (g h k l m : B), d4 f g h k l m = 1
+@IntervalChoice.associator_phase : ∀ {B : Type} [inst : Group B] {D : Disk} {I : Arc} {r : ℕ} {i j : IntervalChoice B}
+  {a : Restriction B} {c : Cell},
+  D.Large r →
+    D.Long r I →
+      i.interval a D r I = j.interval a D r I →
+        i.EvenAssociators a D r I c →
+          j.EvenAssociators a D r I c →
+            ∃! b, j.gammaL = rephase phase b i.gammaL ∧ j.gammaR = rephase phase (fun x y z => (b x y z)⁻¹) i.gammaR
+@IntervalChoice.four_change : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i j : IntervalChoice B} {a : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            j.Factors a D r I F.cell →
+              i.interval a D r I = j.interval a D r I →
+                i.EvenAssociators a D r I F.cell →
+                  j.EvenAssociators a D r I F.cell →
+                    ∃ b,
+                      j.gammaL = rephase phase b i.gammaL ∧
+                        j.gammaR = rephase phase (fun x y z => (b x y z)⁻¹) i.gammaR ∧
+                          ∀ (g h k l : B), j.four a D r I g h k l = phase (d3 b g h k l) * i.four a D r I g h k l
+'Onsiteability.Pentagon.nine_paths' depends on axioms: [propext, Classical.choice]
+'Onsiteability.Pentagon.Base.closed_at' depends on axioms: [propext, Classical.choice]
+'Onsiteability.IntervalChoice.quotient_located' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.four_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.associator_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.four_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.68
+user 0.78
+sys 0.81

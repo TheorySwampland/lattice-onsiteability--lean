@@ -224,3 +224,16 @@ open Onsiteability
 #print axioms IntervalChoice.automatic_support
 #print axioms vanishing_iff_computed
 #print axioms vanishing_iff_computed_correction
+
+#check @Pentagon.nine_paths
+#check @Pentagon.Base.closed_at
+#check @IntervalChoice.quotient_located
+#check @IntervalChoice.four_cocycle
+#check @IntervalChoice.associator_phase
+#check @IntervalChoice.four_change
+#print axioms Pentagon.nine_paths
+#print axioms Pentagon.Base.closed_at
+#print axioms IntervalChoice.quotient_located
+#print axioms IntervalChoice.four_cocycle
+#print axioms IntervalChoice.associator_phase
+#print axioms IntervalChoice.four_change

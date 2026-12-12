@@ -51,3 +51,18 @@ The auxiliary left circuit has depth and gate diameter at most $2r$. The larger 
 [AutomaticSupport](Onsiteability/AutomaticSupport.lean) converts the enlarged caps to the exact support predicate by increasing the common bound and retaining the original disk. [ComputedCriterion](Onsiteability/ComputedCriterion.lean) gives equivalent forms of `Vanishing` where the exact circuit equations imply the index test and the other clauses imply the support test after increasing the bound. Both versions keep the same interval cochain in the even-associator and phase conditions. [Audit](../work/check/endpoint-geometry.log).
 
 端点半径的放大是证明的一步。原固定半径下得到的是半径 $2B_r$ 的支撑界；扩大统一常数后，才满足定义中的 `EndpointSupport`。即使不预设该检验，(57) 也已逐点为唯一标量。标量性本身不蕴含余边界性。
+
+## Pentagon · 五对象闭性
+
+[IntervalChoice.four_cocycle](Onsiteability/FourCocycle.lean) proves that the unique four-phase is closed. The inputs are exactly `D.Large r`, `D.Long r I`, `a.Agrees`, `a.BoundaryValid`, `i.Factors` and `i.EvenAssociators` on this disk and arc. There is no extra clearance premise, no input path equation, no hypothesis on the phase and no use of `EndpointSupport`. The [same supplement](../input/supplement/pentagon.md#五个对象) numbers the bracketings from 1 through 14. [Independent audit](../work/check/pentagon.log).
+
+* [NinePaths](Onsiteability/NinePaths.lean) names each of the 21 directed edges by its source and target. The two products along the path $1,2,4,10,11,13,14$ reduce to a common product along $1,6,9,14$ with different central multipliers. Cancellation leaves the four-cocycle equation with the orientation of `d4`.
+* [PentagonEdge](Onsiteability/PentagonEdge.lean) identifies the basic path ratio with (57) by rewriting (3). [ThirdObject](Onsiteability/ThirdObject.lean) and [FourthObject](Onsiteability/FourthObject.lean) implement the two reductions in (10). [PentagonSquare](Onsiteability/PentagonSquare.lean) handles the three naturality squares. [PentagonClosed](Onsiteability/PentagonClosed.lean) instantiates the abstract paths. This algebraic step alone is conditional on the stated commutations and interior equality.
+* [DoublePatch](Onsiteability/DoublePatch.lean), [HalfSites](Onsiteability/HalfSites.lean) and [HalfCommute](Onsiteability/HalfCommute.lean) prove the opposite-end commutations. For the first square let $L$ denote the actual left factors. The quotient in [CompositeQuotient](Onsiteability/CompositeQuotient.lean) is
+$$
+\big(\gamma_{k,l,m}\,f_k(L_{l,m})\,L_{k,lm}\big)^{-1}L_{k,l}L_{kl,m},
+$$
+where $\gamma$ is the left endpoint associator. Equation (45) gives a right expression. Both localizations fit in the physical $3r^2$ neighborhoods of the respective halves. The cap at the split needs radius $r+72r^2$ to cover their intersection. After another $2r^2$ of propagation, the required width is $r+88r^2$. This leaves the original cap margin because $2r+88r^2\le B_r$. See [JointCap](Onsiteability/JointCap.lean), [JointClearance](Onsiteability/JointClearance.lean) and [JointAction](Onsiteability/JointAction.lean).
+* [PhaseAmbiguity](Onsiteability/PhaseAmbiguity.lean) proves that different endpoint decompositions of the same associator are related by a unique phase three-cochain. With the total interval cochain fixed, arbitrary admissible split points, half circuits and even endpoint decompositions give four-operators differing by the corresponding coboundary.
+
+五对象推导在同一原盘、同一区间的实际算子上闭合。`four_change` 覆盖总区间算子相等的全部重分和端点相位自由度。两套不同区间代表或不同盘提升之间的比较需要额外证明。

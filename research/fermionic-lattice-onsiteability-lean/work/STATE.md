@@ -159,3 +159,7 @@
 ## 式 (60) 的端点界与式 (57) 的标量性
 
 09:10–09:19 UTC。八模块增编 528 行，累计 24,869 行。`IntervalChoice.four_unique` 不预设任何相位，给出完整偶关联子条件下的唯一四元标量。`automatic_support` 证明可增界实现原端点支撑，`vanishing_iff_computed` 及其带奇端点修正版消去可导出的两项检验。[十四项专项审计](check/endpoint-geometry.log)和[九十九项根审计](check/result.log)均只见标准三项公理。下一步核验五对象的四上闭链恒等式。
+
+## 实际四上闭链
+
+09:19–09:34 UTC。十五模块增编 953 行，累计 25,822 行。按补稿全部九条路径闭合五对象计算，且从原半区间与真实格点传播导出所用支撑、共轭一致和交换关系。`IntervalChoice.four_cocycle` 无需预设 `EndpointSupport`、相位或闭性，`four_change` 确认同一区间代表下的相位自由度。见[原文对应](../output/Interval.md#pentagon--五对象闭性)、[二十一项专项审计](check/pentagon.log)和[一百零五项根审计](check/result.log)，公理依赖均在标准三项之内。本次保留单一低优先级队列，专项审计等锁近三分钟，未作全库重放。继续构造实际关联子的齐次端点分解和比较。
