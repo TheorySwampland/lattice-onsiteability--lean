@@ -301,3 +301,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Block extraction · 分块与实际边门
 
 [Match (1)–(2)](../input/supplement/match.md#次数的算符实现) maps to [the weak correction, physical grouping, Majorana word and even blocks](Descent.md#block-extraction--分块与实际边门), [`Vanishing.block_extraction`](Onsiteability/BlockExtraction.lean) and [audit](../work/check/block-extraction-audit.log). 固定标签的分解使用第一顶点已有的正则模式，保留门序符号与整体相位。尚未把它截到新圆盘。
+
+## Conditional scalar step · 条件性的标量化
+
+[Descent (4)](../input/supplement/descent.md#顶点次数与偶门) maps to [the block correction and scalar residue](Descent.md#conditional-scalar-step--条件性的标量化), [`Vanishing.parity_reduction`](Onsiteability/ParityReduction.lean) and [audit](../work/check/parity-reduction-audit.log). `ScalarStep` 的前提明确保留同一强三类消失。尚未从盘条件消去此前提。

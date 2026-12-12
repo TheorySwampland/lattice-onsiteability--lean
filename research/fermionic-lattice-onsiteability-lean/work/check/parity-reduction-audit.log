@@ -1,0 +1,275 @@
+Checking AuditParityReduction at 2026-12-12T14:51:27Z
+def Onsiteability.Face.adjust : {B : Type} →
+  {N : ℕ} →
+    [NeZero N] → ℕ → (d : ℕ) → [NeZero d] → Density.Texture.Bits B → Density.Texture.Bits B → (Grid (d * N) → B) → U :=
+fun {B} {N} [NeZero N] n d [NeZero d] u t z => Face.word n d (Face.extendGrid z) u t
+def Onsiteability.Face.Erases : {B : Type} →
+  [Group B] → Face.VertexRule B → ℕ → Density.Texture.Bits B → Density.Texture.Bits B → Prop :=
+fun {B} [Group B] V d u t =>
+  ∀ (g : B),
+    (Density.square (Density.move Density.ex) (Density.move Density.ey) d) (Face.inputBits V g) =
+      Density.d₀ Density.pull (Density.div (Density.move Density.ex ^ d) (Density.move Density.ey ^ d) u t) g
+def Onsiteability.Face.Setup.throughEdges : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {s : Section e} →
+          {f : Family G} →
+            {M N D j r k m n b : ℕ} →
+              {pn : 0 < n} →
+                {v R : Site → G →* U} →
+                  {X : G → U} →
+                    {S : Face.Mesh s f D j r k m pn v R X M} →
+                      {q : Site → G →* U} →
+                        {C : Face.EdgeRule B} →
+                          {d : ℕ} →
+                            [NeZero N] →
+                              [NeZero d] →
+                                Face.Setup S q b C (d * N) →
+                                  Density.Texture.Bits B → Density.Texture.Bits B → (Grid (d * N) → B) → U :=
+fun {G B} [Group G] [Group B] {e} {s} {f} {M N D j r k m n b} {pn} {v R} {X} {S} {q} {C} {d} [NeZero N] [NeZero d] L u t
+    z =>
+  Face.combined s L.mesh.Y L.mesh.P L.gates z * Face.adjust n d u t z
+def Onsiteability.Face.Setup.afterEdges : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {s : Section e} →
+          {f : Family G} →
+            {M N D j r k m n b : ℕ} →
+              {pn : 0 < n} →
+                {v R : Site → G →* U} →
+                  {X : G → U} →
+                    {S : Face.Mesh s f D j r k m pn v R X M} →
+                      {q : Site → G →* U} →
+                        {C : Face.EdgeRule B} →
+                          {d : ℕ} →
+                            [NeZero N] →
+                              [NeZero d] →
+                                Face.Setup S q b C (d * N) →
+                                  Density.Texture.Bits B → Density.Texture.Bits B → B → (Grid (d * N) → B) → U :=
+fun {G B} [Group G] [Group B] {e} {s} {f} {M N D j r k m n b} {pn} {v R} {X} {S} {q} {C} {d} [NeZero N] [NeZero d] L u
+    t =>
+  Face.output s L.A L.T (L.throughEdges u t)
+def Onsiteability.evenControl : {ι X B : Type} → [Fintype ι] → (ι → Region) → (B → X → U) → (ι → X → B) → X → U :=
+fun {ι X B} [Fintype ι] K D a z => Parallel.over Finset.univ fun i => Piece.unitary (K i) (D (a i z) z)
+def Onsiteability.Face.Setup.lastGate : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {s : Section e} →
+          {f : Family G} →
+            {M N D j r k m n b : ℕ} →
+              {pn : 0 < n} →
+                {v R : Site → G →* U} →
+                  {X : G → U} →
+                    {S : Face.Mesh s f D j r k m pn v R X M} →
+                      {q : Site → G →* U} →
+                        {C : Face.EdgeRule B} →
+                          {d : ℕ} →
+                            [NeZero N] →
+                              [NeZero d] →
+                                Face.Setup S q b C (d * N) →
+                                  Density.Texture.Bits B → Density.Texture.Bits B → (Grid (d * N) → B) → U :=
+fun {G B} [Group G] [Group B] {e} {s} {f} {M N D j r k m n b} {pn} {v R} {X} {S} {q} {C} {d} [NeZero N] [NeZero d] L u
+    t =>
+  evenControl (Face.zones f.cell D n b r j m d B) (L.afterEdges u t) (Face.blockLetter d)
+def Onsiteability.Face.Setup.conjugator : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {s : Section e} →
+          {f : Family G} →
+            {M N D j r k m n b : ℕ} →
+              {pn : 0 < n} →
+                {v R : Site → G →* U} →
+                  {X : G → U} →
+                    {S : Face.Mesh s f D j r k m pn v R X M} →
+                      {q : Site → G →* U} →
+                        {C : Face.EdgeRule B} →
+                          {d : ℕ} →
+                            [NeZero N] →
+                              [NeZero d] →
+                                Face.Setup S q b C (d * N) →
+                                  Density.Texture.Bits B → Density.Texture.Bits B → (Grid (d * N) → B) → U :=
+fun {G B} [Group G] [Group B] {e} {s} {f} {M N D j r k m n b} {pn} {v R} {X} {S} {q} {C} {d} [NeZero N] [NeZero d] L u t
+    z =>
+  L.throughEdges u t z * L.lastGate u t z
+def Onsiteability.Face.Setup.Diagonal : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {s : Section e} →
+          {f : Family G} →
+            {M N D j r k m n b : ℕ} →
+              {pn : 0 < n} →
+                {v R : Site → G →* U} →
+                  {X : G → U} →
+                    {S : Face.Mesh s f D j r k m pn v R X M} →
+                      {q : Site → G →* U} →
+                        {C : Face.EdgeRule B} →
+                          {d : ℕ} →
+                            [NeZero N] →
+                              [NeZero d] →
+                                Face.Setup S q b C (d * N) →
+                                  Density.Texture.Bits B →
+                                    Density.Texture.Bits B → (B → (Grid (d * N) → B) → Phase) → Prop :=
+fun {G B} [Group G] [Group B] {e} {s} {f} {M N D j r k m n b} {pn} {v R} {X} {S} {q} {C} {d} [NeZero N] [NeZero d] L u t
+    δ =>
+  have J := L.conjugator u t;
+  (∀ (z : Grid (d * N) → B), LocalEven ((torus (2 * n * (d * N))).sup (Face.balanced f.cell D B)) (J z)) ∧
+    (∀ (g : B) (z : Grid (d * N) → B), Face.output s L.A L.T J g z = phase (δ g z)) ∧
+      (∀ (g h : B) (z : Grid (d * N) → B), δ (g * h) z = δ g z * δ h (g⁻¹ • z)) ∧
+        ∀ (g : G) (z : Grid (d * N) → B),
+          (J z)⁻¹ * L.A g * J ((e.rightHom g)⁻¹ • z) = phase (δ (e.rightHom g) z) * L.T g
+def Onsiteability.Face.Setup.ScalarStep : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {s : Section e} →
+          {f : Family G} →
+            {M D j r k m n b : ℕ} →
+              {pn : 0 < n} →
+                {v R : Site → G →* U} →
+                  {X : G → U} →
+                    {S : Face.Mesh s f D j r k m pn v R X M} →
+                      {q : Site → G →* U} →
+                        {C : Face.EdgeRule B} →
+                          Face.Setup S q b C M → Face.VertexPhase B → (d : ℕ) → [NeZero d] → Prop :=
+fun {G B} [Group G] [Group B] {e} {s} {f} {M D j r k m n b} {pn} {v R} {X} {S} {q} {C} H α d [NeZero d] =>
+  ∀ (x y : B → Density.Rule B Density.Texture.F₂) (c : B → B → Density.Rule B Density.Texture.F₂),
+    Density.Degree.Lifts (Face.inputBits H.rule) x y c →
+      Density.Degree.StrongZero c →
+        ∃ u t,
+          Face.Erases H.rule d u t ∧
+            ∀ (N : ℕ) [inst_3 : NeZero N],
+              M ≤ d * N →
+                ∃ L,
+                  L.Uses H.rule α ∧
+                    (∀ (g : B) (z : Grid (d * N) → B),
+                        BlockAction (Face.zones f.cell D n b r j m d B) (L.afterEdges u t g z) 0) ∧
+                      ∃! δ, L.Diagonal u t δ
+def Onsiteability.ParityReduction : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → [Finite B] → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} [Finite B] s f =>
+  ∃ q,
+    Face.RegularCopy e q ∧
+      ∃ D j r k m J,
+        0 < D ∧
+          ∀ b ≥ Face.gridWidth r k j,
+            ∀ n ≥ max J (Face.vertexSize b r j m),
+              ∀ (pn : 0 < n),
+                f.cell.q ∣ 2 * n →
+                  ∃ v R X a S C H α,
+                    H.Law α ∧
+                      Face.Descent H.rule ∧
+                        let d := Nat.card B;
+                        have x := ⋯;
+                        H.Extraction α d ∧ H.ScalarStep α d
+@BlockAction.remove : ∀ {ι : Type} [inst : Fintype ι] {K : ι → Region} {u w z r : U} {a b c : ι → Density.Texture.F₂},
+  BlockAction K u a →
+    BlockAction K w b →
+      BlockAction K z c →
+        IsEven ↑r →
+          (∀ (i : ι), Cut.Normalizes r (K i)) → (∀ (i : ι), a i = b i - c i) → BlockAction K (w⁻¹ * u * act r z) 0
+@Face.output_append : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {Y : Type}
+  [inst_2 : MulAction B Y] (s : Section e) (A T : G →* U) (J F : Y → U) (g : B) (z : Y),
+  Face.output s A T (fun y => J y * F y) g z = (F z)⁻¹ * Face.output s A T J g z * act (T (lift s g)) (F (g⁻¹ • z))
+@Face.Setup.after_edges : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  [inst_3 : NeZero d] {u t : Density.Texture.Bits B} (L : Face.Setup S q b C (d * N)) (g : B) (z : Grid (d * N) → B),
+  L.afterEdges u t g z =
+    (Face.adjust n d u t z)⁻¹ * L.residue g z * act (L.T (lift s g)) (Face.adjust n d u t (g⁻¹ • z))
+@Face.Setup.Uses.through_local : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} [inst_3 : NeZero d] {L : Face.Setup S q b C (d * N)},
+  L.Uses V α →
+    Face.vertexSize b r j m ≤ n →
+      ∀ (u t : Density.Texture.Bits B) (z : Grid (d * N) → B),
+        LocalEven ((torus (2 * n * (d * N))).sup (Face.balanced f.cell D B)) (L.throughEdges u t z)
+@Face.Setup.Uses.after_even : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} [inst_3 : NeZero d] {u t : Density.Texture.Bits B}
+  {L : Face.Setup S q b C (d * N)},
+  L.Uses V α →
+    Face.vertexSize b r j m ≤ n →
+      Face.Erases V d u t →
+        ∀ (g : B) (z : Grid (d * N) → B), BlockAction (Face.zones f.cell D n b r j m d B) (L.afterEdges u t g z) 0
+@BlockAction.control_local : ∀ {ι X B : Type} [inst : Fintype ι] {K : ι → Region} {D : B → X → U},
+  (∀ (i j : ι), i ≠ j → Disjoint (K i) (K j)) →
+    (∀ (g : B) (z : X), BlockAction K (D g z) 0) →
+      ∀ (a : ι → X → B) (z : X), LocalEven (Finset.univ.sup K) (evenControl K D a z)
+@BlockAction.control_agrees : ∀ {ι X B : Type} [inst : Fintype ι] {K : ι → Region} {D : B → X → U},
+  (∀ (i j : ι), i ≠ j → Disjoint (K i) (K j)) →
+    (∀ (g : B) (z : X), BlockAction K (D g z) 0) →
+      ∀ (a : ι → X → B) (z : X) (i : ι), Cut.AgreesOn (evenControl K D a z) (D (a i z) z) (K i)
+@BlockAction.scalar_change : ∀ {ι X B : Type} [inst : Fintype ι] {K : ι → Region} {R : B → U} {D : B → X → U},
+  (∀ (i j : ι), i ≠ j → Disjoint (K i) (K j)) →
+    (∀ (g : B) (z : X), BlockAction K (D g z) 0) →
+      ∀ [inst_1 : Group B] [inst_2 : MulAction B X],
+        (∀ (g : B), IsEven ↑(R g)) →
+          (∀ (g : B) (i : ι), Cut.Normalizes (R g) (K i)) →
+            (∀ (g h : B) (z : X), D (g * h) z = D g z * act (R g) (D h (g⁻¹ • z))) →
+              ∀ (a : ι → X → B),
+                (∀ (i : ι) (g : B) (z : X), a i (g • z) = g * a i z) →
+                  ∀ (g : B) (z : X),
+                    have F := evenControl K D a;
+                    ∃! t, (F z)⁻¹ * D g z * act (R g) (F (g⁻¹ • z)) = phase t
+@Face.Setup.Uses.after_mul : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} [inst_3 : NeZero d] {L : Face.Setup S q b C (d * N)},
+  L.Uses V α →
+    Face.vertexSize b r j m ≤ n →
+      ∀ (u t : Density.Texture.Bits B) (g k_1 : B) (z : Grid (d * N) → B),
+        L.afterEdges u t (g * k_1) z = L.afterEdges u t g z * act (L.T (lift s g)) (L.afterEdges u t k_1 (g⁻¹ • z))
+@Face.Setup.Uses.output_scalar : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} [inst_3 : NeZero d] {u t : Density.Texture.Bits B}
+  {L : Face.Setup S q b C (d * N)},
+  L.Uses V α →
+    Face.vertexSize b r j m ≤ n →
+      Face.Erases V d u t →
+        ∀ (g : B) (z : Grid (d * N) → B), ∃! a, Face.output s L.A L.T (L.conjugator u t) g z = phase a
+@Face.Setup.Uses.diagonal : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} [inst_3 : NeZero d] {u t : Density.Texture.Bits B}
+  {L : Face.Setup S q b C (d * N)},
+  L.Uses V α → Face.vertexSize b r j m ≤ n → Face.Erases V d u t → ∃! δ, L.Diagonal u t δ
+@Face.Setup.scalar_step : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} [Finite B]
+  (H : Face.Setup S q b C M) (α : Face.VertexPhase B),
+  Face.vertexSize b r j m ≤ n →
+    (∀ N ≥ M, ∃ L, L.Uses H.rule α) → ∀ (d : ℕ) [inst_3 : NeZero d], d = Nat.card B → H.ScalarStep α d
+@VertexDescent.parity_reduction : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [inst_2 : Finite B], VertexDescent s f → ParityReduction s f
+@Admissible.parity_reduction : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [inst_2 : Finite B] [Finite G],
+  Admissible e f →
+    Central e → (∃ r, ∀ (D : Disk), D.Large r → ∃ a, a.Agrees D r f s ∧ After.Initial a D r f s) → ParityReduction s f
+@Vanishing.parity_reduction : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [inst_2 : Finite B] [Finite G], Vanishing s f → Central e → Admissible e f → ParityReduction s f
+'Onsiteability.BlockAction.remove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.output_append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.after_edges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.Uses.through_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.Uses.after_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.BlockAction.control_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.BlockAction.control_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.BlockAction.scalar_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.Uses.after_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.Uses.output_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.Uses.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.scalar_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.VertexDescent.parity_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.parity_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.parity_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.39
+user 0.52
+sys 0.81

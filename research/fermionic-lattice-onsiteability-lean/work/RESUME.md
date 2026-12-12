@@ -44,3 +44,5 @@
 14:27 UTC。正式 43,710 行。`fff60c6` 的统一开边已延伸到 [`Vanishing.uniform_vertex`](check/uniform-vertex-audit.log)。每个足够大环面的顶点分次因子都是同一四标签原型的实际平移。通过 `Setup.Uses` 的乘积次数和 `RuleLaw` 的乘法求面标签密度，注意输出标签须先换为输入标签再调用 `Degree.Laws.lifts`。尚待盘匹配、实体受控电路、整体相位下降、最终一般充分性。
 
 14:31 UTC。由 `a357381` 的统一顶点表接到 [`VertexDescent`](../output/Descent.md)，[根审计 254 项](check/result.log)，正式 43,877 行。实际次数按输入标签换元完成，尚需按补稿 match.md 式 (1) 去掉常值弱项并保留同一个三上闭链，再与实体边门、盘上端点次数比较。强三类消失、标量层、受控实现和稳定现场化待证。
+
+14:52 UTC。`4fffffb` 的实际分块和边门已接到 [`ParityReduction`](../output/Descent.md#conditional-scalar-step--条件性的标量化)。正式 44,982 行，[根报告 268 项](check/result.log)。有条件的 `Setup.ScalarStep` 在全部标签向量上给出实际标量与精确群律。继续时先具体实现末块门，检查 `Piece.unitary` 的局部依赖并把其相位固定在可平移的代表上，再组装控制层。仍需匹配盘次数、局部标量比和第四层。不得从当前结论直接认定整题。

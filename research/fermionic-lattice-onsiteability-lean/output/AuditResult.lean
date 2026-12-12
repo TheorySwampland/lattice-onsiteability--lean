@@ -552,3 +552,32 @@ open Onsiteability
 #print axioms Face.vertex_descent
 #print axioms Admissible.vertex_descent
 #print axioms Vanishing.vertex_descent
+
+#check @Density.Degree.Lifts.clear
+#check @Face.block_degree
+#check @Face.edge_boundary
+#check @Face.face_boundary
+#check @Face.constant_boundary
+#check @Texture.unit_degree
+#check @Face.Setup.Uses.decomposition
+#check @Vanishing.block_extraction
+#check @Face.Setup.Uses.after_even
+#check @BlockAction.scalar_change
+#check @Face.Setup.Uses.diagonal
+#check @Face.Setup.scalar_step
+#check @Admissible.parity_reduction
+#check @Vanishing.parity_reduction
+#print axioms Density.Degree.Lifts.clear
+#print axioms Face.block_degree
+#print axioms Face.edge_boundary
+#print axioms Face.face_boundary
+#print axioms Face.constant_boundary
+#print axioms Texture.unit_degree
+#print axioms Face.Setup.Uses.decomposition
+#print axioms Vanishing.block_extraction
+#print axioms Face.Setup.Uses.after_even
+#print axioms BlockAction.scalar_change
+#print axioms Face.Setup.Uses.diagonal
+#print axioms Face.Setup.scalar_step
+#print axioms Admissible.parity_reduction
+#print axioms Vanishing.parity_reduction

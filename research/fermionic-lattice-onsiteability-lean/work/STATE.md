@@ -283,3 +283,7 @@
 ## 分块和边门
 
 14:32–14:46 UTC。十一模块净增 781 行，累计 44,658 行。`Vanishing.block_extraction` 已取到固定标签下的边门词与偶块分解。见[原文映射与约定](../output/Descent.md#block-extraction--分块与实际边门)、[专项 29 项](check/block-extraction-audit.log)。公理均为标准三项。根报告留在 254 项。下一步从明确的三类消失条件给出实际的两次控制和标量化，独立保留盘匹配问题。
+
+## 条件性的标量化
+
+14:47–14:52 UTC。四模块净增 324 行，累计 44,982 行。`Vanishing.parity_reduction` 取得同一份 `Setup.Extraction` 和有条件的 `Setup.ScalarStep`。给定原提升的常数三余边界原像时，物理块次数消为零，随后在每个完整标签向量上取唯一标量。见[说明](../output/Descent.md#conditional-scalar-step--条件性的标量化)、[专项 15 项](check/parity-reduction-audit.log)和[根审计 268 项](check/result.log)。公理限于标准三项的子集。复用 `Degree.primitive`、`Cut.AgreesOn.cancel_edge`、`Piece.factor` 和 `LocalEven.trim`，无新依赖。

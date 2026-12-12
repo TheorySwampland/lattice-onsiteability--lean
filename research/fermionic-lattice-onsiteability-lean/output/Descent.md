@@ -30,3 +30,13 @@ $$
 Both $M$ and the $Y_i$ refer to the same residual action. The phase is unique for these choices. The [audit](../work/check/block-extraction-audit.log) records the expanded definitions.
 
 这里落实的是[匹配式 (2)](../input/supplement/match.md#次数的算符实现)在每个固定标签下的算符分解。采用已核验的 `Texture.unit`，双线性门顺序为终点再起点，带原工程的交叉符号修正。顶点块使用已有正则槽，偶因子由实际商的局部共轭选取。与补稿另添独立模式、直接写成 `V_v` 乘一根 Majorana 的步骤存在表示差别。现阶段已证其逐块次数和相位分解，未据此宣称整个量子控制、截盘步骤或相位密度已完成。
+
+## Conditional scalar step · 条件性的标量化
+
+[ParityReduction](Onsiteability/ParityReduction.lean) uses the same four-label table, block length and physical setup in both steps. For any lift of that table's density, **if the computed three-cocycle is a constant coboundary**, [Degree.primitive](Onsiteability/DegreePrimitive.lean) supplies one pair of local edge functions for every sufficiently large grid at that blocking. The condition is explicit in `Setup.ScalarStep`. See [the audit](../work/check/parity-reduction-audit.log).
+
+[ControlChange](Onsiteability/ControlChange.lean) conjugates by the corrected Majorana word at the two label vectors. The output and input incidences cancel the exact degree of each physical block. [EvenControl](Onsiteability/EvenControl.lean) evaluates the resulting action at a distinguished face label of each coarse cell. Its product agrees with the required local action, by the exact twisted law on that block. This proves triviality of the remaining conjugation on every physical factor.
+
+[ScalarResidue](Onsiteability/ScalarResidue.lean) proves a unique phase $\delta_g(z)$ at each full output vector and its exact twisted multiplication law. In particular the same phase works at all lifts of $g$. No claim about the locality of the whole phase is needed for the operator identity.
+
+[次数消去补稿式 (4) 及后续顶点门](../input/supplement/descent.md#顶点次数与偶门)在此落实到固定标签的算符。标签在环面上的每一种取值都有周期延拓。两次控制乘积仍需调度成含量子控制寄存器的局域电路。尚待证明原盘相容性给出上述常数原像，及由实际标量层完成第二次下降和匹配。
