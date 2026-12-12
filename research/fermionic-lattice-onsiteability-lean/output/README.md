@@ -69,6 +69,7 @@ lake env lean AuditDiskTable.lean
 lake env lean AuditSquareTable.lean
 lake env lean AuditRimShift.lean
 lake env lean AuditShiftTable.lean
+lake env lean AuditFaceTable.lean
 lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```

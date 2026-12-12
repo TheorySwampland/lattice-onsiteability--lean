@@ -239,3 +239,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Shift table · 合规器件与整表
 
 [Face before (7)](../input/supplement/face.md#方形面) maps to [one common device](Cut.md#shift-table--单个合规器件上的整表实现), [the stabilized table](Onsiteability/ShiftTable.lean) and its [audit](../work/check/shift-table-audit.log). 同一张表用一个复费米模式和一个固定维数的玻色器件，真表示与扩大后的参考表示都带偶不变射线。各 $S_g$ 只用作面提升的修正。
+
+## Face operator · 面补稿式 (7)
+
+[Face (7)](../input/supplement/face.md#方形面) maps to the [fixed square lift](Cut.md#face-lift--固定面的完整乘法缺陷), [quantified statement](Onsiteability/FaceTable.lean) and [expanded audit](../work/check/face-table-audit.log). 全费米群乘法缺陷是边带上的实际偶酉，指标一。内区相等测试涵盖辅助寄存器和奇算符。整格网的式 (8)–(10) 需继续构造。

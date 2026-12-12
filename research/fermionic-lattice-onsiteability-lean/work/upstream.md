@@ -172,3 +172,7 @@
 ## 单器件位移表
 
 12:16–12:21 UTC。沿用上文 GDM 的 CAR、有限矩阵块和 TNLean QCA 查重。直接复用本工程 `exchange_all`、`BosonChange.reference`、`CircleNet.Range.subnet`、`flow_act` 及 [Mathlib 的整除引理](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Algebra/BigOperators/Group/Finset/Piecewise.lean#L231) `Finset.dvd_prod_of_mem`。没有新移植源码或变更依赖。
+
+## 面提升
+
+12:22–12:31 UTC。按已查的分次 QCA 和群扩张工作，直接复用本单元 `defect_pad_disjoint`、`defect_change`、`kernelRep`、`CircleNet.Range.five`、`circuit_lightCone`、`Cut.AgreesOn.sup`、`onsiteProduct_exact` 和 `Admissible.truncated_stable`。面酉取自题设输入表，无新增依赖或外部移植。

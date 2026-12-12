@@ -378,3 +378,18 @@ open Onsiteability
 #print axioms Tangent.RimRealizes.recode
 #print axioms Tangent.Carrier.divisor_shift
 #print axioms Tangent.Carrier.stabilized_table
+
+#check @Face.full_defect
+#check @Face.square_fault
+#check @Face.unit_flow
+#check @Face.square_agrees
+#check @SquareTable.face_table
+#check @Admissible.face_table
+#check @Vanishing.face_table
+#print axioms Face.full_defect
+#print axioms Face.square_fault
+#print axioms Face.unit_flow
+#print axioms Face.square_agrees
+#print axioms SquareTable.face_table
+#print axioms Admissible.face_table
+#print axioms Vanishing.face_table

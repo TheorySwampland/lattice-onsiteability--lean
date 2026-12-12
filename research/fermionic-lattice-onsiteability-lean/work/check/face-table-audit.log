@@ -1,0 +1,262 @@
+Checking AuditFaceTable at 2026-12-12T12:30:26Z
+def Onsiteability.CircleNet.Reads : CircleNet → U → ℝ → ℚ → Prop :=
+fun s u w a => LocalEven s.whole u ∧ s.Range u w ∧ ∀ (x : ℝ), s.flow u w x = a
+def Onsiteability.Tangent.width : ℕ → ℝ :=
+fun r => buffer (r + 1) / 10
+def Onsiteability.Face.corrected : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] → {e : Extension G B} → Section e → Family G → ℕ → Finset Site → (G →* U) → (B → U) → B → U :=
+fun {G B} [Group G] [Group B] {e} s f L A V S b => S b * padLift s (fun y => value (f.truncated s L A y)) V b
+def Onsiteability.Face.full : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → Region → (B → U) → G → U :=
+fun {G B} [Group G] [Group B] {e} s R D g => (kernelRep R) (multiplier s g 1) * D (e.rightHom g)
+def Onsiteability.Face.onSquare : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] → {e : Extension G B} → Section e → Family G → ℕ → ℕ → ℕ → (G →* U) → (B → U) → G → U :=
+fun {G B} [Group G] [Group B] {e} s f L n D V S =>
+  Face.full s ((Tangent.square n).sup (f.cell.net ⊔ Tangent.Carrier.net D))
+    (Face.corrected s f L (Tangent.square n) V S)
+def Onsiteability.Face.fault : {G : Type} → [Group G] → (G → U) → G → G → U :=
+fun {G} [Group G] X g h => X g * X h * (X (g * h))⁻¹
+def Onsiteability.Face.stabilized : {G : Type} → [inst : Group G] → Family G → ℕ → (Site → G →* U) → G → U :=
+fun {G} [Group G] f L v g => f.op L g * onsiteProduct (torus L).toList v g
+def Onsiteability.FaceTable : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} s f =>
+  ∃ D m r k N₀,
+    0 < D ∧
+      Nat.card B ∣ D ∧
+        3 * m * (3 * m) ≤ r ∧
+          ∃ ρ v R,
+            (∀ (x : Site), Onsite e (Tangent.Carrier.net D x) (v x) ∧ Reference e (Tangent.Carrier.net D x) (v x)) ∧
+              (∀ (x : Site),
+                  Onsite e (f.cell.net x ⊔ Tangent.Carrier.net D x) (R x) ∧
+                    Reference e (f.cell.net x ⊔ Tangent.Carrier.net D x) (R x)) ∧
+                ∀ n ≥ N₀,
+                  ∀ (pn : 0 < n),
+                    ∃ S V X N,
+                      S 1 = 1 ∧
+                        (∀ (b : B), Tangent.RimRealizes ⋯ pn 3 (S b) (ρ b)) ∧
+                          Onsite e ((Tangent.square n).sup (Tangent.Carrier.net D)) V ∧
+                            (∀ (g : G), V g = onsiteProduct (Tangent.square n).toList v g) ∧
+                              X 1 = 1 ∧
+                                X (parity e) =
+                                    regionParity ((Tangent.square n).sup (f.cell.net ⊔ Tangent.Carrier.net D)) ∧
+                                  (∀ (g : G),
+                                      Bidirectional (f.cell.net ⊔ Tangent.Carrier.net D) (Tangent.square n) (3 + m * m)
+                                        (X g)) ∧
+                                    (∀ (g h : G),
+                                        (Tangent.belt n (r + 1) ⋯ pn).Reads (Face.fault X g h) (6 * Tangent.width r)
+                                          1) ∧
+                                      ∀ (L : ℕ),
+                                        Compatible f.cell.q N L →
+                                          Tangent.square n ⊆ torus L ∧
+                                            f.Gates s L m (Tangent.square n) ∧
+                                              X = Face.onSquare s f L n D V S ∧
+                                                ∀ (g : G),
+                                                  Cut.AgreesOn (X g) (Face.stabilized f L v g)
+                                                    ((Tangent.inset n (k + 1)).sup (f.cell.net ⊔ Tangent.Carrier.net D))
+@CircleNet.Reads.extend : ∀ {s z : CircleNet} {u : U} {w W : ℝ} {a : ℚ},
+  s.Reads u w a →
+    z.Range u W →
+      0 ≤ w →
+        w ≤ W →
+          16 * W ≤ s.period →
+            16 * W ≤ z.period →
+              s.active ⊆ z.active →
+                (∀ (i : Site), s.n i ≤ z.n i) → (∀ (i : Site) (j : ℤ), s.lift i j = z.lift i j) → z.Reads u W a
+@Tangent.common_reading : ∀ {n r : ℕ} {t : Site → Region} {pn : 0 < n} {u : U} {a : ℚ} {j k : ℕ} {b : Site → Region}
+  {w : ℝ} (hb : Geometric b) (ht : Geometric t),
+  (∀ (i : Site), b i ≤ t i) →
+    Tangent.threshold (bufferNat (r + 1)) ≤ n →
+      k ≤ r + 1 →
+        (Tangent.belt n k hb pn).Reads u w a →
+          Bidirectional b (Tangent.square n) j u →
+            0 ≤ w →
+              w ≤ Tangent.width r →
+                8 * ↑j ≤ Tangent.width r → (Tangent.belt n (r + 1) ht pn).Reads u (Tangent.width r) a
+@Tangent.RimRealizes.common : ∀ {n r D : ℕ} {pn : 0 < n} {u : U} {a : ℚ},
+  Tangent.RimRealizes ⋯ pn 3 u a →
+    Tangent.threshold (bufferNat (r + 1)) ≤ n → ∀ (c : Cell), (Tangent.belt n (r + 1) ⋯ pn).Reads u (Tangent.width r) a
+@Tangent.physical_reading : ∀ {n r m : ℕ} {t : Site → Region} {pn : 0 < n} {u : U} {a : ℚ} {c : Cell}
+  (ht : Geometric t),
+  Tangent.threshold (bufferNat (r + 1)) ≤ n →
+    3 * m * (3 * m) ≤ r →
+      (Tangent.boundary n r c pn).Reads u (buffer r / 10) a →
+        Bidirectional c.net (Tangent.square n) (3 * (m * m)) u →
+          (Tangent.belt n (r + 1) ⋯ pn).Reads u (Tangent.width r) a
+@Bidirectional.stationary : ∀ {t : Site → Region} {A F : Finset Site} {u : U},
+  Bidirectional t A 0 u → Geometric t → F ⊆ A → Carries u (F.sup t) (F.sup t)
+@CircleNet.stationary : ∀ {A : Finset Site} {u : U} {s : CircleNet} {w : ℝ},
+  Bidirectional s.n A 0 u → Geometric s.n → s.active ⊆ A → 0 ≤ w → s.Range u w ∧ Carries u s.whole s.whole
+@CircleNet.Reads.correct : ∀ {s : CircleNet} {w : ℝ} {X Y T H Z : U} {a b j d : ℚ},
+  s.Reads X w a →
+    s.Reads Y w b →
+      s.Reads H w j →
+        s.Reads Z w d →
+          s.Range T w →
+            Carries T s.whole s.whole →
+              IsEven ↑T → 0 ≤ w → 48 * w ≤ s.period → a * b * j = d → s.Reads (X * act T Y * H * Z⁻¹) (6 * w) 1
+@Face.bit_mul : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e),
+  Central e →
+    ∀ (g k : G), multiplier s (g * k) 1 = omega s (e.rightHom g) (e.rightHom k) * (multiplier s g 1 * multiplier s k 1)
+@Face.at_coord : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e) (R : Region)
+  (D : B → U) (i : Bit) (b : B), Face.full s R D (e.inl i * lift s b) = (kernelRep R) i * D b
+@Face.full_motion : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e) {D : B → U}
+  {t : Site → Region} {A : Finset Site} {m : ℕ},
+  Geometric t → (∀ (g : B), Bidirectional t A m (D g)) → ∀ (g : G), Bidirectional t A m (Face.full s (A.sup t) D g)
+@Face.full_defect : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e) {R : Region}
+  {D : B → U},
+  Central e →
+    (∀ (g : B), LocalEven R (D g)) →
+      ∀ (g k : G),
+        Face.full s R D g * Face.full s R D k * (Face.full s R D (g * k))⁻¹ =
+          defect s (regionParity R) D (e.rightHom g) (e.rightHom k)
+@Face.corrected_defect : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {A : Finset Site} {L m D : ℕ} {S : B → U} {V : G →* U},
+  f.Gates s L m A →
+    Onsite e (A.sup (Tangent.Carrier.net D)) V →
+      (∀ (b : B), LocalEven (A.sup (Tangent.Carrier.net D)) (S b)) →
+        ∀ (g k : B),
+          defect s (regionParity (A.sup (f.cell.net ⊔ Tangent.Carrier.net D))) (Face.corrected s f L A V S) g k =
+            S g * act (V (lift s g)) (S k) * f.theta s L A g k * (S (g * k))⁻¹
+@Face.corrected_motion : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {A : Finset Site} {L m D : ℕ} {S : B → U} {V : G →* U},
+  f.Gates s L m A →
+    (∀ (g : G), DiskQCA (Tangent.Carrier.net D) A 0 (V g)) →
+      (∀ (b : B), Bidirectional (Tangent.Carrier.net D) A 3 (S b)) →
+        ∀ (b : B), Bidirectional (f.cell.net ⊔ Tangent.Carrier.net D) A (3 + m * m) (Face.corrected s f L A V S b)
+@Face.square_fault : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {L n m D : ℕ} {S : B → U} {V : G →* U},
+  Central e →
+    f.Gates s L m (Tangent.square n) →
+      Onsite e ((Tangent.square n).sup (Tangent.Carrier.net D)) V →
+        (∀ (g : G), DiskQCA (Tangent.Carrier.net D) (Tangent.square n) 0 (V g)) →
+          (∀ (g : B), Bidirectional (Tangent.Carrier.net D) (Tangent.square n) 3 (S g)) →
+            ∀ (g k : G),
+              have x := e.rightHom g;
+              have y := e.rightHom k;
+              Face.fault (Face.onSquare s f L n D V S) g k =
+                S x * act (V (lift s x)) (S y) * f.theta s L (Tangent.square n) x y * (S (x * y))⁻¹
+@Face.unit_flow : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e} {f : Family G}
+  {L n m D r : ℕ} {S : B → U} {V : G →* U} {ρ : B → ℚ} {j : B → B → ℚ} {pn : 0 < n},
+  Central e →
+    Tangent.threshold (bufferNat (r + 1)) ≤ n →
+      3 * m * (3 * m) ≤ r →
+        f.Gates s L m (Tangent.square n) →
+          Onsite e ((Tangent.square n).sup (Tangent.Carrier.net D)) V →
+            (∀ (g : G), DiskQCA (Tangent.Carrier.net D) (Tangent.square n) 0 (V g)) →
+              (∀ (g : B), Tangent.RimRealizes ⋯ pn 3 (S g) (ρ g)) →
+                (∀ (g k : B),
+                    (Tangent.boundary n r f.cell pn).Reads (f.theta s L (Tangent.square n) g k) (buffer r / 10)
+                      (j g k)) →
+                  (∀ (g k : B), ρ g * ρ k * j g k = ρ (g * k)) →
+                    ∀ (g k : G),
+                      (Tangent.belt n (r + 1) ⋯ pn).Reads (Face.fault (Face.onSquare s f L n D V S) g k)
+                        (6 * Tangent.width r) 1
+@square_cutoff : ∀ {L k a r n : ℕ} {C : Circuit} {t : Site → Region},
+  Separated t →
+    ValidCircuit t (↑(torus L)) L k C →
+      Tangent.square n ⊆ box a →
+        2 * (a + k) < L →
+          k * k ≤ r → Cut.AgreesOn (value (cutoff (Tangent.square n) C)) (value C) ((Tangent.inset n r).sup t)
+@Face.interior_tail : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G},
+  Admissible e f →
+    ∀ (s : Section e),
+      ∃ k,
+        ∀ (n : ℕ),
+          ∃ N,
+            ∀ (L : ℕ),
+              Compatible f.cell.q N L →
+                Tangent.square n ⊆ torus L ∧
+                  ∃ F,
+                    Onsite e ((torus L).sup f.cell.net) F ∧
+                      (∀ (g : G), F g = f.op L g) ∧
+                        ∀ (g : B),
+                          Cut.AgreesOn (value (f.truncated s L (Tangent.square n) g)) (F (lift s g))
+                            ((Tangent.inset n (k + 1)).sup f.cell.net)
+@Face.full_agrees : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {A R T : Region} {F : G →* U} {d : B → U},
+  Onsite e T F →
+    R ≤ T →
+      A ≤ R →
+        (∀ (b : B), LocalEven R (d b)) →
+          (∀ (b : B), Cut.AgreesOn (d b) (F (lift s b)) A) → ∀ (g : G), Cut.AgreesOn (Face.full s R d g) (F g) A
+@Face.corrected_agrees : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F V : G →* U} {L n D k m : ℕ} {f : Family G} {S : B → U},
+  f.Gates s L m (Tangent.square n) →
+    Onsite e ((Tangent.square n).sup (Tangent.Carrier.net D)) V →
+      (∀ (g : G), DiskQCA (Tangent.Carrier.net D) (Tangent.square n) 0 (V g)) →
+        (∀ (b : B), LocalEven ((Tangent.rim n).sup (Tangent.Carrier.net D)) (S b)) →
+          Onsite e ((torus L).sup f.cell.net) F →
+            (∀ (b : B),
+                Cut.AgreesOn (value (f.truncated s L (Tangent.square n) b)) (F (lift s b))
+                  ((Tangent.inset n (k + 1)).sup f.cell.net)) →
+              ∀ (b : B),
+                Cut.AgreesOn (Face.corrected s f L (Tangent.square n) V S b) (F (lift s b) * V (lift s b))
+                  ((Tangent.inset n (k + 1)).sup (f.cell.net ⊔ Tangent.Carrier.net D))
+@Face.square_agrees : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F V : G →* U} {L n D k m : ℕ} {f : Family G} {S : B → U},
+  f.Gates s L m (Tangent.square n) →
+    Onsite e ((Tangent.square n).sup (Tangent.Carrier.net D)) V →
+      (∀ (g : G), DiskQCA (Tangent.Carrier.net D) (Tangent.square n) 0 (V g)) →
+        ∀ {ρ : B → ℚ} {pn : 0 < n},
+          (∀ (g : B), Tangent.RimRealizes ⋯ pn 3 (S g) (ρ g)) →
+            Tangent.square n ⊆ torus L →
+              Onsite e ((torus L).sup f.cell.net) F →
+                (∀ (b : B),
+                    Cut.AgreesOn (value (f.truncated s L (Tangent.square n) b)) (F (lift s b))
+                      ((Tangent.inset n (k + 1)).sup f.cell.net)) →
+                  ∀ (g : G),
+                    Cut.AgreesOn (Face.onSquare s f L n D V S g) (F g * V g)
+                      ((Tangent.inset n (k + 1)).sup (f.cell.net ⊔ Tangent.Carrier.net D))
+@Face.promote : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G} {n D k L : ℕ}
+  {V : G →* U} {v : Site → G →* U},
+  (∀ (i : Site), Onsite e (Tangent.Carrier.net D i) (v i)) →
+    (∀ (g : G), V g = onsiteProduct (Tangent.square n).toList v g) →
+      Tangent.square n ⊆ torus L →
+        ∀ (g : G),
+          Cut.AgreesOn (f.op L g * V g) (Face.stabilized f L v g)
+            ((Tangent.inset n k).sup (f.cell.net ⊔ Tangent.Carrier.net D))
+@Face.stable : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G} [Finite B],
+  Admissible e f →
+    ∀ (s : Section e) (n D : ℕ) (V : G →* U) (S : B → U),
+      ∃ N,
+        ∀ (L M : ℕ),
+          Compatible f.cell.q N L → Compatible f.cell.q N M → Face.onSquare s f L n D V S = Face.onSquare s f M n D V S
+@SquareTable.face_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B], SquareTable s f → Central e → Admissible e f → FaceTable s f
+@Admissible.face_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B],
+  Admissible e f →
+    Central e → (∃ r, ∀ (D : Disk), D.Large r → ∃ a, a.Agrees D r f s ∧ After.Initial a D r f s) → FaceTable s f
+@Vanishing.face_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B], Vanishing s f → Central e → Admissible e f → FaceTable s f
+'Onsiteability.CircleNet.Reads.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.common_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.RimRealizes.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.physical_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Bidirectional.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Reads.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.bit_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.at_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.full_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.full_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.corrected_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.corrected_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.square_fault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.unit_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.square_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.interior_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.full_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.corrected_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.square_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.promote' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SquareTable.face_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.face_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.face_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.43
+user 0.58
+sys 0.95

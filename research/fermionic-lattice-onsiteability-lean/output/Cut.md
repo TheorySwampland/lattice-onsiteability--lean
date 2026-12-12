@@ -218,3 +218,15 @@ One complex fermion and a $D$-dimensional boson make up the auxiliary device at 
 [ShiftReference](Onsiteability/ShiftReference.lean) uses the factorization with $d=|B|$ to produce a genuine auxiliary action with an even invariant ray. It independently constructs a reference on the full enlarged site. Both parity operators cover all modes in their respective regions.
 
 [移位乘积](Onsiteability/RimProduct.lean)用同一周界代数上的指标乘法和逆元公式。不同群元或分子、分母的换码可以各自选择，不用假定交换性。把真表示和参考表示固定之后，每个足够大的面上可同时选择 $S_1=1$ 和全部 $S_g$。双向物理传播半径上界为 $3$，周界读数宽度为 $24$。这里得到的是辅助偶酉表，尚未将其与物理门截断相乘。[专项审计](../work/check/shift-table-audit.log)。
+
+## Face lift · 固定面的完整乘法缺陷
+
+[FaceTable](Onsiteability/FaceTable.lean) implements [equation (7)](../input/supplement/face.md#方形面). The action $X$ on the square, the auxiliary product $V$ and the shifts $S$ are fixed before the ambient torus size. One threshold works for every group element and every operator of the interior algebra.
+
+1. [FaceProduct](Onsiteability/FaceProduct.lean) uses $X(s(g))=S_g(T_Q(g)V(s(g)))$. The auxiliary contribution cancels from the original defect because its representation is genuine and its own parity is present in the denominator. [FullFaceLift](Onsiteability/FullFaceLift.lean) proves the same formula for the defect of arbitrary fermionic group elements with projections $g,h$.
+2. [FaceBelt](Onsiteability/FaceBelt.lean) places both inputs in the enlarged frame of thickness $r+1$. At width $w=\mathrm{buffer}(r+1)/10$, [FaceConjugation](Onsiteability/FaceConjugation.lean) and [FaceIndex](Onsiteability/FaceIndex.lean) measure
+   $$S_g\,\mathrm{Ad}(V(s(g)))(S_h)\,\Theta_Q(g,h)\,S_{gh}^{-1}.$$
+   At every cut its squared flow at width $6w$ is exactly $\rho(g)\rho(h)j(g,h)/\rho(gh)=1$. The full onsite product carries each frame subalgebra to itself. No commutativity with the shift is assumed.
+3. [FaceInterior](Onsiteability/FaceInterior.lean) proves the actual torus cutoff equality by a forward light cone. [FaceAgreement](Onsiteability/FaceAgreement.lean) extends it to odd and mixed inputs with all new modes included. [FaceTail](Onsiteability/FaceTail.lean) compares against the product of the chosen onsite actions on the **whole torus** and proves that the square unitary itself is eventually constant.
+
+`Admissible.face_table` 只用第一层的实际支撑和初始指标假设，`Vanishing.face_table` 从主读法导出同一结果。[专项审计](../work/check/face-table-audit.log)展开测量、面提升、乘法缺陷、稳定化和量词定义。所得单个半开方形的固定标签双向传播界为 $3+m^2$。尚未在整个环面铺设面门，也尚未把相邻面中段的读数转成边电路。
