@@ -349,3 +349,7 @@
 17:01–17:09 UTC。在 `411f8f9` 后正式源码净增 184 行，累计 52,500 行。单项编译通过 [LabelDefect](check/label-defect.log)、[ScalarDisk](check/scalar-disk.log)、[ScalarSectors](check/scalar-sectors.log)，三者待专项类型与公理验收。已审计范围仍为[根 364 项](check/result.log)及[三段弧专项 16 项](check/sector-reading-audit.log)。锁定题面仍无可执行 Comparator。
 
 新增排程文件曾与原 `WindowSchedule` 重名，造成循环导入。`WindowSample` 的[异常项](check/window-sample-stopped.log)由 t13y 核实后终止。原文件与原记录已从安全提交恢复并核对无差异。新增导入检查及 `-M 2048`，在途[原模块重建](check/window-schedule-restored.log)成功，缓存保留。三个待验稿分别移入 [draft/next](../draft/next)。17:08:29 UTC 协调端确认 codex1 周余 0%，按指令停止。全账号共享用量不计作此项消耗。
+
+## 2026-12-12 17:17 UTC 扇区排程
+
+17:12–17:17 UTC。接续 `0d26194`，三个上批模块经[14 项专项](check/scalar-sectors-audit.log)核验。正式新增六模块 342 行，累计 52,842 行。草稿转正前共 163 行，扣除草稿后本批 Lean 净增 179 行，均不计审计和移植。`PlaquetteSchedule` 保留原 `WindowSchedule`，`WindowSample` 分开差异、测试和门的局域性。`RimCircuit` 初稿的局部名遮蔽及 `ScalarLayout` 的隐参数推断已修正，见[22 项专项](check/scalar-layout-audit.log)。两次独立导入只用标准三公理。根报告仍为 364 项。每一项经 `draft/serial` 导入预检，单锁、单线程、2048 MiB 上限。

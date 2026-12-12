@@ -1,5 +1,9 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 17:17 UTC 扇区排程
+
+lean-96-next，Owner 指定主端单独接续，周余实测 2%。[ScalarLayout](../output/Onsiteability/ScalarLayout.lean) 已编并独立验收。不要复跑历史命令。下步由 `Layout.sectors/ends/disk`、`scalar_sectors`、`scalar_read` 和 `Blocking.sector_reading` 拼出一次物理盘。再用实际现场投影及 `joint_readout` 取得 `ReadsInside` 和精确 `Shifts`，证明圆盘 `Layout` 与内区共轭。分次侧仍缺 (2)、(4) 与符号重排。`GradeDisks`、`ScalarDisks` 均未整体取得。
+
 ## 2026-12-12 17:09 UTC 交接
 
 Owner 额度线已触及，本端和编译队列释放。**一般充分性仍未证。** 最后完整专项为 `411f8f9` 的 [Blocking.sector_reading](../output/Onsiteability/SectorReading.lean)，见[16 项专项](check/sector-reading-audit.log)。根报告为 `705ea0a` 的 [364 项](check/result.log)。[奇阶循环商群等价](../output/Onsiteability/OddCyclicResult.lean)和任意有限群的必要性均已通过。主读法和锁定版本见下文。最近提交号可用 `git log -1 -- .` 取得。

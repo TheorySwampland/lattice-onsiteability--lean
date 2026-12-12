@@ -1,0 +1,243 @@
+Checking AuditScalarLayout at 2026-12-12T17:17:09Z
+def Onsiteability.Plaquette.Reads : {L I : Type} →
+  [inst : Fintype I] →
+    {R : Region} → Resolution R I → (I → Density.Config L) → (Site → Region) → ℕ → ℕ → Density.Point → Prop :=
+fun {L I} [Fintype I] {R} p x net q r z =>
+  ∀ (i j : I),
+    x i z ≠ x j z → ∃ Z ∈ localAlg ((window 0 r (shift q z)).sup net), IsEven Z ∧ p.P i * Z = p.P i ∧ Z * p.P j = 0
+def Onsiteability.Plaquette.ReadsAround : {L I : Type} →
+  [inst : Fintype I] →
+    {R : Region} → Resolution R I → (I → Density.Config L) → (Site → Region) → ℕ → ℕ → ℕ → Density.Point → Prop :=
+fun {L I} [Fintype I] {R} p x net q r k z => ∀ i ∈ box k, Plaquette.Reads p x net q r (z + i)
+def Onsiteability.Plaquette.FitsAnchor : Finset Site → ℕ → ℕ → ℕ → Density.Point → Prop :=
+fun S q r k z => window 0 (r + q * k) (shift q z) ⊆ S
+def Onsiteability.Plaquette.crossing : Finset Density.Point → Density.Point → Density.Point → Prop :=
+fun M i z => z - i ∈ M ∧ z ∉ M ∨ z ∈ M ∧ z - i ∉ M
+def Onsiteability.Plaquette.EdgeFits : {L I : Type} →
+  [inst : Fintype I] →
+    {R : Region} →
+      Resolution R I →
+        (I → Density.Config L) →
+          (Site → Region) →
+            Finset Site → Finset Density.Point → Plaquette.Mask → ℕ → ℕ → ℕ → ℕ → Density.Point → Prop :=
+fun {L I} [Fintype I] {R} p x net S M J q d r k i =>
+  ∀ (z : Density.Point),
+    Plaquette.crossing M i z →
+      J z = true → Plaquette.ReadsAround p x net q r k (shift d z) ∧ Plaquette.FitsAnchor S q r k (shift d z)
+def Onsiteability.Plaquette.pairCost : ℕ → ℕ → ℕ → ℕ :=
+fun q r k => coloringBound (r + q * k) + coloringBound (r + q * k)
+def Onsiteability.Plaquette.arcCost : ℕ → ℕ → ℕ → ℕ :=
+fun q r k => Plaquette.pairCost q r k + Plaquette.pairCost q r k
+def Onsiteability.Plaquette.bulkRule : {B L : Type} → ℕ → (B → Density.Rule L Angle) → B → Density.Rule L Angle :=
+fun {B L} d v g => (Density.square (Density.move Density.ex) (Density.move Density.ey) d) (v g)
+def Onsiteability.Plaquette.ScalarRange : {B L : Type} →
+  ℕ →
+    ℕ →
+      (B → Density.Rule L Angle) →
+        (B → B → Density.Rule L Angle) → (B → B → Density.Rule L Angle) → (B → B → B → Density.Rule L Angle) → Prop :=
+fun {B L} d k v a b c =>
+  (∀ (g : B), Interaction.Depends k (Plaquette.bulkRule d v g)) ∧
+    (∀ (g h : B), Interaction.Depends k (a g h)) ∧
+      (∀ (g h : B), Interaction.Depends k (b g h)) ∧ ∀ (g h t : B), Interaction.Depends k (c g h t)
+def Onsiteability.Plaquette.ReadsInside : {L I : Type} →
+  [inst : Fintype I] →
+    {R : Region} → Resolution R I → (I → Density.Config L) → (Site → Region) → Finset Site → ℕ → ℕ → Prop :=
+fun {L I} [Fintype I] {R} p x net S q r => ∀ (z : Site), window 0 r (shift q z) ⊆ S → Plaquette.Reads p x net q r z
+def Onsiteability.Plaquette.RimFits : Finset Site → Finset Density.Point → Plaquette.Mask → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun S M J q d r k =>
+  ∀ i ∈ [Density.ex, Density.ey],
+    ∀ (z : Density.Point), Plaquette.crossing M i z → J z = true → Plaquette.FitsAnchor S q r k (shift d z)
+structure Onsiteability.Plaquette.Layout (D : Disk) (u : Cut) (A : Arc) (t : ℝ) (M : Finset Density.Point) (l : ℤ)
+  (n q d r k m : ℕ) : Prop
+number of parameters: 12
+fields:
+  Onsiteability.Plaquette.Layout.span : Plaquette.Spans M l n
+  Onsiteability.Plaquette.Layout.bulk : ∀ z ∈ M, Plaquette.FitsAnchor u.inside q r k (shift d z)
+  Onsiteability.Plaquette.Layout.first : Plaquette.RimFits (u.sector D m (A.first t)) M Plaquette.southeast q d r k
+  Onsiteability.Plaquette.Layout.last : Plaquette.RimFits (u.sector D m (A.last t)) M Plaquette.northeast q d r k
+  Onsiteability.Plaquette.Layout.other : Plaquette.RimFits (u.sector D m (A.outside D)) M Plaquette.westHalf q d r k
+  Onsiteability.Plaquette.Layout.low : Plaquette.FitsAnchor (u.capSites D m A.start) q r k (shift d (Plaquette.pole l))
+  Onsiteability.Plaquette.Layout.high : Plaquette.FitsAnchor (u.capSites D m (A.start + A.length)) q r k
+      (shift d (Plaquette.pole (l + ↑n)))
+constructor:
+  Onsiteability.Plaquette.Layout.mk {D : Disk} {u : Cut} {A : Arc} {t : ℝ} {M : Finset Density.Point} {l : ℤ}
+    {n q d r k m : ℕ} (span : Plaquette.Spans M l n) (bulk : ∀ z ∈ M, Plaquette.FitsAnchor u.inside q r k (shift d z))
+    (first : Plaquette.RimFits (u.sector D m (A.first t)) M Plaquette.southeast q d r k)
+    (last : Plaquette.RimFits (u.sector D m (A.last t)) M Plaquette.northeast q d r k)
+    (other : Plaquette.RimFits (u.sector D m (A.outside D)) M Plaquette.westHalf q d r k)
+    (low : Plaquette.FitsAnchor (u.capSites D m A.start) q r k (shift d (Plaquette.pole l)))
+    (high : Plaquette.FitsAnchor (u.capSites D m (A.start + A.length)) q r k (shift d (Plaquette.pole (l + ↑n)))) :
+    Plaquette.Layout D u A t M l n q d r k m
+@Plaquette.read_add : ∀ {L I : Type} [inst : Fintype I] {R : Region} (p : Resolution R I) (x : I → Density.Config L)
+  (f g : Density.Config L → Angle),
+  (Plaquette.readGate p x fun y => f y + g y) = Plaquette.readGate p x f * Plaquette.readGate p x g
+@Plaquette.read_neg : ∀ {L I : Type} [inst : Fintype I] {R : Region} (p : Resolution R I) (x : I → Density.Config L)
+  (f : Density.Config L → Angle), (Plaquette.readGate p x fun y => -f y) = (Plaquette.readGate p x f)⁻¹
+@Plaquette.shift_injective : ∀ {q : ℕ}, 0 < q → Function.Injective (shift q)
+@Plaquette.window_schedule : ∀ {L I : Type} [inst : Fintype I] {R : Region} {p : Resolution R I}
+  {x : I → Density.Config L} {M : Finset Density.Point} {net : Site → Region} {S : Finset Site} {r : ℕ}
+  (loc : Density.Point → Site),
+  Function.Injective loc →
+    ∀ (u : Density.Point → Density.Config L → Angle),
+      (∀ z ∈ M, window 0 r (loc z) ⊆ S) →
+        (∀ z ∈ M, LocalEven ((window 0 r (loc z)).sup net) (Plaquette.readGate p x (u z))) →
+          Implemented net (↑S) 0 (coloringBound r) (Plaquette.readGate p x fun y => ∑ z ∈ M, u z y)
+@Plaquette.sample_ne : ∀ {B L : Type} [inst : Group B] [inst_1 : MulAction B L] {d k : ℕ} {u : Density.Rule L Angle},
+  Interaction.Depends k u →
+    ∀ (g : B) (z : Density.Point) {y w : Density.Config L},
+      (Plaquette.sample d (g • y)) u z ≠ (Plaquette.sample d (g • w)) u z →
+        ∃ v ∈ box k, y (shift d z + v) ≠ w (shift d z + v)
+@Plaquette.ReadsAround.detectable : ∀ {L I : Type} [inst : Fintype I] {R : Region} {p : Resolution R I}
+  {x : I → Density.Config L} {net : Site → Region} {k q r : ℕ} {z : Density.Point},
+  Plaquette.ReadsAround p x net q r k z →
+    ∀ (f : I → Angle),
+      (∀ (i j : I), f i ≠ f j → ∃ v ∈ box k, x i (z + v) ≠ x j (z + v)) →
+        p.Detectable ((window 0 (r + q * k) (shift q z)).sup net) f
+@Plaquette.sample_local : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I] {R : Region}
+  {p : Resolution R I} {x : I → Density.Config L} {net : Site → Region} {d k q r : ℕ} {u : Density.Rule L Angle},
+  Interaction.Depends k u →
+    ∀ (g : B) (z : Density.Point),
+      Plaquette.ReadsAround p x net q r k (shift d z) →
+        LocalEven ((window 0 (r + q * k) (shift q (shift d z))).sup net)
+          (Plaquette.readGate p x fun y => (Plaquette.sample d (g • y)) u z)
+@Plaquette.face_circuit : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I] {R : Region}
+  {p : Resolution R I} {x : I → Density.Config L} {M : Finset Density.Point} {net : Site → Region} {S : Finset Site}
+  {d k q r : ℕ} {u : Density.Rule L Angle},
+  Interaction.Depends k u →
+    ∀ (g : B),
+      0 < q →
+        0 < d →
+          (∀ z ∈ M, Plaquette.ReadsAround p x net q r k (shift d z)) →
+            (∀ z ∈ M, Plaquette.FitsAnchor S q r k (shift d z)) →
+              Implemented net (↑S) 0 (coloringBound (r + q * k))
+                (Plaquette.readGate p x fun y => Plaquette.faceSum M d (g • y) u)
+@Plaquette.implement_add : ∀ {L I : Type} [inst : Fintype I] {R : Region} {p : Resolution R I}
+  {x : I → Density.Config L} {net : Site → Region} {S : Finset Site} {m k : ℕ} {f g : Density.Config L → Angle},
+  Implemented net (↑S) 0 k (Plaquette.readGate p x f) →
+    Implemented net (↑S) 0 m (Plaquette.readGate p x g) →
+      Implemented net (↑S) 0 (k + m) (Plaquette.readGate p x fun y => f y + g y)
+@Plaquette.implement_sub : ∀ {L I : Type} [inst : Fintype I] {R : Region} {p : Resolution R I}
+  {x : I → Density.Config L} {net : Site → Region} {S : Finset Site} {m k : ℕ} {f g : Density.Config L → Angle},
+  Implemented net (↑S) 0 k (Plaquette.readGate p x f) →
+    Implemented net (↑S) 0 m (Plaquette.readGate p x g) →
+      Implemented net (↑S) 0 (k + m) (Plaquette.readGate p x fun y => f y - g y)
+@Plaquette.rim_circuit : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I] {R : Region}
+  {p : Resolution R I} {x : I → Density.Config L} {M : Finset Density.Point} {net : Site → Region} {S : Finset Site}
+  {d k q r : ℕ} {u : Density.Rule L Angle},
+  Interaction.Depends k u →
+    ∀ (g : B),
+      0 < q →
+        0 < d →
+          ∀ {J : Plaquette.Mask} {i : Density.Point},
+            Plaquette.EdgeFits p x net S M J q d r k i →
+              Implemented net (↑S) 0 (Plaquette.pairCost q r k)
+                (Plaquette.readGate p x fun y => Plaquette.rim M J i ((Plaquette.sample d (g • y)) u))
+@Plaquette.sector_circuit : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I] {R : Region}
+  {p : Resolution R I} {x : I → Density.Config L} {M : Finset Density.Point} {net : Site → Region} {S : Finset Site}
+  {d k q r : ℕ} {a b : B → B → Density.Rule L Angle},
+  (∀ (g h : B), Interaction.Depends k (a g h)) →
+    (∀ (g h : B), Interaction.Depends k (b g h)) →
+      0 < q →
+        0 < d →
+          ∀ {J : Plaquette.Mask},
+            (∀ i ∈ [Density.ex, Density.ey], Plaquette.EdgeFits p x net S M J q d r k i) →
+              ∀ (g t : B), Implemented net (↑S) 0 (Plaquette.arcCost q r k) (Plaquette.sectorGate p x M d a b J g t)
+@Plaquette.end_local : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I] {R : Region}
+  {p : Resolution R I} {x : I → Density.Config L} {net : Site → Region} {S : Finset Site} {d k q r : ℕ}
+  {c : B → B → B → Density.Rule L Angle},
+  (∀ (g h t : B), Interaction.Depends k (c g h t)) →
+    ∀ {z : Density.Point},
+      Plaquette.ReadsAround p x net q r k (shift d z) →
+        Plaquette.FitsAnchor S q r k (shift d z) →
+          ∀ (g h t : B), LocalEven (S.sup net) (Plaquette.readGate p x (Plaquette.endpoint d z c g h t))
+@Plaquette.low_local : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I] {R : Region}
+  {p : Resolution R I} {x : I → Density.Config L} {net : Site → Region} {S : Finset Site} {d k q r : ℕ}
+  {c : B → B → B → Density.Rule L Angle},
+  (∀ (g h t : B), Interaction.Depends k (c g h t)) →
+    ∀ {l : ℤ},
+      Plaquette.ReadsAround p x net q r k (shift d (Plaquette.pole l)) →
+        Plaquette.FitsAnchor S q r k (shift d (Plaquette.pole l)) →
+          ∀ (g h t : B), LocalEven (S.sup net) (Plaquette.lowGate p x d l c g h t)
+@Plaquette.scalar_circuit : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I] {R : Region}
+  {p : Resolution R I} {x : I → Density.Config L} {M : Finset Density.Point} {net : Site → Region} {S : Finset Site}
+  {d m k q r : ℕ} {v : B → Density.Rule L Angle} {G : Type} [inst_3 : Group G] {e : Extension G B} (s : Section e)
+  {V : G →* U},
+  (∀ (g : B), Interaction.Depends k (Plaquette.bulkRule d v g)) →
+    0 < q →
+      0 < d →
+        (∀ z ∈ M, Plaquette.ReadsAround p x net q r k (shift d z)) →
+          (∀ z ∈ M, Plaquette.FitsAnchor S q r k (shift d z)) →
+            (∀ (g : G), Implemented net (↑S) 0 m (V g)) →
+              ∀ (g : B), Implemented net (↑S) 0 (coloringBound (r + q * k) + m) (Plaquette.scalarDisk p x s V M d v g)
+@Plaquette.common_range : ∀ {L A T : Type} [inst : AddCommGroup A] [Fintype T] (w : T → Density.Rule L A),
+  ∃ k, ∀ (i : T), Interaction.Depends k (w i)
+@Plaquette.scalar_range : ∀ {B L : Type} [Fintype B] (d : ℕ) (v : B → Density.Rule L Angle)
+  (a b : B → B → Density.Rule L Angle) (c : B → B → B → Density.Rule L Angle), ∃ k, Plaquette.ScalarRange d k v a b c
+@Plaquette.ReadsInside.around : ∀ {L I : Type} [inst : Fintype I] {R : Region} {p : Resolution R I}
+  {x : I → Density.Config L} {net : Site → Region} {S : Finset Site} {k q r : ℕ} {z : Density.Point},
+  Plaquette.ReadsInside p x net S q r → Plaquette.FitsAnchor S q r k z → Plaquette.ReadsAround p x net q r k z
+@Plaquette.ReadsInside.rim : ∀ {L I : Type} [inst : Fintype I] {R : Region} {p : Resolution R I}
+  {x : I → Density.Config L} {M : Finset Density.Point} {net : Site → Region} {S : Finset Site} {d k q r : ℕ}
+  {T : Finset Site} {J : Plaquette.Mask},
+  Plaquette.ReadsInside p x net S q r →
+    Plaquette.RimFits T M J q d r k → T ⊆ S → ∀ i ∈ [Density.ex, Density.ey], Plaquette.EdgeFits p x net T M J q d r k i
+@Plaquette.Layout.sectors : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I] {R : Region}
+  {p : Resolution R I} {x : I → Density.Config L} {M : Finset Density.Point} {net : Site → Region} {d m k q r : ℕ}
+  {a b : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle} {v : B → Density.Rule L Angle} {D : Disk}
+  {A : Arc} {t : ℝ} {u : Cut} {l : ℤ} {n : ℕ},
+  Plaquette.Layout D u A t M l n q d r k m →
+    Plaquette.ScalarRange d k v a b c →
+      Plaquette.ReadsInside p x net u.inside q r →
+        0 < q →
+          0 < d →
+            u.Sectors D A t net m (Plaquette.arcCost q r k) (Plaquette.sectorGate p x M d a b Plaquette.southeast)
+              (Plaquette.sectorGate p x M d a b Plaquette.northeast)
+              (Plaquette.sectorGate p x M d a b Plaquette.westHalf)
+@Plaquette.Layout.ends : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I] {R : Region}
+  {p : Resolution R I} {x : I → Density.Config L} {M : Finset Density.Point} {net : Site → Region} {d m k q r : ℕ}
+  {a b : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle} {v : B → Density.Rule L Angle} {D : Disk}
+  {A : Arc} {t : ℝ} {u : Cut} {l : ℤ} {n : ℕ},
+  Plaquette.Layout D u A t M l n q d r k m →
+    Plaquette.ScalarRange d k v a b c →
+      Plaquette.ReadsInside p x net u.inside q r →
+        ∀ (g i j : B),
+          LocalEven ((u.capSites D m A.start).sup net) (Plaquette.lowGate p x d l c g i j) ∧
+            LocalEven ((u.capSites D m (A.start + A.length)).sup net) (Plaquette.highGate p x d (l + ↑n) c g i j)
+@Plaquette.Layout.disk : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I] {R : Region}
+  {p : Resolution R I} {x : I → Density.Config L} {M : Finset Density.Point} {net : Site → Region} {d m k q r : ℕ}
+  {a b : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle} {v : B → Density.Rule L Angle} {D : Disk}
+  {A : Arc} {t : ℝ} {u : Cut} {l : ℤ} {n : ℕ},
+  Plaquette.Layout D u A t M l n q d r k m →
+    Plaquette.ScalarRange d k v a b c →
+      Plaquette.ReadsInside p x net u.inside q r →
+        ∀ {G : Type} [inst_3 : Group G] {e : Extension G B} (s : Section e) {V : G →* U} {j : ℕ},
+          0 < q →
+            0 < d →
+              (∀ (g : G), Implemented net (↑u.inside) 0 j (V g)) →
+                ∀ (g : B),
+                  Implemented net (↑u.inside) 0 (coloringBound (r + q * k) + j) (Plaquette.scalarDisk p x s V M d v g)
+'Onsiteability.Plaquette.read_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.read_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.shift_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.window_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.sample_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.ReadsAround.detectable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.sample_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.face_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.implement_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.implement_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.rim_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.sector_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.end_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.low_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.scalar_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.common_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.scalar_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.ReadsInside.around' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.ReadsInside.rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Layout.sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Layout.ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Layout.disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.32
+user 0.50
+sys 0.80

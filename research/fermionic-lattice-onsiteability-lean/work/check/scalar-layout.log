@@ -1,0 +1,92 @@
+Checking Onsiteability/ScalarLayout at 2026-12-12T17:16:34Z
+Onsiteability/ScalarLayout.lean:37:14: error: don't know how to synthesize implicit argument `J`
+  @sector_circuit B L I inst✝² inst✝¹ inst✝ R p x M net ?m.56 d k q r a b w.right.left w.right.right.left hq hd ?m.72
+context:
+B L I : Type
+inst✝² : Group B
+inst✝¹ : MulAction B L
+inst✝ : Fintype I
+R : Region
+p : Resolution R I
+x : I → Config L
+M : Finset Point
+net : Site → Region
+d m k q r : ℕ
+a b : B → B → Density.Rule L Angle
+c : B → B → B → Density.Rule L Angle
+v : B → Density.Rule L Angle
+D : Disk
+A : Arc
+t : ℝ
+u : Cut
+l : ℤ
+n : ℕ
+h : Layout D u A t M l n q d r k m
+w : ScalarRange d k v a b c
+read : ReadsInside p x net u.inside q r
+hq : 0 < q
+hd : 0 < d
+g i : B
+⊢ Mask
+Onsiteability/ScalarLayout.lean:37:14: error: don't know how to synthesize implicit argument `S`
+  @sector_circuit B L I inst✝² inst✝¹ inst✝ R p x M net ?m.56 d k q r a b w.right.left w.right.right.left hq hd ?m.72
+context:
+B L I : Type
+inst✝² : Group B
+inst✝¹ : MulAction B L
+inst✝ : Fintype I
+R : Region
+p : Resolution R I
+x : I → Config L
+M : Finset Point
+net : Site → Region
+d m k q r : ℕ
+a b : B → B → Density.Rule L Angle
+c : B → B → B → Density.Rule L Angle
+v : B → Density.Rule L Angle
+D : Disk
+A : Arc
+t : ℝ
+u : Cut
+l : ℤ
+n : ℕ
+h : Layout D u A t M l n q d r k m
+w : ScalarRange d k v a b c
+read : ReadsInside p x net u.inside q r
+hq : 0 < q
+hd : 0 < d
+g i : B
+⊢ Finset Site
+Onsiteability/ScalarLayout.lean:37:7: error: failed to infer `have` declaration type
+Onsiteability/ScalarLayout.lean:35:78: error: unsolved goals
+B L I : Type
+inst✝² : Group B
+inst✝¹ : MulAction B L
+inst✝ : Fintype I
+R : Region
+p : Resolution R I
+x : I → Config L
+M : Finset Point
+net : Site → Region
+d m k q r : ℕ
+a b : B → B → Density.Rule L Angle
+c : B → B → B → Density.Rule L Angle
+v : B → Density.Rule L Angle
+D : Disk
+A : Arc
+t : ℝ
+u : Cut
+l : ℤ
+n : ℕ
+h : Layout D u A t M l n q d r k m
+w : ScalarRange d k v a b c
+read : ReadsInside p x net u.inside q r
+hq : 0 < q
+hd : 0 < d
+g i : B
+⊢ Implemented net (↑(u.sector D m (A.first t))) 0 (arcCost q r k) (sectorGate p x M d a b southeast g i) ∧
+    Implemented net (↑(u.sector D m (A.last t))) 0 (arcCost q r k) (sectorGate p x M d a b northeast g i) ∧
+      Implemented net (↑(u.sector D m (A.outside D))) 0 (arcCost q r k) (sectorGate p x M d a b westHalf g i)
+real 1.35
+user 0.51
+sys 0.80

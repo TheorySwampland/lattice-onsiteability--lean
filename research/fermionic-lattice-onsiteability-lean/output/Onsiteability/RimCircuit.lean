@@ -6,12 +6,9 @@ noncomputable section
 namespace Onsiteability.Plaquette
 open Density
 
-variable {G B L I : Type} [Group G] [Group B] [MulAction B L] [Fintype I]
-  {e : Extension G B} {s : Section e} {R T : Region} {p : Resolution R I} {x : I → Config L}
-  {D : B → U} {V : G →* U} {A : B → U} {u : U} {f : Config L → Angle}
-variable {d : ℕ} {M : Finset Point} {v : B → Density.Rule L Angle}
-  {a b : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle}
-variable {net : Site → Region} {S : Finset Site} {m k q r : ℕ}
+variable {B L I : Type} [Group B] [MulAction B L] [Fintype I]
+  {R : Region} {p : Resolution R I} {x : I → Config L} {M : Finset Point}
+  {net : Site → Region} {S : Finset Site} {d m k q r : ℕ}
 open Interaction
 
 theorem implement_add {f g : Config L → Angle}
@@ -44,12 +41,14 @@ theorem rim_circuit {u : Density.Rule L Angle} (dep : Depends k u)
     (h : EdgeFits p x net S M J q d r k i) :
     Implemented net S 0 (pairCost q r k)
       (readGate p x (fun y ↦ rim M J i (sample d (g • y) u))) := by
-  have plus (z) (hz : z ∈ (plus M i).filter (fun j ↦ J j)) :=
+  have hplus (z) (hz : z ∈ (plus M i).filter (fun j ↦ J j)) :=
     h z (Or.inl (plus_iff.mp (Finset.mem_filter.mp hz).1)) (Finset.mem_filter.mp hz).2
-  have minus (z) (hz : z ∈ (minus M i).filter (fun j ↦ J j)) :=
+  have hminus (z) (hz : z ∈ (minus M i).filter (fun j ↦ J j)) :=
     h z (Or.inr (minus_iff.mp (Finset.mem_filter.mp hz).1)) (Finset.mem_filter.mp hz).2
-  exact implement_sub
-    (face_circuit dep g hq hd (fun z h ↦ (plus z h).1) (fun z h ↦ (plus z h).2))
-    (face_circuit dep g hq hd (fun z h ↦ (minus z h).1) (fun z h ↦ (minus z h).2))
+  exact implement_sub (p := p) (x := x) (k := coloringBound (r+q*k)) (m := coloringBound (r+q*k))
+    (f := fun y ↦ faceSum ((plus M i).filter (fun j ↦ J j)) d (g • y) u)
+    (g := fun y ↦ faceSum ((minus M i).filter (fun j ↦ J j)) d (g • y) u)
+    (face_circuit (r := r) dep g hq hd (fun z h ↦ (hplus z h).1) (fun z h ↦ (hplus z h).2))
+    (face_circuit (r := r) dep g hq hd (fun z h ↦ (hminus z h).1) (fun z h ↦ (hminus z h).2))
 
 end Onsiteability.Plaquette

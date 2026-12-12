@@ -1,0 +1,169 @@
+Checking AuditScalarSectors at 2026-12-12T17:12:39Z
+def Onsiteability.Plaquette.readGate : {L I : Type} →
+  [inst : Fintype I] → {R : Region} → Resolution R I → (I → Density.Config L) → (Density.Config L → Angle) → U :=
+fun {L I} [Fintype I] {R} p x f => p.gate fun i => f (x i)
+def Onsiteability.Plaquette.bulkAngle : {B L : Type} →
+  [inst : Group B] →
+    [MulAction B L] → Finset Density.Point → ℕ → (B → Density.Rule L Angle) → B → Density.Config L → Angle :=
+fun {B L} [Group B] [MulAction B L] M d v g y =>
+  Plaquette.faceSum M d (g⁻¹ • y) ((Density.square (Density.move Density.ex) (Density.move Density.ey) d) (v g))
+def Onsiteability.Plaquette.scalarDisk : {G B L I : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [MulAction B L] →
+        [inst_3 : Fintype I] →
+          {e : Extension G B} →
+            {R : Region} →
+              Resolution R I →
+                (I → Density.Config L) →
+                  Section e → (G →* U) → Finset Density.Point → ℕ → (B → Density.Rule L Angle) → B → U :=
+fun {G B L I} [Group G] [Group B] [MulAction B L] [Fintype I] {e} {R} p x s V M d v g =>
+  Plaquette.readGate p x (Plaquette.bulkAngle M d v g) * V (lift s g)
+def Onsiteability.Plaquette.sectorAngle : {B L : Type} →
+  [inst : Group B] →
+    [MulAction B L] →
+      Finset Density.Point →
+        ℕ →
+          (B → B → Density.Rule L Angle) →
+            (B → B → Density.Rule L Angle) → Plaquette.Mask → B → B → Density.Config L → Angle :=
+fun {B L} [Group B] [MulAction B L] M d a b J g h y => Plaquette.arcSum M J d ((g * h)⁻¹ • y) (a g h) (b g h)
+def Onsiteability.Plaquette.sectorGate : {B L I : Type} →
+  [inst : Group B] →
+    [MulAction B L] →
+      [inst : Fintype I] →
+        {R : Region} →
+          Resolution R I →
+            (I → Density.Config L) →
+              Finset Density.Point →
+                ℕ → (B → B → Density.Rule L Angle) → (B → B → Density.Rule L Angle) → Plaquette.Mask → B → B → U :=
+fun {B L I} [Group B] [MulAction B L] [Fintype I] {R} p x M d a b J g h =>
+  Plaquette.readGate p x (Plaquette.sectorAngle M d a b J g h)
+def Onsiteability.Plaquette.southeast : Density.Point → Bool :=
+fun i => Plaquette.rightHalf i && decide (i.2 ≤ 0)
+def Onsiteability.Plaquette.northeast : Density.Point → Bool :=
+fun i => Plaquette.rightHalf i && decide (0 < i.2)
+def Onsiteability.Plaquette.westHalf : Density.Point → Bool :=
+fun i => !Plaquette.rightHalf i
+def Onsiteability.Plaquette.lowGate : {B L I : Type} →
+  [inst : Group B] →
+    [MulAction B L] →
+      [inst : Fintype I] →
+        {R : Region} →
+          Resolution R I → (I → Density.Config L) → ℕ → ℤ → (B → B → B → Density.Rule L Angle) → B → B → B → U :=
+fun {B L I} [Group B] [MulAction B L] [Fintype I] {R} p x d l c g h k =>
+  Plaquette.readGate p x fun y => -Plaquette.endpoint d (Plaquette.pole l) c g h k y
+def Onsiteability.Plaquette.highGate : {B L I : Type} →
+  [inst : Group B] →
+    [MulAction B L] →
+      [inst : Fintype I] →
+        {R : Region} →
+          Resolution R I → (I → Density.Config L) → ℕ → ℤ → (B → B → B → Density.Rule L Angle) → B → B → B → U :=
+fun {B L I} [Group B] [MulAction B L] [Fintype I] {R} p x d h c g i k =>
+  Plaquette.readGate p x (Plaquette.endpoint d (Plaquette.pole h) c g i k)
+@Plaquette.read_values : ∀ {L I : Type} [inst : Fintype I] {R : Region} (p : Resolution R I) (x : I → Density.Config L)
+  (f : Density.Config L → Angle), Plaquette.Values p x (Plaquette.readGate p x f) f
+@Plaquette.Values.gate : ∀ {L I : Type} [inst : Fintype I] {R : Region} {p : Resolution R I} {x : I → Density.Config L}
+  {u : U} {f : Density.Config L → Angle}, Plaquette.Values p x u f → u = Plaquette.readGate p x f
+@Plaquette.Values.fixed : ∀ {L I : Type} [inst : Fintype I] {R : Region} {p : Resolution R I} {x : I → Density.Config L}
+  {u : U} {f : Density.Config L → Angle}, Plaquette.Values p x u f → ∀ (i : I), (conjugate u) (p.P i) = p.P i
+@Plaquette.Values.local : ∀ {L I : Type} [inst : Fintype I] {R : Region} {p : Resolution R I} {x : I → Density.Config L}
+  {u : U} {f : Density.Config L → Angle}, Plaquette.Values p x u f → LocalEven R u
+@Plaquette.Shifts.diagonal : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I]
+  {R : Region} {p : Resolution R I} {x : I → Density.Config L} {D A : B → U},
+  Plaquette.Shifts p x D → (∀ (g : B), Plaquette.Diagonal p x (A g)) → Plaquette.Shifts p x fun g => A g * D g
+@Plaquette.diagonal_defect : ∀ {G B L I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {R T : Region} {p : Resolution R I}
+  {x : I → Density.Config L} {V : G →* U} {A : B → U},
+  Onsite e T V →
+    R ≤ T →
+      Plaquette.Shifts p x (⇑V ∘ lift s) →
+        ∀ {a : B → Density.Config L → Angle},
+          (∀ (g : B), Plaquette.Values p x (A g) (a g)) →
+            ∀ (g k : B),
+              Plaquette.Values p x (defect s (regionParity T) (fun i => A i * (⇑V ∘ lift s) i) g k) fun y =>
+                a g y + a k (g⁻¹ • y) + -a (g * k) y
+@Plaquette.bulk_coboundary : ∀ {B L : Type} [inst : Group B] [inst_1 : MulAction B L] {d : ℕ}
+  {v : B → Density.Rule L Angle} {a b : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle},
+  Density.BlockLift d v a b c →
+    ∀ (M : Finset Density.Point) (g k : B) (y : Density.Config L),
+      Plaquette.bulkAngle M d v g y + Plaquette.bulkAngle M d v k (g⁻¹ • y) + -Plaquette.bulkAngle M d v (g * k) y =
+        Plaquette.sectorAngle M d a b (fun x => true) g k y
+@Plaquette.scalarDisk_shifts : ∀ {G B L I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {R : Region} {p : Resolution R I} {x : I → Density.Config L}
+  {V : G →* U},
+  Plaquette.Shifts p x (⇑V ∘ lift s) →
+    ∀ (M : Finset Density.Point) (d : ℕ) (v : B → Density.Rule L Angle),
+      Plaquette.Shifts p x (Plaquette.scalarDisk p x s V M d v)
+@Plaquette.scalarDisk_defect : ∀ {G B L I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {R T : Region} {p : Resolution R I}
+  {x : I → Density.Config L} {V : G →* U} {d : ℕ} {v : B → Density.Rule L Angle} {a b : B → B → Density.Rule L Angle}
+  {c : B → B → B → Density.Rule L Angle},
+  Onsite e T V →
+    R ≤ T →
+      Plaquette.Shifts p x (⇑V ∘ lift s) →
+        Density.BlockLift d v a b c →
+          ∀ (M : Finset Density.Point) (g k : B),
+            defect s (regionParity T) (Plaquette.scalarDisk p x s V M d v) g k =
+              Plaquette.sectorGate p x M d a b (fun x => true) g k
+@Plaquette.sector_sum : ∀ {B L : Type} [inst : Group B] [inst_1 : MulAction B L] {J K H : Plaquette.Mask},
+  (∀ (i : Density.Point), J i = (K i || H i)) →
+    (∀ (i : Density.Point), K i = true → H i = false) →
+      ∀ (M : Finset Density.Point) (d : ℕ) (a b : B → B → Density.Rule L Angle) (g k : B) (y : Density.Config L),
+        Plaquette.sectorAngle M d a b J g k y =
+          Plaquette.sectorAngle M d a b K g k y + Plaquette.sectorAngle M d a b H g k y
+@Plaquette.sector_mul : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I] {R : Region}
+  {J K H : Plaquette.Mask},
+  (∀ (i : Density.Point), J i = (K i || H i)) →
+    (∀ (i : Density.Point), K i = true → H i = false) →
+      ∀ (p : Resolution R I) (x : I → Density.Config L) (M : Finset Density.Point) (d : ℕ)
+        (a b : B → B → Density.Rule L Angle) (g k : B),
+        Plaquette.sectorGate p x M d a b J g k =
+          Plaquette.sectorGate p x M d a b K g k * Plaquette.sectorGate p x M d a b H g k
+@Plaquette.arc_mul : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I] {R : Region}
+  (p : Resolution R I) (x : I → Density.Config L) (M : Finset Density.Point) (d : ℕ)
+  (a b : B → B → Density.Rule L Angle) (g k : B),
+  Plaquette.sectorGate p x M d a b Plaquette.rightHalf g k =
+    Plaquette.sectorGate p x M d a b Plaquette.southeast g k * Plaquette.sectorGate p x M d a b Plaquette.northeast g k
+@Plaquette.scalar_sectors : ∀ {G B L I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {R T : Region} {p : Resolution R I}
+  {x : I → Density.Config L} {V : G →* U} {d : ℕ} {v : B → Density.Rule L Angle} {a b : B → B → Density.Rule L Angle}
+  {c : B → B → B → Density.Rule L Angle},
+  Onsite e T V →
+    R ≤ T →
+      Plaquette.Shifts p x (⇑V ∘ lift s) →
+        Density.BlockLift d v a b c →
+          ∀ (M : Finset Density.Point) (g k : B),
+            defect s (regionParity T) (Plaquette.scalarDisk p x s V M d v) g k =
+              Plaquette.sectorGate p x M d a b Plaquette.westHalf g k *
+                (Plaquette.sectorGate p x M d a b Plaquette.southeast g k *
+                  Plaquette.sectorGate p x M d a b Plaquette.northeast g k)
+@Plaquette.scalar_read : ∀ {G B L I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {R : Region} {p : Resolution R I} {x : I → Density.Config L}
+  {V : G →* U} {M : Finset Density.Point} {l : ℤ} {n : ℕ},
+  Plaquette.Spans M l n →
+    Plaquette.Shifts p x (⇑V ∘ lift s) →
+      ∀ (d : ℕ) (v : B → Density.Rule L Angle) (a b : B → B → Density.Rule L Angle)
+        (c : B → B → B → Density.Rule L Angle),
+        Plaquette.ScalarRead (Plaquette.scalarDisk p x s V M d v)
+          (fun g k =>
+            Plaquette.sectorGate p x M d a b Plaquette.southeast g k *
+              Plaquette.sectorGate p x M d a b Plaquette.northeast g k)
+          (Plaquette.sectorGate p x M d a b Plaquette.southeast) (Plaquette.lowGate p x d l c)
+          (Plaquette.highGate p x d (l + ↑n) c) d a b c
+'Onsiteability.Plaquette.read_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Values.gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Values.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Values.local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Shifts.diagonal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.diagonal_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.bulk_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.scalarDisk_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.scalarDisk_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.sector_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.sector_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.arc_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.scalar_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.scalar_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 14.14
+user 0.54
+sys 1.81

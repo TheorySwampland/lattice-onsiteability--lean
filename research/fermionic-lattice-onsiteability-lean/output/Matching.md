@@ -49,3 +49,9 @@ $$
 [SectorFactors](Onsiteability/SectorFactors.lean) retains the given first and last circuits. [SectorPatch](Onsiteability/SectorPatch.lean) grows supports by the light cone of the basis change. [SectorProgram](Onsiteability/SectorProgram.lean) concatenates three genuine implementations and [SectorReading](Onsiteability/SectorReading.lean) recovers the exact prescribed values after raising the measured disk and interval back to the working basis.
 
 [专项 16 项](../work/check/sector-reading-audit.log)给出 `Blocking.sector_reading` 的完整前提和核验。这里用一套边带电路得到了允许的左右端点调整。分次齐次端点可以同为奇。尚需为两个下降阶段分别给出 `Y` 的内区比较、三个扇区的实际门表和精确乘积。
+
+## Scalar schedule · 标量盘的有限排程
+
+[The exact diagonal defect](Onsiteability/ScalarDisk.lean) uses an honest reference on all retained factors. The sector product, its two selected halves and the endpoint signs use one resolution and one lift. [ScalarSectors](Onsiteability/ScalarSectors.lean) gives these identities before any support estimates. [Audit of 14 declarations](../work/check/scalar-sectors-audit.log).
+
+[WindowSample](Onsiteability/WindowSample.lean) detects a difference of sampled phases at a single label and builds an even gate on its enlarged window. [RimCircuit](Onsiteability/RimCircuit.lean) schedules only the positive and negative crossing sets. [ScalarLayout](Onsiteability/ScalarLayout.lean) gives the disk, three sector circuits and both endpoint supports given a geometric layout, local readout and the reference circuit. The common dependence radius is independent of the disk. [Audit of 22 declarations](../work/check/scalar-layout-audit.log). 这一步尚未从原模型取得几何包含、读数和盘内作用。
