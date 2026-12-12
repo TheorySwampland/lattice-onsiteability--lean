@@ -1,0 +1,246 @@
+Checking AuditQuantumReduction at 2026-12-12T15:19:02Z
+def Onsiteability.Face.register : Type → Site → Region :=
+fun B x => (∅, {RegularNet.label B 3 x})
+def Onsiteability.Face.recorded : Cell → ℕ → Type → Site → Region :=
+fun c D B => Face.balanced c D B ⊔ Face.register B
+structure Onsiteability.Face.Letters {G B : Type} [Group G] [Group B] [Fintype B] (e : Extension G B) (L : ℕ) (I : Type)
+  [Fintype I] : Type
+number of parameters: 9
+fields:
+  Onsiteability.Face.Letters.site : Site → G →* U
+  Onsiteability.Face.Letters.action : G →* U
+  Onsiteability.Face.Letters.single : (x : Site) → Resolution (Face.register B x) B
+  Onsiteability.Face.Letters.joint : Resolution ((torus L).sup (Face.register B)) I
+  Onsiteability.Face.Letters.read : I → Site → B
+  Onsiteability.Face.Letters.onsite : ∀ (x : Site),
+      Onsite e (Face.register B x) (self.site x) ∧ Reference e (Face.register B x) (self.site x)
+  Onsiteability.Face.Letters.move : ∀ (x : Site) (g : G) (b : B),
+      (conjugate ((self.site x) g)) ((self.single x).P b) = (self.single x).P (e.rightHom g * b)
+  Onsiteability.Face.Letters.genuine : Onsite e ((torus L).sup (Face.register B)) self.action
+  Onsiteability.Face.Letters.product : ∀ (g : G), self.action g = onsiteProduct (torus L).toList self.site g
+  Onsiteability.Face.Letters.projects : ∀ (i : I),
+      ∀ x ∈ torus L, (self.single x).P (self.read i x) * self.joint.P i = self.joint.P i
+  Onsiteability.Face.Letters.select : ∀ (b : Site → B) (X : Op),
+      (∀ i ∈ torus L, (self.single i).P (b i) * X = X) →
+        ∃ j, (∀ i ∈ torus L, self.read j i = b i) ∧ self.joint.P j * X = X
+constructor:
+  Onsiteability.Face.Letters.mk {G B : Type} [Group G] [Group B] [Fintype B] {e : Extension G B} {L : ℕ} {I : Type}
+    [Fintype I] (site : Site → G →* U) (action : G →* U) (single : (x : Site) → Resolution (Face.register B x) B)
+    (joint : Resolution ((torus L).sup (Face.register B)) I) (read : I → Site → B)
+    (onsite : ∀ (x : Site), Onsite e (Face.register B x) (site x) ∧ Reference e (Face.register B x) (site x))
+    (move : ∀ (x : Site) (g : G) (b : B), (conjugate ((site x) g)) ((single x).P b) = (single x).P (e.rightHom g * b))
+    (genuine : Onsite e ((torus L).sup (Face.register B)) action)
+    (product : ∀ (g : G), action g = onsiteProduct (torus L).toList site g)
+    (projects : ∀ (i : I), ∀ x ∈ torus L, (single x).P (read i x) * joint.P i = joint.P i)
+    (select :
+      ∀ (b : Site → B) (X : Op),
+        (∀ i ∈ torus L, (single i).P (b i) * X = X) → ∃ j, (∀ i ∈ torus L, read j i = b i) ∧ joint.P j * X = X) :
+    Face.Letters e L I
+def Onsiteability.Face.Setup.QuantumAt : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {s : Section e} →
+          {f : Family G} →
+            {M N D j r k m n b : ℕ} →
+              {pn : 0 < n} →
+                {v R : Site → G →* U} →
+                  {X : G → U} →
+                    {S : Face.Mesh s f D j r k m pn v R X M} →
+                      {q : Site → G →* U} →
+                        {C : Face.EdgeRule B} →
+                          {d : ℕ} →
+                            [NeZero N] →
+                              [NeZero d] →
+                                [inst_4 : Fintype B] →
+                                  {I : Type} →
+                                    [inst_5 : Fintype I] →
+                                      Face.Setup S q b C (d * N) →
+                                        Face.VertexRule B →
+                                          Density.Texture.Bits B →
+                                            Density.Texture.Bits B →
+                                              ℕ →
+                                                Face.Letters e (2 * n * (d * N)) I →
+                                                  Circuit → (B → (Grid (d * N) → B) → Phase) → Prop :=
+fun {G B} [Group G] [Group B] {e} {s} {f} {M N D j r k m n b} {pn} {v R} {X} {S} {q} {C} {d} [NeZero N] [NeZero d]
+    [Fintype B] {I} [Fintype I] L V u t a p W δ =>
+  (p.readout pn ⋯ f.cell D).Full ∧
+    ValidCircuit (Face.recorded f.cell D B) (↑(torus (2 * n * (d * N)))) (2 * n * (d * N)) (Face.totalCost n 0 a d) W ∧
+      (∀ (i : I),
+          SignWord.OnColumn (p.joint.P i) (value W) (L.explicitControl V u t (Face.onGrid (d * N) (p.field i)))) ∧
+        Face.ScalarLaw s L.A L.T (L.explicitControl V u t) δ ∧
+          (∀ (g h : B) (z : Grid (d * N) → B),
+              Face.inputPhase δ (g * h) z = Face.inputPhase δ h z * Face.inputPhase δ g (h • z)) ∧
+            ∀ (g : G) (i : I),
+              ∃ j_1,
+                p.field j_1 = e.rightHom g • p.field i ∧
+                  p.joint.P j_1 * (↑(L.T g * p.action g) * p.joint.P i) = ↑(L.T g * p.action g) * p.joint.P i ∧
+                    SignWord.OnColumn (p.joint.P i) ((value W)⁻¹ * (L.A g * p.action g) * value W)
+                      (phase (Face.inputPhase δ (e.rightHom g) (Face.onGrid (d * N) (p.field i))) *
+                        (L.T g * p.action g))
+def Onsiteability.Face.Setup.QuantumStep : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {s : Section e} →
+          {f : Family G} →
+            {M D j r k m n b : ℕ} →
+              {pn : 0 < n} →
+                {v R : Site → G →* U} →
+                  {X : G → U} →
+                    {S : Face.Mesh s f D j r k m pn v R X M} →
+                      {q : Site → G →* U} →
+                        {C : Face.EdgeRule B} →
+                          [Finite B] → Face.Setup S q b C M → Face.VertexPhase B → (d : ℕ) → [NeZero d] → Prop :=
+fun {G B} [Group G] [Group B] {e} {s} {f} {M D j r k m n b} {pn} {v R} {X} {S} {q} {C} [Finite B] H α d [NeZero d] =>
+  ∀ (x y : B → Density.Rule B Density.Texture.F₂) (c : B → B → Density.Rule B Density.Texture.F₂),
+    Density.Degree.Lifts (Face.inputBits H.rule) x y c →
+      Density.Degree.StrongZero c →
+        ∃ u t,
+          Face.Erases H.rule d u t ∧
+            ∃ a,
+              Face.Bounds a u t ∧
+                ∀ (N : ℕ) [inst_4 : NeZero N],
+                  M ≤ d * N →
+                    2 ≤ N →
+                      Face.colorsPeriod n 0 (Face.reach a d) ∣ 2 * n * (d * N) →
+                        ∃ L,
+                          L.Uses H.rule α ∧
+                            have x := Fintype.ofFinite B;
+                            ∃ I x_1 p W δ, L.QuantumAt H.rule u t a p W δ
+def Onsiteability.QuantumReduction : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → [Finite B] → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} [Finite B] s f =>
+  ∃ q,
+    Face.RegularCopy e q ∧
+      ∃ D j r k m J,
+        0 < D ∧
+          ∀ b ≥ Face.gridWidth r k j,
+            ∀ n ≥ max J (Face.vertexSize b r j m),
+              ∀ (pn : 0 < n),
+                f.cell.q ∣ 2 * n →
+                  ∃ v R X a S C H α,
+                    H.Law α ∧
+                      Face.Descent H.rule ∧
+                        let d := Nat.card B;
+                        have x := ⋯;
+                        H.Extraction α d ∧ H.QuantumStep α d
+Face.register_device : ∀ (B : Type) (x : Site), Face.register B x = { modes := 0, levels := Nat.card B - 1 }.region x 3
+Face.register_geo : ∀ (B : Type), Geometric (Face.register B)
+Face.recorded_geo : ∀ (c : Cell) (D : ℕ) (B : Type), Geometric (Face.recorded c D B)
+Face.register_fresh : ∀ (c : Cell) (D : ℕ) (B : Type) (x y : Site), Disjoint (Face.balanced c D B x) (Face.register B y)
+Face.register_sep : ∀ (c : Cell) (D : ℕ) (B : Type) (A E : Finset Site),
+  Disjoint (A.sup (Face.balanced c D B)) (E.sup (Face.register B))
+@Face.register_rep : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] {e : Extension G B}
+  (s : Section e),
+  Central e →
+    ∀ (x : Site),
+      ∃ v p,
+        Onsite e (Face.register B x) v ∧
+          Reference e (Face.register B x) v ∧ ∀ (g : G) (b : B), (conjugate (v g)) (p.P b) = p.P (e.rightHom g * b)
+@Face.letters : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] {e : Extension G B}
+  (s : Section e), Central e → ∀ (L : ℕ), ∃ I x, Nonempty (Face.Letters e L I)
+@Face.Letters.transport : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  {e : Extension G B} {L : ℕ} (p : Face.Letters e L I) (i : I) (g : Site → G),
+  have w := Parallel.over (torus L) fun j => (p.site j) (g j);
+  ∃ k, (∀ j ∈ torus L, p.read k j = e.rightHom (g j) * p.read i j) ∧ p.joint.P k * (↑w * p.joint.P i) = ↑w * p.joint.P i
+@Face.Letters.full : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  {e : Extension G B} {L : ℕ} (p : Face.Letters e L I) (s : Section e) (b : Site → B),
+  ∃ i, (∀ j ∈ torus L, p.read i j = b j) ∧ p.joint.P i ≠ 0
+@Face.Letters.reader : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  {e : Extension G B} {n N : ℕ} (p : Face.Letters e (2 * n * N) I) (pn : 0 < n) (pN : 0 < N) (c : Cell) (D : ℕ),
+  Face.Reader (Face.balanced c D B) (p.readout pn pN c D)
+@Face.Letters.complete : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  {e : Extension G B} {n N : ℕ} (p : Face.Letters e (2 * n * N) I) (pn : 0 < n) (pN : 0 < N) (c : Cell) (D : ℕ)
+  (s : Section e), (p.readout pn pN c D).Full
+@Face.Letters.permutes : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  {e : Extension G B} {n N : ℕ} (p : Face.Letters e (2 * n * N) I) (pn : 0 < n) (pN : 0 < N) (c : Cell) (D : ℕ) (g : G)
+  (i : I),
+  have r := p.readout pn pN c D;
+  ∃ j, r.label j = e.rightHom g • r.label i ∧ r.P j * (↑(p.action g) * r.P i) = ↑(p.action g) * r.P i
+@replace_column : ∀ {P Q : Op} {C v R : U},
+  SignWord.OnColumn Q C v → Q * (↑R * P) = ↑R * P → SignWord.OnColumn P (v * R) (C * R)
+@control_column : ∀ {P Q : Op} {C u v A T w : U} {z : Phase},
+  SignWord.OnColumn P C u →
+    SignWord.OnColumn Q C v →
+      Q * (↑w * P) = ↑w * P →
+        Commute w u →
+          Commute (↑T) Q →
+            v⁻¹ * A * u = phase z * T →
+              Q * (↑(T * w) * P) = ↑(T * w) * P ∧ SignWord.OnColumn P (C⁻¹ * (A * w) * C) (phase z * (T * w))
+@Face.ScalarLaw.input_law : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {N : ℕ}
+  {s : Section e} {J : (Grid N → B) → U} {A T : G →* U} {δ : B → (Grid N → B) → Phase},
+  Face.ScalarLaw s A T J δ →
+    ∀ (g k : B) (z : Grid N → B), Face.inputPhase δ (g * k) z = Face.inputPhase δ k z * Face.inputPhase δ g (k • z)
+@Face.ScalarLaw.column : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  {e : Extension G B} {n N D : ℕ} {c : Cell} {s : Section e} {J : (Grid N → B) → U} {A T : G →* U}
+  {δ : B → (Grid N → B) → Phase},
+  Face.ScalarLaw s A T J δ →
+    ∀ (p : Face.Letters e (2 * n * N) I),
+      0 < n →
+        0 < N →
+          (∀ (z : Grid N → B), LocalEven ((torus (2 * n * N)).sup (Face.balanced c D B)) (J z)) →
+            Onsite e ((torus (2 * n * N)).sup (Face.balanced c D B)) T →
+              ∀ {C : U},
+                (∀ (i : I), SignWord.OnColumn (p.joint.P i) C (J (Face.onGrid N (p.field i)))) →
+                  ∀ (g : G) (i : I),
+                    ∃ j,
+                      p.field j = e.rightHom g • p.field i ∧
+                        p.joint.P j * (↑(T g * p.action g) * p.joint.P i) = ↑(T g * p.action g) * p.joint.P i ∧
+                          SignWord.OnColumn (p.joint.P i) (C⁻¹ * (A g * p.action g) * C)
+                            (phase (Face.inputPhase δ (e.rightHom g) (Face.onGrid N (p.field i))) * (T g * p.action g))
+@Face.Setup.Uses.quantum : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} {L : Face.Setup S q b C (d * N)} [inst_3 : NeZero d]
+  {u t : Density.Texture.Bits B} [inst_4 : Fintype B] {I : Type} [inst_5 : Fintype I],
+  L.Uses V α →
+    Face.RegularCopy e q →
+      Face.vertexSize b r j m ≤ n →
+        Face.Erases V d u t →
+          Face.Bounds a u t →
+            Face.colorsPeriod n 0 (Face.reach a d) ∣ 2 * n * (d * N) →
+              2 ≤ N → ∀ (p : Face.Letters e (2 * n * (d * N)) I), ∃ W δ, L.QuantumAt V u t a p W δ
+@Face.Setup.ScalarStep.quantum : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} [inst_2 : Finite B],
+  Central e →
+    Face.RegularCopy e q →
+      Face.vertexSize b r j m ≤ n →
+        ∀ {H : Face.Setup S q b C M} {α : Face.VertexPhase B} {d : ℕ} [inst_3 : NeZero d],
+          H.ScalarStep α d → H.QuantumStep α d
+Face.schedulable : ∀ (n a d M : ℕ) [NeZero d],
+  ∃ t > 0, ∀ N ≥ max 2 M, t ∣ N → M ≤ d * N ∧ 2 ≤ N ∧ Face.colorsPeriod n 0 (Face.reach a d) ∣ 2 * n * (d * N)
+@ParityReduction.quantum : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [inst_2 : Finite B], ParityReduction s f → Central e → QuantumReduction s f
+@Admissible.quantum_reduction : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [inst_2 : Finite B] [Finite G],
+  Admissible e f →
+    Central e → (∃ r, ∀ (D : Disk), D.Large r → ∃ a, a.Agrees D r f s ∧ After.Initial a D r f s) → QuantumReduction s f
+@Vanishing.quantum_reduction : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [inst_2 : Finite B] [Finite G], Vanishing s f → Central e → Admissible e f → QuantumReduction s f
+'Onsiteability.Face.register_device' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.register_geo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.recorded_geo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.register_fresh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.register_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.register_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.letters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Letters.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Letters.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Letters.reader' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Letters.complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Letters.permutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.replace_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.control_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.ScalarLaw.input_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.ScalarLaw.column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.Uses.quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.ScalarStep.quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.schedulable' depends on axioms: [propext]
+'Onsiteability.ParityReduction.quantum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.quantum_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.quantum_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.44
+user 0.53
+sys 0.90

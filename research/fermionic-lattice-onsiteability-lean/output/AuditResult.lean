@@ -581,3 +581,28 @@ open Onsiteability
 #print axioms Face.Setup.scalar_step
 #print axioms Admissible.parity_reduction
 #print axioms Vanishing.parity_reduction
+
+#check @Face.Setup.Uses.explicit_law
+#check @Face.ReadsAt.block
+#check @schedule_selection
+#check @Face.Reader.pair_schedule
+#check @Face.Setup.Uses.scheduled_scalar
+#check @Face.letters
+#check @Face.Letters.complete
+#check @Face.ScalarLaw.column
+#check @Face.Setup.Uses.quantum
+#check @Face.schedulable
+#check @Admissible.quantum_reduction
+#check @Vanishing.quantum_reduction
+#print axioms Face.Setup.Uses.explicit_law
+#print axioms Face.ReadsAt.block
+#print axioms schedule_selection
+#print axioms Face.Reader.pair_schedule
+#print axioms Face.Setup.Uses.scheduled_scalar
+#print axioms Face.letters
+#print axioms Face.Letters.complete
+#print axioms Face.ScalarLaw.column
+#print axioms Face.Setup.Uses.quantum
+#print axioms Face.schedulable
+#print axioms Admissible.quantum_reduction
+#print axioms Vanishing.quantum_reduction

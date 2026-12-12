@@ -295,3 +295,7 @@
 ## 四段量子控制
 
 15:03–15:09 UTC。六模块净增 430 行，累计 46,063 行。`Setup.Uses.scheduled_scalar` 在给定可分辨局域标签、同一空间原像以及颜色整除条件时构造一条电路，同时实现所有固定标签的酉。调用 `Resolution.select_local`、`schedule_word` 与 `ValidCircuit.chain`。见[专项 12 项](check/control-assembly-audit.log)，公理均为标准三项。下一步构造含所有周期标签的实际玻色读出和真表示。
+
+## 量子标签与共轭
+
+15:10–15:19 UTC。六模块净增 412 行，累计 46,475 行。`Vanishing.quantum_reduction` 将真表示玻色读出与四段电路相接。实际逐列共轭仍需同一强三类的原像，见[条件说明](../output/Descent.md#quantum-reduction--量子标签与实际共轭)。[专项 22 项](check/quantum-reduction-audit.log)和[根报告 280 项](check/result.log)限标准三项公理的子集。复用本单元 `regularRep`、`Pack.regular_projection`、`joint_readout` 和 `OnColumn`，无新依赖。

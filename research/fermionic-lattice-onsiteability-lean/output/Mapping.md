@@ -313,3 +313,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Coherent schedule · 四段控制合并
 
 [Face controls](../input/supplement/face.md#消去边的作用) and [degree controls](../input/supplement/descent.md#顶点次数与偶门) map to the [joint schedule](Descent.md#coherent-schedule--同一条受控电路) and [audit](../work/check/control-assembly-audit.log). 同一条电路覆盖一套读出中的所有标签列。保留 `Reader`、`Erases` 及颜色周期的条件。
+
+## Quantum reduction · 标签寄存器与实际共轭
+
+[Quantum face controls](../input/supplement/face.md) and [vertex controls](../input/supplement/descent.md#顶点次数与偶门) map to [the register construction and exact column identity](Descent.md#quantum-reduction--量子标签与实际共轭), [`Vanishing.quantum_reduction`](Onsiteability/QuantumReduction.lean) and [audit](../work/check/quantum-reduction-audit.log). 每个周期向量均由非零投影支持。条件为同一强三类的原像，输出相位仍待下降。

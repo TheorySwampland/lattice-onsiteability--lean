@@ -51,6 +51,7 @@ import Onsiteability.GradedTable
 import Onsiteability.UniformEdge
 import Onsiteability.VertexClass
 import Onsiteability.ParityReduction
+import Onsiteability.QuantumReduction
 
 /-!
 # Atlas 96, periodic fermionic onsiteability

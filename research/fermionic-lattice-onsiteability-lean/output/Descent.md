@@ -58,3 +58,18 @@ Both $M$ and the $Y_i$ refer to the same residual action. The phase is unique fo
 [ControlSchedule](Onsiteability/ControlSchedule.lean) handles the face controls and the installed open edges. [WordSchedule](Onsiteability/WordSchedule.lean) uses the signed pair product with its correction in the actual layer order. [ControlAssembly](Onsiteability/ControlAssembly.lean) adds the explicit block gates. With a label test of physical radius $l$, choose the common physical radius $R=l+2n(a+3d)$, where $2n$ is the face side, $a$ bounds the two edge functions and $d$ is the blocking length. The color period $2R+1$ must divide the physical torus side. The whole circuit has depth and diameter bounded by $8\max(2R,|\mathrm{box}(R)|)$.
 
 [专项报告](../work/check/control-assembly-audit.log)保留了 `Reader` 的读出条件和 `Erases` 的同一强三类原像要求。`Setup.Uses.scheduled_scalar` 给出一条对全体标签扇区同时成立的电路，其值为共轭子的正向选择。实现原题方向时使用伴随电路。具体新增读出与压回原题单个设备的工作另列。
+
+## Quantum reduction · 量子标签与实际共轭
+
+[FaceRegister](Onsiteability/FaceRegister.lean) places a pure bosonic regular representation of the quotient at each physical site. The sites with faces anchored there are read, and the unused sites transform by the same honest action. [JointLabel](Onsiteability/JointLabel.lean) constructs the joint resolution. Starting with a nonzero column, independent shifts at the sites reach each specified assignment. [FullLetters](Onsiteability/FullLetters.lean) then proves that every periodic face field has a nonzero column. The label test has physical radius zero.
+
+For input labels $z$, let $J(z)$ be the explicit four-part product. Write $A$ and $T$ for the two padded actions and $w$ for the added bosonic action. [QuantumColumn](Onsiteability/QuantumColumn.lean) and [QuantumProgram](Onsiteability/QuantumProgram.lean) show that the **same** scheduled circuit $W$ works on every projection $P_i$, with $\bar g$ the image of $g$ and $z_i$ the input field on the finite grid.
+
+$$
+ W^{-1}(A_g w_g)W P_i =
+ \delta_{\bar g}(\bar g z_i)\, T_g w_g P_i.
+$$
+
+The right side lands in a column whose field is $\bar g z_i$. The input phase $\lambda_h(z)=\delta_h(hz)$ has the exact law $\lambda_{hk}(z)=\lambda_k(z)\lambda_h(kz)$. [QuantumReduction](Onsiteability/QuantumReduction.lean) retains the first vertex lift, the strong-class premise, the edge primitive and one bound on its label support, in that order. Divisibility of the coarse side by the color period suffices and gives a tail within one fixed period.
+
+[对应补稿](../input/supplement/descent.md#顶点次数与偶门)中的面寄存器由每个物理格点上的玻色真表示实现。实际只读各面原点。完整性涵盖所有周期标签，并保留逐列共轭中的相位。这里仍以同一顶点次数的强三类有原像为条件，未由盘检验推出。尚需把三个辅助槽装入题面的一个设备，并提取、匹配和消去第四层。见[专项报告](../work/check/quantum-reduction-audit.log)。
