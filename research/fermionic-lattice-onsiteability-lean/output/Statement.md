@@ -37,3 +37,18 @@ Owner 可按[实际类型](../work/check/statement.log)逐层检查。统一界�
 ## Proof status
 
 [The necessity theorem](Onsiteability/Necessity.lean) proves the reverse implication for this candidate. Its [audit](../work/check/necessity.log) checks the full type and transitive axioms. In particular, no comparison of two different boundary choices enters the proof. **Sufficiency is open in this project.** Passing from round disks to square faces, obtaining a uniform normal form at a long edge before fixing the mesh, and comparing cutoffs with their effective parity each need independent justification. The [status](../work/STATE.md) tracks which portions of the original proof have been verified.
+
+## When the collar is enlarged · 扩充时点
+
+This distinction affects necessity. The Atlas card explicitly mentions ordinary stabilization of the boundary circuit representatives. It does not separately spell out the timing of every new matrix factor relative to choosing the disk lifts. The meaning must be reviewed against the intended one-dimensional index calculus.
+
+| Choice | Available when choosing the disk lift | Grading used for its defect | Scope |
+| --- | --- | --- | --- |
+| [Vanishing](Onsiteability/Restriction.lean) | Original system and ordinary bounded matrix factors confined to the collar, including complex fermions | Parity of those actual registers | [necessity](Onsiteability/Necessity.lean) is proved for this choice |
+| [Late.Vanishing](Onsiteability/Late.lean) | Original system and any bosonic padding. Extra fermions may enter the circuit calculus only after the defect is computed. | Original fermion parity | [Late.Claim](Onsiteability/Late.lean) is a different candidate with the same onsite conclusion. No general necessity result here |
+
+In both predicates the input is the original action. The disk must agree on its full physical core. The collar admits no independent auxiliary symmetry with inverse index. Only one common witness is used at each stage. All extra modes used for the onsite conclusion have honest parity representations in either reading.
+
+The [local wall analysis](../input/patch/wall.md) proposes separating the predicates by pulling back a purely bosonic wall-translation symmetry along the quotient from the cyclic group of order four to that of order two. The [coefficient proof](Onsiteability/WallCoefficient.lean) verifies the entire four-by-four cochain equation. If the original index is two on odd-odd label pairs and one otherwise, a strictly positive rational correction is impossible, while the odd-label value √2/2 works over the enlarged value group. The [audit](../work/check/convention.log) also checks the change of defect when an extra mode is merely counted in the grading. These results do not prove the microscopic wall model, its index or its onsiteability.
+
+必要性定理的适用范围是**选盘提升时已经可以使用普通边带矩阵因子**。若只在算出原缺陷后才开放费米因子，需改读 `Late.Claim`。它不共享必要性结论。必须分别复核原题所指、原文演算允许的扩充时点和畴壁构造。两种命题都没有把辅助真表示或给定盘见证写成输入系统的一部分。

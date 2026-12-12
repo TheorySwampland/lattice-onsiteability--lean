@@ -1,0 +1,74 @@
+Checking Onsiteability/Late at 2026-12-12T04:44:15Z
+real 8.03
+user 1.44
+sys 1.41
+Checking Onsiteability/WallCoefficient at 2026-12-12T04:44:23Z
+real 2.65
+user 0.89
+sys 0.79
+Checking AuditConvention at 2026-12-12T04:44:26Z
+def Onsiteability.Late.Claim : Prop :=
+∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+  Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Late.Vanishing s F ↔ StablyOnsite e F)
+def Onsiteability.Late.Vanishing : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} s F =>
+  ∃ r,
+    0 < r ∧
+      ∀ (D : Disk),
+        D.Large r →
+          ∃ a,
+            Late.Agrees a D r F s ∧ Late.BoundaryValid a D r F s ∧ ∀ (I : Arc), D.Long r I → ∃ i, i.Valid a D r I F.cell
+def Onsiteability.Late.Agrees : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] → {e : Extension G B} → Restriction B → Disk → ℕ → Family G → Section e → Prop :=
+fun {G B} [Group G] [Group B] {e} a D r F s =>
+  a.cut.Valid D r ∧
+    ∀ (g : B),
+      DiskQCA (Late.initial a.cut D r F.cell) a.cut.inside r (a.disk g) ∧
+        ∀ X ∈ localAlg ((D.core r).sup F.cell.net), PlaneValue F (lift s g) X ((conjugate (a.disk g)) X)
+def Onsiteability.Late.omegaBoundary : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Restriction B → Cell → Section e → B → B → U :=
+fun {G B} [Group G] [Group B] {e} a c s g h => defect s (regionParity (a.cut.inside.sup c.net)) a.disk g h
+def Onsiteability.Late.BoundaryValid : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] → {e : Extension G B} → Restriction B → Disk → ℕ → Family G → Section e → Prop :=
+fun {G B} [Group G] [Group B] {e} a D r F s =>
+  ∀ (g h : B),
+    a.cut.IndexOne D r F.cell (Late.omegaBoundary a F.cell s g h) ∧
+      ValidCircuit (a.cut.net D r F.cell) (↑(a.cut.belt D r)) 0 r (a.boundary g h) ∧
+        value (a.boundary g h) = Late.omegaBoundary a F.cell s g h
+@Late.defect_identity_extension : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {A : Type}
+  [inst_2 : Group A] (s : Section e) {P Q : A},
+  Commute P Q → ∀ (u : B → A) (g h : B), defect s (P * Q) u g h = defect s P u g h * (parityPower Q (omega s g h))⁻¹
+@Late.extra_mode_changes_defect : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e)
+  (R : Region) {x : Address},
+  x ∉ R.1 →
+    ∀ (u : B → U) {g h : B},
+      omega s g h = odd → defect s (regionParity (R ⊔ ({x}, ∅))) u g h ≠ defect s (regionParity R) u g h
+def Onsiteability.Wall.Corrects : {K : Type} → [Semiring K] → (ZMod 4 → K) → Prop :=
+fun {K} [Semiring K] r => ∀ (a b : ZMod 4), (if Wall.off a ∧ Wall.off b then 2 else 1) * r a * r b = r (a + b)
+Wall.rational_impossible : ¬∃ r, (∀ (a : ZMod 4), 0 < r a) ∧ Wall.Corrects r
+Wall.radical_corrects : (∀ (a : ZMod 4), 0 < Wall.radical a) ∧ Wall.Corrects Wall.radical
+pair_path : ∀ (x y : Address) (mid : List Address), (List.zipWith pairGate (x :: mid) (mid ++ [y])).prod = pairGate x y
+@pair_shared : ∀ {x m y : Address}, x ≠ y → x ≠ m → y ≠ m → pairGate x y * pairGate x m = -(pairGate x m * pairGate x y)
+@canonical_delta_pair : ∀ {B : Type} [inst : Group B] (χ : B → B → Bit) {x m y : Address},
+  x ≠ y →
+    x ≠ m →
+      y ≠ m →
+        ∀ (g h k l : B),
+          delta (fun x => 1) (fun a b => parityPower (pairGate x y) (χ a b))
+              (fun a b => parityPower (pairGate x m) (χ a b)) g h k l =
+            phase (crossingSign (χ g h) (χ k l))
+'Onsiteability.Late.Claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Late.defect_identity_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Late.extra_mode_changes_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Wall.rational_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Wall.radical_corrects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.pair_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.pair_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.pair_shared' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.canonical_delta_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.25
+user 0.58
+sys 0.97

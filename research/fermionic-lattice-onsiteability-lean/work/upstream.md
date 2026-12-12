@@ -40,3 +40,7 @@
 
 * Mathlib [leftRegular](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/RepresentationTheory/Basic.lean) 用群环，PaperLib [SignedPermutation](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Combinatorics/SignedPermutation/Basic.lean) 用有符号置换。这里需要具体 CAR 宇称和原玻色因子的矩阵单位。用 Mathlib `Equiv.mulLeft`、`Equiv.sum_comp` 与本单元 `MatrixFactor` 直接给出受控算符，避免引入转换和基底公理。原空间真表示的公式不同于原稿通过平衡维数构造的实现，结论适用于所有有限区域。
 * [Mathlib Shapiro 定理](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/Shapiro.html) 计算余诱导模上同调。为落实有限支撑和分块前的同一组数据，本单元用原点的自由坐标给出一至三阶显式原像。采用已锁定 Mathlib 的 [AddMonoid.End](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Algebra/Group/Hom/End.lean) 环、[geom_sum_mul](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Algebra/Ring/GeomSum.lean) 和有限求和。这里没有调用任意高阶群上同调或完全分解定理。
+
+## 扩充时点与调度
+
+04:33–04:44。补核 [atlas-96 本机推导](../input/patch/wall.md) 与 [Mathlib 的平方根无理性](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/NumberTheory/Real/Irrational.lean#L139)，实际使用 `irrational_sqrt_two.ne_rat`。源稿的门模拟未作为定理引用。核对 TNLean 的投影和支撑代数文件，其链几何不具备当前二维有中心代表的环面调度接口。分色和跨周期接缝的证明使用 `Int.emod_add_mul_ediv`、`Finset.sum_fiberwise_of_maps_to`、`Finset.sum_map_toList` 与本单元的 `Supported.localEven`。

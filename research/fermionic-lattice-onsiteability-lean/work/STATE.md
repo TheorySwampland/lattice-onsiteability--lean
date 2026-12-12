@@ -51,3 +51,7 @@
 ## 固定周期标量下降
 
 04:35–04:39。Cochain、Density、Descent、ScalarDescent 共 569 行，已编译主源码累计 5,554 行。[核验](check/descent.log)中 7 个声明仅依赖标准三公理。对有一个自由坐标的字母表，在加法交换群上证明 `Density.periodic_primitive`。前提是固定的密度、其两步 `Lifts` 与同一次提升的 `StrongZero`。原像是一个有限支撑规则，按商群阶固定分块后，其作用前后之差对每一个相容环面给出原密度之和。尚需实际电路实现。此处未证明任意密度都有提升、强类的选择无关性或其与题面消失见证的关系。
+
+## 扩充时点
+
+04:39–04:44。补读并保留 [atlas-96 的复核快照](../input/patch/ATTEMPT.md)，分开[两种盘谓词](../output/Statement.md#when-the-collar-is-enlarged--扩充时点)。Late、WallCoefficient、Majorana 新增 254 行。主源码累计通过 5,808 行，另有在建的实际标量电路。已核 `Late.Claim` 的陈述、直接补模式造成的缺陷差、四元循环群系数方程的有理解障碍与根号解、共同端点 Majorana 双线性对的负号及恒等盘作用时的式 (60)。[核验](check/convention.log)中 9 项仅依赖标准三项。未核整套畴壁反例，未把原稿的盘级必要性推广到晚扩充读法。
