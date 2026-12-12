@@ -24,7 +24,7 @@
 
 ## Open direction · 待证方向
 
-The [local sewing argument](../input/manuscript/work/local-sewing-route.md) still needs a passage from round disks to square faces, a finite-edge theorem with bounds fixed before the face scale, and comparison on a common padded graded system. The [scalar-density derivation](../input/manuscript/work/constructive-route.md) concerns a fixed periodic local density. It requires a separate argument connecting the original witness to its strong class. 上述精确相位恢复不产生所需共轭电路，不能据此推出充分性。
+The supplemented route constructs the [square and face tables](Grid.md), the [physical scalar density](Descent.md#common-density--跨体积密度已经构造) and the exact conjugator under the two class tests. For general finite quotients the two identifications in [match.md](../input/supplement/match.md) remain open. 原盘见证与所提取强三类、强四类的匹配仍待证明。奇阶循环商群已有下述完整子类结论。
 
 ## Local reference · 局部参照
 
@@ -337,3 +337,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Four-layer variation · 四段控制的重置响应
 
 [Locality of the residual phase](../input/supplement/descent.md#标量的提升与消去) maps to [the physical reset variation](Descent.md#four-layer-variation--四层实际控制的酉之商) and [audit](../work/check/control-variation-audit.log). 精确比较采用同一平移和固定局部门相位，并逐层保留费米符号。
+
+## Odd cyclic quotient · 奇阶循环商群
+
+[The original equivalence](../input/atlas/source/entry.md) on this subclass is [`atlas96_odd_cyclic`](Onsiteability/OddCyclicResult.lean). See the [proof map](Descent.md#odd-cyclic-quotient--奇阶循环商群的完整等价), [physical density](Onsiteability/ResetLocal.lean), [remaining tests](Onsiteability/TwoLifts.lean) and [audit](../work/check/odd-cyclic-audit.log). 覆盖所有满足主候选定义的奇阶循环商群输入。保留完整盘级宇称和稳定化时点，未换用晚扩充读法。

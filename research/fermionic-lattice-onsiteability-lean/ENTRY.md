@@ -1,6 +1,6 @@
 # Lean 形式化
 
-**Owner 已授权从 3a300b9 恢复，整题未证。** 先读[接续状态](work/STATE.md)、[阶段验收边界](work/RESUME.md)、[末次根审计](work/check/result.log)和[扩充次数引理](output/Onsiteability/DegreeExtension.lean)。
+**奇阶循环商群已证双向等价，一般商群已证必要性。** [子类定理](output/Onsiteability/OddCyclicResult.lean)、[两次下降和待证匹配](output/Descent.md#common-density--跨体积密度已经构造)、[接续状态](work/STATE.md)、[续接位置](work/RESUME.md)和[末次根审计](work/check/result.log)。
 
 ## 任务
 

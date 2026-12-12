@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T15:42:50Z
+Checking Onsiteability at 2026-12-12T16:17:32Z
 real 1.33
-user 0.44
-sys 0.82
-Checking AuditResult at 2026-12-12T15:43:00Z
+user 0.45
+sys 0.83
+Checking AuditResult at 2026-12-12T16:17:39Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -3275,6 +3275,335 @@ Face.schedulable : ∀ (n a d M : ℕ) [NeZero d],
 'Onsiteability.Face.DensityTail.final_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.InImage.lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Face.DensityTail.single' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 2.32
-user 1.32
-sys 0.83
+@Vanishing.labelled_grid : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [inst_2 : Fintype B] [Finite G], Vanishing s f → Central e → Admissible e f → LabelledGrid s f
+@Face.Setup.InstalledTail.extraction : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} [inst_2 : Fintype B]
+  {H : Face.Setup S q b C M} {α : Face.VertexPhase B},
+  H.InstalledTail α →
+    let d := Nat.card B;
+    have x := ⋯;
+    H.Extraction α d
+@Face.Setup.Uses.recover_density : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} {R_1 : ℕ} [inst_3 : NeZero R_1]
+  {H : Face.Setup S q b C (d * R_1)},
+  H.Uses V α →
+    Face.RegularCopy e q →
+      Face.vertexSize b r j m ≤ n →
+        Face.Erases V d u t →
+          ∀ {o : Grid d → B},
+            2 * a < R_1 →
+              (∃ K, ∀ (N : ℕ) [inst_4 : NeZero N], K ≤ N → ∃ L, L.Uses V α ∧ H.ResetComparison L V u t o a) →
+                ∃ δ,
+                  Face.ScalarLaw s H.A H.T (H.explicitControl V u t) δ ∧
+                    Face.DensityTail s S q b C V α u t d (Face.recovered o a δ)
+@Face.Setup.InstalledTail.sufficient : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {α : Face.VertexPhase B}
+  [inst_2 : Fintype B] {H : Face.Setup S q b C M},
+  H.InstalledTail α →
+    Admissible e f →
+      Central e →
+        (∃ x y c, Density.Degree.Lifts (Face.inputBits H.rule) x y c ∧ Density.Degree.StrongZero c) →
+          (let d := Nat.card B;
+            have x := ⋯;
+            ∀ (u t : Density.Texture.Bits B), Face.Erases H.rule d u t → H.ResetLocal α u t d) →
+            (let d := Nat.card B;
+              have x := ⋯;
+              ∀ (u t : Density.Texture.Bits B),
+                Face.Erases H.rule d u t →
+                  ∀ (F : B → Density.Rule (Grid d → B) Angle),
+                    Face.DensityTail s S q b C H.rule α u t d F →
+                      ∃ z a₁ a₂ c, Density.Lifts (Density.recenter F z) a₁ a₂ c ∧ InImage s (Density.strong 1 c)) →
+              StablyOnsite e f
+@Density.Degree.Lifts.odd_order : ∀ {B X : Type} [inst : Group B] [Fintype B] [inst_2 : MulAction B X]
+  {d a b : B → Density.Texture.Bits X} {c : B → B → Density.Texture.Bits X},
+  Density.Degree.Lifts d a b c → ∀ (o : X), Odd (Nat.card B) → Density.Degree.StrongZero c
+@InImage.cyclic : ∀ {G B X : Type} [inst : Group G] [inst_1 : Group B] [Fintype B] [inst_3 : MulAction B X]
+  {e : Extension G B} [IsCyclic B] {d : B → Density.Rule X Angle} {a b : B → B → Density.Rule X Angle}
+  {c : B → B → B → Density.Rule X Angle} (s : Section e) (o : X), Density.Lifts d a b c → InImage s (Density.strong o c)
+@SignWord.Relations.trim : ∀ {ι : Type} [inst : DecidableEq ι] {K : SignWord.Form ι} {u : ι → U} [inst_1 : Fintype ι],
+  SignWord.Relations K u →
+    ∀ {v : U} (l : List ι) (a b : ι → Density.Texture.F₂),
+      (∀ i ∉ l, a i = b i ∧ (a i ≠ 0 → Commute (u i) v)) →
+        SignWord.product K u a * v * (SignWord.product K u b)⁻¹ = SignWord.scan K u l a * v * (SignWord.scan K u l b)⁻¹
+@SignWord.RowLink.front_eq : ∀ {ι κ : Type} [inst : DecidableEq ι] [inst_1 : DecidableEq κ] {K : SignWord.Form ι}
+  {H : SignWord.Form κ} {u : ι → U} {v : κ → U} {w : U} {a : ι → Density.Texture.F₂} {b : κ → Density.Texture.F₂}
+  {E : ι → κ → Prop} {i : ι} {j : κ},
+  SignWord.RowLink E K H u v w i j →
+    (∀ (x : ι) (y : κ), E x y → a x = b y) → act w (SignWord.front K u a i) = SignWord.front H v b j
+@Face.Reset.PairAt.parallel : ∀ {M N s r : ℕ} [NeZero M] [NeZero N] {i : Texture.Square M} {j : Texture.Square N}
+  {α I J : Type} [Fintype α] {net : Site → Region} {e : Texture.Square N × α ≃ J} {f : Texture.Square M × α ≃ I}
+  {w A B : U} {u u' : I → U} {v v' : J → U},
+  Face.Reset.PairAt net s r i j w A B →
+    Geometric net →
+      0 < s →
+        2 * (r + 3) < M →
+          2 * (r + 3) < N →
+            ∀ {S : Finset I} {T : Finset J},
+              (∀ (k : I), k ∈ S) →
+                (∀ (k : J), k ∈ T) →
+                  Face.Reset.BoundedLayer net s f u →
+                    Face.Reset.BoundedLayer net s f u' →
+                      Face.Reset.BoundedLayer net s e v →
+                        Face.Reset.BoundedLayer net s e v' →
+                          Face.Reset.Unchanged f i (r + 3) u u' →
+                            Face.Reset.Unchanged e j (r + 3) v v' →
+                              Face.Reset.Translated f e i j (r + 3) w u v →
+                                Face.Reset.Translated f e i j (r + 3) w u' v' →
+                                  Face.Reset.PairAt net s (r + 6) i j w (Parallel.over S u * A * (Parallel.over S u')⁻¹)
+                                    (Parallel.over T v * B * (Parallel.over T v')⁻¹)
+@Face.Reset.PairAt.signed : ∀ {M N s r : ℕ} [inst : NeZero M] [inst_1 : NeZero N] {i : Texture.Square M}
+  {j : Texture.Square N} {w A B : U} {net : Site → Region} {u : Texture.Edge (Texture.Square M) → U}
+  {v : Texture.Edge (Texture.Square N) → U} {f f' : Texture.Edges (Texture.Square M)}
+  {g g' : Texture.Edges (Texture.Square N)},
+  Face.Reset.PairAt net s r i j w A B →
+    Geometric net →
+      0 < s →
+        2 * (r + 4) < M →
+          2 * (r + 4) < N →
+            Face.Reset.EdgeSupport net s u →
+              Face.Reset.EdgeSupport net s v →
+                SignWord.Relations (Texture.form (Texture.X M) (Texture.Y M)) u →
+                  SignWord.Relations (Texture.form (Texture.X N) (Texture.Y N)) v →
+                    Face.Reset.EdgeSame i (r + 3) f f' →
+                      Face.Reset.EdgeSame j (r + 3) g g' →
+                        Face.Reset.Translated (Face.Reset.edgeIndex M) (Face.Reset.edgeIndex N) i j (r + 3) w u v →
+                          Face.Reset.SameEdges i j (r + 4) f g →
+                            Face.Reset.SameEdges i j (r + 4) f' g' →
+                              have K := Texture.form (Texture.X M) (Texture.Y M);
+                              have H := Texture.form (Texture.X N) (Texture.Y N);
+                              Face.Reset.PairAt net s (r + 6) i j w
+                                (SignWord.product K u f * A * (SignWord.product K u f')⁻¹)
+                                (SignWord.product H v g * B * (SignWord.product H v g')⁻¹)
+@Face.Reset.Paired.choice : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U} {w : U} {i : Grid M} {o : Grid N},
+  Face.Reset.Paired f.cell D B n i o w →
+    ∀ (P : Face.Mesh s f D j r k m pn v R X M) (T : Face.Mesh s f D j r k m pn v R X N) {x : Grid M → B}
+      {y : Grid N → B}, x i = y o → act w (Face.pick s P.Y P.P x i) = Face.pick s T.Y T.P y o
+@Face.Reset.Patch.compare : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} {L : Face.Setup S q b C (d * N)} [inst_3 : NeZero N] {K : ℕ}
+  [inst_4 : NeZero K] {P : Face.Setup S q b C (d * K)} {i : Texture.Square K} {o : Texture.Square N}
+  {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B} {w : U} {H : Face.Setup S q b C M}
+  {x' : Texture.Square K → Grid d → B} {y' : Texture.Square N → Grid d → B},
+  Face.Reset.Patch f.cell D n a (a + d + 19) i o w x x' y y' →
+    Face.vertexSize b r j m ≤ n →
+      H.Law α →
+        Face.RegularCopy e q →
+          Face.Bounds a u t →
+            Face.Erases H.rule d u t →
+              P.Uses H.rule α →
+                L.Uses H.rule α →
+                  Face.Reset.PairAt (Face.balanced f.cell D B) (2 * n * d) (a + d + 25) i o w
+                    (Face.variation (P.explicitControl H.rule u t) (Face.board x) (Face.board x'))
+                    (Face.variation (L.explicitControl H.rule u t) (Face.board y) (Face.board y'))
+@Face.Reset.Patch.linked : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} {L : Face.Setup S q b C (d * N)} [inst_3 : NeZero N] {K : ℕ}
+  [inst_4 : NeZero K] {P : Face.Setup S q b C (d * K)} {i : Texture.Square K} {o : Texture.Square N}
+  {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B} {w : U} {H : Face.Setup S q b C M}
+  {x' : Texture.Square K → Grid d → B} {y' : Texture.Square N → Grid d → B},
+  Face.Reset.Patch f.cell D n a (a + d + 19) i o w x x' y y' →
+    Face.vertexSize b r j m ≤ n →
+      H.Law α →
+        Face.RegularCopy e q →
+          Face.Bounds a u t →
+            Face.Erases H.rule d u t →
+              P.Uses H.rule α →
+                L.Uses H.rule α →
+                  ∀ (g : B),
+                    Interlaces w (P.A (lift s g)) (L.A (lift s g))
+                        (Face.Reset.region (Face.balanced f.cell D B) (2 * n * d) (a + d + 25) i) →
+                      Face.Linked P.A L.A s (P.explicitControl H.rule u t) (L.explicitControl H.rule u t) g
+                        (Face.board x) (Face.board x') (Face.board y) (Face.board y')
+@Admissible.balanced_window : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {n : ℕ} [Finite G],
+  Admissible e f →
+    ∀ (D r : ℕ),
+      0 < n →
+        f.cell.q ∣ 2 * n →
+          ∃ a,
+            ∀ M ≥ a,
+              ∀ N ≥ a,
+                ∀ (i : Grid N) (w : U),
+                  Face.FullShift f.cell D B n i w →
+                    ∀ (g : G),
+                      Interlaces w (f.op (2 * n * M) g) (f.op (2 * n * N) g) ((box r).sup (Face.balanced f.cell D B))
+@Face.Reset.origin_sub : ∀ {n d M r : ℕ} [NeZero d],
+  0 < n → 2 * (r + 1) < M → Face.Reset.view (2 * n * d) r 0 ⊆ box (2 * n * d * r)
+@Face.Reset.central_tile : ∀ {n d M N r : ℕ} [inst : NeZero d] [inst_1 : NeZero M] [inst_2 : NeZero N],
+  0 < n →
+    2 * (r + 4) < M →
+      ∀ (j : Texture.Square N) {x : Site},
+        x ∈ Face.Reset.view (2 * n * d) r 0 →
+          ∃ z ∈ box (r + 3),
+            ∃ l,
+              ∃ y ∈ Tangent.square n,
+                Face.placeAt n ((Face.blockEquiv d M) (0 + (Texture.reduce M) z, l)) y = x ∧
+                  Face.placeAt n ((Face.blockEquiv d N) (j + (Texture.reduce N) z, l)) y =
+                    Face.placeAt n (Face.Reset.center d j) x
+@Face.Reset.aux_local : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (L : Face.Setup S q b C N)
+  {x : Site},
+  Face.RegularCopy e q →
+    x ∈ torus (2 * n * N) → ∀ (g : G), LocalEven (Face.balanced f.cell D B x) (Face.Reset.aux L x g)
+@Face.Reset.input_site : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (L : Face.Setup S q b C N)
+  {x : Site},
+  Face.RegularCopy e q →
+    x ∈ torus (2 * n * N) →
+      ∀ (g : G), Cut.AgreesOn (L.A g) (f.op (2 * n * N) g * Face.Reset.aux L x g) (Face.balanced f.cell D B x)
+@Face.Reset.input_patch : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  [inst_3 : NeZero N] {K : ℕ} [NeZero K] {o : Texture.Square N} {w : U} {l : ℕ} (P : Face.Setup S q b C (d * K))
+  (L : Face.Setup S q b C (d * N)),
+  Face.RegularCopy e q →
+    2 * (l + 4) < K →
+      2 * (l + 4) < N →
+        Face.FullShift f.cell D B n (Face.Reset.center d o) w →
+          ∀ (g : G),
+            Interlaces w (f.op (2 * n * (d * K)) g) (f.op (2 * n * (d * N)) g)
+                ((box (2 * n * d * l)).sup (Face.balanced f.cell D B)) →
+              Interlaces w (P.A g) (L.A g) (Face.Reset.region (Face.balanced f.cell D B) (2 * n * d) l 0)
+@Face.Reset.comparison : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} {L : Face.Setup S q b C (d * N)} [inst_3 : NeZero N] {K : ℕ}
+  [inst_4 : NeZero K] {P : Face.Setup S q b C (d * K)} {H : Face.Setup S q b C M},
+  Face.vertexSize b r j m ≤ n →
+    H.Law α →
+      Face.RegularCopy e q →
+        Face.Erases H.rule d u t →
+          Face.Bounds a u t →
+            P.Uses H.rule α →
+              L.Uses H.rule α →
+                2 * Face.Reset.labelRadius a d < K →
+                  2 * Face.Reset.labelRadius a d < N →
+                    (∀ (i : Grid (d * N)) (w : U),
+                        Face.FullShift f.cell D B n i w →
+                          ∀ (g : G),
+                            Interlaces w (f.op (2 * n * (d * K)) g) (f.op (2 * n * (d * N)) g)
+                              ((box (2 * n * d * (a + d + 25))).sup (Face.balanced f.cell D B))) →
+                      ∀ (o₀ : Grid d → B), P.ResetComparison L H.rule u t o₀ (Face.Reset.labelRadius a d)
+@Face.Setup.InstalledTail.reset_local : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} [inst_3 : Fintype B] [Finite G] {H : Face.Setup S q b C M},
+  H.InstalledTail α → Admissible e f → Face.Erases H.rule d u t → H.ResetLocal α u t d
+@Face.Setup.InstalledTail.common_density : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} [inst_3 : Fintype B] [Finite G] {H : Face.Setup S q b C M},
+  H.InstalledTail α → Admissible e f → Face.Erases H.rule d u t → ∃ F, Face.DensityTail s S q b C H.rule α u t d F
+@Face.Setup.InstalledTail.two_lifts : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {α : Face.VertexPhase B}
+  [inst_2 : Fintype B] [Finite G] {H : Face.Setup S q b C M},
+  H.InstalledTail α →
+    Admissible e f →
+      ∃ x y c,
+        Density.Degree.Lifts (Face.inputBits H.rule) x y c ∧
+          (∀ (g h k : B), Density.d₂ Density.pull c g h k = (Density.const B) (Density.Degree.strong 1 c g h k)) ∧
+            (∀ (g h k l : B), Density.d₃ Density.trivial (Density.Degree.strong 1 c) g h k l = 0) ∧
+              (Density.Degree.StrongZero c →
+                let d := Nat.card B;
+                have x := ⋯;
+                ∃ u t F z a₁ a₂ c₀,
+                  Face.Erases H.rule d u t ∧
+                    Face.DensityTail s S q b C H.rule α u t d F ∧
+                      Density.Lifts (Density.recenter F z) a₁ a₂ c₀ ∧
+                        (∀ (g h k l : B),
+                            Density.d₃ Density.pull c₀ g h k l =
+                              (Density.const (Grid d → B)) (Density.strong 1 c₀ g h k l)) ∧
+                          ∀ (g h k l m : B), Density.d₄ Density.trivial (Density.strong 1 c₀) g h k l m = 0)
+@Face.Setup.InstalledTail.two_tests : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {α : Face.VertexPhase B}
+  [inst_2 : Fintype B] [Finite G] {H : Face.Setup S q b C M},
+  H.InstalledTail α →
+    Admissible e f →
+      Central e →
+        (∃ x y c, Density.Degree.Lifts (Face.inputBits H.rule) x y c ∧ Density.Degree.StrongZero c) →
+          (let d := Nat.card B;
+            have x := ⋯;
+            ∀ (u t : Density.Texture.Bits B),
+              Face.Erases H.rule d u t →
+                ∀ (F : B → Density.Rule (Grid d → B) Angle),
+                  Face.DensityTail s S q b C H.rule α u t d F →
+                    ∃ z a₁ a₂ c, Density.Lifts (Density.recenter F z) a₁ a₂ c ∧ InImage s (Density.strong 1 c)) →
+            StablyOnsite e f
+@LabelledGrid.of_classes : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [inst_2 : Fintype B] [Finite G],
+  LabelledGrid s f →
+    Admissible e f →
+      Central e →
+        (∀ (c : B → B → B → Density.Texture.F₂),
+            (∀ (g h k l : B), Density.d₃ Density.trivial c g h k l = 0) →
+              ∃ a, ∀ (g h k : B), c g h k = Density.d₂ Density.trivial a g h k) →
+          (∀ (c : B → B → B → B → Angle),
+              (∀ (g h k l m : B), Density.d₄ Density.trivial c g h k l m = 0) → InImage s c) →
+            StablyOnsite e f
+@LabelledGrid.odd_cyclic : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite G] [IsCyclic B]
+  {e : Extension G B} {s : Section e} {f : Family G} [inst_4 : Fintype B],
+  LabelledGrid s f → Central e → Admissible e f → Odd (Nat.card B) → StablyOnsite e f
+@UniformEdge.odd_cyclic : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite G] [IsCyclic B] {e : Extension G B}
+  {s : Section e} {f : Family G} [Finite B],
+  UniformEdge s f → Central e → Admissible e f → Odd (Nat.card B) → StablyOnsite e f
+@SquareTable.odd_cyclic : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite G] [IsCyclic B] {e : Extension G B}
+  {s : Section e} {f : Family G} [Finite B],
+  SquareTable s f → Central e → Admissible e f → Odd (Nat.card B) → StablyOnsite e f
+@odd_cyclic_square_iff : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite G] [IsCyclic B] {e : Extension G B}
+  {f : Family G} [Finite B] (s : Section e),
+  Central e → Admissible e f → Odd (Nat.card B) → (SquareTable s f ↔ StablyOnsite e f)
+@odd_cyclic_index_iff : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite G] [IsCyclic B] {e : Extension G B}
+  {f : Family G} [Finite B] (s : Section e),
+  Central e →
+    Admissible e f →
+      Odd (Nat.card B) →
+        ((∃ r, ∀ (D : Disk), D.Large r → ∃ a, a.Agrees D r f s ∧ After.Initial a D r f s) ↔ StablyOnsite e f)
+@atlas96_odd_cyclic : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite G] [IsCyclic B] {e : Extension G B}
+  {f : Family G} [Finite B] (s : Section e),
+  Central e → Admissible e f → Odd (Nat.card B) → (Vanishing s f ↔ StablyOnsite e f)
+'Onsiteability.Vanishing.labelled_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.Uses.recover_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Degree.Lifts.odd_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.InImage.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SignWord.Relations.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SignWord.RowLink.front_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.PairAt.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.PairAt.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Paired.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Patch.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Patch.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.balanced_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.origin_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.central_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.aux_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.input_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.input_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.reset_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.common_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.two_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.two_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelledGrid.of_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelledGrid.odd_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.UniformEdge.odd_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SquareTable.odd_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.odd_cyclic_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.odd_cyclic_index_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.atlas96_odd_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.43
+user 1.44
+sys 0.85

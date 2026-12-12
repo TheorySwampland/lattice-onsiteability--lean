@@ -137,3 +137,23 @@ $$
 [ResetPatch](Onsiteability/ResetPatch.lean) records the two fields on each side, the shared shift and the available radii. [LayerComparison](Onsiteability/LayerComparison.lean) and [ControlVariation](Onsiteability/ControlVariation.lean) start with the identity, then pass through the last block, signed word, open edges and face gates, in that order. For support bound $a$ on the two bit rules and block length $d$, the variation fits a physical radius of $(2nd)(a+d+25)$ about the changed cell.
 
 [专项报告](../work/check/control-variation-audit.log)中 `Reset.Patch.compare` 在两个环面给出四段酉之商的逐算符等式及双边支撑。`Reset.Patch.linked` 在此基础上还要求原物理输入连同辅助槽的共轭在该窗口内相容。实际应用需要构造这个相容窗口，最后代入重置比较。
+
+## Common density · 跨体积密度已经构造
+
+[BalancedWindow](Onsiteability/BalancedWindow.lean) uses the admissible plane action on any fixed box, together with the chosen physical shift. [InteriorTile](Onsiteability/InteriorTile.lean) locates each site of this box in its actual fine face. [InputSite](Onsiteability/InputSite.lean) reduces the carrier and regular products to their individual onsite action there. [InputPatch](Onsiteability/InputPatch.lean) intertwines the same input including its auxiliary factors.
+
+[ResetLocal](Onsiteability/ResetLocal.lean) uses one origin on one fixed reference torus and all centers on every sufficiently large target. The coarse label radius $2(a+d)+32$ is independent of both sizes. The coordinate change used for the input operator is the very one used for both variations. Consequently `InstalledTail.common_density` produces the density from the given `Erases` data and the physical installation. No reset comparison or density is needed as a separate premise.
+
+[TwoLifts](Onsiteability/TwoLifts.lean) now exhibits the actual first lift and, conditional on its vanishing, the second density, its recentering and its four-cocycle. `InstalledTail.two_tests` uses the two cohomological comparisons. It allows the second comparison to be proved uniformly for all permitted primitives. When one specific primitive and one successful scalar lift have been found, `DensityTail.single` suffices directly.
+
+[核验报告](../work/check/odd-cyclic-audit.log)给出了这一步的原始类型。这里解决了此前的 `ResetLocal` 缺口。一般商群的剩余缺口为把同一见证上的两次盘测量与这些实际提取的强类相联系。
+
+## Odd cyclic quotient · 奇阶循环商群的完整等价
+
+For a finite central extension with quotient $B$ cyclic of odd order, [`atlas96_odd_cyclic`](Onsiteability/OddCyclicResult.lean) proves the original candidate equivalence for every admissible input and normalized section. It includes no extra condition on the face gates, available modes, residual phase or scalar lift. The disk-level convention is exactly the one recorded in [Statement](Statement.md).
+
+The degree-three cocycle has coefficients of exponent two. Summing its last argument gives a primitive after multiplication by $|B|$, and this multiplication is the identity for odd $|B|$. For the scalar layer the existing cyclic calculation in [Cyclic](Onsiteability/Cyclic.lean) applies because each circle phase admits a root of that order. The auxiliary sign cochain can then be trivial. The device and the circuit give the exact finite-volume equation, including the remaining character.
+
+Two additional equivalences use precisely the same stabilization conclusion. `odd_cyclic_index_iff` requires an agreeing disk on each sufficiently large disk with its original defect supported in the belt and of index one. `odd_cyclic_square_iff` uses the entire [`SquareTable` predicate](Onsiteability/SquareTable.lean), including its uniform bounds and positive primitive. Neither asserts that the first obstruction is automatically trivial.
+
+[专项报告](../work/check/odd-cyclic-audit.log)打印了题面谓词、子类定理类型和传递公理。一般有限群的必要性仍由 `necessity` 给出。奇阶和循环性都是这里明示的子类限制，未加入一般题面。特别地，本结果不把任意一次单独读出的方形指标等同于整张 `SquareTable`。

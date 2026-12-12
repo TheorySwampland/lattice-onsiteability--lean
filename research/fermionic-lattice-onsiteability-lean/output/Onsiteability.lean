@@ -54,14 +54,15 @@ import Onsiteability.ParityReduction
 import Onsiteability.QuantumReduction
 import Onsiteability.ProgramTail
 import Onsiteability.ImageLift
+import Onsiteability.TwoLifts
 
 /-!
 # Atlas 96, periodic fermionic onsiteability
 
-The main target uses collar matrices at disk level. The reverse implication
-is proved. The scalar results use a fixed density or a common one-site phase ratio.
-The image theorem constructs the additional regular modes. The post-defect,
-spectator and bare circuit readings have distinct declarations.
+The main target uses collar matrices at disk level. Necessity holds for all
+finite quotients. Both implications hold for odd cyclic quotients. For general
+finite quotients the physical descent leaves two disk comparisons. The
+post-defect, spectator and bare circuit readings have distinct declarations.
 -/
 
 namespace Onsiteability

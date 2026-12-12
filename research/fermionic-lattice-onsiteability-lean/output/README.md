@@ -4,6 +4,8 @@
 
 This package contains an independent **statement candidate** and reusable proofs. `Onsiteability.Atlas96` is a proposition. A type check or an axiom report for that proposition does not constitute a proof of the equivalence.
 
+[The original equivalence for finite odd cyclic quotients](Onsiteability/OddCyclicResult.lean) and [necessity for all finite quotients](Onsiteability/Necessity.lean) have been proved. For other finite quotients the [two remaining class comparisons](Onsiteability/TwoLifts.lean) are open. The [descent map](Descent.md) records which predicates are still conditional.
+
 ## Build
 
 The toolchain is `leanprover/lean4:v4.37.0-rc1`. The [manifest](lake-manifest.json) pins Mathlib to `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` and records each inherited dependency. The only bundled third-party Lean modules are the [PaperLib and TauCeti excerpts](PaperLib/README.md). No challenge, solution placeholder, private comparator package, or manuscript source is imported.
@@ -93,6 +95,7 @@ lake env lean AuditScalarImage.lean
 lake env lean AuditResetDensity.lean
 lake env lean AuditResetWindow.lean
 lake env lean AuditControlVariation.lean
+lake env lean AuditOddCyclic.lean
 lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```

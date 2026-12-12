@@ -319,3 +319,7 @@
 ## 四段控制的重置响应
 
 16:01–16:12 UTC。十五模块净增 945 行，累计 49,706 行。`Reset.Patch.compare` 对同一有限标签窗口给出两体积上实际四层酉之商的平移等式与支撑界。[专项 55 项](check/control-variation-audit.log)均标准三项，根报告保留 300 项。使用 `Relabel.Moves.same`、`Mesh.placement`、`FullShift`、`blockEquiv` 和两种 `PairAt` 层比较。无新依赖。
+
+## 局域密度与奇阶循环商群
+
+16:13–16:18 UTC。七模块净增 409 行，累计 50,115 行。`InstalledTail.reset_local` 和 `InstalledTail.common_density` 对任意有限商群解决重置和实际局域密度，前提是同一顶点次数修正。一般问题剩两次[强类与盘匹配](../output/Onsiteability/TwoLifts.lean)。[奇阶循环商群](../output/Onsiteability/OddCyclicResult.lean)的原谓词双向等价、初始盘指标等价、方形表等价均已验收。[专项 18 项](check/odd-cyclic-audit.log)和[根审计 331 项](check/result.log)限标准三项公理的子集。复用原有 `Admissible.patch`、`Transports.covariant`、`site_product_on`、`necessity` 与两次下降。锁定题库仍无可执行 Comparator 目标，未写入共享仓。
