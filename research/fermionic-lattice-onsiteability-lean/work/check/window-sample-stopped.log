@@ -1,0 +1,6 @@
+Checking Onsiteability/WindowSample at 2026-12-12T17:05:03Z
+time: command terminated abnormally
+real 124.15
+user 19.06
+sys 26.48
+../draft/serial: line 18: 95831 Terminated: 15          /usr/bin/time -p lean -j1 -DmaxSynthPendingDepth=3 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$target" "$stem.lean"

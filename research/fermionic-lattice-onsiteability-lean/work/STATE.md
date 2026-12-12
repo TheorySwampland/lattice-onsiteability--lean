@@ -343,3 +343,9 @@
 ## 三段弧与端点调整
 
 16:55–17:00 UTC。七模块净增 365 行，累计 52,316 行。复用 `CircleNet.Step.localize`、`LocalEven.trim`、`Cut.patch_factor`、`Disk.Long.caps` 和 `Blocking.calculated_disk`。由三个扇区电路及其准确乘积，给出原盘的实际截断、允许的两端调整和实际两半。[专项 16 项](check/sector-reading-audit.log)均为标准三项。根报告停在 364 项。
+
+## 周额度交接
+
+17:01–17:09 UTC。在 `411f8f9` 后正式源码净增 184 行，累计 52,500 行。单项编译通过 [LabelDefect](check/label-defect.log)、[ScalarDisk](check/scalar-disk.log)、[ScalarSectors](check/scalar-sectors.log)，三者待专项类型与公理验收。已审计范围仍为[根 364 项](check/result.log)及[三段弧专项 16 项](check/sector-reading-audit.log)。锁定题面仍无可执行 Comparator。
+
+新增排程文件曾与原 `WindowSchedule` 重名，造成循环导入。`WindowSample` 的[异常项](check/window-sample-stopped.log)由 t13y 核实后终止。原文件与原记录已从安全提交恢复并核对无差异。新增导入检查及 `-M 2048`，在途[原模块重建](check/window-schedule-restored.log)成功，缓存保留。三个待验稿分别移入 [draft/next](../draft/next)。17:08:29 UTC 协调端确认 codex1 周余 0%，按指令停止。全账号共享用量不计作此项消耗。

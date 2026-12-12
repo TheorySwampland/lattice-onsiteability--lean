@@ -1,5 +1,15 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 17:09 UTC 交接
+
+Owner 额度线已触及，本端和编译队列释放。**一般充分性仍未证。** 最后完整专项为 `411f8f9` 的 [Blocking.sector_reading](../output/Onsiteability/SectorReading.lean)，见[16 项专项](check/sector-reading-audit.log)。根报告为 `705ea0a` 的 [364 项](check/result.log)。[奇阶循环商群等价](../output/Onsiteability/OddCyclicResult.lean)和任意有限群的必要性均已通过。主读法和锁定版本见下文。最近提交号可用 `git log -1 -- .` 取得。
+
+1. 三个新增模块单项已编到 [ScalarSectors](../output/Onsiteability/ScalarSectors.lean)，其中 `scalar_sectors` 和 `scalar_read` 给出对角盘的真实西、东南、东北三段分解。尚未加入根审计，先补这三个模块的 `#check` 和 `#print axioms`。
+2. [待验稿](../draft/next)依次为 `PlaquetteSchedule`、`WindowSample`、`RimCircuit`。在 `output/Onsiteability` 确认新文件名未占用后分步放回。原 `WindowSchedule` 是 `ControlSchedule` 的依赖，曾因重名出现导入环及异常内存占用，原源码、日志和缓存已恢复。不要用旧名字。先拆开 `sample_local` 的标签差异与可检测性，显式给出 `gate_on` 和 `window_schedule` 参数，避免展开大型定义。编译用原单锁、低优先、单线程和每次一个模块的 `../draft/serial`，已加普通导入预检和 2048 MiB 限制。不得撤销上限。
+3. 由 `Interaction.Depends`、`Resolution.gate_on` 和 `joint_readout` 给读数区域和各扇区窗排程。然后证明数字圆盘到原盘的几何界和内区共轭一致性。分次侧仍须构造 (2)、(4) 的受控截断、电路和重排后的局域相位。将两套计算代入 [LiftedReduction](../output/Onsiteability/LiftedReduction.lean) 的 `GradeDisks`、`ScalarDisks`。不可把这些条件当作已取得的物理见证。
+
+## 早期记录
+
 2026-12-12 09:46 UTC，按 Owner 指令在此节点保存，09:50 UTC 获准继续。下文记录恢复前的状态。最新范围见[接续状态](STATE.md)。**整题未证**。正式工程截至本仓 `b096f7817e4b874ffc377b243d623f834917c988`。入口为 [题面](../output/Statement.md)、[Lean 根模块](../output/Onsiteability.lean)、[双语映射](../output/Mapping.md)和[已验收的根类型与传递公理](check/result.log)。后续保存只涉及本单元的说明和独立草稿。
 
 ## 口径

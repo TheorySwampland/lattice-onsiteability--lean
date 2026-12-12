@@ -3,6 +3,8 @@
 # A failed import blocks descendants but does not suppress independent diagnostics.
 set -eu
 export LEAN_NUM_THREADS=1
+# Inspect local source dependencies before Lean loads any cached module.
+python3 -B "$(dirname "$0")/import_check.py" "$@"
 mkdir -p .lake/build/lib/lean
 if ! mkdir .lake/serial-check 2>/dev/null; then
     echo "Another check owns .lake/serial-check" >&2
@@ -28,7 +30,7 @@ for module in "$@"; do
     done
     if [ "$skip" = 0 ]; then
         echo "Checking $stem at $(date -u +%FT%TZ)"
-        if /usr/bin/time -p lean -j1 -DmaxSynthPendingDepth=3 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$target" "$stem.lean"; then
+        if /usr/bin/time -p lean -j1 -M 2048 -DmaxSynthPendingDepth=3 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$target" "$stem.lean"; then
             continue
         fi
     fi

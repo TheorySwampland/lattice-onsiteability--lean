@@ -105,7 +105,7 @@ lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```
 
-On the shared host the existing matching Mathlib and dependency checkouts can be selected with a local `.lake/package-overrides.json`. This file is deliberately absent from Git. The checked-in lock is authoritative. Do not regenerate it to select the cache. The unit's incremental tool `../draft/serial` writes only local Lean build products and requires the inputs in import order. Each audit imports the compiled declarations from a fresh process.
+On the shared host the existing matching Mathlib and dependency checkouts can be selected with a local `.lake/package-overrides.json`. This file is deliberately absent from Git. The checked-in lock is authoritative. Do not regenerate it to select the cache. The unit's incremental tool `../draft/serial` writes only local Lean build products and requires the inputs in import order. It checks ordinary local imports with Python 3 before loading the cache and passes `-M 2048` to each Lean process. Use a fresh basename for each new module. The pending files under `../draft/next/` are outside the build. Each audit imports the compiled declarations from a fresh process.
 
 ## Scope
 

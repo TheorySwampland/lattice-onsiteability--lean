@@ -361,3 +361,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Three sectors · 两半与补弧
 
 [Match (4)–(5)](../input/supplement/match.md#长弧的左端) and the half-interval in (60) use [the explicit cutoff comparison](Matching.md#three-sectors--同一代表的两半区间) and [audit](../work/check/sector-reading-audit.log). 从补弧和两半电路出发，证明所需端点调整存在，同时保留同一左半酉。
+
+## Scalar disk operator · 标量盘酉
+
+[Match (6)–(7)](../input/supplement/match.md#标量的圆盘计算) continues in [LabelDefect](Onsiteability/LabelDefect.lean), [ScalarDisk](Onsiteability/ScalarDisk.lean) and [ScalarSectors](Onsiteability/ScalarSectors.lean). A genuine section lift shifting the selected labels, multiplied on the left by the output-coordinate diagonal, gives the full oriented rim operator. The omitted western sector precedes the two eastern quadrants. The three modules compiled individually. Their standalone type and axiom report is pending. 这里已算出这套算符的精确乘积。有限支撑的实际门排程、内区和原格点读数尚须落实。
