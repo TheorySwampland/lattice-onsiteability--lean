@@ -1,5 +1,9 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 18:42 UTC 分次单设备
+
+实测周余 1%。已到 `InputVolume.grade_trial`，由真实体积、门表、两帽和读数构造同一设备的分次试验。下一步取 `Setup` 的 `firstPair_schedule`，拼 `Wired.round_program`、`physical_score`、`grade_trial`，再用 `InputVolumes` 做共尾 `GradeTrial.cofinal`，最后 `InstalledTail.sufficient_of_grade`。
+
 ## 2026-12-12 18:37 UTC 分次端帽
 
 周余实测 1%。已编 `Face.physical_score`，输入 `round_program` 输出的两个 Profile 及 0 传播参考，给两端传播后所需的区域和 `GradeRead`。下一步 `Packing.products` + `Registers.select` 盘内外分割真表示，`TestFrame` 与 `sector_reading` 搬运，再补盘外真表示并解包，取 m=(initialCost n)^2。最后拼 `Setup` 全部接口与共尾数值界。

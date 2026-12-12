@@ -397,3 +397,7 @@
 ## 2026-12-12 18:37 UTC 分次端帽
 
 18:32–18:37 UTC，ZoneScore 至 PhysicalScore 六模块净增 325 行，正式模块共 57,849 行。[独立导入](check/cap-result-audit.log) 15 项类型与公理逐名吻合，仅标准三项子集。ReferenceScore 有未使用节变量提示。以相交窗选完整块，证明弧次数在南帽总和给组合移动前的 score。已含真正端点、两帽分离与传播补量，尚待物理设备装配。
+
+## 2026-12-12 18:42 UTC 分次单设备
+
+18:39–18:42 UTC，TargetSplit 至 PackedGrade 六模块净增 351 行，正式模块 58,200 行。[独立导入](check/packed-grade-audit.log) 10 项类型和公理逐名吻合，标准三项子集。SectorTrial 一处未用节变量提示。真表示按盘内外精确分割，在盘内带入完整宇称缺陷，实际 sector_reading 后并回盘外作用，解包读数。尚欠代入排程与统一尺度。

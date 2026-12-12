@@ -1,0 +1,202 @@
+Checking AuditPackedGrade at 2026-12-12T18:42:20Z
+def Onsiteability.GradeTrial : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} → Section e → Family G → ℕ → (B → B → Density.Texture.Bits B) → Disk → ℕ → Arc → Prop :=
+fun {G B} [Group G] [Group B] {e} s f d c D r I =>
+  ∃ u i,
+    u.Agrees D r f s ∧
+      u.BoundaryValid D r f s ∧
+        i.Factors u D r I f.cell ∧
+          ∃ T Z w R S,
+            Disjoint (u.cut.inside.sup (u.cut.net D r f.cell)) T ∧
+              Onsite e T Z ∧
+                Cut.Preserves w ∧
+                  Disjoint R S ∧
+                    Carries w (u.cut.capRegion D r f.cell I.start) R ∧
+                      Carries w (u.cut.capRegion D r f.cell (I.start + I.length)) S ∧
+                        Plaquette.GradeRead (raisedLift s w u.disk Z) (pairIn w (i.interval u D r I)) R d c
+structure Onsiteability.Face.GradeRoom (B : Type) (K r j k l m q b : ℕ) : Prop
+number of parameters: 9
+fields:
+  Onsiteability.Face.GradeRoom.dim : (Face.Bundle.device K (Nat.card B)).dim ≤ r
+  Onsiteability.Face.GradeRoom.sum : j + (k + 1) ≤ r
+  Onsiteability.Face.GradeRoom.size : l + 1 ≤ r
+  Onsiteability.Face.GradeRoom.cap : m + 8 * (j * j) ≤ margin r
+  Onsiteability.Face.GradeRoom.arc : 8 * Blocking.sectorCost j q * Blocking.sectorCost j q ≤ margin r
+  Onsiteability.Face.GradeRoom.core : b + 2 * (j * j) ≤ margin r
+constructor:
+  Onsiteability.Face.GradeRoom.mk {B : Type} {K r j k l m q b : ℕ} (dim : (Face.Bundle.device K (Nat.card B)).dim ≤ r)
+    (sum : j + (k + 1) ≤ r) (size : l + 1 ≤ r) (cap : m + 8 * (j * j) ≤ margin r)
+    (arc : 8 * Blocking.sectorCost j q * Blocking.sectorCost j q ≤ margin r) (core : b + 2 * (j * j) ≤ margin r) :
+    Face.GradeRoom B K r j k l m q b
+@Registers.split : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {n : Site → Region}
+  {A T : Finset Site} {Z : G → U} {U₀ : Site → G →* U} [inst_2 : Fintype B] {p : (i : Site) → Resolution (n i) B},
+  Registers e n T p U₀ Z →
+    A ⊆ T →
+      ∃ V V',
+        Onsite e (A.sup n) V ∧
+          Onsite e ((T \ A).sup n) V' ∧
+            (∀ (g : G), Implemented n (↑A) 0 1 (V g)) ∧
+              (∀ (g : G), Cut.AgreesOn (V g) (Z g) (A.sup n)) ∧ ∀ (g : G), Z g = V g * V' g
+@Face.packed_defect : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {Z : G → U} {Y : B → U}
+  {V : G →* U} {w : U} {R : Region},
+  Onsite e R V →
+    (∀ (g : G), Cut.AgreesOn (V g) (act w (Z g)) R) →
+      (∀ (g : B), LocalEven R (act w (Y g))) →
+        ∀ (s : Section e) (g h : B),
+          defect s (regionParity R) (fun b => act w (Y b) * V (lift s b)) g h =
+            act w (Face.residueDefect (Z ∘ lift s) Y g h)
+@GradeTrial.cofinal : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {d : ℕ} {c : B → B → Density.Texture.Bits B},
+  (∀ (r₀ : ℕ), ∃ r ≥ r₀, ∀ n ≥ r, ∃ D A, D.Large n ∧ D.Long n A ∧ GradeTrial s f d c D r A) → GradeDisks s f d c
+@Blocking.TestFrame.unpacked_cap : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {n : Site → Region} {w : U} {R : Region} {L r j k : ℕ} {b : Blocking L} {f : Family G} {D : Disk} {U₀ : Site → G →* U}
+  {W : Circuit} {x : ℝ},
+  Blocking.TestFrame e f b U₀ D W r j k →
+    (∀ i ∈ b.inside D, Carries w⁻¹ (b.net f.cell i) (n i)) →
+      (patch (b.inside D) ((b.cut D).capSites D (bufferNat (margin r)) x) (j * j)).sup n ≤ R →
+        Carries (w⁻¹ * value (cutoff (b.inside D) W)) ((b.cut D).capRegion D (margin r) f.cell x) R
+@split_raised : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e} {Z : G → U}
+  {Y : B → U} {V V' : G →* U} {w a : U} {z : G →* U} {X : B → U},
+  (raisedLift s a X z = fun g => act w (Y g) * V (lift s g)) →
+    (∀ (g : G), act w (Z g) = V g * V' g) →
+      (∀ (g : G), Commute a (V' g)) →
+        ∀ (cc : ∀ (g h : G), Commute (z g) (V' h)),
+          raisedLift s (w⁻¹ * a) X (pairRep z V' cc) = fun g => Y g * Z (lift s g)
+@Blocking.TestFrame.raised : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {n : Site → Region} {Z : G → U} {Y : B → U} {V V' : G →* U} {w : U} {R S : Region} {L r j k : ℕ} {b : Blocking L}
+  {f : Family G} {D : Disk} {U₀ : Site → G →* U} {W : Circuit} {I : Arc} {P H : B → B → U} {d : ℕ}
+  {c : B → B → Density.Texture.Bits B} {z : G →* U},
+  Blocking.TestFrame e f b U₀ D W r j k →
+    b.inside D = D.sites 0 →
+      (∀ i ∈ b.inside D, Carries w⁻¹ (b.net f.cell i) (n i)) →
+        IsEven ↑w →
+          Onsite e ((torus L \ b.inside D).sup (b.net f.cell)) V' →
+            (∀ (g : G), act w (Z g) = V g * V' g) →
+              ∀ {u : Restriction B} {i : IntervalChoice B},
+                Onsite e (b.bulkReg D (margin r)) z →
+                  u.cut = b.cut D →
+                    u.Agrees D (margin r) f s →
+                      u.BoundaryValid D (margin r) f s →
+                        i.Factors u D (margin r) I f.cell →
+                          (raisedLift s (value (cutoff (b.inside D) W)) u.disk z = fun g =>
+                              act w (Y g) * V (lift s g)) →
+                            (pairIn (value (cutoff (b.inside D) W)) (i.interval u D (margin r) I) = fun g t =>
+                                act w (P g t) * act w (H g t)) →
+                              Disjoint R S →
+                                (patch (b.inside D) ((b.cut D).capSites D (bufferNat (margin r)) I.start) (j * j)).sup
+                                      n ≤
+                                    R →
+                                  (patch (b.inside D) ((b.cut D).capSites D (bufferNat (margin r)) (I.start + I.length))
+                                            (j * j)).sup
+                                        n ≤
+                                      S →
+                                    Plaquette.GradeRead (fun g => Y g * Z (lift s g)) (fun g t => P g t * H g t) R d c →
+                                      GradeTrial s f d c D (margin r) I
+@Cut.Sectors.pack : ∀ {B : Type} [Group B] {n t : Site → Region} {w : U} {m : ℕ} {D : Disk} {I : Arc}
+  {P H Q : B → B → U} {q : ℕ} {x : ℝ} {b₀ : Cut},
+  b₀.Sectors D I x n m q P H Q →
+    IsEven ↑w → (∀ i ∈ b₀.inside, Carries w (n i) (t i)) → b₀.Sectors D I x t m q (pairIn w P) (pairIn w H) (pairIn w Q)
+@Blocking.TestFrame.grade : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {n : Site → Region} {Z : G → U} {Y : B → U} {V V' : G →* U} {w : U} {R S : Region} {L r j k l m : ℕ} {b : Blocking L}
+  {f : Family G} {D : Disk} {U₀ : Site → G →* U} {W : Circuit} {I : Arc} {P H Q : B → B → U} {d q : ℕ}
+  {c : B → B → Density.Texture.Bits B} {x : ℝ},
+  Blocking.TestFrame e f b U₀ D W r j k →
+    b.inside D = D.sites 0 →
+      (∀ i ∈ b.inside D, Carries w⁻¹ (b.net f.cell i) (n i)) →
+        IsEven ↑w →
+          Onsite e ((torus L \ b.inside D).sup (b.net f.cell)) V' →
+            (∀ (g : G), act w (Z g) = V g * V' g) →
+              (∀ i ∈ b.inside D, Carries w (n i) (b.net f.cell i)) →
+                Onsite e ((b.inside D).sup (b.net f.cell)) V →
+                  (∀ (g : G), Implemented (b.net f.cell) (↑(b.inside D)) 0 1 (V g)) →
+                    (∀ (g : G), Cut.AgreesOn (V g) (act w (Z g)) ((b.inside D).sup (b.net f.cell))) →
+                      (∀ (g : B), Implemented n (↑(b.inside D)) 0 l (Y g)) →
+                        (Blocking.CoreAction s f b U₀ D W r j fun g => act w (Y g) * V (lift s g)) →
+                          D.Long (margin r) I →
+                            buffer (margin r) ≤ x →
+                              x + buffer (margin r) ≤ I.length →
+                                l + 1 ≤ r →
+                                  m + 8 * (j * j) ≤ margin r →
+                                    8 * Blocking.sectorCost j q * Blocking.sectorCost j q ≤ margin r →
+                                      (b.cut D).Sectors D I x n m q P H Q →
+                                        (∀ (g h : B), Face.residueDefect (Z ∘ lift s) Y g h = Q g h * (P g h * H g h)) →
+                                          Disjoint R S →
+                                            (patch (b.inside D) ((b.cut D).capSites D (bufferNat (margin r)) I.start)
+                                                      (j * j)).sup
+                                                  n ≤
+                                                R →
+                                              (patch (b.inside D)
+                                                        ((b.cut D).capSites D (bufferNat (margin r))
+                                                          (I.start + I.length))
+                                                        (j * j)).sup
+                                                    n ≤
+                                                  S →
+                                                Plaquette.GradeRead (fun g => Y g * Z (lift s g))
+                                                    (fun g t => P g t * H g t) R d c →
+                                                  GradeTrial s f d c D (margin r) I
+@Blocking.packed_core : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {n : Site → Region} {Z : G → U} {Y : B → U} {V : G →* U} {w : U} {L r j m : ℕ} {b : Blocking L} {f : Family G}
+  {D : Disk} {U₀ : Site → G →* U} {W : Circuit} {X : G → U},
+  FitsDisk D L r →
+    (∀ i ∈ b.inside D, Carries w⁻¹ (b.net f.cell i) (n i)) →
+      (∀ (g : G), f.op L g * b.product U₀ g = act w (X g)) →
+        (∀ (g : G), Cut.AgreesOn (V g) (act w (Z g)) ((b.inside D).sup (b.net f.cell))) →
+          (∀ (g : B), Mobile n (torus L) L 0 (Z (lift s g))) →
+            m + 2 * (j * j) ≤ margin r →
+              (∀ (g : B),
+                  Cut.AgreesOn (Y g) ((value W)⁻¹ * X (lift s g) * value W * (Z (lift s g))⁻¹) ((D.core m).sup n)) →
+                Blocking.CoreAction s f b U₀ D (recodeCircuit w (adjCircuit W)) r j fun g => act w (Y g) * V (lift s g)
+@Face.InputVolume.grade_trial : ∀ {G B J : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  [inst_3 : Fintype J] {e : Extension G B} {s : Section e} {f : Family G} {D : Disk} {I : Arc} {d K L r j k m q l b : ℕ}
+  {W : Circuit} {p : Face.Letters e L J} {X Z : G → U} {Y : B → U} {P H Q : B → B → U}
+  {c : B → B → Density.Texture.Bits B} {R S : Region} {x : ℝ},
+  Face.InputVolume f D L r k →
+    Face.GradeRoom B K r j k l m q b →
+      0 < K →
+        (Face.Products e f K L (fun g => X g * p.action g) fun g => Z g * p.action g) →
+          (∀ (g : G), LocalEven ((torus L).sup (Face.balanced f.cell K B)) (Z g)) →
+            ValidCircuit (Face.recorded f.cell K B) (↑(torus L)) L j W →
+              (∀ (g : B), Mobile (Face.recorded f.cell K B) (torus L) L 0 (Z (lift s g) * p.action (lift s g))) →
+                (∀ (g : B), Implemented (Face.recorded f.cell K B) (↑(D.sites 0)) 0 l (Y g)) →
+                  (∀ (g : B),
+                      Cut.AgreesOn (Y g)
+                        ((value W)⁻¹ * (X (lift s g) * p.action (lift s g)) * value W *
+                          (Z (lift s g) * p.action (lift s g))⁻¹)
+                        ((D.core b).sup (Face.recorded f.cell K B))) →
+                    D.Long (margin r) I →
+                      buffer (margin r) ≤ x →
+                        x + buffer (margin r) ≤ I.length →
+                          ((Face.bundled L K B).cut D).Sectors D I x (Face.recorded f.cell K B) m q P H Q →
+                            (∀ (g h : B),
+                                Face.residueDefect (fun g => Z (lift s g) * p.action (lift s g)) Y g h =
+                                  Q g h * (P g h * H g h)) →
+                              Disjoint R S →
+                                (patch ((Face.bundled L K B).inside D)
+                                          (((Face.bundled L K B).cut D).capSites D (bufferNat (margin r)) I.start)
+                                          (j * j)).sup
+                                      (Face.recorded f.cell K B) ≤
+                                    R →
+                                  (patch ((Face.bundled L K B).inside D)
+                                            (((Face.bundled L K B).cut D).capSites D (bufferNat (margin r))
+                                              (I.start + I.length))
+                                            (j * j)).sup
+                                        (Face.recorded f.cell K B) ≤
+                                      S →
+                                    Plaquette.GradeRead (fun g => Y g * (Z (lift s g) * p.action (lift s g)))
+                                        (fun g t => P g t * H g t) R d c →
+                                      GradeTrial s f d c D (margin r) I
+'Onsiteability.Registers.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.packed_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.GradeTrial.cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.TestFrame.unpacked_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.split_raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.TestFrame.raised' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Sectors.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.TestFrame.grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.packed_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.InputVolume.grade_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.32
+user 0.49
+sys 0.82
