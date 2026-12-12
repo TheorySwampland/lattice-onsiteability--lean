@@ -250,3 +250,14 @@ open Onsiteability
 #print axioms IntervalChoice.difference_factors
 #print axioms IntervalChoice.compare_degree
 #print axioms IntervalChoice.difference_closed
+
+#check @IntervalChoice.HasDegree.extend
+#check @OddEndpoint.realize_degree
+#check @OddEndpoint.uniform_degree
+#check @Restriction.kill_third
+#check @third_iff_even
+#print axioms IntervalChoice.HasDegree.extend
+#print axioms OddEndpoint.realize_degree
+#print axioms OddEndpoint.uniform_degree
+#print axioms Restriction.kill_third
+#print axioms third_iff_even

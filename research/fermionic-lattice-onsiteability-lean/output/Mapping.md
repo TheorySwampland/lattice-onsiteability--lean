@@ -187,3 +187,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Third layer · 端点次数与相对二上链
 
 [Comparison (2)–(3)](../input/supplement/comparison.md#指标和端点次数) on a common disk with possibly different boundary circuit tables maps to [the third cocycle](Onsiteability/ThirdCocycle.lean), [its comparison](Onsiteability/DegreeChange.lean) and [closed relative degrees](Onsiteability/EvenDegree.lean). [Proof and scope](Interval.md#third-obstruction--第三层奇偶度) and [audit](../work/check/third-layer.log). 未预设偶端点，先从题面构造齐次乘积分解，再由相应区域的宇称共轭读出唯一二元三上闭链。
+
+## Third criterion · 二元三上链的消去
+
+[Comparison (3)–(4)](../input/supplement/comparison.md) and the third-layer clause of the [problem](../input/atlas/source/entry.md) map to [the cochain construction](Interval.md#third-criterion--消去第三层障碍), [Restriction.kill_third and third_iff_even](Onsiteability/ThirdCriterion.lean). [Types and axioms](../work/check/third-criterion-audit.log). 对每条弧可换用不同的二上链，扩充盘及电路表对所有弧固定。此项等价只到第三层。

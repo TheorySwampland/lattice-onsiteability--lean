@@ -1,6 +1,6 @@
 # Atlas #96 恢复点
 
-2026-12-12 09:46 UTC，Owner 将资源转给 Ising，本端已收束。**整题未证**。正式工程截至本仓 `b096f7817e4b874ffc377b243d623f834917c988`。入口为 [题面](../output/Statement.md)、[Lean 根模块](../output/Onsiteability.lean)、[双语映射](../output/Mapping.md)和[已验收的根类型与传递公理](check/result.log)。后续保存只涉及本单元的说明和独立草稿。
+2026-12-12 09:46 UTC，按 Owner 指令在此节点保存，09:50 UTC 获准继续。下文记录恢复前的状态。最新范围见[接续状态](STATE.md)。**整题未证**。正式工程截至本仓 `b096f7817e4b874ffc377b243d623f834917c988`。入口为 [题面](../output/Statement.md)、[Lean 根模块](../output/Onsiteability.lean)、[双语映射](../output/Mapping.md)和[已验收的根类型与传递公理](check/result.log)。后续保存只涉及本单元的说明和独立草稿。
 
 ## 口径
 
@@ -13,8 +13,8 @@
 * [区间与端点](../output/Interval.md)涵盖截断分解、切点独立、余量、奇端点修正和自动端点支撑。`third_cocycle` 给出原关联子的齐次分解所定义的唯一二元三上闭链。`four_cocycle` 在同一套实际区间数据有偶关联子时给出唯一四相位及闭性。`four_change` 固定总区间算子，`compare_degree` 和 `difference_closed` 允许同盘不同电路表。详见[第三层](check/third-layer.log)、[五对象](check/pentagon.log)和[修正判据](check/correction-criterion-audit.log)。
 * 正式 `output/Onsiteability/*.lean` 共 26,652 行。09:44 UTC 最后一次正式增量验收中，根报告 111 项传递公理均限于 `propext`、`Classical.choice`、`Quot.sound` 的子集。按资源指令没有整库重放。使用 [Lean 4.37.0-rc1](../output/lean-toolchain) 和 [Mathlib 31ce06ea](../output/lake-manifest.json)，[恢复说明](../output/README.md)、[第三方来源及许可](../output/PaperLib/README.md)、[查重记录](upstream.md)均随单元保留。
 
-## 未验收稿与缺口
+## 已恢复的独立稿与缺口
 
-[DegreeExtension.lean](../draft/DegreeExtension.lean) 为 60 行独立草稿。收束指令到达前已启动的一次模块编译于 09:46 UTC 自然完成，[日志](check/degree-extension.log)记录当时在 `output/Onsiteability/` 的路径。随后原样移至草稿目录，SHA-256 为 `3ce0f5909a048cb4687ab9f29d9a93fa2a7cd05c358e4bd40765a0967abb9b91`。未接入根模块，未对新增声明另作类型和公理审计，不计入 111 项。内容仅为扩大界、加入正则现场作用时保持已给定的端点次数。
+[DegreeExtension.lean](../output/Onsiteability/DegreeExtension.lean) 为 60 行独立草稿。收束指令到达前已启动的一次模块编译于 09:46 UTC 自然完成，[日志](check/degree-extension.log)记录当时在 `output/Onsiteability/` 的路径。随后原样移至草稿目录，SHA-256 为 `3ce0f5909a048cb4687ab9f29d9a93fa2a7cd05c358e4bd40765a0967abb9b91`。未接入根模块，未对新增声明另作类型和公理审计，不计入 111 项。内容仅为扩大界、加入正则现场作用时保持已给定的端点次数。
 
-若 Owner 恢复任务，可从此稿的 `HasDegree.retain` 和 `HasDegree.extend` 接续。仍需把第三层余边界化为同一扩充盘上的实际偶端点选择，比较不同总区间代表的四相位及不同盘提升，含非分裂符号，完成圆盘指标表向方格的转移、开边和角点的统一控制、空间下降与原盘读数的相容匹配，最后接到一般稳定现场化。原稿及补稿给出纸面路线，当前 Lean 成果没有消除这些缺口。没有将次序反例的系数引理当作完整反例。
+09:56 UTC 该稿已原样移回工程，由[专项审计](check/third-criterion-audit.log)和更新后的根审计覆盖。`third_iff_even` 已完成第三层余边界与同一扩充盘上实际偶端点选择的等价。仍需比较不同总区间代表的四相位及不同盘提升，含非分裂符号，完成圆盘指标表向方格的转移、开边和角点的统一控制、空间下降与原盘读数的相容匹配，最后接到一般稳定现场化。原稿及补稿给出纸面路线，当前 Lean 成果没有消除这些缺口。没有将次序反例的系数引理当作完整反例。

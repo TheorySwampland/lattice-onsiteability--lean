@@ -170,4 +170,8 @@
 
 ## 按指令收束
 
-09:46 UTC。收到 Owner 资源集中到 Ising 的指令，未再启动 Lean 核验。已运行的单模块命令自然结束，60 行扩充次数稿原样移至 [draft](../draft/DegreeExtension.lean)，保留[单模块日志](check/degree-extension.log)。正式根审计停在 `b096f78` 的 111 项。见[恢复位置、版本、作用域和未证项](RESUME.md)。
+09:46 UTC。收到 Owner 资源集中到 Ising 的指令，未再启动 Lean 核验。已运行的单模块命令自然结束，60 行扩充次数稿原样移至 [当时的草稿，已原样移回 output](../output/Onsiteability/DegreeExtension.lean)，保留[单模块日志](check/degree-extension.log)。正式根审计停在 `b096f78` 的 111 项。见[恢复位置、版本、作用域和未证项](RESUME.md)。
+
+## 恢复与第三层消去
+
+09:50–09:56 UTC。Owner 重新授权。本端低优先级、单线程，每次增量只编一个模块且逐项释放 ising.lock。恢复稿比对原 SHA-256 一致，直接复用其 [09:46 编译](check/degree-extension.log) 产物。新写五模块 282 行，连同原稿 60 行纳入正式工程，累计 26,994 行。`third_iff_even` 在盘级全宇称约定下闭合第三层余边界与偶端点选择的等价。[十二项专项审计](check/third-criterion-audit.log)、[一百一十六项根审计](check/result.log)均在标准三项公理内。下一步处理同盘不同区间代表之间的四相位比较。

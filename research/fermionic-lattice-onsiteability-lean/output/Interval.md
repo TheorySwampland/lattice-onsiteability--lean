@@ -83,3 +83,13 @@ $$
 In particular, when both associators have even endpoint factors, $\chi$ is a binary two-cocycle. [Independent audit](../work/check/third-layer.log).
 
 [补稿比较 (2)、(3)](../input/supplement/comparison.md#指标和端点次数)在同一盘提升下成立，边界电路表及区间代表允许不同。此处没有将两个不同的盘提升视为相同，完整比较还须另作盘提升传送。
+
+## Third criterion · 消去第三层障碍
+
+[third_iff_even](Onsiteability/ThirdCriterion.lean) gives an equivalence for the first three layers of the disk-level test. On the left, each long arc admits one actual factorization whose measured binary degree is a coboundary. On the right, each long arc admits one choice with even endpoint associators and the specified discrepancy supports. Both sides use the original disk agreement and boundary validity predicates. The equivalence quantifies a uniform bound before all disks.
+
+[DegreeExtension](Onsiteability/DegreeExtension.lean) tracks the degree of the actual associator through retaining the original net and adjoining an honest onsite representation. [AttachmentDegree](Onsiteability/AttachmentDegree.lean) realizes any binary two-cochain on the new Majorana modes. [RealizeDegree](Onsiteability/RealizeDegree.lean) computes the changed binary degree. Closedness is unnecessary at this step. [UniformDegree](Onsiteability/UniformDegree.lean) constructs one enlarged disk for all the arcs and all two-cochains. If the input degree equals the coboundary of $\chi$, attaching $\chi$ squares that binary value to one. [EvenFromZero](Onsiteability/EvenFromZero.lean) then supplies actual even factors of the new associator, retaining the same interval while widening its allowed endpoint regions.
+
+The witness in [Restriction.kill_third](Onsiteability/ThirdCriterion.lean) preserves the original inside sites, boundary circuits and operator defects. The new disk precedes the choice of arc and cochain. The original interval operator may change by the attached endpoint pair. This construction does not impose a terminal phase test. [Independent audit](../work/check/third-criterion-audit.log).
+
+原盘和扩充盘均按完整宇称计算。第三层次数可用任意二上链改动，已为偶时保持偶性才要求该二上链闭合。第四层仍须在改动后的同一区间见证上计算。

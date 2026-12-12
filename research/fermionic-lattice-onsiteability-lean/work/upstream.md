@@ -132,3 +132,7 @@
 ## 齐次端点与第三层
 
 09:33–09:45 UTC。使用已锁定 GDM 有限维简单星代数与本单元矩阵单位实现、`Cut.Normalizes.inner_even` 和 `Cut.Normalizes.sign`，并复用原四层电路中 Majorana 奇偶校正。端点对可含两个奇酉，已有的纯偶张量网络结果不能直接提供这一分解。依照补稿 comparison.md (2)–(3) 使用实际端帽的局部宇称和完整盘奇偶代数。无新增第三方依赖。
+
+## 恢复与消去第三层
+
+09:50–09:56 UTC。复核 `research-atlas-cache@1144556c`、题源与原稿版本，检查手稿仓 `sidecar/fermionic-onsiteability@290c6583` 及复核的 Final assessment。公共索引中的 [GDM TwistedCocycle](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Algebra/Loop/TwistedCocycle.lean) 以加法交换底群和 loop 扩张为对象，本题允许非交换商群，并需在具体盘酉和区间电路上实现修正。故沿用本单元 `OddEndpoint.attached_factors`、`gamma_pad`、`degree_change`、`slot_path` 和 `automatic_support`，无新依赖。

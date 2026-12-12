@@ -33,6 +33,7 @@ import Onsiteability.CorrectionCriterion
 import Onsiteability.ComputedCriterion
 import Onsiteability.PhaseAmbiguity
 import Onsiteability.EvenDegree
+import Onsiteability.ThirdCriterion
 
 /-!
 # Atlas 96, periodic fermionic onsiteability
