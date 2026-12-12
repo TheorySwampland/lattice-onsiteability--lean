@@ -33,3 +33,11 @@ $$
 [LiftedFormula](Onsiteability/LiftedFormula.lean) transports the chosen interval, its own first half and the left associator together. [LiftedDegree](Onsiteability/LiftedDegree.lean) splits the original associator using the support theorem and then carries both factors to disjoint, possibly larger, regions. This permits a cap made of whole blocks in the working basis. [LiftedScalar](Onsiteability/LiftedScalar.lean) computes (60) and (57) there and uses injectivity of conjugation to recover the original operator identities.
 
 [LiftedTest](Onsiteability/LiftedTest.lean) 和 [LiftedReduction](Onsiteability/LiftedReduction.lean) 对应 [专项 20 项](../work/check/lifted-reduction-audit.log)。`GradeDisks` 和 `ScalarDisks` 这两个几何构造条件仍待证明。前者要求在两个分离区域分别容纳原帽的像，并在左区验每列次数。后者要求保留原端帽局域偶性，对同一次共轭后的盘、区间、左半及两端给出同一分辨率。两者都要求可在任意所需大尺度上取得物理检验。
+
+## Calculated disk · 从环面电路截到物理圆盘
+
+[BulkSection](Onsiteability/BulkSection.lean) and [BulkComparison](Onsiteability/BulkComparison.lean) use the specific device on each block. The original family acts trivially on the deep auxiliary product, whose genuine section action is recovered by selecting its anchors. The entire enlarged net agrees with the physical test net on the belt. [PullCircuit](Onsiteability/PullCircuit.lean) transports a circuit in a sector by cutting the inverse change of basis to the sector plus its propagation neighborhood. The equality holds as unitaries, so no phase is lost.
+
+[CoreConjugacy](Onsiteability/CoreConjugacy.lean) cuts both $W$ and the product of $W$ with the actual input circuit. This second use checks the action of the cut $W$ on the output of the input circuit. [CoreCircuit](Onsiteability/CoreCircuit.lean) appends the true auxiliary product as a layer. [CalculatedDisk](Onsiteability/CalculatedDisk.lean) combines the two calculations. The only agreement inside the disk required of $Y$ is its action on the patch obtained by enlarging the core by the range of the cut $W$.
+
+[专项 15 项](../work/check/calculated-disk-audit.log)保留了完整类型。`Blocking.calculated_disk` 还需要实际的扩大盘电路、上述局域等式以及带内准确实现共轭缺陷的电路。原盘的宇称、平面作用、正逆传播和两个指标检验在此条件下都由证明给出。

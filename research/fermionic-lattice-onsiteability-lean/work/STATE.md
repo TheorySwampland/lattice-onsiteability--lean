@@ -335,3 +335,7 @@
 ## 原盘见证的运送
 
 16:42–16:48 UTC。八模块净增 438 行，累计 51,661 行。[专项 20 项](check/lifted-reduction-audit.log)全为标准三项。 `UnpadLift` 处理任意截面的深部真表示，正逆传播和非分裂乘子均已核。原端帽分解后运送两因子，左半区间从实际电路取值。复用 `supported_remove`、`defect_pad_disjoint`、`interval_pad`、`recode_nu`、`EndDegree.pair_transport` 及已有指标定理。根报告停在 347 项。
+
+## 环面电路到物理盘
+
+16:49–16:55 UTC。六模块净增 290 行，累计 51,951 行。由环面输入电路加一层实际逐点辅助表示，并同时截断基变换及其与输入的乘积。复用 `ValidCircuit.grow`、`ValidCircuit.patch`、`cutoff_on_disk`、`Blocking.region_split`、`ancillary_restriction`。[专项 15 项](check/calculated-disk-audit.log)和[根报告 364 项](check/result.log)公理仅标准三项的子集。

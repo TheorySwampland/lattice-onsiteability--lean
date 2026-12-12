@@ -1,0 +1,150 @@
+Checking AuditCalculatedDisk at 2026-12-12T16:54:53Z
+def Onsiteability.Blocking.cut : {L : ℕ} → Blocking L → Disk → Cut :=
+fun {L} b D => { inside := b.inside D, pad := fun x => if x ∈ b.anchor then some (b.extra x) else none }
+def Onsiteability.Blocking.bulkReg : {L : ℕ} → Blocking L → Disk → ℕ → Region :=
+fun {L} b D r => (b.bulk D r).sup b.auxiliary
+def Onsiteability.margin : ℕ → ℕ :=
+fun r => 2 * r * r + 2 * r + 1
+@Blocking.selected_valid : ∀ {L r : ℕ} {b : Blocking L} {D : Disk},
+  b.Bounded r → D.core r ⊆ b.inside D → (b.cut D).Valid D r
+@Blocking.bulk_section : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {L r : ℕ} {b : Blocking L} {f : Family G} {Y : B → U} {D : Disk} {v : Site → G →* U} {w : U},
+  (∀ x ∈ b.anchor, Onsite e (b.auxiliary x) (v x)) →
+    (∀ (g : G), LocalEven ((torus L).sup f.cell.net) (f.op L g)) →
+      (∀ (g : B),
+          ∀ X ∈ localAlg ((D.core r).sup (b.net f.cell)),
+            (conjugate (act w⁻¹ (Y g))) X = (conjugate (f.op L (lift s g) * b.product v (lift s g))) X) →
+        ∃ Z,
+          Onsite e (b.bulkReg D r) Z ∧
+            ∀ (g : B), ∀ X ∈ localAlg (b.bulkReg D r), (conjugate (act w⁻¹ (Y g))) X = (conjugate (Z (lift s g))) X
+@Blocking.physical_core : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {L r : ℕ} {b : Blocking L} {f : Family G} {Y : B → U} {D : Disk} {v : Site → G →* U} {w : U},
+  (∀ x ∈ b.anchor, Onsite e (b.auxiliary x) (v x)) →
+    (∀ (g : G), ∀ X ∈ localAlg ((D.core r).sup f.cell.net), PlaneValue f g X ((conjugate (f.op L g)) X)) →
+      (∀ (g : B),
+          ∀ X ∈ localAlg ((D.core r).sup (b.net f.cell)),
+            (conjugate (act w⁻¹ (Y g))) X = (conjugate (f.op L (lift s g) * b.product v (lift s g))) X) →
+        ∀ (g : B), ∀ X ∈ localAlg ((D.core r).sup f.cell.net), PlaneValue f (lift s g) X ((conjugate (act w⁻¹ (Y g))) X)
+@Blocking.comparison_disk : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {L r j k : ℕ} {b : Blocking L} {f : Family G} {Y : B → U} {D : Disk} {v : Site → G →* U} {w : U}
+  {C : B → B → Circuit},
+  D.Large r →
+    b.Bounded r →
+      D.core r ⊆ b.inside D →
+        (∀ x ∈ b.anchor, Onsite e (b.auxiliary x) (v x)) →
+          (∀ (g : G), LocalEven ((torus L).sup f.cell.net) (f.op L g)) →
+            (∀ (g : G), ∀ X ∈ localAlg ((D.core r).sup f.cell.net), PlaneValue f g X ((conjugate (f.op L g)) X)) →
+              Bidirectional (b.net f.cell) (b.inside D) j w →
+                (∀ (g : B), Bidirectional (b.net f.cell) (b.inside D) k (Y g)) →
+                  j + k + j ≤ r * r →
+                    (∀ (g : B),
+                        ∀ X ∈ localAlg ((D.core r).sup (b.net f.cell)),
+                          (conjugate (act w⁻¹ (Y g))) X = (conjugate (f.op L (lift s g) * b.product v (lift s g))) X) →
+                      (∀ (g k : B),
+                          ValidCircuit ((b.cut D).net D r f.cell) (↑((b.cut D).belt D r)) 0 r (C g k) ∧
+                            value (C g k) = act w⁻¹ (defect s (regionParity ((b.inside D).sup (b.net f.cell))) Y g k)) →
+                        ∃ Z u,
+                          Onsite e (b.bulkReg D r) Z ∧
+                            u.cut = b.cut D ∧
+                              u.boundary = C ∧ u.Agrees D r f s ∧ u.BoundaryValid D r f s ∧ raisedLift s w u.disk Z = Y
+@Blocking.belt_same : ∀ {L r : ℕ} {b : Blocking L} {D : Disk} {c : Cell} {x : Site},
+  x ∈ (b.cut D).belt D r → (b.cut D).net D r c x = b.net c x
+@Implemented.restrict_change : ∀ {n m : Site → Region} {A S T : Finset Site} {j k : ℕ} {W : Circuit} {u : U},
+  Implemented n (↑S) 0 k u →
+    Separated n →
+      ValidCircuit n (↑A) 0 j W →
+        S ⊆ A → patch A S (j * j) ⊆ T → (∀ x ∈ T, n x ≤ m x) → Implemented m (↑T) 0 (j + k + j) (act (value W)⁻¹ u)
+@Blocking.pull_sector : ∀ {S T : Finset Site} {L j k r : ℕ} {W : Circuit} {u : U} {b : Blocking L} {D : Disk}
+  {c : Cell},
+  Implemented (b.net c) (↑S) 0 k u →
+    ValidCircuit (b.net c) (↑(b.inside D)) 0 j W →
+      S ⊆ b.inside D →
+        patch (b.inside D) S (j * j) ⊆ T →
+          T ⊆ (b.cut D).belt D r → Implemented ((b.cut D).net D r c) (↑T) 0 (j + k + j) (act (value W)⁻¹ u)
+@FitsDisk.cut : ∀ {n : Site → Region} {A : Finset Site} {L j r : ℕ} {C : Circuit} {D : Disk},
+  FitsDisk D L r → A ⊆ D.sites 0 → ValidCircuit n (↑(torus L)) L j C → j ≤ r → ValidCircuit n (↑A) 0 j (cutoff A C)
+FitsDisk.insideCore : ∀ (D : Disk) (r : ℕ), D.core (margin r) ⊆ D.sites (-(2 * ↑r))
+@core_conjugacy : ∀ {n : Site → Region} {A : Finset Site} {L j k r : ℕ} {W C : Circuit} {u : U} {D : Disk},
+  Geometric n →
+    FitsDisk D L r →
+      A ⊆ D.sites 0 →
+        D.sites (-(2 * ↑r)) ⊆ A →
+          ValidCircuit n (↑(torus L)) L j W →
+            ValidCircuit n (↑(torus L)) L k C →
+              j + k ≤ r →
+                (∀ X ∈ localAlg ((patch A (D.core (margin r)) (j * j)).sup n),
+                    (conjugate u) X = (conjugate (act (value W) (value C))) X) →
+                  ∀ X ∈ localAlg ((D.core (margin r)).sup n),
+                    (conjugate (act (value (cutoff A W))⁻¹ u)) X = (conjugate (value C)) X
+@single_site_layer : ∀ {n : Site → Region} {A : Finset Site} {L : ℕ} {l : List Site} (u : Site → U),
+  l.Nodup → (∀ x ∈ l, x ∈ A) → (∀ x ∈ l, LocalEven (n x) (u x)) → Implemented n (↑A) L 1 (List.map u l).prod
+@Blocking.input_circuit : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {L k : ℕ}
+  {b : Blocking L} {f : Family G} {v : Site → G →* U},
+  (∀ x ∈ b.anchor, Onsite e (b.auxiliary x) (v x)) →
+    ∀ (g : G),
+      ValidCircuit f.cell.net (↑(torus L)) L k (f.volume L g) →
+        Implemented (b.net f.cell) (↑(torus L)) L (k + 1) (f.op L g * b.product v g)
+@Blocking.core_action : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {L r j k : ℕ} {b : Blocking L} {f : Family G} {Y : B → U} {D : Disk} {v : Site → G →* U} {W : Circuit},
+  FitsDisk D L r →
+    b.SmallBlocks r →
+      (∀ x ∈ b.anchor, Onsite e (b.auxiliary x) (v x)) →
+        (∀ (g : G), ValidCircuit f.cell.net (↑(torus L)) L k (f.volume L g)) →
+          ValidCircuit (b.net f.cell) (↑(torus L)) L j W →
+            j + (k + 1) ≤ r →
+              (∀ (g : B),
+                  ∀ X ∈ localAlg ((patch (b.inside D) (D.core (margin r)) (j * j)).sup (b.net f.cell)),
+                    (conjugate (Y g)) X = (conjugate (act (value W) (f.op L (lift s g) * b.product v (lift s g)))) X) →
+                ∀ (g : B),
+                  ∀ X ∈ localAlg ((D.core (margin r)).sup (b.net f.cell)),
+                    (conjugate (act (value (cutoff (b.inside D) W))⁻¹ (Y g))) X =
+                      (conjugate (f.op L (lift s g) * b.product v (lift s g))) X
+@Blocking.square_room : ∀ {r j l : ℕ}, j ≤ r → l ≤ r → j * j + l * l + j * j ≤ margin r * margin r
+@Blocking.calculated_disk : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {L r j k : ℕ} {b : Blocking L} {f : Family G} {Y : B → U} {D : Disk} {v : Site → G →* U} {C : B → B → Circuit}
+  {W : Circuit} {l : ℕ},
+  D.Large (margin r) →
+    FitsDisk D L r →
+      b.Bounded r →
+        (∀ x ∈ b.anchor, Onsite e (b.auxiliary x) (v x)) →
+          (∀ (g : G), ValidCircuit f.cell.net (↑(torus L)) L k (f.volume L g)) →
+            (∀ (g : G),
+                ∀ X ∈ localAlg ((D.core (margin r)).sup f.cell.net), PlaneValue f g X ((conjugate (f.op L g)) X)) →
+              ValidCircuit (b.net f.cell) (↑(torus L)) L j W →
+                j + (k + 1) ≤ r →
+                  (∀ (g : B), Implemented (b.net f.cell) (↑(b.inside D)) 0 l (Y g)) →
+                    l ≤ r →
+                      (∀ (g : B),
+                          ∀ X ∈ localAlg ((patch (b.inside D) (D.core (margin r)) (j * j)).sup (b.net f.cell)),
+                            (conjugate (Y g)) X =
+                              (conjugate (act (value W) (f.op L (lift s g) * b.product v (lift s g)))) X) →
+                        (∀ (g k : B),
+                            ValidCircuit (b.net f.cell) (↑((b.cut D).belt D (margin r))) 0 (margin r) (C g k) ∧
+                              value (C g k) =
+                                act (value (cutoff (b.inside D) W))⁻¹
+                                  (defect s (regionParity ((b.inside D).sup (b.net f.cell))) Y g k)) →
+                          ∃ Z u,
+                            Onsite e (b.bulkReg D (margin r)) Z ∧
+                              u.cut = b.cut D ∧
+                                u.boundary = C ∧
+                                  u.Agrees D (margin r) f s ∧
+                                    u.BoundaryValid D (margin r) f s ∧
+                                      raisedLift s (value (cutoff (b.inside D) W)) u.disk Z = Y
+'Onsiteability.Blocking.selected_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.bulk_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.physical_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.comparison_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.belt_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Implemented.restrict_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.pull_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.FitsDisk.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.FitsDisk.insideCore' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.core_conjugacy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.single_site_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.input_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.core_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.square_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.calculated_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.32
+user 0.48
+sys 0.81

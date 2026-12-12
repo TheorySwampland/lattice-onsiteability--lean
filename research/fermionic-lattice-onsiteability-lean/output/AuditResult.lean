@@ -744,3 +744,38 @@ open Onsiteability
 #print axioms IntervalChoice.ScalarColumns.measure
 #print axioms Vanishing.measured_scalar
 #print axioms Face.Setup.InstalledTail.sufficient_of_columns
+
+#check @unpad_local
+#check @unpad_defect
+#check @unpad_range
+#check @pull_defect
+#check @Cut.withoutBulk_agrees
+#check @Cut.withoutBulk_boundary
+#check @IntervalChoice.Factors.raised_laws
+#check @IntervalChoice.HasDegree.raised
+#check @IntervalChoice.Factors.read_scalar
+#check @Vanishing.raised_grade
+#check @Vanishing.raised_scalar
+#check @Face.Setup.InstalledTail.sufficient_of_lifted
+#check @Blocking.comparison_disk
+#check @Blocking.pull_sector
+#check @core_conjugacy
+#check @Blocking.core_action
+#check @Blocking.calculated_disk
+#print axioms unpad_local
+#print axioms unpad_defect
+#print axioms unpad_range
+#print axioms pull_defect
+#print axioms Cut.withoutBulk_agrees
+#print axioms Cut.withoutBulk_boundary
+#print axioms IntervalChoice.Factors.raised_laws
+#print axioms IntervalChoice.HasDegree.raised
+#print axioms IntervalChoice.Factors.read_scalar
+#print axioms Vanishing.raised_grade
+#print axioms Vanishing.raised_scalar
+#print axioms Face.Setup.InstalledTail.sufficient_of_lifted
+#print axioms Blocking.comparison_disk
+#print axioms Blocking.pull_sector
+#print axioms core_conjugacy
+#print axioms Blocking.core_action
+#print axioms Blocking.calculated_disk

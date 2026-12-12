@@ -353,3 +353,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Transport to the working basis · 原盘和扩大盘
 
 [Transport of the witness](../input/supplement/comparison.md#运送原见证) maps to [removal of the deep genuine factors and transport of all measured operators](Matching.md#transport-to-the-working-basis--原盘与扩大盘之间的运送), [the remaining hypotheses](Onsiteability/LiftedTest.lean) and the [audit](../work/check/lifted-reduction-audit.log). 盘提升仍含有所有保留寄存器，缺陷使用完整宇称。
+
+## Calculated disk · 扩大盘缩回题面
+
+[Geometry and propagation](../input/supplement/match.md#几何和传播) and [transport](../input/supplement/comparison.md#运送原见证) use [the circuit and core comparison](Matching.md#calculated-disk--从环面电路截到物理圆盘) and its [audit](../work/check/calculated-disk-audit.log). 该处从给定工作盘回到满足题面检验的盘，工作盘的构造仍须补齐。

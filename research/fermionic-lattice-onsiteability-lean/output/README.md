@@ -99,6 +99,7 @@ lake env lean AuditOddCyclic.lean
 lake env lean AuditMeasuredGrade.lean
 lake env lean AuditMeasuredScalar.lean
 lake env lean AuditLiftedReduction.lean
+lake env lean AuditCalculatedDisk.lean
 lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```
