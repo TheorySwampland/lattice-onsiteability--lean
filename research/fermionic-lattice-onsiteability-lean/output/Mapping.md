@@ -73,3 +73,7 @@ The source is [descent.md](../input/continuation/descent.md) in the follow-up ma
 
 * [Cyclic scalar step](../input/continuation/descent.md#不用端点比较的推论) maps to [primitive₄](Onsiteability/Cyclic.lean) and [cyclic_scalar_onsite](Onsiteability/CyclicScalar.lean). The latter covers every finite cyclic quotient after a full scalar model has been obtained. [Audit](../work/check/cyclic.log)
 * [Finite-ring comparison](../input/continuation/cut.md#与有限圈重叠公式的核对) uses the [ordered full basis](Onsiteability/LocalBasis.lean), [normalized trace](Onsiteability/NormalizedTrace.lean), [indexOneAt_iff](Onsiteability/Overlap.lean) and [indexOneAt_padding](Onsiteability/IndexTensor.lean). This verifies the passage from the concrete predicate to the normalized overlap ratio and its invariance under identity factors. [Index audit](../work/check/index.log) and [tensor audit](../work/check/tensor.log). 将此比值与切口支撑代数公式比较仍待证明。
+
+## Compatible extension · 同一见证的延拓
+
+[Face (3)](../input/continuation/face.md) and [comparison, first step](../input/continuation/comparison.md) map to [DiskQCA.tensor](Onsiteability/DiskTensor.lean), [Collar.index](Onsiteability/Collar.lean) and [compatible_padding](Onsiteability/CompatiblePadding.lean). These extend one restriction on its existing cutoff, with the same boundary circuits and every original valid interval choice. [Audit](../work/check/collar.log). 新增寄存器与原网分离，固定盘、截断和界下的扩充须仍满足几何约束。每一点添加真表示，盘提升乘以该表示的截面，盘宇称覆盖新增费米因子。该结果未将不同截断或不同寄存器编码自动搬到同一网。

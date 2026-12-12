@@ -1,0 +1,49 @@
+Checking Onsiteability/CompatiblePadding at 2026-12-12T05:34:03Z
+real 9.09
+user 0.91
+sys 1.69
+Checking AuditCollar at 2026-12-12T05:34:12Z
+@DiskQCA.tensor : ∀ {n t : Site → Region} {A : Finset Site} {w : ℕ} {u v : U},
+  Disjoint (A.sup n) (A.sup t) → DiskQCA n A w u → DiskQCA t A w v → DiskQCA (n ⊔ t) A w (u * v)
+@onsite_product_disk : ∀ {t : Site → Region} {A : Finset Site} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B},
+  Geometric t →
+    ∀ {v : Site → G →* U},
+      (∀ i ∈ A, Onsite e (t i) (v i)) →
+        ∀ (w : ℕ),
+          ∃ V, Onsite e (A.sup t) V ∧ (∀ (g : G), V g = onsiteProduct A.toList v g) ∧ ∀ (g : G), DiskQCA t A w (V g)
+@Collar.index : ∀ {d : Cut} {D : Disk} {r : ℕ} {c : Cell} (p : Collar d D r c) {u : U},
+  LocalEven ((d.belt D r).sup (d.net D r c)) u → (p.result.IndexOne D r c u ↔ d.IndexOne D r c u)
+@Restriction.enlarged_agrees : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e)
+  {F : Family G} {D : Disk} {r : ℕ} (a : Restriction B) (p : Collar a.cut D r F.cell) (V : G →* U),
+  a.Agrees D r F s →
+    Onsite e (a.cut.inside.sup p.add) V →
+      (∀ (g : G), DiskQCA p.add a.cut.inside r (V g)) → (Restriction.enlarged s a p V).Agrees D r F s
+@IntervalChoice.enlarged_valid : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e)
+  {F : Family G} {D : Disk} {r : ℕ} {I : Arc} {a : Restriction B} (p : Collar a.cut D r F.cell) (V : G →* U),
+  a.Agrees D r F s →
+    Onsite e (a.cut.inside.sup p.add) V →
+      ∀ {i : IntervalChoice B}, i.Valid a D r I F.cell → i.Valid (Restriction.enlarged s a p V) D r I F.cell
+@compatible_padding : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e)
+  {F : Family G} {D : Disk} {r : ℕ} {a : Restriction B} (p : Collar a.cut D r F.cell),
+  a.Agrees D r F s →
+    a.BoundaryValid D r F s →
+      ∀ {v : Site → G →* U},
+        (∀ x ∈ a.cut.inside, Onsite e (p.add x) (v x)) →
+          ∃ a',
+            a'.cut = p.result ∧
+              a'.boundary = a.boundary ∧
+                (∀ (g : B), a'.disk g = a.disk g * onsiteProduct a.cut.inside.toList v (lift s g)) ∧
+                  a'.Agrees D r F s ∧
+                    a'.BoundaryValid D r F s ∧
+                      (∀ (g h : B), a'.omegaBoundary D r F s g h = a.omegaBoundary D r F s g h) ∧
+                        ∀ (I : Arc) (i : IntervalChoice B), i.Valid a D r I F.cell → i.Valid a' D r I F.cell
+'Onsiteability.DiskQCA.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.onsite_product_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Collar.index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.enlarged_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.enlarged_valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.compatible_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.70
+user 0.54
+sys 0.93
