@@ -71,3 +71,16 @@ open Onsiteability
 #print axioms Texture.unit_gradient
 #print axioms Texture.conjugation
 #print axioms Texture.image_sufficient
+
+#check @Pack.return_to_device
+#check @fixed_image_sufficient
+#check @full_image_sufficient
+#check @image_independent
+#check @cyclic_full_onsite
+#check @image_section_independent
+#print axioms Pack.return_to_device
+#print axioms fixed_image_sufficient
+#print axioms full_image_sufficient
+#print axioms image_independent
+#print axioms cyclic_full_onsite
+#print axioms image_section_independent

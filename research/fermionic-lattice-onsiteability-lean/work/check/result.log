@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T06:33:59Z
-real 1.94
-user 0.56
-sys 0.99
-Checking AuditResult at 2026-12-12T06:34:01Z
+Checking Onsiteability at 2026-12-12T06:56:42Z
+real 2.03
+user 0.60
+sys 0.98
+Checking AuditResult at 2026-12-12T06:56:44Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -257,6 +257,53 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.Texture.unit_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Texture.conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Texture.image_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 1.73
-user 0.61
-sys 0.96
+@Pack.return_to_device : ∀ {G B L I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {F : Family G} {q : L → B} {a : B → Density.Rule L Angle}
+  {d m r n t : ℕ} {b : Blocking (d * n)},
+  1 < t →
+    b.Bounded r →
+      (∀ (g : G), LocalEven ((torus (d * n)).sup F.cell.net) (F.op (d * n) g)) →
+        ∀ {v u : Site → G →* U},
+          (∀ i ∈ b.anchor,
+              Onsite e (Pack.rawAux b m t i) (v i) ∧
+                Reference e (Pack.rawAux b m t i) (v i) ∧ Onsite e (Pack.rawBlock b m t F.cell i) (u i)) →
+            ∀ {p : Readout L I (Pack.rawNet b m t F.cell) (d * n) d n r} {f : Texture.Square n → Address},
+              Texture.Modes s q p (b.product u) f →
+                Texture.Monomial e p (fun g => F.op (d * n) g * b.product v g) (b.product u) a →
+                  Texture.ScalarModesAt s F q a d n (max r (r * 2 ^ m * t))
+@fixed_image_sufficient : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [Finite B] [inst_3 : MulAction B L]
+  {e : Extension G B} (s : Section e) {F : Family G} {a : B → Density.Rule L Angle},
+  Central e →
+    Admissible e F →
+      FixedScalar e F a →
+        ∀ (o : L) {z : B → Angle} {a₁ a₂ : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle},
+          Density.Lifts (Density.recenter a z) a₁ a₂ c → InImage s (Density.strong o c) → StablyOnsite e F
+@full_image_sufficient : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [Finite B] [inst_3 : MulAction B L]
+  {e : Extension G B} (s : Section e) {F : Family G} {a : B → Density.Rule L Angle},
+  Central e →
+    Admissible e F →
+      FullScalar e F a →
+        ∀ (o : L),
+          (∀ (z : B → Angle) (a₁ a₂ : B → B → Density.Rule L Angle) (c : B → B → B → Density.Rule L Angle),
+              Density.Lifts (Density.recenter a z) a₁ a₂ c → InImage s (Density.strong o c)) →
+            StablyOnsite e F
+@image_independent : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} [inst_2 : MulAction B L]
+  {a : B → Density.Rule L Angle} {z z' : B → Angle} {p q p' q' : B → B → Density.Rule L Angle}
+  {c c' : B → B → B → Density.Rule L Angle} (s : Section e),
+  Density.Lifts (Density.recenter a z) p q c →
+    Density.Lifts (Density.recenter a z') p' q' c' →
+      ∀ (o o' : L), InImage s (Density.strong o c) ↔ InImage s (Density.strong o' c')
+@cyclic_full_onsite : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} [inst_2 : MulAction B L]
+  {a : B → Density.Rule L Angle} [Finite B] [IsCyclic B],
+  Central e → ∀ {F : Family G}, Admissible e F → FullScalar e F a → ∀ (o : L), StablyOnsite e F
+@image_section_independent : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s t : Section e),
+  Central e → ∀ (k : B → B → B → B → Angle), InImage s k ↔ InImage t k
+'Onsiteability.Pack.return_to_device' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.fixed_image_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.full_image_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.image_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.cyclic_full_onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.image_section_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.33
+user 0.68
+sys 0.93

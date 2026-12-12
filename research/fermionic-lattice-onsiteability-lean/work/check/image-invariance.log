@@ -1,0 +1,44 @@
+Checking AuditImageChange at 2026-12-12T06:56:39Z
+@InImage.add_boundary : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {k k' : B → B → B → B → Angle},
+  InImage s k →
+    ∀ (t : B → B → B → Angle),
+      (∀ (g b c d : B), k' g b c d = k g b c d + Density.d₃ Density.trivial t g b c d) → InImage s k'
+@Density.Lifts.class_change : ∀ {B L : Type} [inst : Group B] [inst_1 : MulAction B L] {a : B → Density.Rule L Angle}
+  {z z' : B → Angle} {p q p' q' : B → B → Density.Rule L Angle} {c c' : B → B → B → Density.Rule L Angle},
+  Density.Lifts (Density.recenter a z) p q c →
+    Density.Lifts (Density.recenter a z') p' q' c' →
+      ∀ (o o' : L),
+        ∃ t,
+          ∀ (g b i j : B),
+            Density.strong o' c' g b i j = Density.strong o c g b i j + Density.d₃ Density.trivial t g b i j
+@image_independent : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} [inst_2 : MulAction B L]
+  {a : B → Density.Rule L Angle} {z z' : B → Angle} {p q p' q' : B → B → Density.Rule L Angle}
+  {c c' : B → B → B → Density.Rule L Angle} (s : Section e),
+  Density.Lifts (Density.recenter a z) p q c →
+    Density.Lifts (Density.recenter a z') p' q' c' →
+      ∀ (o o' : L), InImage s (Density.strong o c) ↔ InImage s (Density.strong o' c')
+@cyclic_full_onsite : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} [inst_2 : MulAction B L]
+  {a : B → Density.Rule L Angle} [Finite B] [IsCyclic B],
+  Central e → ∀ {F : Family G}, Admissible e F → FullScalar e F a → ∀ (o : L), StablyOnsite e F
+@offset_boundary : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s t : Section e)
+  {χ : B → B → Bit},
+  Central e →
+    OddEndpoint.Closed χ →
+      ∀ (g h k l : B),
+        Additive.ofMul (OddEndpoint.correction t χ g h k l) - Additive.ofMul (OddEndpoint.correction s χ g h k l) =
+          Density.d₃ Density.trivial (offsetCup s t χ) g h k l
+@InImage.relift : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (t : Section e)
+  {s : Section e}, Central e → ∀ {k : B → B → B → B → Angle}, InImage s k → InImage t k
+@image_section_independent : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s t : Section e),
+  Central e → ∀ (k : B → B → B → B → Angle), InImage s k ↔ InImage t k
+'Onsiteability.InImage.add_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Lifts.class_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.image_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.cyclic_full_onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.offset_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.InImage.relift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.image_section_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.73
+user 0.64
+sys 1.03

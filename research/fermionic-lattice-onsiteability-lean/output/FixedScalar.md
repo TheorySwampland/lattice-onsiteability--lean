@@ -65,3 +65,19 @@ Each gate is supported in a wrapped physical window of radius $a=r+qk$. Coloring
 [cyclic_scalar_onsite](Onsiteability/CyclicScalar.lean) proves the exact conclusion for a finite cyclic quotient in the full product-label model with an equivariant free coordinate. No separate strong-class vanishing certificate is needed. The [cochain construction](Onsiteability/Cyclic.lean) finds a primitive for every four-cocycle with coefficients divisible by the order of the group, including unnormalized cocycles. Sum over the penultimate argument with the last argument at a generator. The result is a two-cocycle. Integrating around the cycle with one choice of an integer root gives its primitive. A second integration gives the required three-cochain. The residual four-cocycle is zero at the generator in the last argument and invariant under its right translation, hence zero everywhere. [Audit](../work/check/cyclic.log).
 
 该结论的输入仍须有固定周期标量形式，且所有乘积标签出现于非零扇区。即使商群为循环群，也没有从一般盘见证得到这一前提。它适用于新综合稿中标量化完成后的特例。
+
+## Image sufficiency · 标量阶段的像条件
+
+The stronger theorem [fixed_image_sufficient](Onsiteability/FixedImage.lean) now starts from `FixedScalar` itself. The only remaining scalar test after the two lifts is
+
+$$
+\kappa(g,h,k,l)-\iota((\chi(g,h)+\omega(g,h))\chi(k,l))=(\delta u)(g,h,k,l).
+$$
+
+Here $\chi$ is a closed binary two-cochain, $u$ is a constant circle-valued three-cochain, and $\kappa$ is the strong representative obtained using those lifts. This is precisely `InImage`. A different background letter, different constant recentering, different spatial lifts, or a different normalized section gives the same answer. See the [invariance audit](../work/check/image-invariance.log).
+
+* [Equip](Onsiteability/Equip.lean) supplies the missing free label and actual Majorana modes. All coarse sites in a given block can share one quotient label. Mode addresses are distinct because the displacement between a wrapped coarse site and its block representative is recorded in a fixed box. Thus the extra number of modes at an anchor is at most the cardinality of that box. Both sides use the same new genuine onsite representation.
+* [LetterMap](Onsiteability/LetterMap.lean) pulls the old density back to the extended alphabet. The extra labels need not be independent across all sites. Repeated labels are permitted in the sparse model and the algebraic lift identities still hold on the full extended alphabet.
+* [Texture](Onsiteability/ImageOnsite.lean) then produces an exact physical circuit. The local input, correction and character have all been transported back to the single-device format. With `FullScalar`, physical unitarity supplies the lifts. In particular, [cyclic_full_onsite](Onsiteability/ImageChange.lean) needs no specified free coordinate or class test. The earlier theorem `cyclic_scalar_onsite` remains available.
+
+[完整类型与公理](../work/check/fixed-image.log)显示，新定理已去掉给定自由坐标和指定目标模式两项要求。固定标量作用、实际标签读出和强类条件仍须证明。原盘见证尚未推出这些前提，故仍为条件充分性定理。

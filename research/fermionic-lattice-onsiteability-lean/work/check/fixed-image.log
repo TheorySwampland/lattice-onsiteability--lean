@@ -1,0 +1,127 @@
+Checking Onsiteability/FixedImage at 2026-12-12T06:55:12Z
+real 2.86
+user 0.75
+sys 1.07
+Checking AuditFixedImage at 2026-12-12T06:55:15Z
+def Onsiteability.FixedScalar : {G B X : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] → [MulAction B X] → Extension G B → Family G → (B → Density.Rule X Angle) → Prop :=
+fun {G B X} [Group G] [Group B] [MulAction B X] e F d =>
+  ∃ q M r, 0 < q ∧ F.cell.q ∣ q ∧ ∀ (m : ℕ), M ≤ m → ScalarAt e F d (q * m) q m r
+def Onsiteability.InImage : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → (B → B → B → B → Angle) → Prop :=
+fun {G B} [Group G] [Group B] {e} s k =>
+  ∃ χ,
+    OddEndpoint.Closed χ ∧
+      ∃ u,
+        ∀ (g h i j : B),
+          k g h i j - Additive.ofMul (OddEndpoint.correction s χ g h i j) = Density.d₃ Density.trivial u g h i j
+@joint_readout : ∀ {B : Type} [inst : Fintype B] [Nonempty B] {n : Site → Region} (p : (i : Site) → Resolution (n i) B)
+  (A : Finset Site),
+  Separated n →
+    ∃ J x q read,
+      (∀ (j : J), ∀ i ∈ A, (p i).P (read j i) * q.P j = q.P j) ∧
+        ∀ (b : Site → B) (X : Op), (∀ i ∈ A, (p i).P (b i) * X = X) → ∃ j, (∀ i ∈ A, read j i = b i) ∧ q.P j * X = X
+@Pack.site_action : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [DecidableEq B]
+  {e : Extension G B} (s : Section e),
+  Central e →
+    ∀ (a : Device) (k : ℕ) (i : Site),
+      have d := Nat.card B;
+      ∃ V p,
+        Onsite e (Pack.add a k d i) V ∧ Reference e (Pack.add a k d i) V ∧ Pack.LocalColumn s (Pack.add a k d i) V p
+@Pack.supply : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Fintype B] {e : Extension G B} (s : Section e)
+  {N : ℕ} (b : Blocking N) (m : ℕ),
+  Central e →
+    let d := Nat.card B;
+    ∃ v W J x p read,
+      (∀ (i : Site), Onsite e (Pack.extra b m d i) (v i) ∧ Reference e (Pack.extra b m d i) (v i)) ∧
+        Onsite e (b.anchor.sup (Pack.extra b m d)) W ∧
+          (∀ (g : G), W g = b.product v g) ∧ Pack.ExtraAction s b m W p read
+@Pack.assign : ∀ {r n d : ℕ} [NeZero n] {b : Blocking (d * n)},
+  0 < d →
+    b.Bounded r →
+      ∀ (t : ℕ),
+        ∃ α f,
+          Function.Injective f ∧
+            (∀ (i : Texture.Square n), α i ∈ b.anchor) ∧
+              (∀ (z : Site), α ((Texture.reduce n) z) ∈ window (d * n) r (shift d z)) ∧
+                ∀ (i : Texture.Square n), f i ∈ (Pack.extra b (box r).card t (α i)).1
+@Pack.with_modes : ∀ {B G I J L : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype I] [inst_3 : Fintype J]
+  {e : Extension G B} {s : Section e} {d n r : ℕ} {c : Cell} {b : Blocking (d * n)} {W : G →* U}
+  (p : Readout L I (b.net c) (d * n) d n r) {q : Resolution (b.anchor.sup (Pack.labelNet (Nat.card B))) J}
+  {read : J → Site → B} (h : Pack.ExtraAction s b (box r).card W q read) {α : Texture.Square n → Site}
+  (ha : ∀ (v : Texture.Square n), α v ∈ b.anchor)
+  (hw : ∀ (z : Site), α ((Texture.reduce n) z) ∈ window (d * n) r (shift d z)) {V : G → U},
+  (∀ (g : G), LocalEven ((torus (d * n)).sup (b.net c)) (V g)) →
+    Onsite e (b.anchor.sup (Pack.extra b (box r).card (Nat.card B))) W →
+      ∀ [NeZero n] {f : Texture.Square n → Address},
+        Function.Injective f →
+          (∀ (i : Texture.Square n), f i ∈ (Pack.extra b (box r).card (Nat.card B) (α i)).1) →
+            Texture.Modes s (fun x => x.2) (Pack.withLabel p h ha hw) (fun g => V g * W g) f
+@Pack.with_monomial : ∀ {B G I J L : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype I] [inst_3 : Fintype J]
+  {e : Extension G B} {s : Section e} {d n r : ℕ} {c : Cell} {b : Blocking (d * n)} {W : G →* U}
+  (p : Readout L I (b.net c) (d * n) d n r) {q : Resolution (b.anchor.sup (Pack.labelNet (Nat.card B))) J}
+  {read : J → Site → B} (h : Pack.ExtraAction s b (box r).card W q read) {α : Texture.Square n → Site}
+  (ha : ∀ (v : Texture.Square n), α v ∈ b.anchor)
+  (hw : ∀ (z : Site), α ((Texture.reduce n) z) ∈ window (d * n) r (shift d z)) {V : G → U},
+  (∀ (g : G), LocalEven ((torus (d * n)).sup (b.net c)) (V g)) →
+    Onsite e (b.anchor.sup (Pack.extra b (box r).card (Nat.card B))) W →
+      ∀ [inst_4 : MulAction B L] {A : G → U} {a : B → Density.Rule L Angle},
+        Texture.Monomial e p A V a →
+          Texture.Monomial e (Pack.withLabel p h ha hw) (fun g => A g * W g) (fun g => V g * W g) fun g =>
+            (Density.letters Prod.fst) (a g)
+@Pack.combine : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {N m t : ℕ} {b : Blocking N}
+  {c : Cell} {v w u : Site → G →* U},
+  (∀ x ∈ b.anchor,
+      Onsite e (b.auxiliary x) (v x) ∧ Reference e (b.auxiliary x) (v x) ∧ Onsite e (b.enlarged c x) (u x)) →
+    (∀ (x : Site), Onsite e (Pack.extra b m t x) (w x) ∧ Reference e (Pack.extra b m t x) (w x)) →
+      ∃ v' u',
+        (∀ x ∈ b.anchor,
+            Onsite e (Pack.rawAux b m t x) (v' x) ∧
+              Reference e (Pack.rawAux b m t x) (v' x) ∧ Onsite e (Pack.rawBlock b m t c x) (u' x)) ∧
+          (∀ (g : G), b.product v' g = b.product v g * b.product w g) ∧
+            ∀ (g : G), b.product u' g = b.product u g * b.product w g
+@Pack.equip_at : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [Fintype B] [inst_3 : MulAction B L]
+  {e : Extension G B} (s : Section e) {F : Family G} {a : B → Density.Rule L Angle} {d n r : ℕ} [NeZero n],
+  Central e →
+    1 < Nat.card B →
+      0 < d →
+        (∀ (g : G), LocalEven ((torus (d * n)).sup F.cell.net) (F.op (d * n) g)) →
+          ScalarAt e F a (d * n) d n r →
+            Texture.ScalarModesAt s F Prod.snd (fun g => (Density.letters Prod.fst) (a g)) d n
+              (max r (r * 2 ^ (box r).card * Nat.card B))
+@Pack.equip : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [Fintype B] [inst_3 : MulAction B L]
+  {e : Extension G B} (s : Section e) {F : Family G} {a : B → Density.Rule L Angle},
+  Central e →
+    1 < Nat.card B →
+      Admissible e F → FixedScalar e F a → Texture.ScalarModes s F Prod.snd fun g => (Density.letters Prod.fst) (a g)
+@fixed_image_sufficient : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [Finite B] [inst_3 : MulAction B L]
+  {e : Extension G B} (s : Section e) {F : Family G} {a : B → Density.Rule L Angle},
+  Central e →
+    Admissible e F →
+      FixedScalar e F a →
+        ∀ (o : L) {z : B → Angle} {a₁ a₂ : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle},
+          Density.Lifts (Density.recenter a z) a₁ a₂ c → InImage s (Density.strong o c) → StablyOnsite e F
+@full_image_sufficient : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [Finite B] [inst_3 : MulAction B L]
+  {e : Extension G B} (s : Section e) {F : Family G} {a : B → Density.Rule L Angle},
+  Central e →
+    Admissible e F →
+      FullScalar e F a →
+        ∀ (o : L),
+          (∀ (z : B → Angle) (a₁ a₂ : B → B → Density.Rule L Angle) (c : B → B → B → Density.Rule L Angle),
+              Density.Lifts (Density.recenter a z) a₁ a₂ c → InImage s (Density.strong o c)) →
+            StablyOnsite e F
+'Onsiteability.joint_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Pack.site_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Pack.supply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Pack.assign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Pack.with_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Pack.with_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Pack.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Pack.equip_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Pack.equip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.fixed_image_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.full_image_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.10
+user 0.61
+sys 0.97

@@ -37,6 +37,9 @@ lake env lean AuditRegularChoice.lean
 lake env lean AuditTexture.lean
 lake env lean AuditGradient.lean
 lake env lean AuditImage.lean
+lake env lean AuditPack.lean
+lake env lean AuditFixedImage.lean
+lake env lean AuditImageChange.lean
 lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```
