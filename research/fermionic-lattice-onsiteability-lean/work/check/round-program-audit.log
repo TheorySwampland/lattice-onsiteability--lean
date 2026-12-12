@@ -1,0 +1,183 @@
+Checking AuditRoundProgram at 2026-12-12T18:29:25Z
+structure Onsiteability.Face.GradeScale : Type
+number of parameters: 0
+fields:
+  Onsiteability.Face.GradeScale.inset : ℕ
+  Onsiteability.Face.GradeScale.slack : ℕ
+  Onsiteability.Face.GradeScale.crop : ℕ
+  Onsiteability.Face.GradeScale.depth : ℕ
+  Onsiteability.Face.GradeScale.belt : ℕ
+  Onsiteability.Face.GradeScale.endWidth : ℕ
+constructor:
+  Onsiteability.Face.GradeScale.mk (inset slack crop depth belt endWidth : ℕ) : Face.GradeScale
+structure Onsiteability.Face.GradeScale.Sized (s : Face.GradeScale) (j k p b : ℕ) : Prop
+number of parameters: 5
+fields:
+  Onsiteability.Face.GradeScale.Sized.width : p + b + s.inset ≤ s.slack
+  Onsiteability.Face.GradeScale.Sized.crop_room : j ≤ s.crop
+  Onsiteability.Face.GradeScale.Sized.pad_room : Plaquette.Round.pad s.slack ≤ 2 * s.crop
+  Onsiteability.Face.GradeScale.Sized.inset_le : s.inset ≤ Plaquette.Round.pad s.slack
+  Onsiteability.Face.GradeScale.Sized.inner : 2 * Face.rimRoom j k p ≤ s.inset
+  Onsiteability.Face.GradeScale.Sized.depth_eq : s.depth = Face.defectReach (margin s.crop) (j * j)
+  Onsiteability.Face.GradeScale.Sized.sector_le : Plaquette.Round.wide s.slack ≤ s.depth
+  Onsiteability.Face.GradeScale.Sized.belt_le : s.depth + 2 * Face.rimRoom j k p ≤ s.belt
+  Onsiteability.Face.GradeScale.Sized.split : 8 * Face.rimDepth j k p * Face.rimDepth j k p ≤ s.belt
+  Onsiteability.Face.GradeScale.Sized.grow : s.belt + 8 * ((k + k) * (k + k)) ≤ s.endWidth
+constructor:
+  Onsiteability.Face.GradeScale.Sized.mk {s : Face.GradeScale} {j k p b : ℕ} (width : p + b + s.inset ≤ s.slack)
+    (crop_room : j ≤ s.crop) (pad_room : Plaquette.Round.pad s.slack ≤ 2 * s.crop)
+    (inset_le : s.inset ≤ Plaquette.Round.pad s.slack) (inner : 2 * Face.rimRoom j k p ≤ s.inset)
+    (depth_eq : s.depth = Face.defectReach (margin s.crop) (j * j)) (sector_le : Plaquette.Round.wide s.slack ≤ s.depth)
+    (belt_le : s.depth + 2 * Face.rimRoom j k p ≤ s.belt)
+    (split : 8 * Face.rimDepth j k p * Face.rimDepth j k p ≤ s.belt)
+    (grow : s.belt + 8 * ((k + k) * (k + k)) ≤ s.endWidth) : s.Sized j k p b
+structure Onsiteability.Face.GradeScale.Allows (s : Face.GradeScale) (j k p r : ℕ) : Prop
+number of parameters: 5
+fields:
+  Onsiteability.Face.GradeScale.Allows.crop : s.crop ≤ r
+  Onsiteability.Face.GradeScale.Allows.square : j * j ≤ r
+  Onsiteability.Face.GradeScale.Allows.edge : k ≤ r
+  Onsiteability.Face.GradeScale.Allows.aperture : Face.rimRoom j k p ≤ r
+  Onsiteability.Face.GradeScale.Allows.depth : Face.rimDepth j k p ≤ r
+  Onsiteability.Face.GradeScale.Allows.endWidth : s.endWidth ≤ margin r
+constructor:
+  Onsiteability.Face.GradeScale.Allows.mk {s : Face.GradeScale} {j k p r : ℕ} (crop : s.crop ≤ r) (square : j * j ≤ r)
+    (edge : k ≤ r) (aperture : Face.rimRoom j k p ≤ r) (depth : Face.rimDepth j k p ≤ r)
+    (endWidth : s.endWidth ≤ margin r) : s.Allows j k p r
+def Onsiteability.Face.rimPrice : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun n a d k => Face.rimCost (Face.diskCost n a d k) (Face.wordCost n a d) (2 * n * d)
+structure Onsiteability.Face.GradePeriod (n a d k L : ℕ) : Prop
+number of parameters: 5
+fields:
+  Onsiteability.Face.GradePeriod.control : Face.colorsPeriod n 0 1 ∣ L
+  Onsiteability.Face.GradePeriod.pairs : Face.colorsPeriod n 0 (Face.reach a d) ∣ L
+  Onsiteability.Face.GradePeriod.sites : 2 * (2 * n * d) + 1 ∣ L
+  Onsiteability.Face.GradePeriod.initial : 2 * Face.balanceReach n a d k + 1 ∣ L
+  Onsiteability.Face.GradePeriod.final : 2 * Face.rimRange (Face.diskCost n a d k) (Face.wordCost n a d) + 1 ∣ L
+constructor:
+  Onsiteability.Face.GradePeriod.mk {n a d k L : ℕ} (control : Face.colorsPeriod n 0 1 ∣ L)
+    (pairs : Face.colorsPeriod n 0 (Face.reach a d) ∣ L) (sites : 2 * (2 * n * d) + 1 ∣ L)
+    (initial : 2 * Face.balanceReach n a d k + 1 ∣ L)
+    (final : 2 * Face.rimRange (Face.diskCost n a d k) (Face.wordCost n a d) + 1 ∣ L) : Face.GradePeriod n a d k L
+@Plaquette.Round.forward_norm : ∀ {p N : ℕ} {z i : Site},
+  0 < p →
+    i ∈ [Density.ex, Density.ey] →
+      Plaquette.edge (Plaquette.round N) i z = true → ‖position (shift p z)‖ ≤ ↑p * ↑N + 2 * ↑p
+@Plaquette.Round.forward_cross : ∀ {p N : ℕ} {z i : Site},
+  0 < p →
+    i ∈ [Density.ex, Density.ey] →
+      Plaquette.round N z ≠ Plaquette.round N (z + i) → |‖position (shift p z)‖ - ↑p * ↑N| ≤ 2 * ↑p
+@Plaquette.Round.forward_inside : ∀ {p N w b : ℕ} {z : Site} {ζ : ℕ},
+  p + b + ζ ≤ w →
+    ‖position (shift p z)‖ ≤ ↑p * ↑N + 2 * ↑p → window 0 b (shift p z) ⊆ (Plaquette.Round.disk p N w).core ζ
+@Plaquette.Round.forward_belt : ∀ {p N w b : ℕ} {z : Site} {ζ β : ℕ},
+  p + b + ζ ≤ w →
+    Plaquette.Round.wide w ≤ β →
+      |‖position (shift p z)‖ - ↑p * ↑N| ≤ 2 * ↑p →
+        window 0 b (shift p z) ⊆ Face.rimSet (Plaquette.Round.disk p N w) ζ β
+@Plaquette.Round.belt_nonempty : ∀ {p N w m : ℕ} {u : Cut},
+  u.inside = (Plaquette.Round.disk p N w).sites 0 →
+    Plaquette.Round.wide w ≤ m → (u.belt (Plaquette.Round.disk p N w) m).Nonempty
+@Face.Wired.supp_eq : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {p : Face.PhysicalPanel P K net a f},
+  Face.Wired p →
+    ∀ (z : Texture.Edge (Texture.Square N)),
+      PairPanel.supp p z = window (2 * n * (d * N)) (Face.gradeWidth n a d) (shift (2 * n * d) (Plaquette.coord z.2))
+@Face.Wired.coverage : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {p : Face.PhysicalPanel P K net a f} {l w : ℕ},
+  Face.Wired p →
+    0 < 2 * n * d →
+      2 * (l + 1 + 1) < N →
+        ∀ (z : Texture.Edge (Texture.Square N)),
+          PairPanel.supp p z ⊆ (Plaquette.Round.disk (2 * n * d) l w).core (Plaquette.Round.pad w) →
+            Plaquette.coord z.2 ∈ Plaquette.cells l
+@Face.Wired.inside : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {p : Face.PhysicalPanel P K net a f} {u t : B → Density.Texture.Bits B} {v : 0 < 2 * n * (d * N)} {l ζ ρ : ℕ} {g : B}
+  {w : ℕ},
+  Face.Wired p →
+    0 < 2 * n * d →
+      2 * n * d + Face.gradeWidth n a d + ζ ≤ w →
+        FitsDisk (Plaquette.Round.disk (2 * n * d) l w) (2 * n * (d * N)) ρ →
+          PairPanel.Fits p ((Plaquette.Round.disk (2 * n * d) l w).core ζ) (Face.partialFill v l u t g)
+@Face.Wired.placement : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d m a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {p : Face.PhysicalPanel P K net a f} {l : ℕ} {D₀ : Disk} {ζ ρ : ℕ} {d₀ : Cut} {β w : ℕ},
+  Face.Wired p →
+    0 < 2 * n * d →
+      d₀.inside = D₀.sites 0 →
+        D₀ = Plaquette.Round.disk (2 * n * d) l w →
+          D₀.Large m →
+            FitsDisk D₀ (2 * n * (d * N)) ρ →
+              2 * n * d + Face.gradeWidth n a d + ζ ≤ w →
+                Plaquette.Round.wide w ≤ β →
+                  Plaquette.Round.wide w ≤ m →
+                    ∀ (c : Cell),
+                      Face.WordPlacement p D₀ d₀ (Plaquette.Round.eastArc D₀) (Plaquette.Round.quarter D₀) l ζ β m
+Face.GradeScale.exists_size : ∀ (j k p b : ℕ), ∃ s, s.Sized j k p b
+@Face.GradeScale.Sized.rooms : ∀ {j k p b r : ℕ} {s : Face.GradeScale} {D : Disk} {d : Cut} {l : ℕ},
+  s.Sized j k p b →
+    s.Allows j k p r →
+      D = Plaquette.Round.disk p l s.slack →
+        d.inside = D.sites 0 →
+          D.Large (margin r) →
+            Face.BeltRoom d D (Plaquette.Round.eastArc D) (Plaquette.Round.quarter D) r j k p s.inset s.depth s.belt
+              s.endWidth
+@Face.Wired.round_program : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {p : Face.PhysicalPanel P K net a f} {u t : B → Density.Texture.Bits B} {c₀ : B → B → Density.Texture.Bits B}
+  {v : 0 < 2 * n * (d * N)} {l : ℕ} {Z : B → U} {e₀ : B → Density.Texture.Bits B} {D₀ : Disk} {ρ k : ℕ}
+  {y : Texture.Square N → Site} {d₀ : Cut} {U₁ : B → U} {s₀ : Face.GradeScale},
+  Face.Wired p →
+    Face.GradeRange a u t c₀ →
+      Density.Degree.BlockLift d e₀ u t c₀ →
+        0 < 2 * n * d →
+          BlockChart K net (2 * n * (d * N)) (2 * n * d) y →
+            2 * (l + 1 + 1) < N →
+              D₀ = Plaquette.Round.disk (2 * n * d) l s₀.slack →
+                d₀.inside = D₀.sites 0 →
+                  FitsDisk D₀ (2 * n * (d * N)) ρ →
+                    D₀.Large (margin ρ) →
+                      s₀.Sized (Face.diskCost n a d k) (Face.wordCost n a d) (2 * n * d) (Face.gradeWidth n a d) →
+                        s₀.Allows (Face.diskCost n a d k) (Face.wordCost n a d) (2 * n * d) ρ →
+                          Face.GradePeriod n a d k (2 * n * (d * N)) →
+                            (∀ (g : B), Mobile net (torus (2 * n * (d * N))) (2 * n * (d * N)) 0 (Z g)) →
+                              (∀ (g : B) (x : ↥(torus (2 * n * (d * N))) → B),
+                                  (conjugate (Z g)) (P.P (g⁻¹ • x)) = P.P x) →
+                                (∀ (g : B) (i : Texture.Square N), Cut.Normalizes (Z g) (K i)) →
+                                  (∀ (g h : B), Face.residueDefect Z U₁ g h = 1) →
+                                    (∀ (g : B), Mobile net (torus (2 * n * (d * N))) (2 * n * (d * N)) k (U₁ g)) →
+                                      (∀ (g : B), Profile P K (U₁ g) (Face.fullBits n d N v u t g)) →
+                                        ∀ (c : Cell),
+                                          ∃ Y F H Q,
+                                            (∀ (g : B),
+                                                Implemented net (↑(D₀.sites 0)) 0 (Face.diskCost n a d k) (Y g)) ∧
+                                              (∀ (g : B),
+                                                  Cut.AgreesOn (Y g) (U₁ g) ((D₀.core (margin s₀.crop)).sup net)) ∧
+                                                (∀ (g : B), Profile P K (Y g) (Face.zoneBits v l u t g)) ∧
+                                                  d₀.Sectors D₀ (Plaquette.Round.eastArc D₀)
+                                                      (Plaquette.Round.quarter D₀) net s₀.endWidth
+                                                      (Face.rimPrice n a d k) F H Q ∧
+                                                    ⋯ ∧ ⋯
+'Onsiteability.Plaquette.Round.forward_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.forward_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.forward_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.forward_belt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.belt_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Wired.supp_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Wired.coverage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Wired.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Wired.placement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.GradeScale.exists_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.GradeScale.Sized.rooms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Wired.round_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.30
+user 0.48
+sys 0.80
