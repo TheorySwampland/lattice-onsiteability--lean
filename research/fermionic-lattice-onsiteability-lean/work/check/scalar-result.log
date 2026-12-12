@@ -1,0 +1,22 @@
+Checking Onsiteability/ScalarResult at 2026-12-12T17:41:46Z
+Onsiteability/ScalarResult.lean:30:0: error: (deterministic) timeout at `whnf`, maximum number of heartbeats (200000) has been reached
+
+Note: Use `set_option maxHeartbeats <num>` to set the limit.
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Onsiteability/ScalarResult.lean:55:34: error: Application type mismatch: The argument
+  fun x x_1 x_2 x_3 e_1 => reset_local p hf e_1
+has type
+  ∀ (x x_1 : Bits B) (x_2 : Erases H.rule (Nat.card B) x x_1) (x_3 : ?m.193 x x_1 x_2)
+    (e_1 : Erases H.rule (?m.194 x x_1 x_2 x_3) (?m.195 x x_1 x_2 x_3) (?m.196 x x_1 x_2 x_3)),
+    H.ResetLocal α (?m.195 x x_1 x_2 x_3) (?m.196 x x_1 x_2 x_3) (?m.194 x x_1 x_2 x_3)
+but is expected to have type
+  let d := Nat.card B;
+  have x := ⋯;
+  ∀ (u t : Bits B), Erases H.rule d u t → H.ResetLocal α u t d
+in the application
+  sufficient p hf he grade fun x x_1 x_2 x_3 e_1 => reset_local p hf e_1
+Onsiteability/ScalarResult.lean:51:8: error: (kernel) unknown constant 'Onsiteability.Face.Setup.InstalledTail.after_erasure'
+real 8.43
+user 7.55
+sys 0.86

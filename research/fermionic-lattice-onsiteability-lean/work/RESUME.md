@@ -1,5 +1,9 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 17:43 UTC 标量盘完成
+
+实际标量盘及奇阶商群已编并独立审计。续接 [ScalarResult](../output/Onsiteability/ScalarResult.lean) 的 `Setup.InstalledTail.sufficient_of_grade`。只缺 `GradeDisks`。沿 [match.md](../input/supplement/match.md) 式 (2)–(5)；复用 `Round.*`、`Packing.products`、`Registers.retained`、`TestFrame`、`InputVolumes`。分次电路依赖四邻标签、奇门词符号与扇区截断，需逐列实证。审计与命令见 STATE。
+
 ## 2026-12-12 17:37 UTC 余下标量几何
 
 `7f06065` 后 [DensityTail.round](../output/Onsiteability/DensityTrial.lean) 已编。只差 `∀ j h, Face.RoundTrials j n d h` 可得 `ScalarDisks`，此项无算符前提。下一步用中心零、半径 `p*N+padding` 的真圆盘，数字盘 `cells N`，`p=2*n*d*d`。角向按 `angular_near`、`Disk.cap_close`，东半弧由南到北。`GradeDisks` 仍需分次构造。

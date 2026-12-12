@@ -1,6 +1,6 @@
 # Lean 形式化
 
-**奇阶循环商群已证双向等价，一般商群已证必要性。** [子类定理](output/Onsiteability/OddCyclicResult.lean)、[两次下降和待证匹配](output/Descent.md#common-density--跨体积密度已经构造)、[接续状态](work/STATE.md)、[续接位置](work/RESUME.md)和[末次根审计](work/check/result.log)。
+**任意有限奇阶商群已证双向等价，一般商群已证必要性。** [子类定理](output/Onsiteability/OddOrderResult.lean)、[实际标量盘](output/Onsiteability/ScalarResult.lean)、[分次匹配缺口](output/Matching.md)、[末次专项](work/check/odd-order-result-audit.log)、[接续状态](work/STATE.md)和[续接位置](work/RESUME.md)。
 
 ## 任务
 

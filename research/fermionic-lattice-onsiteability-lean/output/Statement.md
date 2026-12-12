@@ -38,7 +38,7 @@ Owner 可按[实际类型](../work/check/statement.log)逐层检查。统一界�
 
 ## Proof status
 
-[The necessity theorem](Onsiteability/Necessity.lean) proves the reverse implication for this candidate. Its [audit](../work/check/necessity.log) checks the full type and transitive axioms. In particular, no comparison of two different boundary choices enters the proof. **Sufficiency is open in this project.** Passing from round disks to square faces, obtaining a uniform normal form at a long edge before fixing the mesh, and comparing cutoffs with their effective parity each need independent justification. The [status](../work/STATE.md) tracks which portions of the original proof have been verified.
+[The necessity theorem](Onsiteability/Necessity.lean) proves the reverse implication for this candidate. Its [audit](../work/check/necessity.log) checks the full type and transitive axioms. In particular, no comparison of two different boundary choices enters the proof. [Sufficiency for every finite odd-order quotient](Onsiteability/OddOrderResult.lean) is proved with the same `Vanishing` and `StablyOnsite` definitions. [The physical scalar disk](Onsiteability/ScalarResult.lean) covers every finite quotient after the graded step. General sufficiency still needs [the graded disk measurement](Matching.md).
 
 ## When the collar is enlarged · 扩充时点
 

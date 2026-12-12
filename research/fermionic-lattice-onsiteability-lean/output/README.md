@@ -4,7 +4,7 @@
 
 This package contains an independent **statement candidate** and reusable proofs. `Onsiteability.Atlas96` is a proposition. A type check or an axiom report for that proposition does not constitute a proof of the equivalence.
 
-[The original equivalence for finite odd cyclic quotients](Onsiteability/OddCyclicResult.lean) and [necessity for all finite quotients](Onsiteability/Necessity.lean) have been proved. For other finite quotients the [two remaining class comparisons](Onsiteability/TwoLifts.lean) are open. The [descent map](Descent.md) records which predicates are still conditional.
+[The equivalence for all finite odd-order quotients](Onsiteability/OddOrderResult.lean) and [necessity for all finite quotients](Onsiteability/Necessity.lean) have been proved. [The actual scalar disk construction](Onsiteability/ScalarResult.lean) reduces the remaining general direction to the [graded disk comparison](Matching.md). The named module `Onsiteability.OddOrderResult` is the latest independent entry point.
 
 ## Build
 
@@ -101,11 +101,17 @@ lake env lean AuditMeasuredScalar.lean
 lake env lean AuditLiftedReduction.lean
 lake env lean AuditCalculatedDisk.lean
 lake env lean AuditSectorReading.lean
+lake env lean AuditScalarSectors.lean
+lake env lean AuditScalarLayout.lean
+lake env lean AuditPlaneRegisters.lean
+lake env lean AuditScalarCore.lean
+lake env lean AuditDensityTrial.lean
+lake env lean AuditOddOrderResult.lean
 lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```
 
-On the shared host the existing matching Mathlib and dependency checkouts can be selected with a local `.lake/package-overrides.json`. This file is deliberately absent from Git. The checked-in lock is authoritative. Do not regenerate it to select the cache. The unit's incremental tool `../draft/serial` writes only local Lean build products and requires the inputs in import order. It checks ordinary local imports with Python 3 before loading the cache and passes `-M 2048` to each Lean process. Use a fresh basename for each new module. The pending files under `../draft/next/` are outside the build. Each audit imports the compiled declarations from a fresh process.
+On the shared host the existing matching Mathlib and dependency checkouts can be selected with a local `.lake/package-overrides.json`. This file is deliberately absent from Git. The checked-in lock is authoritative. Do not regenerate it to select the cache. The unit's incremental tool `../draft/serial` writes only local Lean build products and requires the inputs in import order. It checks ordinary local imports with Python 3 before loading the cache and passes `-M 2048` to each Lean process. Use a fresh basename for each new module. Each audit imports the compiled declarations from a fresh process.
 
 ## Scope
 

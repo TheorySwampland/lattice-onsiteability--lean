@@ -6,6 +6,8 @@
 
 | 原文位置 · Source | Lean declaration | 已核范围 · Scope |
 | --- | --- | --- |
+| [Match (6)–(7)](../input/supplement/match.md) | [DensityTail.scalar_disks](Onsiteability/ScalarResult.lean) | 次数修正后，实际标量密度给出原盘检验。The measured fourth class lies in the correction image. [Audit](../work/check/odd-order-result-audit.log) |
+| Atlas 96, disk-level parity | [atlas96_odd_order](Onsiteability/OddOrderResult.lean) | 奇阶商群全部双向，允许非阿贝尔商群。The earlier cyclic theorem uses only the first test for sufficiency. This theorem uses the full witness. |
 | Exact lattice action | [Admissible](Onsiteability/Periodic.lean), [Admissible.unique_action](Onsiteability/Plane.lean) | 精确周期规则决定唯一平面分次作用。The induced action includes odd operators. [Audit](../work/check/plane.log) |
 | Allowed stabilization | [Reference, OnsiteAt, StablyOnsite](Onsiteability/Stable.lean) | 偶不变射线由左乘固定的极小投影刻画。The target equation is literal and uses one circuit for the whole group. |
 | §5 (41), (45), (49), (57), (60) | [defect, gamma, nonabelian_identity, nu, delta](Onsiteability/Endpoint.lean), [nu_rephase_trivial_iff](Onsiteability/Rephasing.lean) | 已核全区间非交换恒等式与固定左半的重定相。The rephasing uses the same interval factorization. [Audit](../work/check/foundation.log) |

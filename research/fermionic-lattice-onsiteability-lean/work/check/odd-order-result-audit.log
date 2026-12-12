@@ -1,0 +1,323 @@
+Checking AuditOddOrderResult at 2026-12-12T17:42:49Z
+def Onsiteability.Plaquette.Round.pad : ℕ → ℕ :=
+fun w => 4 * w + 1
+def Onsiteability.Plaquette.Round.thin : ℕ → ℕ :=
+fun w => Plaquette.Round.pad w + 2 * w + 1
+def Onsiteability.Plaquette.Round.wide : ℕ → ℕ :=
+fun w => Plaquette.Round.thin w + 8 * w + 1
+def Onsiteability.Plaquette.Round.disk : ℕ → ℕ → ℕ → Disk :=
+fun p N w => { center := 0, radius := ↑p * ↑N + ↑(Plaquette.Round.pad w) }
+def Onsiteability.Plaquette.Round.quarter : Disk → ℝ :=
+fun D => D.circumference / 4
+def Onsiteability.Plaquette.Round.eastArc : Disk → Arc :=
+fun D => { start := -Plaquette.Round.quarter D, length := Plaquette.Round.quarter D + Plaquette.Round.quarter D }
+def Onsiteability.Plaquette.Round.Marked : Disk → Arc → Site → Prop :=
+fun D A x =>
+  ∃ i,
+    have t := D.radius * (position x - D.center).arg + ↑i * D.circumference;
+    A.start ≤ t ∧ t ≤ A.start + A.length
+def Onsiteability.Plaquette.Round.south : ℕ → Site :=
+fun N => (0, -↑N)
+def Onsiteability.Plaquette.Round.north : ℕ → Site :=
+fun N => (0, ↑N)
+def Onsiteability.Plaquette.Round.reachBound : ℕ → ℕ → ℕ :=
+fun w j => Plaquette.Round.wide w + 8 * (j * j) + Plaquette.Round.pad w + 2 * (j * j) + 2 * w
+def Onsiteability.GradeDisks : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {L : Type} → [MulAction B L] → Section e → Family G → ℕ → (B → B → Density.Texture.Bits L) → Prop :=
+fun {G B} [Group G] [Group B] {e} {L} [MulAction B L] s f d c =>
+  CofinalTest s f fun i u D r I =>
+    ∃ T Z w R S,
+      Disjoint (u.cut.inside.sup (u.cut.net D r f.cell)) T ∧
+        Onsite e T Z ∧
+          Cut.Preserves w ∧
+            Disjoint R S ∧
+              Carries w (u.cut.capRegion D r f.cell I.start) R ∧
+                Carries w (u.cut.capRegion D r f.cell (I.start + I.length)) S ∧
+                  Plaquette.GradeRead (raisedLift s w u.disk Z) (pairIn w (i.interval u D r I)) R d c
+def Onsiteability.ScalarDisks : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {L : Type} →
+          [MulAction B L] →
+            Section e →
+              Family G →
+                ℕ →
+                  (B → B → Density.Rule L Angle) →
+                    (B → B → Density.Rule L Angle) → (B → B → B → Density.Rule L Angle) → Prop :=
+fun {G B} [Group G] [Group B] {e} {L} [MulAction B L] s f d a t c =>
+  CofinalTest s f fun i u D r I =>
+    ∃ T Z w,
+      Disjoint (u.cut.inside.sup (u.cut.net D r f.cell)) T ∧
+        Onsite e T Z ∧
+          (∀ (g h k : B),
+              LocalEven (u.cut.endRegion D r f.cell I.start) (i.gammaL g h k) ∧
+                LocalEven (u.cut.endRegion D r f.cell (I.start + I.length)) (i.gammaR g h k)) ∧
+            Plaquette.ScalarRead (raisedLift s w u.disk Z) (pairIn w (i.interval u D r I)) (pairIn w i.leftPart)
+              (tripleIn w i.gammaL) (tripleIn w i.gammaR) d a t c
+@Plaquette.Round.cells_norm : ∀ {N : ℕ} {z : Site}, z ∈ Plaquette.cells N ↔ ‖position z‖ ≤ ↑N
+Plaquette.Round.norm_shift : ∀ (p : ℕ) (z : Site), ‖position (shift p z)‖ = ↑p * ‖position z‖
+@Plaquette.Round.scaled_mem : ∀ {p N : ℕ} {z : Site}, 0 < p → (z ∈ Plaquette.cells N ↔ ‖position (shift p z)‖ ≤ ↑p * ↑N)
+@Plaquette.Round.window_close : ∀ {b : ℕ} {x y : Site}, y ∈ window 0 b x → close b x y
+@Plaquette.Round.norm_close : ∀ {b : ℕ} {x y : Site}, close b x y → |‖position x‖ - ‖position y‖| ≤ 2 * ↑b
+@Plaquette.Round.scale_step : ∀ {i : Site} (z : Site),
+  i ∈ [Density.ex, Density.ey] → ∀ (p : ℕ), close p (shift p z) (shift p (z - i))
+@Plaquette.Round.crossing_norm : ∀ {p N : ℕ} {z i : Site},
+  0 < p →
+    i ∈ [Density.ex, Density.ey] →
+      Plaquette.crossing (Plaquette.cells N) i z → |‖position (shift p z)‖ - ↑p * ↑N| ≤ 2 * ↑p
+@Plaquette.Round.center : ∀ {p N w : ℕ}, (Plaquette.Round.disk p N w).center = 0
+@Plaquette.Round.radius : ∀ {p N w : ℕ}, (Plaquette.Round.disk p N w).radius = ↑p * ↑N + ↑(Plaquette.Round.pad w)
+@Plaquette.Round.disk_size : ∀ {p : ℕ}, 0 < p → ∀ (r w : ℕ), ∃ N, 0 < N ∧ (Plaquette.Round.disk p N w).Large r
+Plaquette.Round.sites : ∀ (p N w : ℕ) (y : Site),
+  y ∈ (Plaquette.Round.disk p N w).sites 0 ↔ ‖position y‖ ≤ ↑p * ↑N + ↑(Plaquette.Round.pad w)
+Plaquette.Round.sites_nonempty : ∀ (p N w : ℕ), ((Plaquette.Round.disk p N w).sites 0).Nonempty
+@Plaquette.Round.inside_of_near : ∀ {p N w b : ℕ} {x y : Site},
+  b ≤ w → ‖position x‖ ≤ ↑p * ↑N + 2 * ↑w → close b x y → y ∈ (Plaquette.Round.disk p N w).sites 0
+@Plaquette.Round.bulk : ∀ {p N w b : ℕ} {z : Site},
+  0 < p → b ≤ w → z ∈ Plaquette.cells N → window 0 b (shift p z) ⊆ (Plaquette.Round.disk p N w).sites 0
+@Plaquette.Round.in_thin : ∀ {p N w : ℕ} {x : Site},
+  |‖position x‖ - ↑p * ↑N| ≤ 2 * ↑w → x ∈ (Plaquette.Round.disk p N w).collar (Plaquette.Round.thin w)
+@Plaquette.Round.covers : ∀ {p N w b r j : ℕ},
+  0 < p →
+    b ≤ w →
+      Plaquette.Round.pad w + 2 * (j * j) + 2 * w ≤ r →
+        Plaquette.Covers (patch ((Plaquette.Round.disk p N w).sites 0) ((Plaquette.Round.disk p N w).core r) (j * j))
+          (Plaquette.cells N) p b
+@Plaquette.Round.east_long : ∀ {r : ℕ} {D : Disk}, D.Large r → D.Long r (Plaquette.Round.eastArc D)
+@Plaquette.Round.split_room : ∀ {r : ℕ} {D : Disk},
+  D.Large r →
+    buffer r ≤ Plaquette.Round.quarter D ∧ Plaquette.Round.quarter D + buffer r ≤ (Plaquette.Round.eastArc D).length
+@Plaquette.Round.thick_of_mark : ∀ {w : ℕ} {x y : Site} {D : Disk} {A : Arc},
+  D.Large (Plaquette.Round.wide w) →
+    Plaquette.Round.Marked D A x →
+      x ∈ D.collar (Plaquette.Round.thin w) → close w x y → y ∈ D.thick (Plaquette.Round.wide w) A.start A.length
+@Plaquette.Round.close_grow : ∀ {w b : ℕ} {x y : Site}, b ≤ w → close b x y → close w x y
+@Plaquette.Round.marked_sector : ∀ {p N w b : ℕ} {x : Site} {A : Arc} {u : Cut},
+  b ≤ w →
+    (Plaquette.Round.disk p N w).Large (Plaquette.Round.wide w) →
+      u.inside = (Plaquette.Round.disk p N w).sites 0 →
+        Plaquette.Round.Marked (Plaquette.Round.disk p N w) A x →
+          |‖position x‖ - ↑p * ↑N| ≤ 2 * ↑w →
+            window 0 b x ⊆ u.sector (Plaquette.Round.disk p N w) (Plaquette.Round.wide w) A
+Plaquette.Round.east_bounds : ∀ (z : ℂ),
+  0 ≤ z.re →
+    ∀ (D : Disk),
+      0 ≤ D.radius → -Plaquette.Round.quarter D ≤ D.radius * z.arg ∧ D.radius * z.arg ≤ Plaquette.Round.quarter D
+@Plaquette.Round.first_mark : ∀ {x : Site} {D : Disk},
+  0 ≤ D.radius →
+    0 ≤ (position x - D.center).re →
+      (position x - D.center).im ≤ 0 →
+        Plaquette.Round.Marked D ((Plaquette.Round.eastArc D).first (Plaquette.Round.quarter D)) x
+@Plaquette.Round.last_mark : ∀ {x : Site} {D : Disk},
+  0 ≤ D.radius →
+    0 ≤ (position x - D.center).re →
+      0 ≤ (position x - D.center).im →
+        Plaquette.Round.Marked D ((Plaquette.Round.eastArc D).last (Plaquette.Round.quarter D)) x
+@Plaquette.Round.other_mark : ∀ {x : Site} {D : Disk},
+  0 ≤ D.radius →
+    (position x - D.center).re ≤ 0 →
+      position x - D.center ≠ 0 → Plaquette.Round.Marked D ((Plaquette.Round.eastArc D).outside D) x
+@Plaquette.Round.direction : ∀ {q : ℕ} (D : Disk),
+  D.center = 0 →
+    ∀ (z : Site), (position (shift q z) - D.center).re = ↑q * ↑z.1 ∧ (position (shift q z) - D.center).im = ↑q * ↑z.2
+@Plaquette.Round.first_site : ∀ {z : Site} {D : Disk},
+  D.center = 0 →
+    0 ≤ D.radius →
+      0 ≤ z.1 →
+        z.2 ≤ 0 →
+          ∀ (p : ℕ),
+            Plaquette.Round.Marked D ((Plaquette.Round.eastArc D).first (Plaquette.Round.quarter D)) (shift p z)
+@Plaquette.Round.last_site : ∀ {z : Site} {D : Disk},
+  D.center = 0 →
+    0 ≤ D.radius →
+      0 ≤ z.1 →
+        0 ≤ z.2 →
+          ∀ (p : ℕ), Plaquette.Round.Marked D ((Plaquette.Round.eastArc D).last (Plaquette.Round.quarter D)) (shift p z)
+@Plaquette.Round.other_site : ∀ {p w : ℕ} {z : Site} {D : Disk},
+  D.center = 0 →
+    D.Large (Plaquette.Round.wide w) →
+      z.1 ≤ 0 →
+        shift p z ∈ D.collar (Plaquette.Round.thin w) →
+          Plaquette.Round.Marked D ((Plaquette.Round.eastArc D).outside D) (shift p z)
+@Plaquette.Round.rim_fit : ∀ {N w : ℕ} {A : Arc} {u : Cut} {q d k a : ℕ} {J : Plaquette.Mask},
+  0 < q * d →
+    q * d ≤ w →
+      a + q * k ≤ w →
+        (Plaquette.Round.disk (q * d) N w).Large (Plaquette.Round.wide w) →
+          u.inside = (Plaquette.Round.disk (q * d) N w).sites 0 →
+            (∀ (z : Density.Point),
+                J z = true →
+                  shift (q * d) z ∈ (Plaquette.Round.disk (q * d) N w).collar (Plaquette.Round.thin w) →
+                    Plaquette.Round.Marked (Plaquette.Round.disk (q * d) N w) A (shift (q * d) z)) →
+              Plaquette.RimFits (u.sector (Plaquette.Round.disk (q * d) N w) (Plaquette.Round.wide w) A)
+                (Plaquette.cells N) J q d a k
+@Plaquette.Round.three : ∀ {N w : ℕ} {u : Cut} {q d k a : ℕ} {D : Disk},
+  D = Plaquette.Round.disk (q * d) N w →
+    0 < q * d →
+      q * d ≤ w →
+        a + q * k ≤ w →
+          D.Large (Plaquette.Round.wide w) →
+            u.inside = D.sites 0 →
+              Plaquette.RimFits
+                  (u.sector D (Plaquette.Round.wide w) ((Plaquette.Round.eastArc D).first (Plaquette.Round.quarter D)))
+                  (Plaquette.cells N) Plaquette.southeast q d a k ∧
+                Plaquette.RimFits
+                    (u.sector D (Plaquette.Round.wide w) ((Plaquette.Round.eastArc D).last (Plaquette.Round.quarter D)))
+                    (Plaquette.cells N) Plaquette.northeast q d a k ∧
+                  Plaquette.RimFits (u.sector D (Plaquette.Round.wide w) ((Plaquette.Round.eastArc D).outside D))
+                    (Plaquette.cells N) Plaquette.westHalf q d a k
+@Plaquette.Round.pole_norm : ∀ {N : ℕ} {z : Site},
+  z = Plaquette.Round.south N ∨ z = Plaquette.Round.north N → ∀ (p : ℕ), ‖position (shift p z)‖ = ↑p * ↑N
+@Plaquette.Round.south_mark : ∀ {p N : ℕ} {D : Disk},
+  D.center = 0 →
+    0 < p →
+      0 < N →
+        Plaquette.Round.Marked D { start := (Plaquette.Round.eastArc D).start, length := 0 }
+          (shift p (Plaquette.Round.south N))
+@Plaquette.Round.north_mark : ∀ {p N : ℕ} {D : Disk},
+  D.center = 0 →
+    0 < p →
+      0 < N →
+        Plaquette.Round.Marked D
+          { start := (Plaquette.Round.eastArc D).start + (Plaquette.Round.eastArc D).length, length := 0 }
+          (shift p (Plaquette.Round.north N))
+@Plaquette.Round.pole_cap : ∀ {p N w : ℕ} {x y : Site} {u : Cut} {t : ℝ},
+  (Plaquette.Round.disk p N w).Large (Plaquette.Round.wide w) →
+    u.inside = (Plaquette.Round.disk p N w).sites 0 →
+      Plaquette.Round.Marked (Plaquette.Round.disk p N w) { start := t, length := 0 } x →
+        ‖position x‖ = ↑p * ↑N → close w x y → y ∈ u.capSites (Plaquette.Round.disk p N w) (Plaquette.Round.wide w) t
+Plaquette.Round.south_offset : ∀ (p N : ℕ), close p (shift p (Plaquette.Round.south N)) (shift p (Plaquette.pole (-↑N)))
+Plaquette.Round.north_offset : ∀ (p N : ℕ),
+  close p (shift p (Plaquette.Round.north N)) (shift p (Plaquette.pole (↑N + 1)))
+@Plaquette.Round.layout : ∀ {N w : ℕ} {D : Disk} {u : Cut} {q d k a : ℕ},
+  0 < q * d →
+    0 < N →
+      D = Plaquette.Round.disk (q * d) N w →
+        q * d + (a + q * k) ≤ w →
+          D.Large (Plaquette.Round.wide w) →
+            u.inside = D.sites 0 →
+              Plaquette.Layout D u (Plaquette.Round.eastArc D) (Plaquette.Round.quarter D) (Plaquette.cells N) (-↑N)
+                (2 * N + 1) q d a k (Plaquette.Round.wide w)
+@Plaquette.Round.geometry : ∀ {N w r j : ℕ} {D : Disk} {n d k : ℕ},
+  0 < n →
+    0 < d →
+      0 < N →
+        D = Plaquette.Round.disk (2 * n * d * d) N w →
+          2 * n * d * d + scalarWidth n d k ≤ w →
+            Plaquette.Round.reachBound w j ≤ margin r →
+              D.Large (margin r) → ScalarGeometry D (Plaquette.Round.eastArc D) r j n d k
+@Plaquette.Round.trials : ∀ {n d : ℕ}, 0 < n → 0 < d → ∀ (j k : ℕ), Face.RoundTrials j n d k
+@Face.DensityTail.scalar_disks : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M K j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f K j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} [Fintype B]
+  {F : B → Density.Rule (Grid d → B) Angle} {z : B → Angle} {A E : B → B → Density.Rule (Grid d → B) Angle}
+  {c : B → B → B → Density.Rule (Grid d → B) Angle} [Finite G],
+  Face.DensityTail s S q b C V α u t d F →
+    Central e →
+      Admissible e f →
+        Face.RegularCopy e q →
+          0 < K →
+            Face.vertexSize b r j m ≤ n →
+              Face.Erases V d u t → Density.BlockLift d (Density.recenter F z) A E c → ScalarDisks s f d A E c
+@Face.Setup.InstalledTail.after_erasure : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M K j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f K j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} [inst_3 : Fintype B] {F : B → Density.Rule (Grid d → B) Angle}
+  {z : B → Angle} {A E : B → B → Density.Rule (Grid d → B) Angle} {c : B → B → B → Density.Rule (Grid d → B) Angle}
+  [Finite G] {H : Face.Setup S q b C M},
+  H.InstalledTail α →
+    Admissible e f →
+      Central e →
+        Vanishing s f →
+          d = Nat.card B →
+            Face.Erases H.rule d u t →
+              Face.DensityTail s S q b C H.rule α u t d F →
+                Density.Lifts (Density.recenter F z) A E c → InImage s (Density.strong 1 c)
+@Face.Setup.InstalledTail.sufficient_of_grade : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M K j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f K j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {α : Face.VertexPhase B}
+  [inst_2 : Fintype B] [Finite G] {H : Face.Setup S q b C M},
+  H.InstalledTail α →
+    Admissible e f →
+      Central e →
+        Vanishing s f →
+          (have d := Nat.card B;
+            ∀ (x y : B → Density.Rule B Density.Texture.F₂) (c : B → B → Density.Rule B Density.Texture.F₂),
+              Density.Degree.Lifts (Face.inputBits H.rule) x y c →
+                ∀ (u t : B → Density.Rule B Density.Texture.F₂),
+                  Density.Degree.BlockLift d (Face.inputBits H.rule) u t c → GradeDisks s f d c) →
+            StablyOnsite e f
+@Face.Setup.InstalledTail.sufficient_of_third : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M K j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f K j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {α : Face.VertexPhase B}
+  [inst_2 : Fintype B] [Finite G] {H : Face.Setup S q b C M},
+  H.InstalledTail α →
+    Admissible e f →
+      Central e →
+        Vanishing s f →
+          (∃ a b_1 c, Density.Degree.Lifts (Face.inputBits H.rule) a b_1 c ∧ Density.Degree.StrongZero c) →
+            StablyOnsite e f
+@atlas96_of_third : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] {e : Extension G B}
+  {f : Family G} (s : Section e),
+  Central e →
+    Admissible e f →
+      (∀ (c : B → B → B → Density.Texture.F₂),
+          (∀ (g h k l : B), Density.d₃ Density.trivial c g h k l = 0) →
+            ∃ a, ∀ (g h k : B), c g h k = Density.d₂ Density.trivial a g h k) →
+        (Vanishing s f ↔ StablyOnsite e f)
+@atlas96_odd_order : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] {e : Extension G B}
+  {f : Family G} (s : Section e), Central e → Admissible e f → Odd (Nat.card B) → (Vanishing s f ↔ StablyOnsite e f)
+'Onsiteability.Plaquette.Round.cells_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.norm_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.scaled_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.window_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.norm_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.scale_step' depends on axioms: [propext]
+'Onsiteability.Plaquette.Round.crossing_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.disk_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.sites_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.inside_of_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.bulk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.in_thin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.covers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.east_long' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.split_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.thick_of_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.close_grow' does not depend on any axioms
+'Onsiteability.Plaquette.Round.marked_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.east_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.first_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.last_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.other_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.first_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.last_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.other_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.rim_fit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.pole_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.south_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.north_mark' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.pole_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.south_offset' depends on axioms: [propext]
+'Onsiteability.Plaquette.Round.north_offset' depends on axioms: [propext]
+'Onsiteability.Plaquette.Round.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Round.trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.DensityTail.scalar_disks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.after_erasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.sufficient_of_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.sufficient_of_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.atlas96_of_third' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.atlas96_odd_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.40
+user 0.54
+sys 0.81
