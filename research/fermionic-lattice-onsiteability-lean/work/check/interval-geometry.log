@@ -1,0 +1,288 @@
+Checking AuditIntervalGeometry at 2026-12-12T09:04:27Z
+def Onsiteability.Cut.middle : Cut → Disk → ℕ → Arc → Finset Site :=
+fun d D r I => d.strip D r (I.start + buffer r / 2) (I.length - buffer r)
+def Onsiteability.OddEndpoint.Room : {B : Type} → IntervalChoice B → ℕ → Prop :=
+fun {B} i r => ∀ (g h : B), List.length (i.first g h) + 2 ≤ r ∧ List.length (i.last g h) + 2 ≤ r
+def Onsiteability.IntervalChoice.Factors : {B : Type} →
+  IntervalChoice B → Restriction B → Disk → ℕ → Arc → Cell → Prop :=
+fun {B} i a D r I c =>
+  buffer r ≤ i.split ∧
+    i.split + buffer r ≤ I.length ∧
+      ∀ (g h : B),
+        EndpointPair (a.cut.endRegion D r c I.start) (a.cut.endRegion D r c (I.start + I.length)) (i.adjustL g h)
+            (i.adjustR g h) ∧
+          ValidCircuit (a.cut.net D r c) (↑(a.cut.expanded D r I.start i.split)) 0 r (i.first g h) ∧
+            ValidCircuit (a.cut.net D r c) (↑(a.cut.expanded D r (I.start + i.split) (I.length - i.split))) 0 r
+                (i.last g h) ∧
+              i.interval a D r I g h = i.leftPart g h * value (i.last g h)
+@ValidLayer.split_cone : ∀ {n : Site → Region} {S T D : Finset Site} {L r : ℕ} {l : Layer},
+  ValidLayer n (↑S) L r l →
+    Separated n →
+      Surrounds L r (↑S) T D →
+        ∃ p q, ValidLayer n (↑D) L r p ∧ ValidLayer n (↑(S \ T)) L r q ∧ layerValue l = layerValue p * layerValue q
+@ValidCircuit.split_cone : ∀ {n : Site → Region} {S D : Finset Site} {L r : ℕ} {C : Circuit} {A : ℕ → Finset Site},
+  ValidCircuit n (↑S) L r C →
+    Separated n →
+      LightCone L r (↑S) D (List.length C) A →
+        ∃ P Q,
+          List.length P = List.length C ∧
+            List.length Q = List.length C ∧
+              ValidCircuit n (↑(A (List.length C))) L r P ∧
+                ValidCircuit n (↑(S \ A 0)) L r Q ∧ value C = value P * value Q
+@CircleNet.Step.split : ∀ {s : CircleNet} {L r : ℕ} {C : Circuit} {a t b e w : ℝ},
+  s.Step L r e →
+    0 ≤ e →
+      ↑r * e ≤ w →
+        a ≤ t →
+          t ≤ b →
+            ValidCircuit s.n (↑(s.slice a b)) L r C →
+              ∃ P Q,
+                List.length P = List.length C ∧
+                  List.length Q = List.length C ∧
+                    ValidCircuit s.n (↑(s.slice (a - w) (t + w))) L r P ∧
+                      ValidCircuit s.n (↑(s.slice t b)) L r Q ∧ value C = value P * value Q
+@Cut.split_cutoff : ∀ {d : Cut} {c : Cell} {D : Disk} {r R : ℕ} {C : Circuit} {a t b : ℝ},
+  D.Large R →
+    r ≤ R →
+      8 * r * r ≤ R →
+        0 ≤ t →
+          t ≤ b →
+            ValidCircuit (d.net D R c) (↑(d.belt D R)) 0 r C →
+              ∃ P Q,
+                List.length P = List.length C ∧
+                  List.length Q = List.length C ∧
+                    ValidCircuit (d.net D R c) (↑(d.expanded D R a t)) 0 R P ∧
+                      ValidCircuit (d.net D R c) (↑(d.expanded D R (a + t) (b - t))) 0 R Q ∧
+                        value (cutoff (d.strip D R a b) C) = value P * value Q
+@Restriction.cut_factors : ∀ {B : Type} {D : Disk} {I : Arc} {r R : ℕ} {a : Restriction B} {c : Cell} {t : ℝ},
+  D.Large R →
+    r + 2 ≤ R →
+      8 * r * r ≤ R →
+        buffer R ≤ t →
+          t + buffer R ≤ I.length →
+            (∀ (g h : B), ValidCircuit (a.cut.net D R c) (↑(a.cut.belt D R)) 0 r (a.boundary g h)) →
+              ∃ i,
+                i.split = t ∧
+                  i.Factors a D R I c ∧
+                    OddEndpoint.Room i R ∧
+                      ∀ (g h : B),
+                        i.adjustL g h = 1 ∧
+                          i.adjustR g h = 1 ∧
+                            List.length (i.first g h) = List.length (a.boundary g h) ∧
+                              List.length (i.last g h) = List.length (a.boundary g h) ∧
+                                i.interval a D R I g h =
+                                  value (cutoff (a.cut.strip D R I.start I.length) (a.boundary g h))
+@Spreads.patch : ∀ {n : Site → Region} {A S : Finset Site} {j : ℕ} {u : U},
+  Spreads n A j u → Geometric n → LocalEven (A.sup n) u → S ⊆ A → Carries u (S.sup n) ((patch A S j).sup n)
+@ValidCircuit.patch : ∀ {n : Site → Region} {A S T X : Finset Site} {r j : ℕ} {C : Circuit},
+  ValidCircuit n (↑T) 0 r C →
+    Separated n →
+      T ⊆ A →
+        (∀ x ∈ patch A S (j + r * r), x ∈ T → x ∈ X) →
+          ∀ {Z : Op},
+            Z ∈ localAlg ((patch A S j).sup n) →
+              (conjugate (value C)) Z ∈ localAlg ((patch A S (j + r * r)).sup n) ∧
+                (conjugate (value C)) Z = (conjugate (value (cutoff X C))) Z
+@Cut.middle_patch : ∀ {D : Disk} {r : ℕ} {I : Arc} (d : Cut) (c : Cell),
+  D.Large r →
+    D.Long r I →
+      have E := patch d.inside (d.middle D r I) (r * r + r * r);
+      (∀ x ∈ E, x ∈ d.belt D r → x ∈ d.strip D r I.start I.length) ∧ Disjoint (d.ends D r I) E
+@EndpointPair.product : ∀ {R S : Region} {u v : U}, EndpointPair R S u v → LocalEven (R ⊔ S) (u * v)
+@IntervalChoice.interior_conjugation : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B} {a : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            ∀ (g h : B) {X : Op},
+              X ∈ localAlg ((a.cut.middle D r I).sup (a.cut.net D r F.cell)) →
+                IsEven X → (conjugate (i.interval a D r I g h * a.disk (g * h))) X = (conjugate (a.disk g * a.disk h)) X
+@factor_difference : ∀ {R S T : Region} {u v x y : U},
+  LocalEven R u → LocalEven S v → LocalEven R x → LocalEven S y → u * v = x * y → R ⊓ S ≤ T → LocalEven T (u⁻¹ * x)
+CircleNet.overlap : ∀ (s : CircleNet) {a b w : ℝ},
+  0 ≤ w →
+    a + 2 * w ≤ b → b + 2 * w ≤ a + s.period → s.arc (a - w) (b - w) ⊓ s.arc (a + w) (b + w) ≤ s.arc (a + w) (b - w)
+@IntervalChoice.delta_refactor : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B} {a : Restriction B} (hd : D.Large r),
+  D.Long r I →
+    a.Agrees D r F s →
+      a.BoundaryValid D r F s →
+        i.Factors a D r I F.cell →
+          ∀ {u v : B → B → U},
+            (∀ (k l : B), LocalEven ((a.cut.leftArena F.cell hd I).sup (a.cut.net D r F.cell)) (u k l)) →
+              (∀ (k l : B), LocalEven ((a.cut.rightArena F.cell hd I).sup (a.cut.net D r F.cell)) (v k l)) →
+                (∀ (k l : B), i.interval a D r I k l = u k l * v k l) →
+                  i.deltaL a D r I = delta a.disk (i.interval a D r I) u
+@IntervalChoice.delta_split : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i j : IntervalChoice B} {a : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            j.Factors a D r I F.cell → i.interval a D r I = j.interval a D r I → i.deltaL a D r I = j.deltaL a D r I
+@IntervalChoice.four_split : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i j : IntervalChoice B} {a : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            j.Factors a D r I F.cell →
+              i.interval a D r I = j.interval a D r I → i.gammaL = j.gammaL → i.four a D r I = j.four a D r I
+@Cut.cutoff_retain : ∀ {D : Disk} {r R : ℕ} {d : Cut} {c : Cell},
+  r ≤ R →
+    ∀ {C : Circuit},
+      ValidCircuit (d.net D r c) (↑(d.belt D r)) 0 r C →
+        ∀ (x t : ℝ), cutoff ((d.retain D r).strip D R x t) C = cutoff (d.strip D r x t) C
+@IntervalChoice.retained_interval : ∀ {B : Type} {D : Disk} {I : Arc} {r R : ℕ} {i : IntervalChoice B}
+  {a : Restriction B} {c : Cell},
+  r ≤ R →
+    (∀ (g k : B), ValidCircuit (a.cut.net D r c) (↑(a.cut.belt D r)) 0 r (a.boundary g k)) →
+      i.interval (a.retained D r a.boundary) D R I = i.interval a D r I
+@Cut.split_again : ∀ {D : Disk} {r R : ℕ} {I : Arc} {d : Cut} {c : Cell} {t : ℝ} {C : Circuit} (hd : D.Large R)
+  (hr : r ≤ R),
+  buffer r ≤ ↑R →
+    buffer r ≤ t →
+      t + buffer r ≤ I.length →
+        ValidCircuit (d.net D r c) (↑(d.expanded D r I.start I.length)) 0 (2 * r) C →
+          ∃ P Q,
+            value C = value P * value Q ∧
+              ValidCircuit (d.net D r c) (↑(d.leftArena c ⋯ I)) 0 (2 * r) P ∧
+                ValidCircuit (d.net D r c) (↑(d.rightArena c ⋯ I)) 0 (2 * r) Q ∧
+                  ValidCircuit (d.net D r c) (↑((d.retain D r).expanded D R I.start t)) 0 (2 * r) P ∧
+                    ValidCircuit (d.net D r c) (↑((d.retain D r).expanded D R (I.start + t) (I.length - t))) 0 (2 * r) Q
+@IntervalChoice.repartition : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r R : ℕ} {i : IntervalChoice B} {a : Restriction B} {t : ℝ},
+  D.Large R →
+    beltBound r ≤ R →
+      D.Long R I →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            i.Factors a D r I F.cell →
+              buffer R ≤ t →
+                t + buffer R ≤ I.length →
+                  have a' := a.retained D r a.boundary;
+                  ∃ j,
+                    j.split = t ∧
+                      j.Factors a' D R I F.cell ∧
+                        OddEndpoint.Room j R ∧
+                          j.adjustL = i.adjustL ∧
+                            j.adjustR = i.adjustR ∧
+                              j.gammaL = i.gammaL ∧
+                                j.gammaR = i.gammaR ∧
+                                  j.cochain = i.cochain ∧
+                                    j.interval a' D R I = i.interval a D r I ∧
+                                      j.deltaL a' D R I = i.deltaL a D r I ∧ j.four a' D R I = i.four a D r I
+@IntervalChoice.repartition_tests : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r R : ℕ} {i : IntervalChoice B} {a : Restriction B} {t : ℝ},
+  D.Large R →
+    beltBound r ≤ R →
+      D.Long R I →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            i.Factors a D r I F.cell →
+              i.EvenAssociators a D r I F.cell →
+                i.EndpointSupport a D r I F.cell →
+                  buffer R ≤ t →
+                    t + buffer R ≤ I.length →
+                      have a' := a.retained D r a.boundary;
+                      ∃ j,
+                        j.split = t ∧
+                          j.Factors a' D R I F.cell ∧
+                            OddEndpoint.Room j R ∧
+                              j.EvenAssociators a' D R I F.cell ∧
+                                j.EndpointSupport a' D R I F.cell ∧
+                                  j.cochain = i.cochain ∧
+                                    j.interval a' D R I = i.interval a D r I ∧
+                                      j.deltaL a' D R I = i.deltaL a D r I ∧ j.four a' D R I = i.four a D r I
+@IntervalChoice.Valid.move : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r R : ℕ} {i : IntervalChoice B} {a : Restriction B} {t : ℝ},
+  i.Valid a D r I F.cell →
+    D.Large R →
+      beltBound r ≤ R →
+        D.Long R I →
+          a.Agrees D r F s →
+            a.BoundaryValid D r F s →
+              buffer R ≤ t →
+                t + buffer R ≤ I.length →
+                  have a' := a.retained D r a.boundary;
+                  ∃ j,
+                    j.split = t ∧
+                      j.Valid a' D R I F.cell ∧
+                        OddEndpoint.Room j R ∧
+                          j.cochain = i.cochain ∧
+                            j.interval a' D R I = i.interval a D r I ∧
+                              j.deltaL a' D R I = i.deltaL a D r I ∧ j.four a' D R I = i.four a D r I
+@vanishing_iff_margins : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G},
+  Vanishing s F ↔
+    ∃ r₀,
+      ∀ R ≥ r₀,
+        ∀ (D : Disk),
+          D.Large R →
+            ∃ a,
+              a.Agrees D R F s ∧
+                a.BoundaryValid D R F s ∧
+                  ∀ (I : Arc),
+                    D.Long R I →
+                      ∀ (t : ℝ),
+                        buffer R ≤ t →
+                          t + buffer R ≤ I.length → ∃ i, i.split = t ∧ i.Valid a D R I F.cell ∧ OddEndpoint.Room i R
+@Restriction.assemble_factors : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {r R : ℕ} {a : Restriction B},
+  Central e →
+    D.Large R →
+      beltBound (regularBound B r) ≤ R →
+        a.Agrees D r F s →
+          After.Initial a D r F s →
+            ∃ b,
+              b.cut.inside = a.cut.inside ∧
+                b.Agrees D R F s ∧
+                  b.BoundaryValid D R F s ∧
+                    (∀ (g k : B),
+                        List.length (b.boundary g k) = 4 ∧ b.omegaBoundary D R F s g k = a.omegaBoundary D r F s g k) ∧
+                      ∀ (I : Arc),
+                        D.Long R I →
+                          ∀ (t : ℝ),
+                            buffer R ≤ t →
+                              t + buffer R ≤ I.length →
+                                ∃ i,
+                                  i.split = t ∧
+                                    i.Factors b D R I F.cell ∧
+                                      OddEndpoint.Room i R ∧
+                                        ∀ (g k : B),
+                                          i.adjustL g k = 1 ∧
+                                            i.adjustR g k = 1 ∧
+                                              List.length (i.first g k) = 4 ∧
+                                                List.length (i.last g k) = 4 ∧
+                                                  i.interval b D R I g k =
+                                                    value (cutoff (b.cut.strip D R I.start I.length) (b.boundary g k))
+'Onsiteability.ValidLayer.split_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ValidCircuit.split_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Step.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.split_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.cut_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Spreads.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ValidCircuit.patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.middle_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.EndpointPair.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.interior_conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.factor_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.delta_refactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.delta_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.four_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.cutoff_retain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.retained_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.split_again' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.repartition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.repartition_tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.Valid.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.vanishing_iff_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.assemble_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 3.85
+user 0.58
+sys 1.06

@@ -28,6 +28,7 @@ import Onsiteability.CutAlign
 import Onsiteability.FourLayers
 import Onsiteability.BeltIndex
 import Onsiteability.BoundaryAssembly
+import Onsiteability.SelectedInterval
 
 /-!
 # Atlas 96, periodic fermionic onsiteability

@@ -189,3 +189,18 @@ open Onsiteability
 #print axioms Restriction.Agrees.defect_circuits
 #print axioms Restriction.assemble_boundary
 #print axioms After.initial_iff_circuits
+
+#check @ValidCircuit.split_cone
+#check @IntervalChoice.interior_conjugation
+#check @IntervalChoice.delta_split
+#check @IntervalChoice.four_split
+#check @IntervalChoice.Valid.move
+#check @vanishing_iff_margins
+#check @Restriction.assemble_factors
+#print axioms ValidCircuit.split_cone
+#print axioms IntervalChoice.interior_conjugation
+#print axioms IntervalChoice.delta_split
+#print axioms IntervalChoice.four_split
+#print axioms IntervalChoice.Valid.move
+#print axioms vanishing_iff_margins
+#print axioms Restriction.assemble_factors

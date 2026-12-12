@@ -112,3 +112,7 @@
 ## 圆环分块与内侧补位
 
 08:32–08:49 UTC。直接使用锁定 Mathlib 的 `Real.abs_sin_le_abs`、`Complex.norm_mul_exp_arg_mul_I`、`Complex.exp_eq_exp_iff_exists_int`、整数取整和自然数取整，以及 Lean 的 `List.range` 递推。复用本单元借助 GDM 有限星代数分类得到的切口偶门、四层合成、正则现场表示和现场直积。已有文献索引中的直链或单个自旋系统未提供对真实格点圆盘、原盘奇算符与非分裂扩张兼容的 Lean 组装定理。对照本机补稿 1144556c，限定在整圈。
+
+## 区间支撑与重分
+
+08:50–09:04 UTC。查公开源码索引中涉及 light cone、fermionic circuit、quantum cellular automaton 的条目。已有 VOA 时空光锥同此处的电路层支撑无关。直接用锁定 Lean [List.filter_append_perm](https://github.com/leanprover/lean4/blob/v4.37.0-rc1/src/Init/Data/List/Perm.lean#L240) 与本单元 `ValidLayer.value_perm` 拆层；复用必要性中的 `LightCone`、切口支撑代数中的 `LocalEven.inf` 及真实圆周弧带引理。按 1144556c 补稿 pentagon.md 检查式 (2)，在老带以外保留盘共轭传播，确保没有丢掉进出边带的算符。

@@ -167,3 +167,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Disk normalization · 盘级指标与电路的双向联系
 
 [Finite cut lemma, circle case](../input/supplement/cut.md) maps to [CircleNet.normal_form](Onsiteability/CircleNormal.lean), [Cut.normal_form](Onsiteability/BeltNormal.lean) and [Restriction.assemble_boundary](Onsiteability/BoundaryAssembly.lean). The latter constructs one enlargement for every pair on the same disk. [Bounds and scope](Cut.md#boundary-assembly--传播有界盘上的实际正规形) and [audit](../work/check/boundary.log). `After.initial_iff_circuits` 在原始支撑和盘相容条件下证明首层指标测试与统一补位后精确四层电路的等价。该结果覆盖全宇称后扩充约定的首层，未断言其余层有解。
+
+## Interval · 区间重分和内点相容
+
+[Pentagon, buffers and (2)](../input/supplement/pentagon.md#缓冲和分解) and the original interval formulas (57), (59), (60) map to [factorization, interior action and cut independence](Interval.md) and [audit](../work/check/interval-geometry.log). Given the supplied factors of an interval, [IntervalChoice.Valid.move](Onsiteability/IntervalMargin.lean) passes to another cut or a larger common bound with the same interval and four-operator. `vanishing_iff_margins` 去除了预先留层及选定中点的附加要求。`Restriction.assemble_factors` 从盘级首层输入得到全部区间的四层分解，未保证其端点检验成立。
