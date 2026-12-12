@@ -529,3 +529,26 @@ open Onsiteability
 #print axioms Face.Mesh.install_open
 #print axioms Admissible.uniform_edge
 #print axioms Vanishing.uniform_edge
+
+#check @Face.Setup.moved_vertex
+#check @Piece.transfer
+#check @Face.Setup.applied_product
+#check @Face.Setup.multiplier
+#check @Face.Setup.applied_law
+#check @Admissible.uniform_vertex
+#check @Vanishing.uniform_vertex
+#check @Face.Setup.degree_laws
+#check @Face.vertex_descent
+#check @Admissible.vertex_descent
+#check @Vanishing.vertex_descent
+#print axioms Face.Setup.moved_vertex
+#print axioms Piece.transfer
+#print axioms Face.Setup.applied_product
+#print axioms Face.Setup.multiplier
+#print axioms Face.Setup.applied_law
+#print axioms Admissible.uniform_vertex
+#print axioms Vanishing.uniform_vertex
+#print axioms Face.Setup.degree_laws
+#print axioms Face.vertex_descent
+#print axioms Admissible.vertex_descent
+#print axioms Vanishing.vertex_descent

@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T14:16:16Z
-real 1.54
-user 0.50
-sys 0.88
-Checking AuditResult at 2026-12-12T14:16:23Z
+Checking Onsiteability at 2026-12-12T14:31:28Z
+real 1.36
+user 0.46
+sys 0.82
+Checking AuditResult at 2026-12-12T14:31:41Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -2798,6 +2798,71 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.Face.Mesh.install_open' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Admissible.uniform_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Vanishing.uniform_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 2.23
-user 1.18
-sys 0.88
+@Face.Setup.moved_vertex : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M)
+  (L : Face.Setup S q b C N),
+  Face.RegularCopy e q →
+    Face.vertexSize b r j m ≤ n →
+      ∀ (i : Grid N) (g : B) (z : Face.Quad B),
+        Cut.AgreesOn (act (L.W i) (H.residue g (Face.paint S.start z))) (L.residue g (Face.paint i z))
+          (Face.atVertex (Face.balanced f.cell D B) n (Face.edgeLoss b (Face.radius r j m)) i)
+@Piece.transfer : ∀ {R S A B : Region} {u v x w : U} {b : Bit},
+  Piece R S u x b →
+    Disjoint R S →
+      LocalEven (R ⊔ S) u →
+        Reindexes w R A →
+          Cut.AgreesOn (act w u) v A → Cut.Normalizes v A → Disjoint A B → LocalEven (A ⊔ B) v → Piece A B v (act w x) b
+@Face.Setup.applied_product : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M)
+  (L : Face.Setup S q b C N),
+  Face.RegularCopy e q →
+    Face.gridWidth r k j ≤ b →
+      Face.vertexSize b r j m ≤ n →
+        ∀ (g : B) (z : Grid N → B),
+          ∏ i, Face.applyDegree H.rule g z i = 1 ∧
+            ∃! a, L.residue g z = phase a * Face.across (Face.applyRule L.W H.rule g z)
+@Face.Setup.multiplier : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M),
+  Face.gridWidth r k j ≤ b → Face.vertexSize b r j m ≤ n → ∃! α, H.Law α
+@Face.Setup.applied_law : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M)
+  (L : Face.Setup S q b C N),
+  Face.RegularCopy e q →
+    Face.vertexSize b r j m ≤ n →
+      ∀ {α : Face.VertexPhase B}, H.Law α → Face.ApplicationLaw s (Face.vertexNet f.cell D n b r j m B) L.T L.W H.rule α
+@Admissible.uniform_vertex : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B] [Finite G],
+  Admissible e f →
+    Central e → (∃ r, ∀ (D : Disk), D.Large r → ∃ a, a.Agrees D r f s ∧ After.Initial a D r f s) → UniformVertex s f
+@Vanishing.uniform_vertex : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B] [Finite G], Vanishing s f → Central e → Admissible e f → UniformVertex s f
+@Face.Setup.degree_laws : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M)
+  {α : Face.VertexPhase B}, H.Law α → (∀ N ≥ M, ∃ L, L.Uses H.rule α) → Density.Degree.Laws (Face.inputBits H.rule)
+@Face.vertex_descent : ∀ {B : Type} [inst : Group B] [Finite B] {V : Face.VertexRule B},
+  Density.Degree.Laws (Face.inputBits V) → Face.Descent V
+@Admissible.vertex_descent : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {f : Family G} [Finite G],
+  Admissible e f →
+    Central e → (∃ r, ∀ (D : Disk), D.Large r → ∃ a, a.Agrees D r f s ∧ After.Initial a D r f s) → VertexDescent s f
+@Vanishing.vertex_descent : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {f : Family G} [Finite G], Vanishing s f → Central e → Admissible e f → VertexDescent s f
+'Onsiteability.Face.Setup.moved_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.applied_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.applied_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.uniform_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.uniform_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.degree_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.vertex_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.vertex_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.vertex_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.24
+user 1.21
+sys 0.85

@@ -293,3 +293,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Uniform vertex · 同一组代表
 
 [Face (11)–(12)](../input/supplement/face.md#分次顶点分解) maps to [the vertex translation argument](Grid.md#uniform-vertex--跨体积顶点原型), [`Vanishing.uniform_vertex`](Onsiteability/UniformVertex.lean) and [audit](../work/check/uniform-vertex-audit.log). 输入和参考共用逐点平移的新增表示。顶点酉表、次数和逐点乘子均跨体积统一。总乘积相位未作局域假设。
+
+## Vertex descent · 顶点次数的实际来源
+
+[Descent (1)–(3)](../input/supplement/descent.md#强类与分块) now uses the [degree of the actual translated operators](Descent.md), [`Vanishing.vertex_descent`](Onsiteability/VertexClass.lean) and [audit](../work/check/vertex-class-audit.log). 已得同一顶点表的周期总次数约束、空间提升、常值三上闭链及消失判据对提升选择的不变性。由强三类消失得到分块散度原像的步骤有条件，盘匹配待证。

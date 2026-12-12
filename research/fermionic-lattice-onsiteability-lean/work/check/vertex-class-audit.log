@@ -1,0 +1,115 @@
+Checking AuditVertexClass at 2026-12-12T14:31:17Z
+def Onsiteability.Face.quartet : {B : Type} → Density.Config B → Face.Quad B :=
+fun {B} x => (x 0, x Density.ey, x Density.ex, x (Density.ex + Density.ey))
+def Onsiteability.Face.inputBits : {B : Type} → [Group B] → Face.VertexRule B → B → Density.Texture.Bits B :=
+fun {B} [Group B] V g => ⟨fun x => Multiplicative.toAdd (V g (Face.rotate g (Face.quartet x))).2, ⋯⟩
+def Onsiteability.Density.Degree.Laws : {G L A : Type} →
+  [inst : Group G] → [inst_1 : AddCommGroup A] → [MulAction G L] → (G → Density.Rule L A) → Prop :=
+fun {G L A} [Group G] [AddCommGroup A] [MulAction G L] d =>
+  (∀ (g h : G), Density.d₁ Density.pull d g h = 0) ∧
+    ∃ M, ∀ (n : ℕ), M ≤ n → ∀ (x : Density.Config L), Density.Periodic n x → ∀ (g : G), Density.total n x (d g) = 0
+def Onsiteability.Density.Degree.Lifts : {G L A : Type} →
+  [inst : Group G] →
+    [inst_1 : AddCommGroup A] →
+      [MulAction G L] →
+        (G → Density.Rule L A) → (G → Density.Rule L A) → (G → Density.Rule L A) → (G → G → Density.Rule L A) → Prop :=
+fun {G L A} [Group G] [AddCommGroup A] [MulAction G L] d a b c =>
+  (∀ (g : G), d g = Density.dx (a g) + Density.dy (b g)) ∧
+    ∀ (g h : G),
+      ∃ r s,
+        Density.d₁ Density.pull a g h + Density.dy (c g h) = (Density.const L) r ∧
+          Density.d₁ Density.pull b g h - Density.dx (c g h) = (Density.const L) s
+def Onsiteability.Density.Degree.StrongZero : {G L A : Type} →
+  [inst : Group G] → [inst_1 : AddCommGroup A] → [MulAction G L] → (G → G → Density.Rule L A) → Prop :=
+fun {G L A} [Group G] [AddCommGroup A] [MulAction G L] c =>
+  ∃ t,
+    ∀ (g h k : G),
+      Density.d₂ Density.pull c g h k = Density.d₂ Density.pull (fun i j => (Density.const L) (t i j)) g h k
+def Onsiteability.Face.Descent : {B : Type} → [Group B] → Face.VertexRule B → Prop :=
+fun {B} [Group B] V =>
+  have d := Face.inputBits V;
+  Density.Degree.Laws d ∧
+    ∃ a b c,
+      Density.Degree.Lifts d a b c ∧
+        (∀ (g h k : B), Density.d₂ Density.pull c g h k = (Density.const B) (Density.Degree.strong 1 c g h k)) ∧
+          (∀ (g h k t : B), Density.d₃ Density.trivial (Density.Degree.strong 1 c) g h k t = 0) ∧
+            (∀ (a' b' : B → Density.Rule B Density.Texture.F₂) (c' : B → B → Density.Rule B Density.Texture.F₂),
+                Density.Degree.Lifts d a' b' c' → (Density.Degree.StrongZero c ↔ Density.Degree.StrongZero c')) ∧
+              (Density.Degree.StrongZero c ↔
+                  ∃ t, ∀ (g h k : B), Density.Degree.strong 1 c g h k = Density.d₂ Density.trivial t g h k) ∧
+                (Density.Degree.StrongZero c → Face.Removable V)
+def Onsiteability.VertexDescent : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} s f =>
+  ∃ q,
+    Face.RegularCopy e q ∧
+      ∃ D j r k m J,
+        0 < D ∧
+          ∀ b ≥ Face.gridWidth r k j,
+            ∀ n ≥ max J (Face.vertexSize b r j m),
+              ∀ (pn : 0 < n),
+                f.cell.q ∣ 2 * n → ∃ v R X a S C H α, H.Law α ∧ Face.Descent H.rule ∧ ∀ N ≥ a, ∃ L, L.Uses H.rule α
+@Face.RuleLaw.input_closed : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {K : Region} {T : G →* U} {V : Face.VertexRule B} {α : Face.VertexPhase B},
+  Face.RuleLaw s K T V α → ∀ (g h : B), Density.d₁ Density.pull (Face.inputBits V) g h = 0
+@Face.quartet_grid : ∀ {B : Type} {n : ℕ} {x : Density.Config B},
+  Density.Periodic n x →
+    ∀ (i : Grid n), Face.quartet (Density.translate (gridPoint i) x) = Face.around i fun l => x (gridPoint l)
+@Face.total_input : ∀ {B : Type} [inst : Group B] {n : ℕ} (V : Face.VertexRule B) (g : B) {x : Density.Config B},
+  Density.Periodic n x →
+    Density.total n x (Face.inputBits V g) =
+      Multiplicative.toAdd (∏ i, Face.applyDegree V g (g • fun l => x (gridPoint l)) i)
+@Face.Setup.degree_laws : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M)
+  {α : Face.VertexPhase B}, H.Law α → (∀ N ≥ M, ∃ L, L.Uses H.rule α) → Density.Degree.Laws (Face.inputBits H.rule)
+@Density.Degree.Laws.lifts : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L]
+  (o : L) {d : G → Density.Rule L A}, Density.Degree.Laws d → ∃ a b c, Density.Degree.Lifts d a b c
+@Density.Degree.Lifts.constant : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L]
+  (o : L) {d a b : G → Density.Rule L A} {c : G → G → Density.Rule L A},
+  Density.Degree.Lifts d a b c →
+    ∀ (g i j : G), Density.d₂ Density.pull c g i j = (Density.const L) (Density.Degree.strong o c g i j)
+@Density.Degree.Lifts.cocycle : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L]
+  (o : L) {d a b : G → Density.Rule L A} {c : G → G → Density.Rule L A},
+  Density.Degree.Lifts d a b c → ∀ (g i j k : G), Density.d₃ Density.trivial (Density.Degree.strong o c) g i j k = 0
+@Density.Degree.Lifts.strongZero_congr : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A]
+  [inst_2 : MulAction G L] (o : L) {d a b : G → Density.Rule L A} {c : G → G → Density.Rule L A}
+  {a' b' : G → Density.Rule L A} {c' : G → G → Density.Rule L A},
+  Density.Degree.Lifts d a b c →
+    Density.Degree.Lifts d a' b' c' → (Density.Degree.StrongZero c ↔ Density.Degree.StrongZero c')
+@Density.Degree.primitive : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L]
+  [inst_3 : Fintype G] (q : L → G) {d a b : G → Density.Rule L A} {c : G → G → Density.Rule L A},
+  Density.Degree.Lifts d a b c →
+    Density.Degree.StrongZero c →
+      (∀ (g : G) (a : L), q (g • a) = g * q a) →
+        have N := Fintype.card G;
+        ∃ u v,
+          ∀ (g : G),
+            (Density.square (Density.move Density.ex) (Density.move Density.ey) N) (d g) =
+              Density.d₀ Density.pull (Density.div (Density.move Density.ex ^ N) (Density.move Density.ey ^ N) u v) g
+@Face.vertex_descent : ∀ {B : Type} [inst : Group B] [Finite B] {V : Face.VertexRule B},
+  Density.Degree.Laws (Face.inputBits V) → Face.Descent V
+@UniformVertex.descent : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {f : Family G}, UniformVertex s f → VertexDescent s f
+@Admissible.vertex_descent : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {f : Family G} [Finite G],
+  Admissible e f →
+    Central e → (∃ r, ∀ (D : Disk), D.Large r → ∃ a, a.Agrees D r f s ∧ After.Initial a D r f s) → VertexDescent s f
+@Vanishing.vertex_descent : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {f : Family G} [Finite G], Vanishing s f → Central e → Admissible e f → VertexDescent s f
+'Onsiteability.Face.RuleLaw.input_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.quartet_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.total_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.degree_laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Degree.Laws.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Degree.Lifts.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Degree.Lifts.cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Degree.Lifts.strongZero_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Degree.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.vertex_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.UniformVertex.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.vertex_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.vertex_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.32
+user 0.48
+sys 0.81

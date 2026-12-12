@@ -275,3 +275,7 @@
 ## 跨体积顶点
 
 14:17–14:27 UTC。十二模块净增 817 行，累计 43,710 行。`Vanishing.uniform_vertex` 在所有充分大的目标环面只用一份[顶点酉表和逐点乘子](../output/Grid.md#uniform-vertex--跨体积顶点原型)。[专项 25 项](check/uniform-vertex-audit.log)均标准三项公理。沿用 `FullShift`、`RegularNet.single`、`Interlaces` 和 `Piece.compare` 等同一组局域接口，无新依赖。根报告暂留在 243 项，下一步用实际次数建立 `Density.Degree.Laws`。
+
+## 次数下降
+
+14:28–14:31 UTC。三模块净增 167 行，累计 43,877 行。`Vanishing.vertex_descent` 由实际四面顶点表得到 `Density.Degree.Laws`、空间提升和强三类。见[说明](../output/Descent.md)、[专项 13 项](check/vertex-class-audit.log)和[根审计 254 项](check/result.log)。公理限于标准三项的子集。强三类消失仍需实际盘比较，分块边原像仅有条件成立。使用当前 `Density.Degree`、`Texture.period_shift`、`blocked_grid` 和 Mathlib 的 `toAdd_prod`，无新包。

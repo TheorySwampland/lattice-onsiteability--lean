@@ -42,3 +42,5 @@
 14:16 UTC。`072c481` 的四相邻面读取和[开边固定原型](../output/Grid.md#uniform-edge--跨体积的开边原型)已验。正式 42,893 行，[根审计 243 项](check/result.log)。由 `UniformEdge` 提供 `Mesh.Installed` 的同一门表，下一步以 `FullShift`、`Window` 和 `Links.location` 比较基准顶点和目标顶点。要对新增正则表示选相容平移，并搬移基准 `Piece` 因子，注意仅限定共轭时有逐点相位。受控电路、下降、匹配和一般充分性仍待完成。
 
 14:27 UTC。正式 43,710 行。`fff60c6` 的统一开边已延伸到 [`Vanishing.uniform_vertex`](check/uniform-vertex-audit.log)。每个足够大环面的顶点分次因子都是同一四标签原型的实际平移。通过 `Setup.Uses` 的乘积次数和 `RuleLaw` 的乘法求面标签密度，注意输出标签须先换为输入标签再调用 `Degree.Laws.lifts`。尚待盘匹配、实体受控电路、整体相位下降、最终一般充分性。
+
+14:31 UTC。由 `a357381` 的统一顶点表接到 [`VertexDescent`](../output/Descent.md)，[根审计 254 项](check/result.log)，正式 43,877 行。实际次数按输入标签换元完成，尚需按补稿 match.md 式 (1) 去掉常值弱项并保留同一个三上闭链，再与实体边门、盘上端点次数比较。强三类消失、标量层、受控实现和稳定现场化待证。
