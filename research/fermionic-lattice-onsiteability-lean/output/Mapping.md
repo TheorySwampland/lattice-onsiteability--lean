@@ -285,3 +285,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Four labels · 顶点标签读取
 
 [Face (11)–(12)](../input/supplement/face.md#分次顶点分解) maps to [`TileData.four_law`](Grid.md#four-labels--四个相邻面标签) and its [audit](../work/check/four-labels-audit.log). 已给出每个顶点具体读取的四个面，未假设环面间的统一性。
+
+## Uniform edge · 开边固定原型
+
+[Face after (10)](../input/supplement/face.md#消去边的作用) maps to [the common home list](Grid.md#uniform-edge--跨体积的开边原型), [`Admissible.uniform_edge` and `Vanishing.uniform_edge`](Onsiteability/UniformEdge.lean) and the [audit](../work/check/uniform-edge-audit.log). 同一套开边门表及端部处理对所有充分大的目标环面有效。比较酉只用于重命名寄存器。

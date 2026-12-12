@@ -266,4 +266,8 @@
 
 ## 顶点四标签
 
-13:58–14:02 UTC。四模块净增 366 行，累计 41,965 行。`TileData.four_law` 在同一实际顶点因子上给出[四元读数](../output/Grid.md#four-labels--四个相邻面标签)。[专项 12 项](check/four-labels-audit.log)均标准三项公理。调用 `Parallel.on_one`、`Mobile.inv_patch` 和 `Piece.read_eq`，没有新依赖。下一步对照不同环面，固定开边原型。
+13:58–14:02 UTC。四模块净增 366 行，累计 41,965 行。`TileData.four_law` 在同一实际顶点因子上给出[四元读数](../output/Grid.md#four-labels--四个相邻面标签)。[专项 12 项](check/four-labels-audit.log)公理限于标准三项的子集。调用 `Parallel.on_one`、`Mobile.inv_patch` 和 `Piece.read_eq`，没有新依赖。下一步对照不同环面，固定开边原型。
+
+## 跨体积电路
+
+14:03–14:16 UTC。十二模块净增 928 行，累计 42,893 行。`Vanishing.uniform_edge` 统一固定两种方向和每对标签的平面电路，见[双语映射](../output/Grid.md#uniform-edge--跨体积的开边原型)和[专项 27 项](check/uniform-edge-audit.log)。[根审计 243 项](check/result.log)通过，公理限于标准三项的子集。未作全树重放。下一步比较各顶点因子并取得统一局部规则。

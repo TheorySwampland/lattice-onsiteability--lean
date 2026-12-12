@@ -89,3 +89,15 @@ The [twisted product](Onsiteability/PieceLaw.lean) carries the second factor by 
 [FourLabels](Onsiteability/FourLabels.lean) evaluates this rule by an explicit extension of every quadruple. On each finite torus the resulting table satisfies (11) and (12) at the same entries. It may still depend on the vertex and the volume. See the [printed types](../work/check/four-labels-audit.log).
 
 原文 [面补稿分次顶点分解](../input/supplement/face.md#分次顶点分解)中的有限标签元组在本构造可取四元组。对固定顶点及环面，远处标签的延拓与结果无关。仍需证明对于平移及改变环面大小可选取同一原型。
+
+## Uniform edge · 跨体积的开边原型
+
+[UniformEdge](Onsiteability/UniformEdge.lean) fixes the orientation and ordered label pair circuits before the target grid size. This includes every gate near either endpoint. The same home mesh is part of the family. The face half-length $n$ still follows all gate and vertex bounds. The new threshold on the **number** of faces follows $n$ and the common patch comparison. See [the unfolded statements and audit](../work/check/uniform-edge-audit.log).
+
+[CircuitMove](Onsiteability/CircuitMove.lean) unwraps a valid local circuit to the plane before placing it on another torus. [FullShift](Onsiteability/FullShift.lean) implements the simultaneous coordinate change on the three types of register. It is only used to define translated gates. The depth-four bound belongs to the translated circuit itself.
+
+[HomeWindow](Onsiteability/HomeWindow.lean) links the four incident tiles of the temporary grid to the corresponding tiles at any target vertex. [PhysicalWindow](Onsiteability/PhysicalWindow.lean) compares the actual periodic input on the whole graded patch by the uniqueness of the plane action and exact covariance of the target. [LinkedFace](Onsiteability/LinkedFace.lean) and [LinkedActions](Onsiteability/LinkedActions.lean) separately align the carrier and reference products.
+
+[LinkedControl](Onsiteability/LinkedControl.lean) follows the initial residue through its cone. [LinkedEdge](Onsiteability/LinkedEdge.lean) includes the new odd generators. Finally [EdgePrototype](Onsiteability/EdgePrototype.lean) applies this comparison only on the required middle and keeps the entire home circuit.
+
+依据[面补稿第 (10) 式之后的原型要求](../input/supplement/face.md#消去边的作用)。原型取得后不再逐边重选，实际半径和端部损失未变。最低面数六保证几何窗口嵌入，物理输入的共同稳定阈值另取充分大。此处跨体积统一的是开边门表。顶点齐次因子的选择与全局相位仍要分别处理。

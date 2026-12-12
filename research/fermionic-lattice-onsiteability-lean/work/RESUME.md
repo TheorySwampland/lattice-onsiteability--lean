@@ -38,3 +38,5 @@
 13:47 UTC。主路径到 [`Vanishing.vertex_table`](../output/Grid.md#vertex-support--顶点支撑与精确群律)。[专项报告](check/vertex-table-audit.log)和[根报告](check/result.log)已验。共 41,008 行，根报告 219 项。固定标签时的中段共轭消去及各顶点代数正规化已证。下一步从 `Cut.Normalizes.split_homogeneous` 和 `Face.corner_split` 取式 (11)–(12) 的分次因子。跨体积原型、控制、下降、匹配和一般充分性未证。
 
 13:57 UTC。已验 [`GradedTable`](../output/Onsiteability/GradedTable.lean)、[式 (11)](check/vertex-factor-audit.log)和[式 (12)](check/graded-table-audit.log)。正式 41,599 行，根报告 232 项。下一步处理固定标签光锥可读范围以及跨环面原型。此前 `EdgeTable` 允许各边独立实现，`Piece.read` 仅在同一命名代数且作用相同时给出字面相同的选择。仍需统一平移规则、量子控制、两次下降、原盘匹配和一般充分性。低优先级逐项编译保持单锁。
+
+14:16 UTC。`072c481` 的四相邻面读取和[开边固定原型](../output/Grid.md#uniform-edge--跨体积的开边原型)已验。正式 42,893 行，[根审计 243 项](check/result.log)。由 `UniformEdge` 提供 `Mesh.Installed` 的同一门表，下一步以 `FullShift`、`Window` 和 `Links.location` 比较基准顶点和目标顶点。要对新增正则表示选相容平移，并搬移基准 `Piece` 因子，注意仅限定共轭时有逐点相位。受控电路、下降、匹配和一般充分性仍待完成。

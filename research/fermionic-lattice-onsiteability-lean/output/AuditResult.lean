@@ -506,3 +506,26 @@ open Onsiteability
 #print axioms Face.VertexLaw.projective
 #print axioms Admissible.graded_table
 #print axioms Vanishing.graded_table
+
+#check @Face.TileData.read_vertex
+#check @Face.TileData.four_law
+#check @ValidCircuit.unroll
+#check @ValidCircuit.relocate
+#check @Admissible.window
+#check @Face.Mesh.linked_initial
+#check @Face.Mesh.linked_edge
+#check @Face.Mesh.prototype
+#check @Face.Mesh.install_open
+#check @Admissible.uniform_edge
+#check @Vanishing.uniform_edge
+#print axioms Face.TileData.read_vertex
+#print axioms Face.TileData.four_law
+#print axioms ValidCircuit.unroll
+#print axioms ValidCircuit.relocate
+#print axioms Admissible.window
+#print axioms Face.Mesh.linked_initial
+#print axioms Face.Mesh.linked_edge
+#print axioms Face.Mesh.prototype
+#print axioms Face.Mesh.install_open
+#print axioms Admissible.uniform_edge
+#print axioms Vanishing.uniform_edge

@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T13:57:05Z
-real 2.24
-user 0.47
-sys 0.91
-Checking AuditResult at 2026-12-12T13:57:18Z
+Checking Onsiteability at 2026-12-12T14:16:16Z
+real 1.54
+user 0.50
+sys 0.88
+Checking AuditResult at 2026-12-12T14:16:23Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -2706,6 +2706,98 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.Face.VertexLaw.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Admissible.graded_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Vanishing.graded_table' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 2.11
-user 1.13
-sys 0.84
+@Face.TileData.read_vertex : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N n D j k r m b : ℕ} {f : Family G} {v R q : Site → G →* U} {A T Q A' T' : G →* U} {Y : Grid N → G → U}
+  {P : Grid N → G →* U} {E : Face.Side → Grid N → B → B → Circuit} {pn : 0 < n} {i : Grid N} {z z' : Grid N → B},
+  Face.TileData e f D j r k pn v R Y →
+    Face.GridEquations s f n D j r k m Y v R A T P →
+      Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T' →
+        Face.OpenGates s f.cell D n b (Face.radius r j m) A T Y P E →
+          0 < N →
+            Face.vertexSize b r j m ≤ n →
+              Face.around i z = Face.around i z' →
+                ∀ (g : B),
+                  have K := Face.atVertex (Face.balanced f.cell D B) n (Face.edgeLoss b (Face.radius r j m)) i;
+                  Piece.read K (Face.reduced s A' T' Y P E g z) = Piece.read K (Face.reduced s A' T' Y P E g z')
+@Face.TileData.four_law : ∀ {N : ℕ} {B : Type} [inst : Group B] {G : Type} [inst_1 : Group G] {e : Extension G B}
+  {s : Section e} {T' : G →* U} {n D j k r m b : ℕ} {f : Family G} {v R q : Site → G →* U} {A T Q A' : G →* U}
+  {Y : Grid N → G → U} {P : Grid N → G →* U} {E : Face.Side → Grid N → B → B → Circuit} {pn : 0 < n},
+  Face.TileData e f D j r k pn v R Y →
+    Face.GridEquations s f n D j r k m Y v R A T P →
+      Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T' →
+        Face.OpenGates s f.cell D n b (Face.radius r j m) A T Y P E →
+          2 ≤ N →
+            Face.gridWidth r k j ≤ b →
+              Face.vertexSize b r j m ≤ n →
+                Face.FourLaw s (Face.atVertex (Face.balanced f.cell D B) n (Face.edgeLoss b (Face.radius r j m))) T'
+                  (Face.reduced s A' T' Y P E)
+@ValidCircuit.unroll : ∀ {t : Site → Region} {L a r : ℕ} {C : Circuit} {A : Finset Site},
+  ValidCircuit t (↑A) L r C → A ⊆ box a → 2 * (a + r) < L → ValidCircuit t (↑A) 0 r C
+@ValidCircuit.relocate : ∀ {f : Site → Site} {t m : Site → Region} {L r : ℕ} {w : U} {C : Circuit} {A : Finset Site},
+  ValidCircuit t (↑A) 0 r C →
+    Set.InjOn f ↑A →
+      (∀ x ∈ A, Reindexes w (t x) (m (f x))) →
+        IsEven ↑w →
+          Separated t →
+            Separated m →
+              (∀ (x y : Site), close r x y → Near L r (f x) (f y)) →
+                ValidCircuit m (↑(Finset.image f A)) L r (moveCircuit f w C)
+@Admissible.window : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G} {n : ℕ}
+  [Finite G],
+  Admissible e f →
+    ∀ (D : ℕ),
+      0 < n →
+        f.cell.q ∣ 2 * n →
+          ∃ a, ∀ M ≥ a, ∀ N ≥ a, ∀ (i : Grid N) (w : U), Face.FullShift f.cell D B n i w → Face.Window f D B n M i w
+@Face.Mesh.linked_initial : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  (S : Face.Mesh s f D j r k m pn v R X M) (T : Face.Mesh s f D j r k m pn v R X N) {w : U} {i : Grid N} {x : Site},
+  Face.Window f D B n M i w →
+    ∀ {z : Grid M → B} {y : Grid N → B},
+      x ∈ torus (2 * n * M) →
+        Face.SeesFour n (m + j) S.start x →
+          Face.around S.start z = Face.around i y →
+            ∀ (g : B), Interlaces w (S.Z g z) (T.Z g y) (Face.enlarged f.cell D x)
+@Face.Mesh.linked_edge : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  (S : Face.Mesh s f D j r k m pn v R X M) (T : Face.Mesh s f D j r k m pn v R X N) {w : U} {i : Grid N},
+  Face.Window f D B n M i w →
+    ∀ (d : Face.Side),
+      b ≤ n →
+        m + j ≤ a →
+          a ≤ n →
+            ∀ (u v_1 : B),
+              Cut.AgreesOn (act w (S.F S.start (Face.Side.next S.start d) u v_1)) (T.F i (Face.Side.next i d) u v_1)
+                ((Face.Side.middle n b a i d).sup (Face.balanced f.cell D B))
+@Face.Mesh.prototype : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  (S : Face.Mesh s f D j r k m pn v R X M) [Finite B],
+  Face.gridWidth r k j ≤ b → Face.vertexSize b r j m ≤ n → ∃ C, S.Prototype b C
+@Face.Mesh.install_open : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  (S : Face.Mesh s f D j r k m pn v R X M) (T : Face.Mesh s f D j r k m pn v R X N) {C : Face.EdgeRule B},
+  S.Prototype b C →
+    Face.vertexSize b r j m ≤ n →
+      ∀ {W : Grid N → U},
+        (∀ (i : Grid N), Face.Window f D B n M i (W i)) →
+          Face.OpenGates s f.cell D n b (Face.radius r j m) T.A T.T T.Y T.P (Face.install n W C)
+@Admissible.uniform_edge : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite G] [Finite B],
+  Admissible e f →
+    Central e → (∃ r, ∀ (D : Disk), D.Large r → ∃ a, a.Agrees D r f s ∧ After.Initial a D r f s) → UniformEdge s f
+@Vanishing.uniform_edge : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite G] [Finite B], Vanishing s f → Central e → Admissible e f → UniformEdge s f
+'Onsiteability.Face.TileData.read_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.four_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ValidCircuit.unroll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ValidCircuit.relocate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Mesh.linked_initial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Mesh.linked_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Mesh.prototype' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Mesh.install_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.uniform_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.uniform_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.23
+user 1.18
+sys 0.88

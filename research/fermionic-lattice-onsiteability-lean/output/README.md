@@ -80,6 +80,7 @@ lake env lean AuditVertexTable.lean
 lake env lean AuditVertexFactor.lean
 lake env lean AuditGradedTable.lean
 lake env lean AuditFourLabels.lean
+lake env lean AuditUniformEdge.lean
 lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```

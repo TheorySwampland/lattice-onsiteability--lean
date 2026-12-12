@@ -208,3 +208,7 @@
 ## 分次顶点因子
 
 13:48–13:54 UTC。按本机索引读取锁定源码。OpenAI 的 [FermionTensor](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/Fermion/FermionTensor.lean) 处理整系数通道分解，[FermionProduct](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/Fermion/FermionProduct.lean) 提取给定能量下的场模系数。GDM 的 [MatrixGrading](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/RingTheory/GradedAlgebra/MatrixGrading.lean) 构造矩阵及张量积的诱导分次。以上接口未提供当前混合局域代数上逐顶点的共轭、奇分量修正与相位选择结论。实际复用的是已固定的 PaperLib Fock 基础和本工程 `EndDegree`、`Cut.Normalizes.split_homogeneous`、`Cut.local_pair`、`scalar_unitary_of_empty`。无新移植。
+
+## 跨体积电路
+
+14:03–14:16 UTC。沿用前述平移查重和本机 TNLean 源码索引。该项目的 `QCA/State/BlockingStateTransport.lean` 题域为分块的态，当前需逐门搬移和完整物理、载体、新槽三种分次生成元上的等式。实际依赖本单元 `close_of_near_box`、`Reindexes.aggregate`、`per_slot`、`Transports.covariant`、`PlaneValue.unique`、`Admissible.patch`，没有移入新包。
