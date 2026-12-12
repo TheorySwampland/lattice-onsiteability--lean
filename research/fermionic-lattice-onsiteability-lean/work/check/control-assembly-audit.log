@@ -1,0 +1,152 @@
+Checking AuditControlAssembly at 2026-12-12T15:09:27Z
+def Onsiteability.Executes : {B I : Type} →
+  [inst : Fintype I] → {net : Site → Region} → {L s m l : ℕ} → Readout B I net L s m l → ℕ → (I → U) → Prop :=
+fun {B I} [Fintype I] {net} {L s m l} P r F =>
+  ∃ C, ValidCircuit net (↑(torus L)) L r C ∧ ∀ (i : I), SignWord.OnColumn (P.P i) (value C) (F i)
+def Onsiteability.Face.Reader : {B I : Type} →
+  [inst : Fintype I] → {net : Site → Region} → {s L M r : ℕ} → (Site → Region) → Readout B I net L s M r → Prop :=
+fun {B I} [Fintype I] {net} {s L M r} t P =>
+  (∀ x ∈ torus L, t x ≤ net x) ∧ ∀ (j : I) (u : U), LocalEven ((torus L).sup t) u → Commute (↑u) (P.P j)
+def Onsiteability.Face.reach : ℕ → ℕ → ℕ :=
+fun a d => a + 3 * d
+def Onsiteability.Face.colorsPeriod : ℕ → ℕ → ℕ → ℕ :=
+fun n l a => 2 * (l + 2 * n * a) + 1
+def Onsiteability.Face.totalCost : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun n l a d => 4 * Face.cost n l (Face.reach a d)
+@disjoint_order : ∀ {ι : Type} [inst : Fintype ι] {R : ι → Region} (l : List ι),
+  l.Perm Finset.univ.toList →
+    ∀ (v : ι → U),
+      (∀ (i j : ι), i ≠ j → Disjoint (R i) (R j)) →
+        (∀ (i : ι), LocalEven (R i) (v i)) → (List.map v l).prod = Parallel.over Finset.univ v
+@schedule_selection : ∀ {I ι κ : Type} [inst : Fintype I] [inst_1 : Fintype ι] [DecidableEq κ] {A : Region}
+  {R : ι → Region} {L r : ℕ} {net : Site → Region} {S : Set Site} (keys : Finset κ) (key : ι → κ),
+  (∀ (i : ι), key i ∈ keys) →
+    keys.card ≤ r →
+      ∀ (supp : ι → Finset Site),
+        (∀ (i : ι), (supp i).Nonempty ∧ ↑(supp i) ⊆ S ∧ Onsiteability.Small L r (supp i)) →
+          (∀ (i j : ι), i ≠ j → key i = key j → Disjoint (supp i) (supp j)) →
+            ∀ (p : Resolution A I) (u : ι → I → U),
+              (∀ (i j : ι), i ≠ j → Disjoint (R i) (R j)) →
+                (∀ (i : ι) (j : I), LocalEven (R i) (u i j)) →
+                  (∀ (i : ι), R i ≤ (supp i).sup net) →
+                    (∀ (i : ι), p.preserves (u i)) →
+                      (∀ (i : ι), p.distinguishes (u i) ((supp i).sup net)) →
+                        ∃ C,
+                          ValidCircuit net S L r C ∧
+                            ∀ (j : I), SignWord.OnColumn (p.P j) (value C) (Parallel.over Finset.univ fun i => u i j)
+@Face.Reader.schedule : ∀ {ι B I : Type} [inst : Fintype I] {net t : Site → Region} {s L M r a : ℕ}
+  {P : Readout B I net L s M r} [inst_1 : Fintype ι] {center : ι → Site} {dir : ι → Bool} {K : ι → Region},
+  Face.Reader t P →
+    0 < L →
+      2 * (r + s * a) + 1 ∣ L →
+        Face.SeparateCenters L s center dir →
+          (∀ (i j : ι), i ≠ j → Disjoint (K i) (K j)) →
+            (∀ (i : ι), K i ≤ (window L (r + s * a) (shift s (center i))).sup t) →
+              ∀ (u : ι → I → U),
+                (∀ (i : ι) (j : I), LocalEven (K i) (u i j)) →
+                  (∀ (i : ι) (j k : I), Face.SameAt a (center i) (P.label j) (P.label k) → u i j = u i k) →
+                    ∃ C,
+                      ValidCircuit net (↑(torus L)) L (Face.layers (r + s * a)) C ∧
+                        ∀ (j : I), SignWord.OnColumn (P.P j) (value C) (Parallel.over Finset.univ fun i => u i j)
+@Executes.mul : ∀ {B I : Type} [inst : Fintype I] {net : Site → Region} {L s m l r k : ℕ} {P : Readout B I net L s m l}
+  {F H : I → U},
+  Executes P r F → Executes P k H → (∀ (i : I), Commute (↑(H i)) (P.P i)) → Executes P (r + k) fun i => F i * H i
+@Face.Setup.first_schedule : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {I : Type} [inst_2 : Fintype I]
+  {net : Site → Region} {l : ℕ} {P : Readout B I net (2 * n * N) (2 * n) N l} (L : Face.Setup S q b C N),
+  Face.Reader (Face.balanced f.cell D B) P →
+    0 < a →
+      Face.colorsPeriod n l a ∣ 2 * n * N →
+        Executes P (Face.cost n l a) fun j_1 => Face.control s L.mesh.Y L.mesh.P (Face.onGrid N (P.label j_1))
+@Face.Setup.second_schedule : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {I : Type} [inst_2 : Fintype I]
+  {net : Site → Region} {l : ℕ} {P : Readout B I net (2 * n * N) (2 * n) N l} (L : Face.Setup S q b C N),
+  Face.Reader (Face.balanced f.cell D B) P →
+    0 < a →
+      Face.colorsPeriod n l a ∣ 2 * n * N →
+        Face.vertexSize b r j m ≤ n → Executes P (Face.cost n l a) fun j_1 => L.secondGate (Face.onGrid N (P.label j_1))
+@Face.zones_cell : ∀ {d N a n l : ℕ} [NeZero d] [inst : NeZero N] {B : Type} {c : Cell} {D r j m b : ℕ},
+  Face.vertexSize b r j m ≤ n →
+    ∀ (i : Texture.Square N), Face.zones c D n b r j m d B i ≤ (Face.cellWindow n d l a i).sup (Face.balanced c D B)
+@Face.pair_cell : ∀ {d N a n l : ℕ} [NeZero d] [NeZero N] {B : Type} {c : Cell} {D : ℕ},
+  0 < n →
+    ∀ (i : Texture.Edge (Texture.Square N)),
+      LocalEven ((Face.cellWindow n d l a i.2).sup (Face.balanced c D B))
+        (Texture.gate (Texture.X N) (Texture.Y N) (Face.blockMode n d) i)
+@Face.Reader.pair_schedule : ∀ {B I : Type} [inst : Fintype I] {net : Site → Region} {c : Cell} {N n d a l D : ℕ}
+  [inst_1 : NeZero N] [inst_2 : NeZero d] {u t : Density.Texture.Bits B}
+  {P : Readout B I net (2 * n * (d * N)) (2 * n) (d * N) l},
+  Face.Reader (Face.balanced c D B) P →
+    0 < n →
+      Face.Bounds a u t →
+        2 ≤ N →
+          Face.colorsPeriod n l (Face.reach a d) ∣ 2 * n * (d * N) →
+            Executes P (Face.cost n l (Face.reach a d)) fun j => Face.adjust n d u t (Face.onGrid (d * N) (P.label j))
+@Face.Setup.Uses.last_schedule : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} {L : Face.Setup S q b C (d * N)} [inst_3 : NeZero d]
+  {u t : Density.Texture.Bits B} {I : Type} [inst_4 : Fintype I] {net : Site → Region} {l : ℕ}
+  {P : Readout B I net (2 * n * (d * N)) (2 * n) (d * N) l},
+  L.Uses V α →
+    Face.RegularCopy e q →
+      Face.vertexSize b r j m ≤ n →
+        Face.Erases V d u t →
+          Face.Reader (Face.balanced f.cell D B) P →
+            Face.Bounds a u t →
+              Face.colorsPeriod n l (Face.reach a d) ∣ 2 * n * (d * N) →
+                Executes P (Face.cost n l (Face.reach a d)) fun j_1 =>
+                  L.explicitLast V u t (Face.onGrid (d * N) (P.label j_1))
+@Face.Setup.Uses.assembly : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} {L : Face.Setup S q b C (d * N)} [inst_3 : NeZero d]
+  {u t : Density.Texture.Bits B} {I : Type} [inst_4 : Fintype I] {net : Site → Region} {l : ℕ}
+  {P : Readout B I net (2 * n * (d * N)) (2 * n) (d * N) l},
+  L.Uses V α →
+    Face.RegularCopy e q →
+      Face.vertexSize b r j m ≤ n →
+        Face.Erases V d u t →
+          Face.Reader (Face.balanced f.cell D B) P →
+            Face.Bounds a u t →
+              Face.colorsPeriod n l (Face.reach a d) ∣ 2 * n * (d * N) →
+                2 ≤ N →
+                  Executes P (Face.totalCost n l a d) fun j_1 =>
+                    L.explicitControl V u t (Face.onGrid (d * N) (P.label j_1))
+@Face.Setup.Uses.scheduled_scalar : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} {L : Face.Setup S q b C (d * N)} [inst_3 : NeZero d]
+  {u t : Density.Texture.Bits B} {I : Type} [inst_4 : Fintype I] {net : Site → Region} {l : ℕ}
+  {P : Readout B I net (2 * n * (d * N)) (2 * n) (d * N) l},
+  L.Uses V α →
+    Face.RegularCopy e q →
+      Face.vertexSize b r j m ≤ n →
+        Face.Erases V d u t →
+          Face.Reader (Face.balanced f.cell D B) P →
+            Face.Bounds a u t →
+              Face.colorsPeriod n l (Face.reach a d) ∣ 2 * n * (d * N) →
+                2 ≤ N →
+                  ∃ D',
+                    ValidCircuit net (↑(torus (2 * n * (d * N)))) (2 * n * (d * N)) (Face.totalCost n l a d) D' ∧
+                      (∀ (i : I),
+                          SignWord.OnColumn (P.P i) (value D')
+                            (L.explicitControl V u t (Face.onGrid (d * N) (P.label i)))) ∧
+                        ∃! δ, Face.ScalarLaw s L.A L.T (L.explicitControl V u t) δ
+'Onsiteability.disjoint_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.schedule_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reader.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Executes.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.first_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.second_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.zones_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.pair_cell' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reader.pair_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.Uses.last_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.Uses.assembly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.Uses.scheduled_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.34
+user 0.50
+sys 0.80

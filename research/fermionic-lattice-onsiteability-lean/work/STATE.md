@@ -291,3 +291,7 @@
 ## 显式末块门
 
 14:53–15:02 UTC。九模块净增 651 行，累计 45,633 行。[专项 19 项](check/explicit-control-audit.log)均标准三项公理。`Setup.Uses.explicit_law` 在 `Erases` 条件下从显式门重得标量，`ReadsAt.block` 和 `correction_window` 的标签半径为 $a+d$。沿用现有乘积次序、周期抽样和 `SignWord.corrected_congr`，无新依赖。下一步在分次物理网和玻色投影的共同读出处给出单个实际受控电路。
+
+## 四段量子控制
+
+15:03–15:09 UTC。六模块净增 430 行，累计 46,063 行。`Setup.Uses.scheduled_scalar` 在给定可分辨局域标签、同一空间原像以及颜色整除条件时构造一条电路，同时实现所有固定标签的酉。调用 `Resolution.select_local`、`schedule_word` 与 `ValidCircuit.chain`。见[专项 12 项](check/control-assembly-audit.log)，公理均为标准三项。下一步构造含所有周期标签的实际玻色读出和真表示。

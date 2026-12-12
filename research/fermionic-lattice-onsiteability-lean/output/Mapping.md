@@ -309,3 +309,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Explicit block · 显式末块门
 
 [Descent (4) and the following vertex operation](../input/supplement/descent.md#顶点次数与偶门) map to the [fixed order, Majorana powers and label bounds](Descent.md#explicit-block--显式末块门) and [audit](../work/check/explicit-control-audit.log). 给出的局域末块门和边门修正共用半径 $a+d$ 的标签窗口。
+
+## Coherent schedule · 四段控制合并
+
+[Face controls](../input/supplement/face.md#消去边的作用) and [degree controls](../input/supplement/descent.md#顶点次数与偶门) map to the [joint schedule](Descent.md#coherent-schedule--同一条受控电路) and [audit](../work/check/control-assembly-audit.log). 同一条电路覆盖一套读出中的所有标签列。保留 `Reader`、`Erases` 及颜色周期的条件。

@@ -50,3 +50,11 @@ Both $M$ and the $Y_i$ refer to the same residual action. The phase is unique fo
 [LabelWindow](Onsiteability/LabelWindow.lean) and [BlockWindow](Onsiteability/BlockWindow.lean) show that, for edge functions supported in a box of radius $a$ and a block of $d$ faces per side, a common label radius $a+d$ suffices. This includes signs due to the order of scheduled gates. [BlockGeometry](Onsiteability/BlockGeometry.lean) checks the physical support on the periodic grid.
 
 [核验报告](../work/check/explicit-control-audit.log)同时打印 `blockUnit`、`blockGate`、`explicitControl` 和 `ScalarLaw`。与按局部共轭直接选取的代表相比，此处显式固定每块内的乘积顺序。重新导出了整体标量群律，没有把两种选取的相位视为相同。仍保留同一次数消去条件 `Erases`。
+
+## Coherent schedule · 同一条受控电路
+
+[SelectionSchedule](Onsiteability/SelectionSchedule.lean) selects one unitary by orthogonal projection and tests its local support. [WindowSchedule](Onsiteability/WindowSchedule.lean) colors common windows. Disjointness of the physical factors at fixed labels permits reordering their products. The readout windows can overlap across layers.
+
+[ControlSchedule](Onsiteability/ControlSchedule.lean) handles the face controls and the installed open edges. [WordSchedule](Onsiteability/WordSchedule.lean) uses the signed pair product with its correction in the actual layer order. [ControlAssembly](Onsiteability/ControlAssembly.lean) adds the explicit block gates. With a label test of physical radius $l$, choose the common physical radius $R=l+2n(a+3d)$, where $2n$ is the face side, $a$ bounds the two edge functions and $d$ is the blocking length. The color period $2R+1$ must divide the physical torus side. The whole circuit has depth and diameter bounded by $8\max(2R,|\mathrm{box}(R)|)$.
+
+[专项报告](../work/check/control-assembly-audit.log)保留了 `Reader` 的读出条件和 `Erases` 的同一强三类原像要求。`Setup.Uses.scheduled_scalar` 给出一条对全体标签扇区同时成立的电路，其值为共轭子的正向选择。实现原题方向时使用伴随电路。具体新增读出与压回原题单个设备的工作另列。
