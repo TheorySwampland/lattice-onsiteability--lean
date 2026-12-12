@@ -40,3 +40,13 @@ Both $M$ and the $Y_i$ refer to the same residual action. The phase is unique fo
 [ScalarResidue](Onsiteability/ScalarResidue.lean) proves a unique phase $\delta_g(z)$ at each full output vector and its exact twisted multiplication law. In particular the same phase works at all lifts of $g$. No claim about the locality of the whole phase is needed for the operator identity.
 
 [次数消去补稿式 (4) 及后续顶点门](../input/supplement/descent.md#顶点次数与偶门)在此落实到固定标签的算符。标签在环面上的每一种取值都有周期延拓。两次控制乘积仍需调度成含量子控制寄存器的局域电路。尚待证明原盘相容性给出上述常数原像，及由实际标量层完成第二次下降和匹配。
+
+## Explicit block · 显式末块门
+
+[GradedOrder](Onsiteability/GradedOrder.lean) and [GroupPiece](Onsiteability/GroupPiece.lean) choose a fixed internal order for each block. A permutation of the ambient product produces a scalar which is retained in the complement. [WordPiece](Onsiteability/WordPiece.lean) reads the component of the corrected edge word as the designated Majorana raised to the incidence bit.
+
+[ExplicitBlock](Onsiteability/ExplicitBlock.lean) uses these exact components, without invoking a new choice of phase at the target vertex. The operator in the middle is the ordered product of the translated vertex representatives. On its two sides are the inverse mode component for the output labels and the reference conjugate of the input mode component. Conjugation of this mode can be computed at its single site. [ExplicitControl](Onsiteability/ExplicitControl.lean) proves the scalar law again for that particular choice of operator.
+
+[LabelWindow](Onsiteability/LabelWindow.lean) and [BlockWindow](Onsiteability/BlockWindow.lean) show that, for edge functions supported in a box of radius $a$ and a block of $d$ faces per side, a common label radius $a+d$ suffices. This includes signs due to the order of scheduled gates. [BlockGeometry](Onsiteability/BlockGeometry.lean) checks the physical support on the periodic grid.
+
+[核验报告](../work/check/explicit-control-audit.log)同时打印 `blockUnit`、`blockGate`、`explicitControl` 和 `ScalarLaw`。与按局部共轭直接选取的代表相比，此处显式固定每块内的乘积顺序。重新导出了整体标量群律，没有把两种选取的相位视为相同。仍保留同一次数消去条件 `Erases`。

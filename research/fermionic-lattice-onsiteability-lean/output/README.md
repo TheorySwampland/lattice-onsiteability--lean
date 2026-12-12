@@ -85,6 +85,7 @@ lake env lean AuditUniformVertex.lean
 lake env lean AuditVertexClass.lean
 lake env lean AuditBlockExtraction.lean
 lake env lean AuditParityReduction.lean
+lake env lean AuditExplicitControl.lean
 lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```

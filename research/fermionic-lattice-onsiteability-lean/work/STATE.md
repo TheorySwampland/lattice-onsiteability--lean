@@ -287,3 +287,7 @@
 ## 条件性的标量化
 
 14:47–14:52 UTC。四模块净增 324 行，累计 44,982 行。`Vanishing.parity_reduction` 取得同一份 `Setup.Extraction` 和有条件的 `Setup.ScalarStep`。给定原提升的常数三余边界原像时，物理块次数消为零，随后在每个完整标签向量上取唯一标量。见[说明](../output/Descent.md#conditional-scalar-step--条件性的标量化)、[专项 15 项](check/parity-reduction-audit.log)和[根审计 268 项](check/result.log)。公理限于标准三项的子集。复用 `Degree.primitive`、`Cut.AgreesOn.cancel_edge`、`Piece.factor` 和 `LocalEven.trim`，无新依赖。
+
+## 显式末块门
+
+14:53–15:02 UTC。九模块净增 651 行，累计 45,633 行。[专项 19 项](check/explicit-control-audit.log)均标准三项公理。`Setup.Uses.explicit_law` 在 `Erases` 条件下从显式门重得标量，`ReadsAt.block` 和 `correction_window` 的标签半径为 $a+d$。沿用现有乘积次序、周期抽样和 `SignWord.corrected_congr`，无新依赖。下一步在分次物理网和玻色投影的共同读出处给出单个实际受控电路。

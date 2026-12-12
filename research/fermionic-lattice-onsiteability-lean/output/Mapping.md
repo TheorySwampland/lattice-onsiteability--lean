@@ -305,3 +305,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Conditional scalar step · 条件性的标量化
 
 [Descent (4)](../input/supplement/descent.md#顶点次数与偶门) maps to [the block correction and scalar residue](Descent.md#conditional-scalar-step--条件性的标量化), [`Vanishing.parity_reduction`](Onsiteability/ParityReduction.lean) and [audit](../work/check/parity-reduction-audit.log). `ScalarStep` 的前提明确保留同一强三类消失。尚未从盘条件消去此前提。
+
+## Explicit block · 显式末块门
+
+[Descent (4) and the following vertex operation](../input/supplement/descent.md#顶点次数与偶门) map to the [fixed order, Majorana powers and label bounds](Descent.md#explicit-block--显式末块门) and [audit](../work/check/explicit-control-audit.log). 给出的局域末块门和边门修正共用半径 $a+d$ 的标签窗口。
