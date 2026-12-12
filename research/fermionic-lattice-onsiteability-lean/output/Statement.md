@@ -6,6 +6,8 @@ This is a review candidate for the periodic exact-unitary problem in Comparator 
 
 ## Main
 
+The declaration `Atlas96` records the disk-level convention. For the conservative timing discussed in the [updated supplement](../input/supplement/order.md), read [After.Claim false](Onsiteability/After.lean) for an unamplified original disk, or `After.Claim true` if ordinary bosons may already be present. These statements have the same periodic unitary hypotheses and conclusion. Their vanishing predicates differ, with implications recorded [below](#two-post-defect-conventions).
+
 * **Claim.** For each finite central extension with kernel of order two, each normalized set-theoretic section and each admissible periodic family, the existence of compatible vanishing choices for the four successive tests is equivalent to uniform stable onsiteability.
 * **Reading order.** Start with [Atlas96](Onsiteability/Definition.lean), then [Admissible](Onsiteability/Periodic.lean), [Vanishing](Onsiteability/Restriction.lean) and [StablyOnsite](Onsiteability/Stable.lean). The respective dependencies are [Extension](Onsiteability/Extension.lean), [Net](Onsiteability/Net.lean), [Boson](Onsiteability/Boson.lean), [Parity](Onsiteability/Parity.lean), [Circuit](Onsiteability/Circuit.lean), [Disk](Onsiteability/Disk.lean), [Index](Onsiteability/Index.lean), [Endpoint](Onsiteability/Endpoint.lean) and [Phase](Onsiteability/Phase.lean).
 * **Deviation.** See the representation choices below. Several equivalences between concrete conventions and the literature are mathematical review obligations. The separate shared status has not been changed.
@@ -45,13 +47,16 @@ This distinction affects necessity. The Atlas card explicitly mentions ordinary 
 | Choice | Available when choosing the disk lift | Grading used for its defect | Scope |
 | --- | --- | --- | --- |
 | [Vanishing](Onsiteability/Restriction.lean) | Original system and ordinary bounded matrix factors confined to the collar, including complex fermions | Parity of those actual registers | [necessity](Onsiteability/Necessity.lean) is proved for this choice |
+| [After.Vanishing false](Onsiteability/After.lean) | Physical registers only | Initial physical parity, then full parity including the added registers | The extended section uses honest onsite representations |
+| [After.Vanishing true](Onsiteability/After.lean) | Physical registers with optional bosonic devices | Same full grading rule after the initial test | Literal extension of the initial register net |
+| [Bare.Vanishing](Onsiteability/Bare.lean) | Physical registers throughout and a disk circuit | Physical parity | No test ancillas at any stage |
 | [Late.Vanishing](Onsiteability/Late.lean) | Original system and any bosonic padding. Extra fermions may enter the circuit calculus only after the defect is computed. | Original fermion parity | [Late.Claim](Onsiteability/Late.lean) is a different candidate with the same onsite conclusion. No general necessity result here |
 
-In both predicates the input is the original action. The disk must agree on its full physical core. The collar admits no independent auxiliary symmetry with inverse index. Only one common witness is used at each stage. All extra modes used for the onsite conclusion have honest parity representations in either reading.
+In all predicates the input is the original action. The disk must agree on its full physical core. The collar admits no independent auxiliary symmetry with inverse index. Only one common witness is used at each stage. All extra modes used for the onsite conclusion have honest parity representations in every reading.
 
 The [local wall analysis](../input/patch/wall.md) proposes separating the predicates by pulling back a purely bosonic wall-translation symmetry along the quotient from the cyclic group of order four to that of order two. The [coefficient proof](Onsiteability/WallCoefficient.lean) verifies the entire four-by-four cochain equation. If the original index is two on odd-odd label pairs and one otherwise, a strictly positive rational correction is impossible, while the odd-label value √2/2 works over the enlarged value group. The [audit](../work/check/convention.log) also checks the change of defect when an extra mode is merely counted in the grading. These results do not prove the microscopic wall model, its index or its onsiteability.
 
-必要性定理的适用范围是**选盘提升时已经可以使用普通边带矩阵因子**。若只在算出原缺陷后才开放费米因子，需改读 `Late.Claim`。它不共享必要性结论。必须分别复核原题所指、原文演算允许的扩充时点和畴壁构造。两种命题都没有把辅助真表示或给定盘见证写成输入系统的一部分。
+必要性定理的适用范围是**选盘提升时已经可以使用普通边带矩阵因子**。若只在原缺陷通过完整指标检验后才开放费米因子且随后采用完整分次，应查 `After.Claim false` 或 `After.Claim true`。若后续盘共轭在新增模式上仍为恒等，应查 `Late.Claim`。这些陈述均需独立复核必要性。
 
 ### Two post-defect conventions
 
@@ -64,4 +69,13 @@ The proposed separation by the first index layer applies to either timing of sub
 
 ### Updated local terminology
 
-In the [atlas-96 synthesis at bf6a0b10](../input/continuation/proof.md), the notation for the operation performed by `Late.Vanishing` is **spectator**, $\mathsf Z_{\rm sp}$. Its name in the Lean code predates this distinction. The synthesis reserves $\mathsf Z_{\rm late}$ for the version which keeps a full effective grading after extension. The [spectator argument](../input/continuation/spectator.md) discusses a proposed failure of sufficiency even at positive fermion density. The [native-mode argument](../input/continuation/native.md) concerns necessity without test ancillas at positive density. Neither has been mechanically verified here. The main predicate still corresponds to $\mathsf Z_{\rm col}$. The [current root audit](../work/check/result.log) prints the main statement, its outstanding implication and the alternative declaration separately.
+In the [atlas-96 synthesis at bf6a0b10](../input/continuation/proof.md), the notation for the operation performed by `Late.Vanishing` is **spectator**, $\mathsf Z_{\rm sp}$. Its name in the Lean code predates this distinction. The synthesis reserves $\mathsf Z_{\rm late}$ for the version which keeps a full effective grading after extension. The [spectator argument](../input/continuation/spectator.md) discusses a proposed failure of sufficiency even at positive fermion density. The [native-mode argument](../input/continuation/native.md) concerns necessity without test ancillas at positive density. Neither has been mechanically verified here. The main predicate still corresponds to $\mathsf Z_{\rm col}$. The [current root audit](../work/check/result.log) prints the main statement, its outstanding implication and the alternative declarations separately.
+
+### Verified implications
+
+* [Timing audit](../work/check/timing.log) proves `Bare.Vanishing → After.Vanishing false → After.Vanishing true → Vanishing`, as well as `Bare.Vanishing → Late.Vanishing`. An `After.Test` has a circuit only on the enlarged net. Its index and support are tested on the smaller net. `After.Test.col` derives that the same circuit works on the extended section. No decomposition of the old defect into gates on the original net is assumed.
+* [Section audit](../work/check/section.log) proves independence of the normalized section for `Vanishing` and both `After` variants. The same interval choice works with its original half schedules and rephasing cochain. The support and the finite propagation bound are unchanged.
+* [Spectator audit](../work/check/split-spectator.log) proves extraction of the initial test from `Late` for any extension. If the **chosen section** is multiplicative, the same disk and intervals also give `After.Vanishing true`. The new kernel representation is trivial on that section and has the correct parity at the central element. This does not license replacing a general spectator section by a splitting.
+* The `After` variants use literal disjoint additions within the existing site device format. In particular, an existing bosonic register is kept at its original dimension. Repacking it together with a second bosonic register at that site would require an explicit encoding isomorphism. The no-early-device version has the whole single device available at every belt site.
+
+The [1144556c text](../input/supplement/proof.md) advocates a conservative reading for the original wording and describes a possible counterexample to its necessity. Nothing in these implications establishes the proposed counterexample. The mathematical choice of convention remains subject to review.

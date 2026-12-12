@@ -12,7 +12,9 @@ open Onsiteability
 #check @scalar_lift
 #check @has_regular_padding
 #check @fixed_scalar_sufficient
+#print After.Claim
 #print Late.Claim
+#print Bare.Claim
 #print axioms necessity
 #print axioms atlas96_iff_sufficiency
 #print axioms Admissible.unique_action
@@ -44,3 +46,16 @@ open Onsiteability
 #check @OddEndpoint.regular_choice
 #print axioms Route.pair_layers
 #print axioms OddEndpoint.regular_choice
+
+#check @After.Vanishing.col
+#check @Bare.Vanishing.after
+#check @Late.Vanishing.after_of_split
+#check @Restriction.Agrees.quotient
+#check @section_independent
+#check @After.section_independent
+#print axioms After.Vanishing.col
+#print axioms Bare.Vanishing.after
+#print axioms Late.Vanishing.after_of_split
+#print axioms Restriction.Agrees.quotient
+#print axioms section_independent
+#print axioms After.section_independent

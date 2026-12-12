@@ -52,9 +52,9 @@ The [circuit construction](FixedScalar.md) uses [diagonal locality](Onsiteabilit
 | bf6a0b10 纸面记号 | Lean | 对照范围 |
 | --- | --- | --- |
 | $\mathsf Z_{\rm col}$ | `Vanishing` | 盘级边带，整套检验使用完整宇称。Main candidate. |
-| $\mathsf Z_{\rm late}$ | 参考 [Padding](Onsiteability/Padding.lean) | 原缺陷先定，再用真表示补齐有效盘分次。与 paper-96 的 timing 想法一致。No identification with the spectator predicate. |
+| $\mathsf Z_{\rm late}$ | [After.Vanishing](Onsiteability/After.lean) | 原缺陷先定，再用真表示补齐有效盘分次。与 paper-96 的 timing 想法一致。No identification with the spectator predicate. |
 | $\mathsf Z_{\rm sp}$ | `Late.Vanishing` | `Late` 名称沿用 ad3ed7d，实际为旁观约定。The old section acts trivially on the late fermion factors. |
-| $\mathsf Z_{\rm bare}^{\rm circ}$ | 尚无一般必要性证明 | 原生模式和盘内有界电路。The strengthened paper claim is separate. |
+| $\mathsf Z_{\rm bare}^{\rm circ}$ | [Bare.Vanishing](Onsiteability/Bare.lean) | 原生模式和盘内有界电路。The strengthened paper claim is separate. |
 
 [新综合稿](../input/continuation/proof.md)中有限边、面、端点、匹配与 Majorana 修正的纸面论证已给出，尚未在本单元证明整条归约。旧稿缺项的记录描述 Lean 工程的待证事项，不能据此判定新纸面论证的正误。
 
@@ -97,3 +97,9 @@ The source is [descent.md](../input/continuation/descent.md) in the follow-up ma
 * [Route](Onsiteability/Route.lean) erases loops. [PairLayer](Onsiteability/PairLayer.lean) adjoints the two tail layers and compensates on the first edge. Both layers are disjoint matchings even for arbitrarily long routes. 路径长度不进入深度，符号在第一条边上精确补偿。
 * [RegularCollar](Onsiteability/RegularCollar.lean) uses one free device per selected site, of dimension twice the quotient order. [SlotPath](Onsiteability/SlotPath.lean) requires two routes in precisely the thickened half intervals. The old schedules must leave room for two layers under the current bound. 原盘上已占用的槽不会被覆盖，结论未假设总能找到这些槽位或获得两层余量。
 * [Attach](Onsiteability/Attach.lean) inserts both new Majoranas between the two old adjustments. Their even product can cross an odd old adjustment without a sign. [AttachedFactors](Onsiteability/AttachedFactors.lean) retains the original circuit cutoff. [IntervalTensor](Onsiteability/IntervalTensor.lean) and [AttachedLaw](Onsiteability/AttachedLaw.lean) prove the recomputed left and total discrepancy formulas, right endpoint support and the four-operator equation. 只要求原选择满足前三层。末层可非平凡，不把它预先写进新选择。
+
+## Section and timing · 截面和时点
+
+* [Atlas, one compatible sequence](../input/atlas/source/entry.md) and [supplement, order](../input/supplement/order.md) map to [After](Onsiteability/After.lean) and [Bare](Onsiteability/Bare.lean). 先在原盘上要求支撑和完整指标一，后在延拓盘上要求同一原缺陷的实际电路。仅在完整分次版区间共轭中加入现场真表示截面。[Timing audit](../work/check/timing.log).
+* [Withhold](Onsiteability/Withhold.lean) strips the free fermion slots from the index calculation using exact support. [SplitSpectator](Onsiteability/SplitSpectator.lean) constructs an honest replacement when the specified section is itself a splitting. 任意截面时只提取初始指标和支撑。完整后续比较仅证于乘法截面，见[审计](../work/check/split-spectator.log)。
+* [Trim](Onsiteability/Trim.lean) localizes the input-side quotient of two arbitrary lifts on one disk to the union of their collars. [SectionOffset](Onsiteability/SectionOffset.lean), [Relift](Onsiteability/Relift.lean), [SectionIndependence](Onsiteability/SectionIndependence.lean) and [AfterSection](Onsiteability/AfterSection.lean) implement the change of section on the same data. 商的局域性没有给出指标一或偶电路。换截面本身保留这两项测试及所有区间算子。See the [section audit](../work/check/section.log).

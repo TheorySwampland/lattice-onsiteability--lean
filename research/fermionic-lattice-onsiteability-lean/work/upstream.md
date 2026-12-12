@@ -62,3 +62,7 @@
 ## 半区间调度
 
 05:42–05:54 UTC。检查 [Mathlib 的 Relation.ReflTransGen](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Logic/Relation.lean#L513) 与链、路径 API。采用其 `head_induction_on`，在题面门直径关系上消去回路。TNLean 的开链 Majorana 并不直接给出本题要求的厚化半区间门表、标量和实际截断。使用本单元的 `adjLayer_value`、`ValidLayer.adj` 推出两层精确门表，未增加外部依赖。
+
+## 截面和时点
+
+05:54–06:04 UTC。对照本机 paper-96 的 timing 及 [1144556c](../input/supplement/order.md)、Mathlib [GroupExtension](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/GroupTheory/GroupExtension/Defs.lean) 与 GDM 的 GroupExtension 清单。重新按 fermionic QCA、GNVW、Majorana、central extension 查询公开 Lean 项目，未见本题截面改变时保持实际区间证书的定理。沿用 Mathlib 的截面与精确列。这里需要的是任意归一化截面之差，不能假设每个截面都是 Splitting。

@@ -1,0 +1,30 @@
+Checking Onsiteability/Withhold at 2026-12-12T06:03:20Z
+real 2.37
+user 0.92
+sys 0.97
+Checking Onsiteability/SplitSpectator at 2026-12-12T06:03:22Z
+real 2.09
+user 0.78
+sys 0.86
+Checking AuditSplitSpectator at 2026-12-12T06:03:24Z
+Late.boson_net : ∀ (c : Cell) (d : Cut) (D : Disk) (r : ℕ), (Late.boson d).net D r c = Late.initial d D r c
+Late.restore_net : ∀ (c : Cell) (d : Cut) (D : Disk) (r : ℕ), d.net D r c = (Late.boson d).net D r c ⊔ Late.fresh d D r
+@Late.initial_index : ∀ {D : Disk} {r : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {a : Restriction B} {F : Family G},
+  Late.Agrees a D r F s → Late.BoundaryValid a D r F s → After.Initial (Late.original a) D r F s
+@Late.companion_onsite : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  (he : Central e) (hs : ∀ (g h : B), omega s g h = 1) (R : Region), Onsite e R (Late.companion he hs R)
+@Late.companion_section : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  (he : Central e) (hs : ∀ (g h : B), omega s g h = 1) (R : Site → Region) (l : List Site) (g : B),
+  onsiteProduct l (fun i => Late.companion he hs (R i)) (lift s g) = 1
+@Late.Vanishing.after_of_split : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e},
+  Central e → (∀ (g h : B), omega s g h = 1) → ∀ {F : Family G}, Late.Vanishing s F → After.Vanishing true s F
+'Onsiteability.Late.boson_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Late.restore_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Late.initial_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Late.companion_onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Late.companion_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Late.Vanishing.after_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.94
+user 0.55
+sys 1.00

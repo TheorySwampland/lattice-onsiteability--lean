@@ -21,6 +21,9 @@ lake env lean AuditScalar.lean
 lake env lean AuditRegular.lean
 lake env lean AuditDescent.lean
 lake env lean AuditConvention.lean
+lake env lean AuditTiming.lean
+lake env lean AuditSection.lean
+lake env lean AuditSplitSpectator.lean
 lake env lean AuditFixedScalar.lean
 lake env lean AuditFullScalar.lean
 lake env lean AuditSpatial.lean

@@ -13,13 +13,16 @@ import Onsiteability.CompatiblePadding
 import Onsiteability.OddCocycle
 import Onsiteability.RegularNet
 import Onsiteability.RegularChoice
+import Onsiteability.AfterSection
+import Onsiteability.SplitSpectator
 
 /-!
 # Atlas 96, periodic fermionic onsiteability
 
 The main target uses collar matrices at disk level. The reverse implication
 is proved. The fixed scalar theorem has further hypotheses on a specified
-density and its lifts. The late-stabilization reading is separate.
+density and its lifts. The post-defect,
+spectator and bare circuit readings have distinct declarations.
 -/
 
 namespace Onsiteability

@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T05:53:46Z
-real 2.23
-user 0.56
-sys 1.04
-Checking AuditResult at 2026-12-12T05:53:48Z
+Checking Onsiteability at 2026-12-12T06:03:40Z
+real 6.62
+user 0.60
+sys 1.40
+Checking AuditResult at 2026-12-12T06:03:47Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -33,9 +33,16 @@ atlas96_iff_sufficiency : Atlas96 ↔ Sufficiency
         (∀ (g : B) (x : X), base (g • x) = g * base x) →
           ∀ {a b : B → B → Density.Rule X Angle} {c : B → B → B → Density.Rule X Angle},
             Density.Lifts d a b c → Density.StrongZero c → StablyOnsite e F
+def Onsiteability.After.Claim : Bool → Prop :=
+fun allowBoson =>
+  ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+    Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (After.Vanishing allowBoson s F ↔ StablyOnsite e F)
 def Onsiteability.Late.Claim : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Late.Vanishing s F ↔ StablyOnsite e F)
+def Onsiteability.Bare.Claim : Prop :=
+∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+  Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Bare.Vanishing s F ↔ StablyOnsite e F)
 'Onsiteability.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.atlas96_iff_sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Admissible.unique_action' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -159,6 +166,27 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
                                             ∃ j, OddEndpoint.Adjusted s a a' D r I F.cell i j χ P b
 'Onsiteability.Route.pair_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.OddEndpoint.regular_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 2.27
-user 0.62
-sys 1.07
+@After.Vanishing.col : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {allow : Bool}
+  {s : Section e} {F : Family G}, After.Vanishing allow s F → Vanishing s F
+@Bare.Vanishing.after : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G}, Bare.Vanishing s F → After.Vanishing false s F
+@Late.Vanishing.after_of_split : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e},
+  Central e → (∀ (g h : B), omega s g h = 1) → ∀ {F : Family G}, Late.Vanishing s F → After.Vanishing true s F
+@Restriction.Agrees.quotient : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {a b : Restriction B} {F : Family G} {D : Disk} {r : ℕ},
+  a.Agrees D r F s →
+    b.Agrees D r F s → ∀ (g : B), LocalEven (a.cut.rim D r F.cell ⊔ b.cut.rim D r F.cell) ((a.disk g)⁻¹ * b.disk g)
+@section_independent : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (t : Section e)
+  {F : Family G} (s : Section e), Central e → Admissible e F → (Vanishing s F ↔ Vanishing t F)
+@After.section_independent : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (t : Section e)
+  {F : Family G} {allow : Bool} (s : Section e),
+  Central e → Admissible e F → (After.Vanishing allow s F ↔ After.Vanishing allow t F)
+'Onsiteability.After.Vanishing.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Bare.Vanishing.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Late.Vanishing.after_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.Agrees.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.section_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.After.section_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.75
+user 0.58
+sys 0.91

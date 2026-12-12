@@ -1,0 +1,53 @@
+Checking Onsiteability/AfterSection at 2026-12-12T06:01:46Z
+real 4.71
+user 0.87
+sys 1.18
+Checking AuditSection at 2026-12-12T06:01:50Z
+@LocalEven.trim : ∀ {R S T : Region} {u : U},
+  LocalEven T u → T ≤ R ⊔ S → (∀ X ∈ localAlg S, (conjugate u) X = X) → LocalEven R u
+@LocalEven.inf : ∀ {R S : Region} {u : U}, LocalEven R u → LocalEven S u → LocalEven (R ⊓ S) u
+@Restriction.Agrees.quotient : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {a b : Restriction B} {F : Family G} {D : Disk} {r : ℕ},
+  a.Agrees D r F s →
+    b.Agrees D r F s → ∀ (g : B), LocalEven (a.cut.rim D r F.cell ⊔ b.cut.rim D r F.cell) ((a.disk g)⁻¹ * b.disk g)
+@offset_law : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s t : Section e),
+  Central e → ∀ (g h : B), omega t g h * offset s t (g * h) = omega s g h * (offset s t g * offset s t h)
+@offset_defect : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s t : Section e),
+  Central e →
+    ∀ {R : Region} {D : B → U},
+      (∀ (g : B), LocalEven R (D g)) →
+        ∀ (g h : B), defect t (regionParity R) (shiftedLifts s t R D) g h = defect s (regionParity R) D g h
+@DiskQCA.times_parity : ∀ {n : Site → Region} {A : Finset Site} {r : ℕ} {u : U},
+  DiskQCA n A r u → ∀ (b : Bit), DiskQCA n A r (u * (kernelRep (A.sup n)) b)
+@Restriction.Agrees.relift : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {F : Family G}
+  {s : Section e} (t : Section e) {D : Disk} {r : ℕ} {a : Restriction B},
+  a.Agrees D r F s → Central e → Admissible e F → (Restriction.relift s t a D r F.cell).Agrees D r F t
+@IntervalChoice.Valid.relift : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  (t : Section e) {D : Disk} {r : ℕ} {I : Arc} {a : Restriction B} {F : Family G} {i : IntervalChoice B},
+  i.Valid a D r I F.cell → a.Agrees D r F s → i.Valid (Restriction.relift s t a D r F.cell) D r I F.cell
+@section_independent : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (t : Section e)
+  {F : Family G} (s : Section e), Central e → Admissible e F → (Vanishing s F ↔ Vanishing t F)
+@After.extend_section : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  (t : Section e) {D : Disk} {r : ℕ} {a : Restriction B} {F : Family G} {p : Collar a.cut D r F.cell}
+  {v : Site → G →* U},
+  Central e →
+    (∀ x ∈ a.cut.inside, Onsite e (p.add x) (v x)) →
+      After.extended t (Restriction.relift s t a D r F.cell) p v =
+        Restriction.relift s t (After.extended s a p v) D r F.cell
+@After.section_independent : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (t : Section e)
+  {F : Family G} {allow : Bool} (s : Section e),
+  Central e → Admissible e F → (After.Vanishing allow s F ↔ After.Vanishing allow t F)
+'Onsiteability.LocalEven.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LocalEven.inf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.Agrees.quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.offset_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.offset_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.DiskQCA.times_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.Agrees.relift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.Valid.relift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.section_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.After.extend_section' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.After.section_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.52
+user 0.54
+sys 0.86

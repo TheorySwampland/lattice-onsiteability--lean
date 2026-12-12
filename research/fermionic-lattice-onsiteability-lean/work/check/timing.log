@@ -1,0 +1,107 @@
+Checking Onsiteability/Bare at 2026-12-12T05:57:35Z
+Onsiteability/Bare.lean:21:19: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+real 2.15
+user 0.92
+sys 0.93
+Checking AuditTiming at 2026-12-12T05:57:38Z
+def Onsiteability.After.Available : Bool → Cut → Prop :=
+fun allowBoson d => ∀ (i : Site) (t : Device), d.pad i = some t → allowBoson = true ∧ t.modes = 0
+def Onsiteability.After.Initial : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] → {e : Extension G B} → Restriction B → Disk → ℕ → Family G → Section e → Prop :=
+fun {G B} [Group G] [Group B] {e} a D r F s =>
+  ∀ (g h : B),
+    LocalEven ((a.cut.belt D r).sup (a.cut.net D r F.cell)) (a.omegaBoundary D r F s g h) ∧
+      a.cut.IndexOne D r F.cell (a.omegaBoundary D r F s g h)
+def Onsiteability.After.extended : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        Section e →
+          (a : Restriction B) →
+            {D : Disk} → {r : ℕ} → {c : Cell} → Collar a.cut D r c → (Site → G →* U) → Restriction B :=
+fun {G B} [Group G] [Group B] {e} s a {D} {r} {c} p v =>
+  { cut := p.result, disk := fun g => a.disk g * onsiteProduct a.cut.inside.toList v (lift s g),
+    boundary := a.boundary }
+def Onsiteability.After.Test : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        Section e →
+          (F : Family G) →
+            (D : Disk) → (r : ℕ) → (a : Restriction B) → Collar a.cut D r F.cell → (Site → G →* U) → Prop :=
+fun {G B} [Group G] [Group B] {e} s F D r a p v =>
+  (∀ x ∈ a.cut.inside, Onsite e (p.add x) (v x)) ∧
+    (∀ (g h : B),
+        ValidCircuit (p.result.net D r F.cell) (↑(p.result.belt D r)) 0 r (a.boundary g h) ∧
+          value (a.boundary g h) = a.omegaBoundary D r F s g h) ∧
+      ∀ (I : Arc), D.Long r I → ∃ i, i.Valid (After.extended s a p v) D r I F.cell
+def Onsiteability.After.Vanishing : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Bool → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} allowBoson s F =>
+  ∃ r,
+    0 < r ∧
+      ∀ (D : Disk),
+        D.Large r →
+          ∃ a,
+            After.Available allowBoson a.cut ∧
+              a.Agrees D r F s ∧ After.Initial a D r F s ∧ ∃ p v, After.Test s F D r a p v
+def Onsiteability.After.Claim : Bool → Prop :=
+fun allowBoson =>
+  ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+    Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (After.Vanishing allowBoson s F ↔ StablyOnsite e F)
+def Onsiteability.Bare.Agrees : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] → {e : Extension G B} → Restriction B → Disk → ℕ → Family G → Section e → Prop :=
+fun {G B} [Group G] [Group B] {e} a D r F s =>
+  (∀ (i : Site), a.cut.pad i = none) ∧
+    a.cut.Valid D r ∧
+      ∀ (g : B),
+        Implemented F.cell.net (↑a.cut.inside) 0 r (a.disk g) ∧
+          ∀ X ∈ localAlg ((D.core r).sup F.cell.net), PlaneValue F (lift s g) X ((conjugate (a.disk g)) X)
+def Onsiteability.Bare.Vanishing : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} s F =>
+  ∃ r,
+    0 < r ∧
+      ∀ (D : Disk),
+        D.Large r →
+          ∃ a, Bare.Agrees a D r F s ∧ a.BoundaryValid D r F s ∧ ∀ (I : Arc), D.Long r I → ∃ i, i.Valid a D r I F.cell
+def Onsiteability.Bare.Claim : Prop :=
+∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+  Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Bare.Vanishing s F ↔ StablyOnsite e F)
+@After.Available.full_parity : ∀ {allow : Bool} {d : Cut},
+  After.Available allow d → ∀ (D : Disk) (r : ℕ) (c : Cell), d.P D r c = regionParity (d.inside.sup c.net)
+@After.Test.col : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {D : Disk} {r : ℕ}
+  {s : Section e} {F : Family G} {a : Restriction B} {p : Collar a.cut D r F.cell} {v : Site → G →* U},
+  After.Test s F D r a p v →
+    a.Agrees D r F s →
+      After.Initial a D r F s →
+        (After.extended s a p v).Agrees D r F s ∧
+          (After.extended s a p v).BoundaryValid D r F s ∧
+            ∀ (g h : B), (After.extended s a p v).omegaBoundary D r F s g h = a.omegaBoundary D r F s g h
+@After.Vanishing.col : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {allow : Bool}
+  {s : Section e} {F : Family G}, After.Vanishing allow s F → Vanishing s F
+@After.Vanishing.allow_boson : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G}, After.Vanishing false s F → After.Vanishing true s F
+@Bare.Agrees.original : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {r : ℕ} {a : Restriction B}, Bare.Agrees a D r F s → a.Agrees D r F s
+@Bare.Vanishing.after : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G}, Bare.Vanishing s F → After.Vanishing false s F
+@Bare.Vanishing.spectator : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G}, Bare.Vanishing s F → Late.Vanishing s F
+'Onsiteability.After.Available.full_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.After.Test.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.After.Vanishing.col' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.After.Vanishing.allow_boson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Bare.Agrees.original' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Bare.Vanishing.after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Bare.Vanishing.spectator' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.41
+user 0.52
+sys 0.84

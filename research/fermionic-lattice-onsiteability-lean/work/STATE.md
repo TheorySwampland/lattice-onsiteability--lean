@@ -87,3 +87,7 @@
 ## 长弧的两层电路及实际调整
 
 05:45–05:54 UTC。九个主模块增编 753 行，累计 11,175 行。[两层路径](check/pair-layer.log)、[分离乘积](check/interval-tensor.log)、[空槽位和路径](check/slot.log)、[分解](check/attached-factors.log)、[乘法律](check/attached-law.log)及[相容调整](check/regular-choice.log)均已核验。独立审计十项和[合并审计](check/result.log)十八项均只有标准三项公理。在同一扩充盘上，一方面原有效区间全保留，另一方面可在端点插入 Majorana 对并准确计算调整后的末层当且仅当。需要合规空槽、两条路径和固定界内的两层电路余量，详见映射。该结果没有把几何条件自动推广到所有盘。
+
+## 截面无关性与稳定化次序
+
+05:54–06:04 UTC。保留[新补稿](../input/supplement/proof.md)并按新增的保守解释复核。九个主模块增编 798 行，累计 11,973 行。[时点](check/timing.log)、[截面](check/section.log)和[旁观者](check/split-spectator.log)独立审计共 24 项，[根导入](check/result.log)共 24 项，均只有标准三项公理。已证原生盘电路、诚实晚扩充和盘级检验之间的单向关系，任意截面时的初始支撑、两个完整分次检验的换截面不变性。截面自身为同态时，旁观见证可原样放入真表示晚扩充。未证不同谓词一般等价。无原生模式时的反例与正密度时的逆向命题仍须单独核验。
