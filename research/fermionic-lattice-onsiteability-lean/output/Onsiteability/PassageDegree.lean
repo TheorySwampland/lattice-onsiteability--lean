@@ -44,11 +44,12 @@ theorem difference_eq (p : Passage) (a b : Restriction B) (i t : IntervalChoice 
   rw [difference,inv_mul_cancel_right]
 
 namespace Bridge
-variable (h : p.Bridge a b C) (x : p.Reading s f a i) (y : p.Reading s f b t)
+section
+variable (h : p.Bridge a b C) (x : p.Input s f a i) (y : p.Input s f b t)
   {l r : B → U} (div : ∀ g, p.Division (p.part C g) (l g) (r g))
 include h x y div
 
-theorem split_difference (g k : B) :
+theorem split_difference_input (g k : B) :
     ∃ u v, EndpointPair (p.region 30 p.a p.a) (p.region 30 p.b p.b) u v ∧
       p.difference a b i t C g k = u*v := by
   have m := (y.interval g k).mul (x.new_interval div g k).inv
@@ -58,10 +59,21 @@ theorem split_difference (g k : B) :
       (by linarith [p.room.1,p.room.2.1,p.pos] : p.a+200*p.w ≤ p.b)
       (by linarith [p.room.2.2,p.pos] : p.b+200*p.w ≤ p.a+p.D.circumference)).mono_left
         (p.grow_sites 30 (by decide) (by decide : 2+7 ≤ 12) p.a p.a)
-  have v := h.difference_support x y div g k
+  have v := h.difference_support_input x y div g k
   unfold region at v
   rw [← Finset.sup_union] at v
   exact Cut.patch_factor p.geo (p.sub _ _ _) s m v
+
+end
+
+variable (h : p.Bridge a b C) (x : p.Reading s f a i) (y : p.Reading s f b t)
+  {l r : B → U} (div : ∀ g, p.Division (p.part C g) (l g) (r g))
+include h x y div
+
+theorem split_difference (g k : B) :
+    ∃ u v, EndpointPair (p.region 30 p.a p.a) (p.region 30 p.b p.b) u v ∧
+      p.difference a b i t C g k = u*v :=
+  h.split_difference_input x.input y.input div g k
 
 end Bridge
 end Onsiteability.Passage

@@ -195,3 +195,7 @@
 ## 同切口任意盘提升的四相位
 
 10:46–10:53 UTC。六模块新增 372 行，累计 30,537 行。实现 `IntervalChoice.circuit_phase`、`Admissible.common_cut_phase`、`Admissible.transfer_cut`、`vanishing_iff_common_cut`。见[分支和统一界](../output/Interval.md#common-cut--同一切口的带符号比较)、[十项专项](check/common-cut.log)和[一百三十六项根审计](check/result.log)。纯标准公理，已纳入辅助提升及偶分支。此处假设两组区间的结合子已有偶分解。下一步允许第二套区间只具备 Factors，证明其第三层次数为实际相对二上链的余边界。
+
+## 不预设两侧端点偶性的第三层比较
+
+10:54–11:03 UTC。新增七模块并将四个已有模块中的共同引理抽出，净增 445 行，累计 30,982 行。复用旧端点次数、光锥、局域代数及真实截断电路。修订的文件均逐项增量编译，旧接口保留。`Admissible.common_cut_degree`、`Admissible.transfer_degree` 已证。见[证明](../output/Interval.md#third-comparison--同切口任意提升的第三层比较)与[十二项专项类型和传递公理](check/lift-degree.log)，含受抽取影响的原偶分支及统一相位接口，均限于标准三项。根报告暂保留上次结果。下步在一次共同扩充上实现第三层和四相位的顺序修正。

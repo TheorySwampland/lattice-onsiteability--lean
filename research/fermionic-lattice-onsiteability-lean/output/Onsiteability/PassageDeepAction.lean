@@ -1,4 +1,4 @@
-import Onsiteability.PassageInterior
+import Onsiteability.PassageInput
 
 /-! # Exact agreement on the deep part of the interval, including odd inputs -/
 
@@ -36,7 +36,7 @@ theorem circuit_motion {C : Circuit} (vc : ValidCircuit p.n (p.d.belt p.D p.r) 0
 variable {G B : Type} [Group G] [Group B] {e : Extension G B} {s : Section e} {f : Family G}
   {a : Restriction B} {i : IntervalChoice B}
 
-theorem Reading.inverse_op (y : p.Reading s f a i) (g h : B) (hj : j+1 ≤ 10)
+theorem Input.inverse_op (y : p.Input s f a i) (g h : B) (hj : j+1 ≤ 10)
     (hx : X ∈ localAlg (p.inside j)) :
     conjugate (p.op a i g h)⁻¹ X =
       conjugate (a.omegaBoundary p.D p.r f s g h)⁻¹ X := by
@@ -56,5 +56,11 @@ theorem Reading.inverse_op (y : p.Reading s f a i) (g h : B) (hj : j+1 ≤ 10)
   have z := (vc.adj.patch p.geo.separated Finset.inter_subset_left sub q).2
   rw [cutoff_adj,adjCircuit_value,adjCircuit_value,eq] at z
   rw [op,IntervalChoice.interval,y.cut,mul_inv_rev,conjugate_mul,fix,z]
+
+theorem Reading.inverse_op (y : p.Reading s f a i) (g h : B) (hj : j+1 ≤ 10)
+    (hx : X ∈ localAlg (p.inside j)) :
+    conjugate (p.op a i g h)⁻¹ X =
+      conjugate (a.omegaBoundary p.D p.r f s g h)⁻¹ X :=
+  y.input.inverse_op g h hj hx
 
 end Onsiteability.Passage

@@ -211,3 +211,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Same cut · 不同盘提升的完整四相位比较
 
 [Comparison (1)–(7)](../input/supplement/comparison.md) on a common cut maps to the [signed comparison and equivalence](Interval.md#common-cut--同一切口的带符号比较), [actual interval formula](Onsiteability/CircuitPhase.lean), [uniform theorem](Onsiteability/CommonCutPhase.lean) and [types and axioms](../work/check/common-cut.log). 保留相容的一套盘数据和所有长弧的偶端点选择后，原消失条件等价于在这个切口上对任意盘提升及其偶端点区间代表的修正读数检验。
+
+## Third comparison · 第三层在更换盘提升下的变化
+
+[Comparison (2)–(3)](../input/supplement/comparison.md#指标和端点次数) maps to the [homogeneous transport](Interval.md#third-comparison--同切口任意提升的第三层比较), [uniform comparison](Onsiteability/CommonCutDegree.lean) and [audit](../work/check/lift-degree.log). 只要一边有偶结合子，另一边的第三层就是余边界。比较本身允许两边都有奇因子。

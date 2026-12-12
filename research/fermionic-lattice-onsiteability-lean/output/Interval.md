@@ -150,3 +150,15 @@ The equality holds for the two supplied four-operators. There is no final coboun
 4. [Transfer and criterion](Onsiteability/CommonCutCriterion.lean) give a corrected coboundary on every such second interval if the first is valid. `vanishing_iff_common_cut` keeps a single cut and requires an actual common system with even choices for all long arcs. Only on that cut does it quantify over every lift and interval with even associators. Its converse applies this universal test to the supplied system and constructs a compatible witness.
 
 对应[补稿比较式 (1)–(7)](../input/supplement/comparison.md)。该证明把补偿放在第二套区间上，故最后用修正符号平方为一还原公式。盘扩充覆盖完整盘宇称，原缺陷保持。此结论尚未把两种不同的盘内格点集合或设备表变到共同切口，也未推出一般稳定现场化。
+
+## Third comparison · 同切口任意提升的第三层比较
+
+[Admissible.common_cut_degree](Onsiteability/CommonCutDegree.lean) allows arbitrary factored intervals on both sides. Neither side is required to have even associators. If $c,d$ are the actual degrees of the two complete associators, there exists a binary two-cochain $\chi$ with
+$$
+d(g,h,k)=c(g,h,k)\,\chi(g,h)\chi(gh,k)\bigl(\chi(h,k)\chi(g,hk)\bigr)^{-1}.
+$$
+All bounds are uniform in the disk, the two choices and the arc. [Transfer](Onsiteability/TransferDegree.lean) specializes to an even choice on the first side and computes the third degree on the other as an actual coboundary.
+
+[Input](Onsiteability/PassageInput.lean) isolates the original predicates needed for the quotient calculation. At the old cut the homogeneous factors can occupy a full buffer. [Backing](Onsiteability/BackingDegree.lean) keeps their values and places them in the expanded physical end caps. [Edge parity](Onsiteability/PassageParity.lean) and [lifted degree](Onsiteability/PassageLiftDegree.lean) use ordinary commutation only with an even multiplier of disjoint support. [Third change](Onsiteability/PassageThird.lean) computes the bit using all four transported quotient factors. [Audit](../work/check/lift-degree.log).
+
+对应[比较补稿式 (2)–(3)](../input/supplement/comparison.md#指标和端点次数)。两套提升各自可以有非平凡的第三层。此时相对二上链无须闭。固定比较电路及宽度时，`relative_degree` 给出相对商的唯一次数。`common_cut_degree` 只主张存在给出变化式的上链。

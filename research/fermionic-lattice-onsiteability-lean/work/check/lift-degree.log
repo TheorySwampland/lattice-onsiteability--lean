@@ -1,0 +1,225 @@
+Checking AuditLiftDegree at 2026-12-12T11:02:52Z
+structure Onsiteability.Passage.Input {G B : Type} [Group G] [Group B] {e : Extension G B} (p : Passage) (s : Section e)
+  (f : Family G) (a : Restriction B) (i : IntervalChoice B) : Prop
+number of parameters: 10
+fields:
+  Onsiteability.Passage.Input.cut : a.cut = p.d
+  Onsiteability.Passage.Input.cell : f.cell = p.c
+  Onsiteability.Passage.Input.agrees : a.Agrees p.D p.r f s
+  Onsiteability.Passage.Input.boundary : a.BoundaryValid p.D p.r f s
+  Onsiteability.Passage.Input.factors : i.Factors a p.D p.r p.I f.cell
+constructor:
+  Onsiteability.Passage.Input.mk {G B : Type} [Group G] [Group B] {e : Extension G B} {p : Passage} {s : Section e}
+    {f : Family G} {a : Restriction B} {i : IntervalChoice B} (cut : a.cut = p.d) (cell : f.cell = p.c)
+    (agrees : a.Agrees p.D p.r f s) (boundary : a.BoundaryValid p.D p.r f s)
+    (factors : i.Factors a p.D p.r p.I f.cell) : p.Input s f a i
+def Onsiteability.IntervalChoice.HasDegree : {B : Type} →
+  [Group B] → IntervalChoice B → Restriction B → Disk → ℕ → Arc → Cell → (B → B → B → Bit) → Prop :=
+fun {B} [Group B] i a D r I c b =>
+  ∀ (g h k : B), EndDegree (a.cut.capRegion D r c I.start) (gamma a.disk (i.interval a D r I) g h k) (b g h k)
+def Onsiteability.binaryBoundary : {B : Type} → [Group B] → (B → B → Bit) → B → B → B → Bit :=
+fun {B} [Group B] χ g h k => χ g h * χ (g * h) k * (χ h k * χ g (h * k))⁻¹
+@Passage.Input.inverse_op : ∀ {p : Passage} {j : ℕ} {X : Op} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {s : Section e} {f : Family G} {a : Restriction B} {i : IntervalChoice B},
+  p.Input s f a i →
+    ∀ (g h : B),
+      j + 1 ≤ 10 →
+        X ∈ localAlg (p.inside j) → (conjugate (p.op a i g h)⁻¹) X = (conjugate (a.omegaBoundary p.D p.r f s g h)⁻¹) X
+@Passage.Bridge.split_difference_input : ∀ {p : Passage} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {s : Section e} {f : Family G} {a b : Restriction B} {i t : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Input s f a i →
+      p.Input s f b t →
+        ∀ {l r : B → U},
+          (∀ (g : B), p.Division (p.part C g) (l g) (r g)) →
+            ∀ (g k : B),
+              ∃ u v, EndpointPair (p.region 30 p.a p.a) (p.region 30 p.b p.b) u v ∧ p.difference a b i t C g k = u * v
+@Passage.Input.edge_parity : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {p : Passage}
+  {s : Section e} {f : Family G} {a : Restriction B} {i : IntervalChoice B},
+  p.Input s f a i →
+    ∀ {t : ℝ} {u w : U} (g h k : B),
+      p.Interior t u →
+        ↑w ∈ localAlg ((a.cut.ends p.D p.r p.I).sup (a.cut.net p.D p.r f.cell)) →
+          ↑w ∈ localAlg (p.region 30 t t) →
+            have v := Pentagon.edge a.disk (p.op a i) (fun x x_1 x_2 => w) g h k u;
+            ↑v ∈ localAlg (p.region 30 t t) ∧
+              ∀ (b : Bit), EndDegree (p.region 30 t t) w b → EndDegree (p.region 30 t t) v b
+@Passage.Input.lifted_degree : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {p : Passage}
+  {s : Section e} {f : Family G} {a : Restriction B} {i : IntervalChoice B},
+  p.Input s f a i →
+    ∀ {w l r : B → U},
+      (∀ (g : B), p.Division (w g) (l g) (r g)) →
+        ∀ {u v : U} {b : Bit} (g h k : B),
+          EndpointPair (p.d.endRegion p.D p.r p.c p.a) (p.d.endRegion p.D p.r p.c p.b) u v →
+            gamma a.disk (p.op a i) g h k = u * v →
+              EndDegree (p.d.endRegion p.D p.r p.c p.a) (u * v) b →
+                EndDegree (p.region 31 p.a p.a)
+                  (gamma (Pentagon.lifts a.disk w) (Pentagon.lifted a.disk (p.op a i) w) g h k) b
+@Passage.Bridge.relative_degree : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {p : Passage} {a b : Restriction B} {i t : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Input s f a i →
+      p.Input s f b t → ∃! χ, ∀ (g k : B), EndDegree (p.region 30 p.a p.a) (p.difference a b i t C g k) (χ g k)
+@Passage.Bridge.third_change : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {p : Passage} {a b : Restriction B} {i t : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Input s f a i →
+      p.Input s f b t →
+        ∀ {l r : B → U},
+          (∀ (g : B), p.Division (p.part C g) (l g) (r g)) →
+            ∀ {χ : B → B → Bit},
+              (∀ (g k : B), EndDegree (p.region 30 p.a p.a) (p.difference a b i t C g k) (χ g k)) →
+                ∀ (g k m : B) {u v : U} {d : Bit},
+                  EndpointPair (p.d.endRegion p.D p.r p.c p.a) (p.d.endRegion p.D p.r p.c p.b) u v →
+                    gamma a.disk (p.op a i) g k m = u * v →
+                      EndDegree (p.d.endRegion p.D p.r p.c p.a) (u * v) d →
+                        EndDegree (p.region 31 p.a p.a) (gamma b.disk (p.op b t) g k m) (d * binaryBoundary χ g k m)
+@Admissible.common_reference : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {F : Family G},
+  Admissible e F →
+    Central e →
+      ∀ (s : Section e) (r : ℕ),
+        ∃ S ≥ beltBound r,
+          ∀ (D : Disk),
+            D.Large S →
+              ∀ (d : Cut),
+                d.Valid D r →
+                  ∃ p v V,
+                    (∀ (i : Site), Onsite e (p.add i) (v i) ∧ Reference e (p.add i) (v i)) ∧
+                      (∀ (g : G), V g = onsiteProduct d.inside.toList v g) ∧
+                        Onsite e (d.inside.sup p.add) V ∧
+                          (∀ (g : G), DiskQCA p.add d.inside S (V g)) ∧
+                            ∀ (a b : Restriction B),
+                              a.cut = d →
+                                b.cut = d →
+                                  a.Agrees D r F s →
+                                    a.BoundaryValid D r F s →
+                                      b.Agrees D r F s →
+                                        b.BoundaryValid D r F s →
+                                          ∃ C,
+                                            ∀ (g : B),
+                                              List.length (C g) = 4 ∧
+                                                ValidCircuit (p.result.net D S F.cell) (↑(p.result.belt D S)) 0 S
+                                                    (C g) ∧
+                                                  value (C g) = b.disk g * (a.disk g)⁻¹ ∧
+                                                    (b.backed p.result s V).disk g =
+                                                      value (C g) * (a.backed p.result s V).disk g
+@Restriction.backing_degree : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {r R : ℕ} {a : Restriction B} {d : Cut} {I : Arc} {i : IntervalChoice B}
+  {c : B → B → B → Bit},
+  Central e →
+    D.Large R →
+      beltBound r ≤ R →
+        ∀ (q : Collar (d.retain D r) D R F.cell) {V : G →* U},
+          Onsite e (d.inside.sup q.add) V →
+            a.cut = d →
+              a.Agrees D r F s →
+                a.BoundaryValid D r F s →
+                  D.Long R I →
+                    i.Factors a D r I F.cell →
+                      i.HasDegree a D r I F.cell c →
+                        have b := a.backed q.result s V;
+                        ∃ j,
+                          j.Factors b D R I F.cell ∧
+                            j.interval b D R I = i.interval a D r I ∧
+                              gamma b.disk (j.interval b D R I) = gamma a.disk (i.interval a D r I) ∧
+                                ∀ (g h k : B),
+                                  ∃ u v,
+                                    EndpointPair (q.result.endRegion D R F.cell I.start)
+                                        (q.result.endRegion D R F.cell (I.start + I.length)) u v ∧
+                                      gamma b.disk (j.interval b D R I) g h k = u * v ∧
+                                        EndDegree (q.result.endRegion D R F.cell I.start) (u * v) (c g h k)
+@Admissible.common_cut_degree : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {f : Family G},
+  Admissible e f →
+    Central e →
+      ∀ (s : Section e) (r : ℕ),
+        ∃ N ≥ r,
+          ∀ (D : Disk),
+            D.Large N →
+              ∀ (a b : Restriction B),
+                b.cut = a.cut →
+                  a.Agrees D r f s →
+                    a.BoundaryValid D r f s →
+                      b.Agrees D r f s →
+                        b.BoundaryValid D r f s →
+                          ∀ (I : Arc),
+                            D.Long N I →
+                              ∀ (i t : IntervalChoice B),
+                                i.Factors a D r I f.cell →
+                                  t.Factors b D r I f.cell →
+                                    ∀ (c d : B → B → B → Bit),
+                                      i.HasDegree a D r I f.cell c →
+                                        t.HasDegree b D r I f.cell d →
+                                          ∃ χ, ∀ (g h k : B), d g h k = c g h k * binaryBoundary χ g h k
+@Admissible.transfer_degree : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {f : Family G},
+  Admissible e f →
+    Central e →
+      ∀ (s : Section e) (r : ℕ),
+        ∃ N ≥ r,
+          ∀ (D : Disk),
+            D.Large N →
+              ∀ (a b : Restriction B),
+                b.cut = a.cut →
+                  a.Agrees D r f s →
+                    a.BoundaryValid D r f s →
+                      b.Agrees D r f s →
+                        b.BoundaryValid D r f s →
+                          ∀ (I : Arc),
+                            D.Long N I →
+                              ∀ (i t : IntervalChoice B),
+                                i.Factors a D r I f.cell →
+                                  i.EvenAssociators a D r I f.cell →
+                                    t.Factors b D r I f.cell → ∃ χ, t.HasDegree b D r I f.cell (binaryBoundary χ)
+@Passage.Bridge.even_phase : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {p : Passage} {a b : Restriction B} {i t : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Reading s f a i →
+      p.Reading s f b t →
+        (∀ (g k : B), EndDegree (p.region 30 p.a p.a) (p.difference a b i t C g k) 1) →
+          ∃ z, ∀ (g h k l : B), t.four b p.D p.r p.I g h k l = phase (d3 z g h k l) * i.four a p.D p.r p.I g h k l
+@Admissible.common_cut_phase : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {f : Family G},
+  Admissible e f →
+    Central e →
+      ∀ (s : Section e) (r : ℕ),
+        ∃ N ≥ r,
+          ∀ (D : Disk),
+            D.Large N →
+              ∀ (a b : Restriction B),
+                b.cut = a.cut →
+                  a.Agrees D r f s →
+                    a.BoundaryValid D r f s →
+                      b.Agrees D r f s →
+                        b.BoundaryValid D r f s →
+                          ∀ (I : Arc),
+                            D.Long N I →
+                              ∀ (i t : IntervalChoice B),
+                                i.Factors a D r I f.cell →
+                                  i.EvenAssociators a D r I f.cell →
+                                    t.Factors b D r I f.cell →
+                                      t.EvenAssociators b D r I f.cell →
+                                        ∃ χ,
+                                          OddEndpoint.Closed χ ∧
+                                            ∃ z,
+                                              ∀ (g h k l : B),
+                                                t.four b D r I g h k l =
+                                                  phase (d3 z g h k l) *
+                                                    (i.four a D r I g h k l *
+                                                      phase (OddEndpoint.correction s χ g h k l))
+'Onsiteability.Passage.Input.inverse_op' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.split_difference_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Input.edge_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Input.lifted_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.relative_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.third_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.common_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.backing_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.common_cut_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.transfer_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.even_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.common_cut_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.47
+user 0.52
+sys 0.85
