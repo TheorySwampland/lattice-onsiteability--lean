@@ -243,3 +243,9 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Face operator · 面补稿式 (7)
 
 [Face (7)](../input/supplement/face.md#方形面) maps to the [fixed square lift](Cut.md#face-lift--固定面的完整乘法缺陷), [quantified statement](Onsiteability/FaceTable.lean) and [expanded audit](../work/check/face-table-audit.log). 全费米群乘法缺陷是边带上的实际偶酉，指标一。内区相等测试涵盖辅助寄存器和奇算符。整格网的式 (8)–(10) 需继续构造。
+
+## Translation · 面原型的平移
+
+[Face (7) to (8)](../input/supplement/face.md#消去边的作用). [ModeExchange](Onsiteability/ModeExchange.lean) corrects both real rotations by the parity of their negative output. [SpinExchange](Onsiteability/SpinExchange.lean) exchanges the specified matrix units by conjugating the two tensor tables. [DeviceRelabel](Onsiteability/DeviceRelabel.lean) transports the actual generators and full parity. [TorusCovariance](Onsiteability/TorusCovariance.lean) proves exact invariance of the input under every cell translation on every valid compatible torus, including phases and periodic seams. [Audit](../work/check/torus-move.log).
+
+平移的实现酉只作算符换坐标之用。实现可在有限个空闲地址上作用，所得算符的支撑须由实际器件生成元的映射另行确定。平移本身未列入稳定电路，也未将任意选出的辅助表示当成平移协变的输入。

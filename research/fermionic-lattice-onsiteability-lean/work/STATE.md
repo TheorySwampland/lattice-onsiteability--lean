@@ -227,3 +227,7 @@
 ## 面算子
 
 12:22–12:31 UTC。九模块净增 633 行，累计 36,127 行。`Vanishing.face_table`、`Admissible.face_table` 已从原门表导出补稿式 (7) 的单面原型。保留完整宇称、范围与整个分次内区上的实际稳定化。见[推导](../output/Cut.md#face-lift--固定面的完整乘法缺陷)、[专项 25 项](check/face-table-audit.log)及[根审计 178 项](check/result.log)，传递公理仅标准三项的子集。后续工作从格网的 $E,K$ 和式 (8)–(10) 开始。
+
+## 精确平移
+
+12:33–12:40 UTC。六模块净增 485 行，累计 36,612 行。`Relabel.transport` 和 `Relabel.Transports.covariant` 已证物理及辅助寄存器的环面平移与实际输入的严格协变。[专项 18 项](check/torus-move.log)仅标准三项公理。根审计保留在面算子阶段。下一步构造半开面的无重覆盖并搬移面酉。

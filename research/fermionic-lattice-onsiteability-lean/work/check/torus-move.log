@@ -1,0 +1,96 @@
+Checking AuditTorusMove at 2026-12-12T12:39:40Z
+def Onsiteability.Relabel.Moves : U → Device → ℕ → Site → Site → Prop :=
+fun u d i x y => ∀ a ∈ Relabel.slots d i, Relabel.Sends u a x y
+def Onsiteability.Relabel.Sends : U → Relabel.Slot → Site → Site → Prop :=
+fun w a x y => (conjugate w) (create (x, a)) = create (y, a) ∧ Relabel.Spins w a x y
+def Onsiteability.Relabel.Transports : Cell → Device → ℕ → Site → U → Prop :=
+fun c d L z u =>
+  IsEven ↑u ∧
+    ∀ x ∈ torus L, Relabel.Moves u (c.device x) 0 x (Relabel.move L z x) ∧ Relabel.Moves u d 1 x (Relabel.move L z x)
+@Majorana.turn_pair : ∀ {x y : Address},
+  x ≠ y →
+    ∃ p,
+      LocalEven (Majorana.port x ⊔ Majorana.port y) p ∧
+        ∀ (z : Address),
+          z = x ∨ z = y →
+            (conjugate p) (Majorana.first z) = Majorana.second z ∧ (conjugate p) (Majorana.second z) = -Majorana.first z
+@Majorana.transfer_both : ∀ {x y : Address} {p u : U},
+  (conjugate p) (Majorana.first x) = Majorana.second x →
+    (conjugate p) (Majorana.second x) = -Majorana.first x →
+      (conjugate p) (Majorana.first y) = Majorana.second y →
+        (conjugate u) (Majorana.first x) = Majorana.first y →
+          (∀ (z : Address), (conjugate u) (Majorana.second z) = Majorana.second z) →
+            (conjugate (u * act p u)) (create x) = create y
+@Majorana.exchange : ∀ {x y : Address},
+  x ≠ y →
+    ∃ w,
+      LocalEven (Majorana.port x ⊔ Majorana.port y) w ∧
+        (conjugate w) (create x) = create y ∧ (conjugate w) (create y) = create x
+@Cut.Table.tensor_right : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} (p q : Cut.Table R I)
+  (r s : Cut.Table R J) (h : ∀ (i j : I) (k l : J), Commute (p.E i j) (r.E k l))
+  (k : ∀ (i j : I) (a b : J), Commute (q.E i j) (s.E a b)) {w : U},
+  (∀ (i j : I × J), (conjugate w) ((p.tensor r h).E i j) = (q.tensor s k).E i j) →
+    ∀ (i j : J), (conjugate w) (r.E i j) = s.E i j
+@Relabel.exchange_spins : ∀ {x y : Site},
+  x ≠ y → ∀ (a : Relabel.Slot), ∃ w, LocalEven (∅, {(x, a), (y, a)}) w ∧ Relabel.Spins w a x y ∧ Relabel.Spins w a y x
+@Relabel.exchange_slot : ∀ {x y : Site},
+  x ≠ y →
+    ∀ (a : Relabel.Slot),
+      ∃ w, LocalEven (Relabel.atom a x ⊔ Relabel.atom a y) w ∧ Relabel.Sends w a x y ∧ Relabel.Sends w a y x
+@Relabel.permute : ∀ {A : Finset Site} (a : Relabel.Slot) (σ : Equiv.Perm ↥A),
+  ∃ u, LocalEven (A.sup (Relabel.atom a)) u ∧ ∀ (i : ↥A), Relabel.Sends u a ↑i ↑(σ i)
+@Relabel.per_slot : ∀ {A : Finset Site} (K : Finset Relabel.Slot) (σ : Equiv.Perm ↥A),
+  ∃ u, LocalEven (Relabel.total A K) u ∧ ∀ a ∈ K, ∀ (i : ↥A), Relabel.Sends u a ↑i ↑(σ i)
+@Relabel.Moves.carries : ∀ {x y : Site} {u : U} {i : ℕ} {d : Device},
+  Relabel.Moves u d i x y → Carries u (d.region x i) (d.region y i)
+@Relabel.Moves.same : ∀ {x y : Site} {u v : U} {i : ℕ} {d : Device},
+  Relabel.Moves u d i x y → Relabel.Moves v d i x y → Cut.AgreesOn u v (d.region x i)
+@Relabel.Moves.parity : ∀ {x y : Site} {u : U} {i : ℕ} {d : Device},
+  Relabel.Moves u d i x y → act u (regionParity (d.region x i)) = regionParity (d.region y i)
+@Relabel.order : ∀ {L : ℕ}, 0 < L → ∀ (z : Site), (List.map (Relabel.move L z) (torus L).toList).Perm (torus L).toList
+@Relabel.cell_at : ∀ {L : ℕ} {c : Cell},
+  c.q ∣ L → ∀ (z x : Site), c.device (Relabel.move L (shift c.q z) x) = c.device x
+@Relabel.transport : ∀ {L : ℕ}, 0 < L → ∀ (c : Cell) (d : Device) (z : Site), ∃ u, Relabel.Transports c d L z u
+@Relabel.Transports.formula : ∀ {c : Cell} {d : Device} {z : Site} {L : ℕ} {u : U},
+  0 < L →
+    c.q ∣ L →
+      Relabel.Transports c d L (shift c.q z) u →
+        ∀ {A : Finset Site} {a : Formula},
+          Formula.Fits c A a →
+            ∀ (x : Site),
+              (conjugate u) (Formula.eval (Relabel.move L (shift c.q x)) a) =
+                Formula.eval (Relabel.move L (shift c.q (Relabel.move (L / c.q) z x))) a
+@Relabel.orbit_entries : ∀ {c : Cell} {L : ℕ} {r : Rule c} {C : Circuit},
+  raw C = instantiate L r → entries C = List.map (Relabel.layer L) r
+@Relabel.Transports.layer_perm : ∀ {c : Cell} {d : Device} {z : Site} {L : ℕ} {u : U},
+  0 < L →
+    c.q ∣ L →
+      Relabel.Transports c d L (shift c.q z) u →
+        ∀ (l : List (Pattern c)), (List.map (⇑(conjugate u)) (Relabel.layer L l)).Perm (Relabel.layer L l)
+@Relabel.Transports.covariant : ∀ {c : Cell} {d : Device} {z : Site} {L : ℕ} {u : U},
+  0 < L →
+    c.q ∣ L →
+      Relabel.Transports c d L (shift c.q z) u →
+        ∀ {r : Rule c} {C : Circuit} {k : ℕ},
+          ValidCircuit c.net (↑(torus L)) L k C → raw C = instantiate L r → act u (value C) = value C
+'Onsiteability.Majorana.turn_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Majorana.transfer_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Majorana.exchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Table.tensor_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.exchange_spins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.exchange_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.per_slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.Moves.carries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.Moves.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.Moves.parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.cell_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.Transports.formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.orbit_entries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.Transports.layer_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.Transports.covariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.46
+user 0.51
+sys 0.86
