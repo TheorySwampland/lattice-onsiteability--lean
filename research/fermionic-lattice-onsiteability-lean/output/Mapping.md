@@ -253,3 +253,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Tiling · 半开面格网
 
 [Face after (7)](../input/supplement/face.md#消去边的作用) maps to the [tiled table](Grid.md#tiling--半开方形的同步搬运), [operator and quantifier statement](Onsiteability/TiledTable.lean) and [audit](../work/check/tiled-table-audit.log). 现已平移到整环面。每一块的面酉、现场作用、参考表示、乘法缺陷在同一坐标下搬运。
+
+## Grid · 面补稿式 (8)–(10)
+
+[Face (8)–(10)](../input/supplement/face.md#消去边的作用) maps to [the output residue](Grid.md#residue--标签下的格网余量), [uniform statement](Onsiteability/GridTable.lean) and [audit](../work/check/grid-table-audit.log). 同一面表给出真实格网支撑与两方向矩形中段上的两标签公式。受控的开边电路实现另待处理。

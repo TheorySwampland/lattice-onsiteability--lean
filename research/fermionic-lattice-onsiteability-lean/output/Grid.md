@@ -10,3 +10,16 @@
 * [PeriodicMotion](Onsiteability/PeriodicMotion.lean) and [MobileImage](Onsiteability/MobileImage.lean) use the periodic metric for both directions of propagation. The [interior test](Onsiteability/TileInterior.lean) compares every tile to the **same** full input, using exact periodic covariance and the sitewise auxiliary actions assembled over the whole torus.
 
 参见[面补稿式 (7) 之后](../input/supplement/face.md#消去边的作用)。[专项核验](../work/check/tiled-table-audit.log)展开了实际坐标、搬移边带和量词顺序。逐面指标一已经落实到物理环面，尚须对全局误差的开边切口作独立计算。
+
+## Residue · 标签下的格网余量
+
+[GridTable](Onsiteability/GridTable.lean) realizes [face equations (8)–(10)](../input/supplement/face.md#消去边的作用) on the actual tori. The [audit](../work/check/grid-table-audit.log) prints the definitions and the hypotheses. The index-one condition used from the original problem reaches this result through the face table.
+
+* [GridProduct](Onsiteability/GridProduct.lean) proves that the parallel product of the $Y_i(g)$ has the same propagation bound $j$ as each tile. [GridFault](Onsiteability/GridFault.lean) gives $E(h)=A(h)B(h)^{-1}$ on the strip of thickness $k+1+j$, by testing the entire complement after the inverse light cone. The product defect $K$ and the product of differently labeled defects are supported at thickness $r+1$.
+* The strengthened [TiledTable](Onsiteability/TiledTable.lean) retains $Y_i(ph)=Y_i(p)Y_i(h)$ directly from the full lift. This is needed at the section multiplier. The values at $1,p$ alone would not imply it. [GridInput](Onsiteability/GridInput.lean) assembles the genuine input and the ordered reference product. [GridLabel](Onsiteability/GridLabel.lean) cancels the actual parity factor at each tile before using the product identity.
+* [OutputLabel](Onsiteability/OutputLabel.lean) changes the convention from the input label of `residue` to the output label. [GridResidue](Onsiteability/GridResidue.lean) proves the exact quotient cocycle and
+  $$D^0_{\bar h}(z)=\mathrm{Ad}(C_0(z)^{-1})(E(h)K_h[\bar h^{-1}z]).$$
+  Its strip thickness is at most $\max(k+1+j,r+1)+j$. With input propagation $m$ the two-sided bound at fixed labels is $j+m+j$. The bounds are chosen before either lattice size.
+* [GridReadout](Onsiteability/GridReadout.lean) shows that the action at $x$ depends only on the labels of the tiles meeting its radius $m+j$ neighborhood. [EdgeLabel](Onsiteability/EdgeLabel.lean) fixes the other labels to the identity. [EdgeRectangle](Onsiteability/EdgeRectangle.lean) proves the two-face condition for both orientations on the whole middle rectangle, including wraparound. The resulting equation (10) is equality on the full graded algebra of that rectangle.
+
+`Face.edge` 由一对面标签选定，仍是全环面的偶酉。已证的式 (10) 涉及中段上的共轭。须另证 $E$ 和所选 $D^0$ 在直边切口的指标一，才可用开边四层构造替换全环面算子。尚未把固定标签的传播界用作受控门的完整传播界。

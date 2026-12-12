@@ -414,3 +414,22 @@ open Onsiteability
 #print axioms Face.Tiling.realize
 #print axioms FaceTable.tiled_table
 #print axioms Vanishing.tiled_table
+
+#check @Face.error_law
+#check @Face.TileData.error_local
+#check @Face.TileData.control_covariance
+#check @Face.TileData.initial_grid
+#check @Face.TileData.initial_local
+#check @Face.TileData.edge_law
+#check @Face.Side.faces
+#check @Face.TileData.grid_equations
+#check @Vanishing.grid_table
+#print axioms Face.error_law
+#print axioms Face.TileData.error_local
+#print axioms Face.TileData.control_covariance
+#print axioms Face.TileData.initial_grid
+#print axioms Face.TileData.initial_local
+#print axioms Face.TileData.edge_law
+#print axioms Face.Side.faces
+#print axioms Face.TileData.grid_equations
+#print axioms Vanishing.grid_table

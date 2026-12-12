@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T12:50:56Z
-real 1.48
-user 0.48
-sys 0.88
-Checking AuditResult at 2026-12-12T12:51:16Z
+Checking Onsiteability at 2026-12-12T13:04:10Z
+real 1.52
+user 0.52
+sys 0.86
+Checking AuditResult at 2026-12-12T13:04:21Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -2312,6 +2312,95 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.Face.Tiling.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.FaceTable.tiled_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Vanishing.tiled_table' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 3.02
-user 1.07
-sys 0.96
+@Face.error_law : ∀ {N : ℕ} {G : Type} [inst : Group G] (A : G →* U) (Y : Grid N → G → U) (g l : G),
+  Face.error A Y (g * l) = Face.error A Y g * act (Face.faces Y g) (Face.error A Y l) * Face.fault (Face.faces Y) g l
+@Face.TileData.error_local : ∀ {N : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {f : Family G} {v R : Site → G →* U} {A : G →* U} {Y : Grid N → G → U} {D j k r n : ℕ} {pn : 0 < n},
+  Face.TileData e f D j r k pn v R Y →
+    0 < N →
+      Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) A →
+        (∀ (g : G), A g = Face.stabilized f (2 * n * N) v g) →
+          ∀ (g : G), LocalEven ((Face.strip n N (k + 1 + j)).sup (Face.enlarged f.cell D)) (Face.error A Y g)
+@Face.TileData.control_covariance : ∀ {N n D j k r : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} (s : Section e) {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {P : Grid N → G →* U},
+  Face.TileData e f D j r k pn v R Y →
+    (∀ (i : Grid N), Onsite e ((Face.tile n i).sup (Face.enlarged f.cell D)) (P i)) →
+      Face.KernelLaw e Y →
+        ∀ (g : G) (y : Grid N → B),
+          Face.faces Y g * Face.control s Y P y * (Face.across fun i => (P i) g)⁻¹ =
+            Face.sliceFault s Y g y * Face.control s Y P (e.rightHom g • y)
+@Face.TileData.initial_grid : ∀ {N n D j k r : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} (s : Section e) {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {P : Grid N → G →* U}
+  {A T : G →* U},
+  Face.TileData e f D j r k pn v R Y →
+    0 < N →
+      (∀ (i : Grid N), Onsite e ((Face.tile n i).sup (Face.enlarged f.cell D)) (P i)) →
+        Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) A →
+          Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) T →
+            Face.KernelLaw e Y →
+              (∀ (g : G), T g = Face.across fun i => (P i) g) →
+                ∀ (g : G) (z : Grid N → B),
+                  Face.initial s A T Y P (e.rightHom g) z =
+                    act (Face.control s Y P z)⁻¹ (Face.error A Y g * Face.sliceFault s Y g ((e.rightHom g)⁻¹ • z))
+@Face.TileData.initial_local : ∀ {N n D j k r : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} (s : Section e) {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {P : Grid N → G →* U}
+  {A T : G →* U},
+  Face.TileData e f D j r k pn v R Y →
+    0 < N →
+      (∀ (i : Grid N), Onsite e ((Face.tile n i).sup (Face.enlarged f.cell D)) (P i)) →
+        (∀ (i : Grid N) (g : G), Mobile (Face.enlarged f.cell D) (Face.tile n i) (2 * n * N) 0 ((P i) g)) →
+          Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) A →
+            Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) T →
+              Face.KernelLaw e Y →
+                (∀ (g : G), T g = Face.across fun i => (P i) g) →
+                  (∀ (g : G), A g = Face.stabilized f (2 * n * N) v g) →
+                    ∀ (g : B) (z : Grid N → B),
+                      LocalEven ((Face.strip n N (Face.gridWidth r k j)).sup (Face.enlarged f.cell D))
+                        (Face.initial s A T Y P g z)
+@Face.TileData.edge_law : ∀ {N n D j k r m : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} (s : Section e) {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {P : Grid N → G →* U}
+  {A T : G →* U} {i l : Grid N},
+  Face.TileData e f D j r k pn v R Y →
+    0 < N →
+      (∀ (i : Grid N) (g : G), Mobile (Face.enlarged f.cell D) (Face.tile n i) (2 * n * N) 0 ((P i) g)) →
+        (∀ (g : G), Mobile (Face.enlarged f.cell D) (torus (2 * n * N)) (2 * n * N) m (A g)) →
+          (∀ (g : G), Mobile (Face.enlarged f.cell D) (torus (2 * n * N)) (2 * n * N) 0 (T g)) →
+            Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) A →
+              Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) T →
+                (∀ (i : Grid N), Onsite e ((Face.tile n i).sup (Face.enlarged f.cell D)) (P i)) →
+                  ∀ (g : B) (z : Grid N → B) {H : Finset Site},
+                    H ⊆ torus (2 * n * N) →
+                      (∀ x ∈ H, Face.TwoFaces n (m + j) i l x) →
+                        Cut.AgreesOn
+                          (Face.initial s A T Y P g z *
+                            act (T (lift s g)) (Face.edge s A T Y P i l (g⁻¹ * z i) (g⁻¹ * z l)))
+                          (Face.edge s A T Y P i l (z i) (z l)) (H.sup (Face.enlarged f.cell D))
+@Face.Side.faces : ∀ {n N w a : ℕ} (d : Face.Side),
+  0 < n →
+    0 < N →
+      w + a ≤ 2 * n →
+        ∀ (i : Grid N) {x : Site}, x ∈ Face.Side.middle n w a i d → Face.TwoFaces n a i (Face.Side.next i d) x
+@Face.TileData.grid_equations : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {N n D j k r m : ℕ} {pn : 0 < n} (s : Section e) {Y : Grid N → G → U} {v R : Site → G →* U} {F : G →* U},
+  Face.TileData e f D j r k pn v R Y →
+    Face.KernelLaw e Y →
+      0 < N →
+        Onsite e ((torus (2 * n * N)).sup f.cell.net) F →
+          (∀ (g : G),
+              F g = f.op (2 * n * N) g ∧
+                ValidCircuit f.cell.net (↑(torus (2 * n * N))) (2 * n * N) m (f.volume (2 * n * N) g)) →
+            ∃ A T P, Face.GridEquations s f n D j r k (m * m) Y v R A T P
+@Vanishing.grid_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B], Vanishing s f → Central e → Admissible e f → GridTable s f
+'Onsiteability.Face.error_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.error_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.control_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.initial_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.initial_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.edge_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.grid_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.grid_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 3.84
+user 1.19
+sys 1.03

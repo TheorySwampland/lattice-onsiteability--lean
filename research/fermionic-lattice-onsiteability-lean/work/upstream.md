@@ -184,3 +184,7 @@
 ## 半开覆盖和切口搬运
 
 12:40–12:51 UTC。沿用上述环面平移查重，实际引入的格点计数为 [Mathlib 的 `Int.card_Ico`](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Data/Int/Interval.lean)和 [`Finset.card_biUnion`](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Algebra/BigOperators/Group/Finset/Basic.lean#L1011)。应用本工程 `grid_injective`、`wrap_smaller`、`Cut.image_dimension` 和 `circuit_lightCone`。没有新增外部包。
+
+## 格网余量
+
+12:52–13:04 UTC。沿用平移、QCA 和群扩张筛查。复用 `LocalEven.trim`、`assemble_finset`、`onsite_pair`、`multiplier_spec`、`residue_mul` 和 `residue_parity`。`KernelLaw` 来自 `Face.full_kernel`，不能从表的两个特殊值推出。数值约定和标签次序按 face.md，未移植其他源码。

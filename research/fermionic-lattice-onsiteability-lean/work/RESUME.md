@@ -28,3 +28,5 @@
 12:31 UTC。[方形面式 (7)](../output/Cut.md#face-lift--固定面的完整乘法缺陷)已在 `Vanishing.face_table`、`Admissible.face_table` 验收。固定面酉表在所有充分大相容环面上与同一真表示稳定化的输入在全分次内区相合，任意两群元的乘法缺陷沿面周界指标一。见[完整声明](check/face-table-audit.log)。正式模块 36,127 行，根审计 178 项。接下来处理补稿 face.md 的格网乘积、开边和式 (8)–(10)，随后仍需顶点、下降、盘匹配及总拼装。
 
 12:51 UTC。[格网面表](../output/Grid.md)和[精确平移](check/torus-move.log)已验。`Vanishing.tiled_table` 的[展开声明](check/tiled-table-audit.log)提供同一面原型及现场、参考表示在每个兼容环面上的全套搬移。根审计 188 项，正式模块 37,420 行。接续使用 `Face.TileData`、`Mobile` 和 `Parallel.over` 计算面乘积与格网余量。未证整题。
+
+13:04 UTC。[格网余量](../output/Grid.md#residue--标签下的格网余量)已达 `Vanishing.grid_table`。`Face.GridEquations` 的[展开报告](check/grid-table-audit.log)含同一实际格网上的式 (8)、(9) 和 (10) 中段共轭、全群误差、固定标签传播界。正式模块 38,328 行，根审计 197 项。待从 `Mobile` 和 `strip` 推出开边窗口、环境共轭和指标乘法，再把 `Face.edge` 替换为有界偶电路。顶点、下降、盘匹配与一般充分性未完成。

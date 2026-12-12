@@ -235,3 +235,7 @@
 ## 格网面表
 
 12:40–12:51 UTC。十一模块净增 808 行，累计 37,420 行。`Vanishing.tiled_table` 已证明面原型在所有充分大相容环面上的同步搬运，保留全分次内区、双向传播界和每面全部切口的指标。见[格网](../output/Grid.md)、[专项 27 项](check/tiled-table-audit.log)、[根审计 188 项](check/result.log)，传递公理仅标准三项的子集。下一步把面提升相乘，在格网上计算 $E,K$ 及固定标签的 $D^0$。
+
+## 格网余量
+
+12:52–13:04 UTC。十一新模块及 `TiledTable` 增补，净增 908 行，累计 38,328 行。按公式 (9) 的实际需要保留核乘法并对[格网面表 28 项](check/tiled-table-audit.log)作增量复核。`Vanishing.grid_table` 已验。见[公式与范围](../output/Grid.md#residue--标签下的格网余量)、[专项 31 项](check/grid-table-audit.log)、[根审计 197 项](check/result.log)。传递公理均限于标准三项的子集。下一步处理直边中段上全局余量的完整指标和偶门实现。

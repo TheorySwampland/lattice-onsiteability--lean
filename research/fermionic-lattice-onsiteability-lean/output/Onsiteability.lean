@@ -44,6 +44,7 @@ import Onsiteability.SquareTable
 import Onsiteability.ShiftTable
 import Onsiteability.FaceTable
 import Onsiteability.TiledTable
+import Onsiteability.GridTable
 
 /-!
 # Atlas 96, periodic fermionic onsiteability

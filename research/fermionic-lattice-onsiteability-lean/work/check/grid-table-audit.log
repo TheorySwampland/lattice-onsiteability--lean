@@ -1,0 +1,370 @@
+Checking AuditGridTable at 2026-12-12T13:04:02Z
+def Onsiteability.Face.strip : ℕ → ℕ → ℕ → Finset Site :=
+fun n N k => Finset.univ.biUnion fun i => Finset.image (Face.placeAt n i) (Tangent.frame n k)
+def Onsiteability.Face.faces : {N : ℕ} → {G : Type} → (Grid N → G → U) → G → U :=
+fun {N} {G} Y g => Face.across fun i => Y i g
+def Onsiteability.Face.error : {N : ℕ} → {G : Type} → [inst : Group G] → (G →* U) → (Grid N → G → U) → G → U :=
+fun {N} {G} [Group G] A Y g => A g * (Face.faces Y g)⁻¹
+def Onsiteability.Face.control : {N : ℕ} →
+  {G B : Type} →
+    [inst : Group G] →
+      [inst_1 : Group B] → {e : Extension G B} → Section e → (Grid N → G → U) → (Grid N → G →* U) → (Grid N → B) → U :=
+fun {N} {G B} [Group G] [Group B] {e} s Y P z => Face.across (Face.pick s Y P z)
+def Onsiteability.Face.sliceFault : {N : ℕ} →
+  {G B : Type} →
+    [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → (Grid N → G → U) → G → (Grid N → B) → U :=
+fun {N} {G B} [Group G] [Group B] {e} s Y g y => Face.faults Y g fun i => lift s (y i)
+def Onsiteability.Face.output : {G B A X : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [inst_2 : Group A] →
+        [MulAction B X] → {e : Extension G B} → Section e → (G →* A) → (G →* A) → (X → A) → B → X → A :=
+fun {G B A X} [Group G] [Group B] [Group A] [MulAction B X] {e} s V R C g z => residue e V R C (lift s g) (g⁻¹ • z)
+def Onsiteability.Face.initial : {N : ℕ} →
+  {G B : Type} →
+    [inst : Group G] →
+      [inst_1 : Group B] →
+        {e : Extension G B} →
+          Section e → (G →* U) → (G →* U) → (Grid N → G → U) → (Grid N → G →* U) → B → (Grid N → B) → U :=
+fun {N} {G B} [Group G] [Group B] {e} s A T Y P => Face.output s A T (Face.control s Y P)
+def Onsiteability.Face.edge : {N : ℕ} →
+  {G B : Type} →
+    [inst : Group G] →
+      [inst_1 : Group B] →
+        {e : Extension G B} →
+          Section e → (G →* U) → (G →* U) → (Grid N → G → U) → (Grid N → G →* U) → Grid N → Grid N → B → B → U :=
+fun {N} {G B} [Group G] [Group B] {e} s A T Y P i l b c => Face.initial s A T Y P b (Face.pairLabel i l b c)
+def Onsiteability.Face.Side.rect : ℕ → ℕ → ℕ → Face.Side → Finset Site :=
+fun n w a x =>
+  match x with
+  | Face.Side.top => Finset.Ico (-↑n + ↑a) (↑n - ↑a) ×ˢ Finset.Ico (-↑w) ↑w
+  | Face.Side.right => Finset.Ico (↑n - ↑w) (↑n + ↑w) ×ˢ Finset.Ico (-2 * ↑n + ↑a) (-↑a)
+def Onsiteability.Face.GridEquations : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {N : ℕ} →
+          Section e →
+            Family G →
+              ℕ →
+                ℕ →
+                  ℕ →
+                    ℕ →
+                      ℕ →
+                        ℕ →
+                          (Grid N → G → U) →
+                            (Site → G →* U) → (Site → G →* U) → (G →* U) → (G →* U) → (Grid N → G →* U) → Prop :=
+fun {G B} [Group G] [Group B] {e} {N} s f n D j r k m Y v R A T P =>
+  have t := Face.enlarged f.cell D;
+  have L := 2 * n * N;
+  have U := (torus L).sup t;
+  have C := Face.control s Y P;
+  have Z := Face.initial s A T Y P;
+  have F := Face.edge s A T Y P;
+  Onsite e U A ∧
+    (∀ (g : G), A g = Face.stabilized f L v g) ∧
+      (∀ (g : G), Mobile t (torus L) L m (A g)) ∧
+        (∀ (i : Grid N),
+            Onsite e ((Face.tile n i).sup t) (P i) ∧
+              (∀ (a : G), (P i) a = onsiteProduct (Face.tile n i).toList R a) ∧
+                ∀ (a : G), Mobile t (Face.tile n i) L 0 ((P i) a)) ∧
+          Onsite e U T ∧
+            (∀ (g : G), T g = Face.across fun i => (P i) g) ∧
+              (∀ (g : G), Mobile t (torus L) L 0 (T g)) ∧
+                (∀ (g : G),
+                    LocalEven ((Face.strip n N (k + 1 + j)).sup t) (Face.error A Y g) ∧
+                      Mobile t (torus L) L (m + j) (Face.error A Y g)) ∧
+                  (∀ (g h : G), LocalEven ((Face.strip n N (r + 1)).sup t) (Face.fault (Face.faces Y) g h)) ∧
+                    (∀ (z : Grid N → B), Mobile t (torus L) L j (C z)) ∧
+                      (∀ (g : G) (z : Grid N → B),
+                          Z (e.rightHom g) z = (C z)⁻¹ * A g * C ((e.rightHom g)⁻¹ • z) * (T g)⁻¹) ∧
+                        (∀ (g : G) (z : Grid N → B),
+                            Z (e.rightHom g) z =
+                              act (C z)⁻¹ (Face.error A Y g * Face.sliceFault s Y g ((e.rightHom g)⁻¹ • z))) ∧
+                          (∀ (g h : B) (z : Grid N → B), Z (g * h) z = Z g z * act (T (lift s g)) (Z h (g⁻¹ • z))) ∧
+                            (∀ (g : B) (z : Grid N → B),
+                                LocalEven ((Face.strip n N (Face.gridWidth r k j)).sup t) (Z g z) ∧
+                                  Mobile t (torus L) L (j + m + j) (Z g z)) ∧
+                              ∀ (d : Face.Side) (i : Grid N) (w : ℕ),
+                                w + (m + j) ≤ 2 * n →
+                                  ∀ (g : B) (z : Grid N → B),
+                                    have l := Face.Side.next i d;
+                                    Cut.AgreesOn (Z g z * act (T (lift s g)) (F i l (g⁻¹ * z i) (g⁻¹ * z l)))
+                                      (F i l (z i) (z l)) ((Face.Side.middle n w (m + j) i d).sup t)
+def Onsiteability.GridTable : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} s f =>
+  ∃ D j r k m J,
+    0 < D ∧
+      ∀ n ≥ J,
+        ∀ (pn : 0 < n),
+          f.cell.q ∣ 2 * n →
+            ∃ v R X a,
+              ∀ N ≥ a,
+                0 < N →
+                  ∃ W v' R' A T P,
+                    Face.Tiling f.cell (Tangent.Carrier.device D) n W ∧
+                      Face.TileData e f D j r k pn v' R' (Face.copy W X) ∧
+                        Face.KernelLaw e (Face.copy W X) ∧
+                          (∀ (i : Grid N),
+                              ∀ y ∈ Tangent.square n,
+                                v' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (v y) ∧
+                                  R' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (R y)) ∧
+                            Face.GridEquations s f n D j r k m (Face.copy W X) v' R' A T P
+@Face.inner_apart : ∀ {n N : ℕ}, 0 < n → ∀ (k : ℕ) (i : Grid N), Disjoint (Face.inner n k i) (Face.strip n N k)
+@Face.inner_cone : ∀ {n N k j : ℕ} {i : Grid N} {x y : Site},
+  x ∈ Face.inner n (k + j) i → y ∈ torus (2 * n * N) → Near (2 * n * N) j x y → y ∈ Face.inner n k i
+@Face.strip_support : ∀ {n N k : ℕ} {t : Site → Region} {u : U},
+  0 < n →
+    0 < N →
+      LocalEven ((torus (2 * n * N)).sup t) u →
+        (∀ (i : Grid N), ∀ X ∈ localAlg ((Face.inner n k i).sup t), (conjugate u) X = X) →
+          LocalEven ((Face.strip n N k).sup t) u
+@Face.across_motion : ∀ {n N j : ℕ} {t : Site → Region} {u : Grid N → U},
+  Separated t →
+    0 < n →
+      0 < N →
+        (∀ (i : Grid N), Mobile t (Face.tile n i) (2 * n * N) j (u i)) →
+          Mobile t (torus (2 * n * N)) (2 * n * N) j (Face.across u)
+@Face.spread_strip : ∀ {n N j : ℕ} {t : Site → Region},
+  0 < n →
+    0 < N →
+      Separated t →
+        ∀ {k : ℕ} {w a : U},
+          Mobile t (torus (2 * n * N)) (2 * n * N) j w →
+            LocalEven ((Face.strip n N k).sup t) a → LocalEven ((Face.strip n N (k + j)).sup t) (act w a)
+@Face.input_action : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {v : Site → G →* U} {F : G →* U} {D m L : ℕ},
+  Onsite e ((torus L).sup f.cell.net) F →
+    (∀ (g : G), F g = f.op L g ∧ ValidCircuit f.cell.net (↑(torus L)) L m (f.volume L g)) →
+      (∀ i ∈ torus L, Onsite e (Tangent.Carrier.net D i) (v i)) →
+        ∃ X,
+          Onsite e ((torus L).sup (Face.enlarged f.cell D)) X ∧
+            (∀ (g : G), X g = Face.stabilized f L v g) ∧
+              ∀ (g : G), Mobile (Face.enlarged f.cell D) (torus L) L (m * m) (X g)
+@Face.reference_action : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {v : Site → G →* U}
+  {t : Site → Region} {n N : ℕ},
+  0 < n →
+    0 < N →
+      Separated t →
+        (∀ i ∈ torus (2 * n * N), Onsite e (t i) (v i)) →
+          ∃ V R,
+            (∀ (i : Grid N),
+                Onsite e ((Face.tile n i).sup t) (V i) ∧
+                  (∀ (a : G), (V i) a = onsiteProduct (Face.tile n i).toList v a) ∧
+                    ∀ (a : G), Mobile t (Face.tile n i) (2 * n * N) 0 ((V i) a)) ∧
+              Onsite e ((torus (2 * n * N)).sup t) R ∧
+                (∀ (a : G), R a = Face.across fun i => (V i) a) ∧
+                  ∀ (a : G), Mobile t (torus (2 * n * N)) (2 * n * N) 0 (R a)
+@Face.error_law : ∀ {N : ℕ} {G : Type} [inst : Group G] (A : G →* U) (Y : Grid N → G → U) (g l : G),
+  Face.error A Y (g * l) = Face.error A Y g * act (Face.faces Y g) (Face.error A Y l) * Face.fault (Face.faces Y) g l
+@Face.TileData.faces_fault : ∀ {N : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {f : Family G} {v R : Site → G →* U} {Y : Grid N → G → U} {D j k r n : ℕ} {pn : 0 < n},
+  Face.TileData e f D j r k pn v R Y → ∀ (g l : G), Face.fault (Face.faces Y) g l = Face.faults Y g fun x => l
+@Face.TileData.faults_local : ∀ {N : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {f : Family G} {v R : Site → G →* U} {Y : Grid N → G → U} {D j k r n : ℕ} {pn : 0 < n},
+  Face.TileData e f D j r k pn v R Y →
+    ∀ (g : G) (b : Grid N → G), LocalEven ((Face.strip n N (r + 1)).sup (Face.enlarged f.cell D)) (Face.faults Y g b)
+@Face.TileData.error_local : ∀ {N : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {f : Family G} {v R : Site → G →* U} {A : G →* U} {Y : Grid N → G → U} {D j k r n : ℕ} {pn : 0 < n},
+  Face.TileData e f D j r k pn v R Y →
+    0 < N →
+      Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) A →
+        (∀ (g : G), A g = Face.stabilized f (2 * n * N) v g) →
+          ∀ (g : G), LocalEven ((Face.strip n N (k + 1 + j)).sup (Face.enlarged f.cell D)) (Face.error A Y g)
+@Face.output_eval : ∀ {G B A X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Group A] [inst_3 : MulAction B X]
+  {e : Extension G B} (s : Section e) {V R : G →* A} {C : X → A},
+  V (parity e) = R (parity e) →
+    (∀ (x : X), Commute (R (parity e)) (C x)) →
+      ∀ (g : G) (z : X), Face.output s V R C (e.rightHom g) z = (C z)⁻¹ * V g * C ((e.rightHom g)⁻¹ • z) * (R g)⁻¹
+@Face.output_mul : ∀ {G B A X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Group A] [inst_3 : MulAction B X]
+  {e : Extension G B} (s : Section e) {V R : G →* A} {C : X → A},
+  V (parity e) = R (parity e) →
+    (∀ (x : X), Commute (R (parity e)) (C x)) →
+      ∀ (g k : B) (z : X),
+        Face.output s V R C (g * k) z = Face.output s V R C g z * act (R (lift s g)) (Face.output s V R C k (g⁻¹ • z))
+@Face.output_primitive : ∀ {G B A X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Group A]
+  [inst_3 : MulAction B X] {e : Extension G B} (s : Section e) {V R : G →* A} {C : X → A},
+  V (parity e) = R (parity e) →
+    (∀ (x : X), Commute (R (parity e)) (C x)) →
+      ∀ (b : X → B),
+        (∀ (g : B) (x : X), b (g • x) = g * b x) →
+          ∀ (g : B) (z : X),
+            Face.output s V R C g z * act (R (lift s g)) (Face.output s V R C (b (g⁻¹ • z)) (g⁻¹ • z)) =
+              Face.output s V R C (b z) z
+@Face.TileData.lift_kernel : ∀ {N n D j k r : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U},
+  Face.TileData e f D j r k pn v R Y →
+    Face.KernelLaw e Y →
+      ∀ (i : Grid N) (g : G) (l : Bit),
+        Y i (e.inl l * g) = (kernelRep ((Face.tile n i).sup (Face.enlarged f.cell D))) l * Y i g
+@Face.TileData.control_value : ∀ {N n D j k r : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} (s : Section e) {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {P : Grid N → G →* U},
+  Face.TileData e f D j r k pn v R Y →
+    (∀ (i : Grid N), Onsite e ((Face.tile n i).sup (Face.enlarged f.cell D)) (P i)) →
+      ∀ (z : Grid N → B),
+        Face.control s Y P z = (Face.across fun i => Y i (lift s (z i))) * (Face.across fun i => (P i) (lift s (z i)))⁻¹
+@Face.TileData.pick_covariance : ∀ {N n D j k r : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} (s : Section e) {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {P : Grid N → G →* U},
+  Face.TileData e f D j r k pn v R Y →
+    (∀ (i : Grid N), Onsite e ((Face.tile n i).sup (Face.enlarged f.cell D)) (P i)) →
+      Face.KernelLaw e Y →
+        ∀ (g : G) (y : Grid N → B) (i : Grid N),
+          Y i g * Face.pick s Y P y i * ((P i) g)⁻¹ =
+            Face.fault (Y i) g (lift s (y i)) * Face.pick s Y P (e.rightHom g • y) i
+@Face.TileData.control_covariance : ∀ {N n D j k r : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} (s : Section e) {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {P : Grid N → G →* U},
+  Face.TileData e f D j r k pn v R Y →
+    (∀ (i : Grid N), Onsite e ((Face.tile n i).sup (Face.enlarged f.cell D)) (P i)) →
+      Face.KernelLaw e Y →
+        ∀ (g : G) (y : Grid N → B),
+          Face.faces Y g * Face.control s Y P y * (Face.across fun i => (P i) g)⁻¹ =
+            Face.sliceFault s Y g y * Face.control s Y P (e.rightHom g • y)
+@Face.TileData.initial_value : ∀ {N n D j k r : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} (s : Section e) {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {P : Grid N → G →* U}
+  {A T : G →* U},
+  Face.TileData e f D j r k pn v R Y →
+    0 < N →
+      (∀ (i : Grid N), Onsite e ((Face.tile n i).sup (Face.enlarged f.cell D)) (P i)) →
+        Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) A →
+          Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) T →
+            ∀ (g : G) (z : Grid N → B),
+              Face.initial s A T Y P (e.rightHom g) z =
+                (Face.control s Y P z)⁻¹ * A g * Face.control s Y P ((e.rightHom g)⁻¹ • z) * (T g)⁻¹
+@Face.TileData.initial_grid : ∀ {N n D j k r : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} (s : Section e) {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {P : Grid N → G →* U}
+  {A T : G →* U},
+  Face.TileData e f D j r k pn v R Y →
+    0 < N →
+      (∀ (i : Grid N), Onsite e ((Face.tile n i).sup (Face.enlarged f.cell D)) (P i)) →
+        Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) A →
+          Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) T →
+            Face.KernelLaw e Y →
+              (∀ (g : G), T g = Face.across fun i => (P i) g) →
+                ∀ (g : G) (z : Grid N → B),
+                  Face.initial s A T Y P (e.rightHom g) z =
+                    act (Face.control s Y P z)⁻¹ (Face.error A Y g * Face.sliceFault s Y g ((e.rightHom g)⁻¹ • z))
+@Face.TileData.initial_motion : ∀ {N n D j k r m : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} (s : Section e) {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {P : Grid N → G →* U}
+  {A T : G →* U},
+  Face.TileData e f D j r k pn v R Y →
+    0 < N →
+      (∀ (i : Grid N) (g : G), Mobile (Face.enlarged f.cell D) (Face.tile n i) (2 * n * N) 0 ((P i) g)) →
+        (∀ (g : G), Mobile (Face.enlarged f.cell D) (torus (2 * n * N)) (2 * n * N) m (A g)) →
+          (∀ (g : G), Mobile (Face.enlarged f.cell D) (torus (2 * n * N)) (2 * n * N) 0 (T g)) →
+            ∀ (g : B) (z : Grid N → B),
+              Mobile (Face.enlarged f.cell D) (torus (2 * n * N)) (2 * n * N) (j + m + j) (Face.initial s A T Y P g z)
+@Face.TileData.initial_local : ∀ {N n D j k r : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} (s : Section e) {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {P : Grid N → G →* U}
+  {A T : G →* U},
+  Face.TileData e f D j r k pn v R Y →
+    0 < N →
+      (∀ (i : Grid N), Onsite e ((Face.tile n i).sup (Face.enlarged f.cell D)) (P i)) →
+        (∀ (i : Grid N) (g : G), Mobile (Face.enlarged f.cell D) (Face.tile n i) (2 * n * N) 0 ((P i) g)) →
+          Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) A →
+            Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) T →
+              Face.KernelLaw e Y →
+                (∀ (g : G), T g = Face.across fun i => (P i) g) →
+                  (∀ (g : G), A g = Face.stabilized f (2 * n * N) v g) →
+                    ∀ (g : B) (z : Grid N → B),
+                      LocalEven ((Face.strip n N (Face.gridWidth r k j)).sup (Face.enlarged f.cell D))
+                        (Face.initial s A T Y P g z)
+@Face.TileData.initial_nearby : ∀ {N n D j k r m : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} (s : Section e) {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {P : Grid N → G →* U}
+  {A T : G →* U} {x : Site} {z z' : Grid N → B},
+  Face.TileData e f D j r k pn v R Y →
+    (∀ (i : Grid N) (g : G), Mobile (Face.enlarged f.cell D) (Face.tile n i) (2 * n * N) 0 ((P i) g)) →
+      0 < N →
+        (∀ (g : G), Mobile (Face.enlarged f.cell D) (torus (2 * n * N)) (2 * n * N) m (A g)) →
+          (∀ (g : G), Mobile (Face.enlarged f.cell D) (torus (2 * n * N)) (2 * n * N) 0 (T g)) →
+            ∀ (g : B),
+              x ∈ torus (2 * n * N) →
+                Face.Nearby n (m + j) x z z' →
+                  Cut.AgreesOn (Face.initial s A T Y P g z) (Face.initial s A T Y P g z') (Face.enlarged f.cell D x)
+@Face.TileData.edge_at : ∀ {N n D j k r m : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} (s : Section e) {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {P : Grid N → G →* U}
+  {A T : G →* U} {x : Site} {i l : Grid N},
+  Face.TileData e f D j r k pn v R Y →
+    0 < N →
+      (∀ (i : Grid N) (g : G), Mobile (Face.enlarged f.cell D) (Face.tile n i) (2 * n * N) 0 ((P i) g)) →
+        (∀ (g : G), Mobile (Face.enlarged f.cell D) (torus (2 * n * N)) (2 * n * N) m (A g)) →
+          (∀ (g : G), Mobile (Face.enlarged f.cell D) (torus (2 * n * N)) (2 * n * N) 0 (T g)) →
+            ∀ (z : Grid N → B),
+              x ∈ torus (2 * n * N) →
+                Face.TwoFaces n (m + j) i l x →
+                  Cut.AgreesOn (Face.edge s A T Y P i l (z i) (z l)) (Face.initial s A T Y P (z i) z)
+                    (Face.enlarged f.cell D x)
+@Face.TileData.edge_law : ∀ {N n D j k r m : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} (s : Section e) {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {P : Grid N → G →* U}
+  {A T : G →* U} {i l : Grid N},
+  Face.TileData e f D j r k pn v R Y →
+    0 < N →
+      (∀ (i : Grid N) (g : G), Mobile (Face.enlarged f.cell D) (Face.tile n i) (2 * n * N) 0 ((P i) g)) →
+        (∀ (g : G), Mobile (Face.enlarged f.cell D) (torus (2 * n * N)) (2 * n * N) m (A g)) →
+          (∀ (g : G), Mobile (Face.enlarged f.cell D) (torus (2 * n * N)) (2 * n * N) 0 (T g)) →
+            Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) A →
+              Onsite e ((torus (2 * n * N)).sup (Face.enlarged f.cell D)) T →
+                (∀ (i : Grid N), Onsite e ((Face.tile n i).sup (Face.enlarged f.cell D)) (P i)) →
+                  ∀ (g : B) (z : Grid N → B) {H : Finset Site},
+                    H ⊆ torus (2 * n * N) →
+                      (∀ x ∈ H, Face.TwoFaces n (m + j) i l x) →
+                        Cut.AgreesOn
+                          (Face.initial s A T Y P g z *
+                            act (T (lift s g)) (Face.edge s A T Y P i l (g⁻¹ * z i) (g⁻¹ * z l)))
+                          (Face.edge s A T Y P i l (z i) (z l)) (H.sup (Face.enlarged f.cell D))
+@Face.Side.next_place : ∀ {N : ℕ} (d : Face.Side) (i : Grid N) (n : ℕ) (x : Site),
+  Face.placeAt n i (x + shift (2 * n) d.axis) = Face.placeAt n (Face.Side.next i d) x
+@Face.Side.distinct : ∀ {N : ℕ} (d : Face.Side), 2 ≤ N → ∀ (i : Grid N), i ≠ Face.Side.next i d
+@Face.Side.faces : ∀ {n N w a : ℕ} (d : Face.Side),
+  0 < n →
+    0 < N →
+      w + a ≤ 2 * n →
+        ∀ (i : Grid N) {x : Site}, x ∈ Face.Side.middle n w a i d → Face.TwoFaces n a i (Face.Side.next i d) x
+@Face.TileData.grid_equations : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {N n D j k r m : ℕ} {pn : 0 < n} (s : Section e) {Y : Grid N → G → U} {v R : Site → G →* U} {F : G →* U},
+  Face.TileData e f D j r k pn v R Y →
+    Face.KernelLaw e Y →
+      0 < N →
+        Onsite e ((torus (2 * n * N)).sup f.cell.net) F →
+          (∀ (g : G),
+              F g = f.op (2 * n * N) g ∧
+                ValidCircuit f.cell.net (↑(torus (2 * n * N))) (2 * n * N) m (f.volume (2 * n * N) g)) →
+            ∃ A T P, Face.GridEquations s f n D j r k (m * m) Y v R A T P
+@TiledTable.grid_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G},
+  TiledTable e f → ∀ (s : Section e), GridTable s f
+@Vanishing.grid_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B], Vanishing s f → Central e → Admissible e f → GridTable s f
+'Onsiteability.Face.inner_apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.inner_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.strip_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.across_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.spread_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.input_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.reference_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.error_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.faces_fault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.faults_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.error_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.output_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.output_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.output_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.lift_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.control_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.pick_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.control_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.initial_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.initial_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.initial_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.initial_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.initial_nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.edge_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.edge_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.next_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.grid_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.TiledTable.grid_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.grid_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.66
+user 0.63
+sys 0.85

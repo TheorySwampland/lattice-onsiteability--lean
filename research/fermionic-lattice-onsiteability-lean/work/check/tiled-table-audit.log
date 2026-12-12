@@ -1,4 +1,4 @@
-Checking AuditTiledTable at 2026-12-12T12:50:46Z
+Checking AuditTiledTable at 2026-12-12T13:03:52Z
 def Onsiteability.Face.tile : ℕ → {N : ℕ} → Grid N → Finset Site :=
 fun n {N} i => Finset.image (Face.placeAt n i) (Tangent.square n)
 def Onsiteability.Face.placeAt : ℕ → {N : ℕ} → Grid N → Site → Site :=
@@ -39,6 +39,9 @@ fun {n N} {G B} [Group G] [Group B] e f D j r k pn v R Y =>
                 ∀ (g : G),
                   Cut.AgreesOn (Y i g) (Face.stabilized f (2 * n * N) v g)
                     ((Finset.image (Face.placeAt n i) (Tangent.inset n (k + 1))).sup (Face.enlarged f.cell D))
+def Onsiteability.Face.KernelLaw : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {N : ℕ} → Extension G B → (Grid N → G → U) → Prop :=
+fun {G B} [Group G] [Group B] {N} e Y => ∀ (i : Grid N) (g : G), Y i (parity e * g) = Y i (parity e) * Y i g
 def Onsiteability.TiledTable : {G B : Type} → [inst : Group G] → [inst_1 : Group B] → Extension G B → Family G → Prop :=
 fun {G B} [Group G] [Group B] e f =>
   ∃ D j r k m J,
@@ -56,10 +59,14 @@ fun {G B} [Group G] [Group B] e f =>
                             ValidCircuit f.cell.net (↑(torus (2 * n * N))) (2 * n * N) m (f.volume (2 * n * N) g)) ∧
                         Face.Tiling f.cell (Tangent.Carrier.device D) n W ∧
                           Face.TileData e f D j r k pn v' R' (Face.copy W X) ∧
-                            ∀ (i : Grid N),
-                              ∀ y ∈ Tangent.square n,
-                                v' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (v y) ∧
-                                  R' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (R y)
+                            Face.KernelLaw e (Face.copy W X) ∧
+                              ∀ (i : Grid N),
+                                ∀ y ∈ Tangent.square n,
+                                  v' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (v y) ∧
+                                    R' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (R y)
+@Face.full_kernel : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e) (R : Region)
+  (D : B → U) (g : G), Face.full s R D (parity e * g) = regionParity R * Face.full s R D g
+'Onsiteability.Face.full_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
 @Face.unique_offset : ∀ {n N : ℕ} {i j : Grid N} {x y : Site},
   x ∈ Tangent.square n → y ∈ Tangent.square n → Face.placeAt n i x = Face.placeAt n j y → x = y
 @Face.tiled_apart : ∀ {n N : ℕ} {i j : Grid N}, 0 < n → i ≠ j → Disjoint (Face.tile n i) (Face.tile n j)
@@ -228,6 +235,6 @@ fun {G B} [Group G] [Group B] e f =>
 'Onsiteability.Face.Tiling.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.FaceTable.tiled_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Vanishing.tiled_table' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 2.89
-user 0.55
-sys 0.99
+real 1.51
+user 0.56
+sys 0.87

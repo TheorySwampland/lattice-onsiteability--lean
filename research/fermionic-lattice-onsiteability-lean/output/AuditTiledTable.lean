@@ -9,7 +9,10 @@ open Onsiteability
 #print CircleNet.relocated
 #print Face.rimAt
 #print Face.TileData
+#print Face.KernelLaw
 #print TiledTable
+#check @Face.full_kernel
+#print axioms Face.full_kernel
 #check @Face.unique_offset
 #check @Face.tiled_apart
 #check @Face.tiled
