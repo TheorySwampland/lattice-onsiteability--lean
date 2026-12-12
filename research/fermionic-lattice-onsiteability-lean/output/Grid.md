@@ -75,3 +75,9 @@ The conjugation by the added action cancels on the old operators. It remains on 
 [PieceProduct](Onsiteability/PieceProduct.lean) takes the product in the chosen finite-set order. It checks the degree of each component by local parity and uses the parity of the whole union to prove $\prod_i\epsilon_i=1$ in multiplicative notation. The ordered product then has the prescribed action on every factor and agrees with the whole unitary up to one unique phase.
 
 [专项报告](../work/check/vertex-factor-audit.log)保留分次张量积的符号与局部实现酉的宇称修正。选择只依赖于已命名的本地点代数和该点的共轭。整体相位尚无局域性结论，跨环面搬移后的选择也需要另行处理。
+
+## Vertex law · 同组顶点因子的乘法律
+
+The [twisted product](Onsiteability/PieceLaw.lean) carries the second factor by the same stationary reference used in the global equation. The product is a component of the composite, so [comparison on the local algebra](Onsiteability/PieceChoice.lean) gives the exact multiplicative bit and the unique phase in [equation (12)](Onsiteability/VertexLaw.lean). The total unitary still obeys its exact twisted law. [GradedTable](Onsiteability/GradedTable.lean) retains both equations and the input witnesses.
+
+见[专项核验](../work/check/graded-table-audit.log)。从原题的兼容第一层盘见证或完整 `Vanishing` 均能推出 `GradedTable`。这里仍允许开边电路随位置和环面选取。度数与因子由实际顶点代数上的作用决定，尚未在所有体积上统一为同一平移规则。强类与盘上见证的匹配另需证明。

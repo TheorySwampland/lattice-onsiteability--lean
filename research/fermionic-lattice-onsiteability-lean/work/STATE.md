@@ -259,3 +259,7 @@
 ## 分次顶点因子
 
 13:48–13:54 UTC。五模块净增 429 行，累计 41,437 行。[式 (11)](../output/Grid.md#graded-factorization--齐次顶点分解)经[专项 21 项](check/vertex-factor-audit.log)验收，标准三项公理。根审计沿用上阶段。下一步在同一 `Piece.read` 选择上取式 (12)。
+
+## 顶点乘法律
+
+13:55–13:57 UTC。三模块净增 162 行，累计 41,599 行。[式 (12)](../output/Grid.md#vertex-law--同组顶点因子的乘法律)已接到 `Admissible.graded_table` 和 `Vanishing.graded_table`，使用 `5fa2bc3` 的同组选择。[专项 8 项](check/graded-table-audit.log)与[根审计 232 项](check/result.log)通过，公理限于标准三项的子集。当前结论按各有限环面陈述。

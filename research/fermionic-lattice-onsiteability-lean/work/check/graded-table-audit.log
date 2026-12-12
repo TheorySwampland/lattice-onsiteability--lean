@@ -1,0 +1,110 @@
+Checking AuditGradedTable at 2026-12-12T13:56:53Z
+def Onsiteability.Piece.Factors : {ι : Type} → (ι → Region) → Finset ι → U → Prop :=
+fun {ι} t I u =>
+  have x := fun i => Piece.unitary (t i) u;
+  have b := fun i => Piece.degreeAt (t i) u;
+  (∀ i ∈ I,
+      Piece (t i) (Piece.outside t I i) u (x i) (b i) ∧
+        EndDegree (t i) u (b i) ∧ Cut.AgreesOn u (x i * parityPower (regionParity (t i)) (b i)) (t i)) ∧
+    ∏ i ∈ I, b i = 1 ∧ ∃! z, u = phase z * Parallel.over I x
+def Onsiteability.Face.VertexLaw : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} → {N : ℕ} → Section e → (Grid N → Region) → (G →* U) → (B → (Grid N → B) → U) → Prop :=
+fun {G B} [Group G] [Group B] {e} {N} s K T' X =>
+  have V := fun i g z => Piece.unitary (K i) (X g z);
+  have ε := fun i g z => Piece.degreeAt (K i) (X g z);
+  (∀ (g : B) (z : Grid N → B), Piece.Factors K Finset.univ (X g z)) ∧
+    (∀ (g h : B) (z : Grid N → B), X (g * h) z = X g z * act (T' (lift s g)) (X h (g⁻¹ • z))) ∧
+      ∀ (i : Grid N) (g h : B) (z : Grid N → B),
+        ε i (g * h) z = ε i g z * ε i h (g⁻¹ • z) ∧
+          ∃! a, V i (g * h) z = phase a * (V i g z * act (T' (lift s g)) (V i h (g⁻¹ • z)))
+def Onsiteability.GradedTable : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} s f =>
+  ∃ q,
+    (∀ (x : Site), Onsite e (RegularNet.slot B 2 x) (q x) ∧ Reference e (RegularNet.slot B 2 x) (q x)) ∧
+      ∃ D j r k m J,
+        0 < D ∧
+          ∀ b ≥ Face.gridWidth r k j,
+            ∀ n ≥ max J (Face.vertexSize b r j m),
+              ∀ (pn : 0 < n),
+                f.cell.q ∣ 2 * n →
+                  ∃ v R X a,
+                    ∀ N ≥ a,
+                      3 ≤ N →
+                        ∃ W v' R' A T P E Q A' T',
+                          Face.Tiling f.cell (Tangent.Carrier.device D) n W ∧
+                            Face.TileData e f D j r k pn v' R' (Face.copy W X) ∧
+                              Face.KernelLaw e (Face.copy W X) ∧
+                                (∀ (i : Grid N),
+                                    ∀ y ∈ Tangent.square n,
+                                      v' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (v y) ∧
+                                        R' (Face.placeAt n i y) =
+                                          (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (R y)) ∧
+                                  Face.GridEquations s f n D j r k m (Face.copy W X) v' R' A T P ∧
+                                    Face.OpenGates s f.cell D n b (Face.radius r j m) A T (Face.copy W X) P E ∧
+                                      Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T' ∧
+                                        Face.VertexEquations s f.cell D n b r j m A T A' T' (Face.copy W X) P E ∧
+                                          Face.VertexLaw s
+                                            (Face.atVertex (Face.balanced f.cell D B) n
+                                              (Face.edgeLoss b (Face.radius r j m)))
+                                            T' (Face.reduced s A' T' (Face.copy W X) P E)
+@Piece.Factors.twist : ∀ {ι : Type} {u v w y : U} {I : Finset ι} {t : ι → Region},
+  Piece.Factors t I y →
+    Piece.Factors t I u →
+      Piece.Factors t I v →
+        (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (t i) (t j)) →
+          LocalEven (I.sup t) y →
+            Cut.Preserves w →
+              (∀ i ∈ I, Carries w (t i) (t i)) →
+                y = u * act w v →
+                  ∀ {i : ι},
+                    i ∈ I →
+                      Piece.degreeAt (t i) y = Piece.degreeAt (t i) u * Piece.degreeAt (t i) v ∧
+                        ∃! a, Piece.unitary (t i) y = phase a * (Piece.unitary (t i) u * act w (Piece.unitary (t i) v))
+@Face.VertexEquations.law : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N n D j r m b : ℕ} {q : Site → G →* U} {A T Q A' T' : G →* U} {Y : Grid N → G → U} {P : Grid N → G →* U}
+  {E : Face.Side → Grid N → B → B → Circuit} {c : Cell},
+  Face.VertexEquations s c D n b r j m A T A' T' Y P E →
+    Face.CommonPad e c D (2 * n * N) m q A T Q A' T' →
+      0 < n →
+        0 < N →
+          Face.VertexLaw s (Face.atVertex (Face.balanced c D B) n (Face.edgeLoss b (Face.radius r j m))) T'
+            (Face.reduced s A' T' Y P E)
+@Face.VertexLaw.total : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e} {N : ℕ}
+  {T' : G →* U} {K : Grid N → Region} {X : B → (Grid N → B) → U},
+  Face.VertexLaw s K T' X →
+    ∀ (g : B) (z : Grid N → B),
+      ∏ i, Piece.degreeAt (K i) (X g z) = 1 ∧ ∃! a, X g z = phase a * Face.across fun i => Piece.unitary (K i) (X g z)
+@Face.VertexLaw.closed : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e} {N : ℕ}
+  {T' : G →* U} {K : Grid N → Region} {X : B → (Grid N → B) → U},
+  Face.VertexLaw s K T' X →
+    ∀ (i : Grid N) (g h : B) (z : Grid N → B),
+      Piece.degreeAt (K i) (X (g * h) z) = Piece.degreeAt (K i) (X g z) * Piece.degreeAt (K i) (X h (g⁻¹ • z))
+@Face.VertexLaw.projective : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N : ℕ} {T' : G →* U} {K : Grid N → Region} {X : B → (Grid N → B) → U},
+  Face.VertexLaw s K T' X →
+    ∀ (i : Grid N) (g h : B) (z : Grid N → B),
+      ∃! a,
+        Piece.unitary (K i) (X (g * h) z) =
+          phase a * (Piece.unitary (K i) (X g z) * act (T' (lift s g)) (Piece.unitary (K i) (X h (g⁻¹ • z))))
+@VertexTable.graded_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G}, VertexTable s f → GradedTable s f
+@Admissible.graded_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B],
+  Admissible e f →
+    Central e → (∃ r, ∀ (D : Disk), D.Large r → ∃ a, a.Agrees D r f s ∧ After.Initial a D r f s) → GradedTable s f
+@Vanishing.graded_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B], Vanishing s f → Central e → Admissible e f → GradedTable s f
+'Onsiteability.Piece.Factors.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.VertexEquations.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.VertexLaw.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.VertexLaw.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.VertexLaw.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.VertexTable.graded_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.graded_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.graded_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.34
+user 0.48
+sys 0.81

@@ -277,3 +277,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Graded factorization · 顶点分解
 
 [Face (11)](../input/supplement/face.md#分次顶点分解) maps to [`Piece.factor`](Onsiteability/PieceProduct.lean), [`Face.VertexEquations.product`](Onsiteability/VertexFactor.lean) and the [audit](../work/check/vertex-factor-audit.log). 对任意给定顶点代数分割取得齐次酉，总次数为偶，复原总酉至唯一整体相位。
+
+## Vertex law · 精确次数与投影乘法
+
+[Face (12)](../input/supplement/face.md#分次顶点分解) maps to [the same factor choice in both equations](Grid.md#vertex-law--同组顶点因子的乘法律), [`Vanishing.graded_table`](Onsiteability/GradedTable.lean) and [audit](../work/check/graded-table-audit.log). 已有各有限环面的总次数约束与逐点一次上闭链条件，跨体积的周期局域性待证。

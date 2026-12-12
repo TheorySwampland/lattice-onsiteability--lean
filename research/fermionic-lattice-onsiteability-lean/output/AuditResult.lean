@@ -479,3 +479,30 @@ open Onsiteability
 #print axioms Face.GridEquations.vertex_support
 #print axioms Admissible.vertex_table
 #print axioms Vanishing.vertex_table
+
+#check @EndDegree.union
+#check @LocalDegree.cross
+#check @Piece.corrected
+#check @Piece.compare
+#check @Piece.read_eq
+#check @Piece.factor
+#check @Face.VertexEquations.product
+#check @Piece.Factors.twist
+#check @Face.VertexEquations.law
+#check @Face.VertexLaw.closed
+#check @Face.VertexLaw.projective
+#check @Admissible.graded_table
+#check @Vanishing.graded_table
+#print axioms EndDegree.union
+#print axioms LocalDegree.cross
+#print axioms Piece.corrected
+#print axioms Piece.compare
+#print axioms Piece.read_eq
+#print axioms Piece.factor
+#print axioms Face.VertexEquations.product
+#print axioms Piece.Factors.twist
+#print axioms Face.VertexEquations.law
+#print axioms Face.VertexLaw.closed
+#print axioms Face.VertexLaw.projective
+#print axioms Admissible.graded_table
+#print axioms Vanishing.graded_table

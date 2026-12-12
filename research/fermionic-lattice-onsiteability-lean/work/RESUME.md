@@ -36,3 +36,5 @@
 13:34 UTC。[开边四层实现](../output/Grid.md#open-edge--真实开边上的四层偶电路)现已通过 `Vanishing.edge_table` 接到主候选。[展开报告](check/edge-table-audit.log)含实际矩形与新增分次正则槽。正式模块 40,215 行，根审计 210 项。`OpenGates` 中的选择依边及环面，仍需固定模式。下一步将相离的开边电路并放，按式 (10) 消去中段，处理顶点、控制、跨体积局域下降与原盘匹配。
 
 13:47 UTC。主路径到 [`Vanishing.vertex_table`](../output/Grid.md#vertex-support--顶点支撑与精确群律)。[专项报告](check/vertex-table-audit.log)和[根报告](check/result.log)已验。共 41,008 行，根报告 219 项。固定标签时的中段共轭消去及各顶点代数正规化已证。下一步从 `Cut.Normalizes.split_homogeneous` 和 `Face.corner_split` 取式 (11)–(12) 的分次因子。跨体积原型、控制、下降、匹配和一般充分性未证。
+
+13:57 UTC。已验 [`GradedTable`](../output/Onsiteability/GradedTable.lean)、[式 (11)](check/vertex-factor-audit.log)和[式 (12)](check/graded-table-audit.log)。正式 41,599 行，根报告 232 项。下一步处理固定标签光锥可读范围以及跨环面原型。此前 `EdgeTable` 允许各边独立实现，`Piece.read` 仅在同一命名代数且作用相同时给出字面相同的选择。仍需统一平移规则、量子控制、两次下降、原盘匹配和一般充分性。低优先级逐项编译保持单锁。

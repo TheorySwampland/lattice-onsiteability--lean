@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T13:47:13Z
-real 1.53
-user 0.48
-sys 0.86
-Checking AuditResult at 2026-12-12T13:47:42Z
+Checking Onsiteability at 2026-12-12T13:57:05Z
+real 2.24
+user 0.47
+sys 0.91
+Checking AuditResult at 2026-12-12T13:57:18Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -2622,6 +2622,90 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.Face.GridEquations.vertex_support' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Admissible.vertex_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Vanishing.vertex_table' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 2.22
-user 1.16
-sys 0.88
+@EndDegree.union : ∀ {u : U} {ι : Type} {I : Finset ι} {t : ι → Region} {a : ι → Bit},
+  (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (t i) (t j)) →
+    (∀ i ∈ I, EndDegree (t i) u (a i)) → EndDegree (I.sup t) u (∏ i ∈ I, a i)
+@LocalDegree.cross : ∀ {R S : Region} {u v : U} {b c : Bit},
+  LocalDegree R u b → LocalDegree S v c → Disjoint R S → act u v = phase (crossingSign b c) * v
+@Piece.corrected : ∀ {R S : Region} {u x : U} {b : Bit},
+  Piece R S u x b → Disjoint R S → LocalEven (R ⊔ S) u → Cut.AgreesOn u (x * parityPower (regionParity R) b) R
+@Piece.compare : ∀ {R S T : Region} {u v x y : U} {b c : Bit},
+  Piece R S u x b →
+    Piece R T v y c →
+      Disjoint R S →
+        Disjoint R T → LocalEven (R ⊔ S) u → LocalEven (R ⊔ T) v → Cut.AgreesOn u v R → b = c ∧ ∃! z, x = phase z * y
+@Piece.read_eq : ∀ {R : Region} {u v : U}, Cut.AgreesOn u v R → Piece.read R u = Piece.read R v
+@Piece.factor : ∀ {ι : Type} {u : U} {t : ι → Region} {I : Finset ι},
+  (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (t i) (t j)) →
+    LocalEven (I.sup t) u → (∀ i ∈ I, Cut.Normalizes u (t i)) → Piece.Factors t I u
+@Face.VertexEquations.product : ∀ {N n : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {D j r m b : ℕ} {A T A' T' : G →* U} {Y : Grid N → G → U} {P : Grid N → G →* U}
+  {E : Face.Side → Grid N → B → B → Circuit} {c : Cell},
+  Face.VertexEquations s c D n b r j m A T A' T' Y P E →
+    0 < n →
+      0 < N →
+        ∀ (g : B) (z : Grid N → B),
+          have X := Face.reduced s A' T' Y P E g z;
+          have K := Face.atVertex (Face.balanced c D B) n (Face.edgeLoss b (Face.radius r j m));
+          have V := fun i => Piece.unitary (K i) X;
+          have ε := fun i => Piece.degreeAt (K i) X;
+          (∀ (i : Grid N),
+              LocalDegree (K i) (V i) (ε i) ∧
+                EndDegree (K i) X (ε i) ∧ Cut.AgreesOn X (V i * parityPower (regionParity (K i)) (ε i)) (K i)) ∧
+            ∏ i, ε i = 1 ∧ ∃! a, X = phase a * Face.across V
+@Piece.Factors.twist : ∀ {ι : Type} {u v w y : U} {I : Finset ι} {t : ι → Region},
+  Piece.Factors t I y →
+    Piece.Factors t I u →
+      Piece.Factors t I v →
+        (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (t i) (t j)) →
+          LocalEven (I.sup t) y →
+            Cut.Preserves w →
+              (∀ i ∈ I, Carries w (t i) (t i)) →
+                y = u * act w v →
+                  ∀ {i : ι},
+                    i ∈ I →
+                      Piece.degreeAt (t i) y = Piece.degreeAt (t i) u * Piece.degreeAt (t i) v ∧
+                        ∃! a, Piece.unitary (t i) y = phase a * (Piece.unitary (t i) u * act w (Piece.unitary (t i) v))
+@Face.VertexEquations.law : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N n D j r m b : ℕ} {q : Site → G →* U} {A T Q A' T' : G →* U} {Y : Grid N → G → U} {P : Grid N → G →* U}
+  {E : Face.Side → Grid N → B → B → Circuit} {c : Cell},
+  Face.VertexEquations s c D n b r j m A T A' T' Y P E →
+    Face.CommonPad e c D (2 * n * N) m q A T Q A' T' →
+      0 < n →
+        0 < N →
+          Face.VertexLaw s (Face.atVertex (Face.balanced c D B) n (Face.edgeLoss b (Face.radius r j m))) T'
+            (Face.reduced s A' T' Y P E)
+@Face.VertexLaw.closed : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e} {N : ℕ}
+  {T' : G →* U} {K : Grid N → Region} {X : B → (Grid N → B) → U},
+  Face.VertexLaw s K T' X →
+    ∀ (i : Grid N) (g h : B) (z : Grid N → B),
+      Piece.degreeAt (K i) (X (g * h) z) = Piece.degreeAt (K i) (X g z) * Piece.degreeAt (K i) (X h (g⁻¹ • z))
+@Face.VertexLaw.projective : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N : ℕ} {T' : G →* U} {K : Grid N → Region} {X : B → (Grid N → B) → U},
+  Face.VertexLaw s K T' X →
+    ∀ (i : Grid N) (g h : B) (z : Grid N → B),
+      ∃! a,
+        Piece.unitary (K i) (X (g * h) z) =
+          phase a * (Piece.unitary (K i) (X g z) * act (T' (lift s g)) (Piece.unitary (K i) (X h (g⁻¹ • z))))
+@Admissible.graded_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B],
+  Admissible e f →
+    Central e → (∃ r, ∀ (D : Disk), D.Large r → ∃ a, a.Agrees D r f s ∧ After.Initial a D r f s) → GradedTable s f
+@Vanishing.graded_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B], Vanishing s f → Central e → Admissible e f → GradedTable s f
+'Onsiteability.EndDegree.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LocalDegree.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.read_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.VertexEquations.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.Factors.twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.VertexEquations.law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.VertexLaw.closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.VertexLaw.projective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.graded_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.graded_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.11
+user 1.13
+sys 0.84
