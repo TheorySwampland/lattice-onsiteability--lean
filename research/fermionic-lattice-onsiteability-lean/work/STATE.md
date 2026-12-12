@@ -207,3 +207,7 @@
 ## 不同切口的相容实现
 
 11:12–11:30 UTC。十九模块新增 1,236 行，累计 32,664 行。`Restriction.outer_choice`、`Admissible.disk_degree`、`Admissible.disk_phase`、`Admissible.complete_disk`、`vanishing_iff_independent_arc`、`vanishing_iff_independent_correction` 和 `Vanishing.measurements` 已核。见[共同设备及完整盘宇称](../output/Cut.md#common-disk--不同盘切口的物理补齐)、[逐弧等价与读数](../output/Interval.md#arbitrary-cut--不同切口的合成与测量)、[二十七项专项](check/disk-comparison-audit.log)、[一百五十四项根审计](check/result.log)。仅标准公理。下一步从原盘限制和真实物理门截断读出面补稿式 (6) 的有限指标表，处理切窗及方格转移。
+
+## 面指标表的单盘提取
+
+11:31–11:46 UTC。十一模块新增 769 行，累计 33,433 行。`Admissible.disk_table` 从第一层支撑和指标提取唯一正值平方表，`Vanishing.disk_table` 为主消失条件的推论。角度任意、环面兼容尾上精确相等。见[公式及方向](../output/Cut.md#physical-table--纯物理盘的有限指标表)和[十八项专项审计](check/disk-table-audit.log)。根报告仍在上一阶段。下一步处理面补稿式 (5) 物理平直切窗与方格的实际比较。

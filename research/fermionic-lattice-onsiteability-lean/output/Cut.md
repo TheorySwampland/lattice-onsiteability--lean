@@ -166,3 +166,24 @@ with both actual tables of index one. The squared index of $B_g$ is a positive c
 [DiskComparison](Onsiteability/DiskComparison.lean) now proves the third comparison and signed fourth comparison for arbitrary cuts of the same disk. [CompleteDisk](Onsiteability/CompleteDisk.lean) takes any target passing the disk and boundary tests, packs it once and fixes two further product actions. It completes the resulting gate table on each long arc from any valid source for that arc. The three products and the gate table precede the arc.
 
 这实现[面补稿式 (3)](../input/supplement/face.md#共同边带)在单设备题面中的补齐。真表示和补充盘宇称同时加入。可分别保留两套原盘的数据，无须假定两侧在补充空间取同一种表示。适用范围是同一几何圆盘的不同保留格点、设备和盘酉，尚未涉及圆盘转方格。[专项核验](../work/check/disk-comparison-audit.log)。
+
+## Physical table · 纯物理盘的有限指标表
+
+[Admissible.disk_table](Onsiteability/DiskTable.lean) uses only a uniform family of disk lifts passing the core, support and full index tests of `After.Initial`. [Vanishing.disk_table](Onsiteability/DiskTable.lean) specializes it to the original disk-level vanishing hypothesis. The table is obtained before choosing any arc, with no associator or four-phase input. The precise scope is printed in [the audit](../work/check/disk-table-audit.log).
+
+For each sufficiently large closed physical disk, truncate the original periodic gates there, with empty circuit at the identity. [PlainReference](Onsiteability/PlainReference.lean) obtains the core action on **all** local operators. [Truncation](Onsiteability/Truncation.lean) proves that the cutoffs have exactly equal values on every sufficiently large compatible torus. Compute $\Theta$ using precisely the physical parity.
+
+For `CircleNet.flow` the orientation is the squared dimension ratio for left input going to right output. In the inverse-conjugation overlap convention the [orientation identity](Onsiteability/FlowOverlap.lean) is
+$$
+\operatorname{overlapIndex}(u)^2 = \operatorname{flow}(u)^{-1}.
+$$
+[FlowTable](Onsiteability/FlowTable.lean) proves constancy at arbitrary real cuts and the alternatives $a^2/b^2$ and $2a^2/b^2$ for positive integers $a,b$.
+
+[PhysicalTable](Onsiteability/PhysicalTable.lean) and [DefectFlow](Onsiteability/DefectFlow.lean) compare the original disk witness with a second lift which only has to agree on the core and satisfy the two-way range bound. The ordinary physical cutoff is placed in this second role using [PlainFlow](Onsiteability/PlainFlow.lean). Its defect is literally unchanged. [Subcircle](Onsiteability/Subcircle.lean) and exact spectator stability remove the enlarged net from the numerical measurement. [PlainPrimitive](Onsiteability/PlainPrimitive.lean) reads $\rho$ from the squared flow of the relative lift. For every cut $t$ the result is
+$$
+\rho(1)=1,\qquad
+\rho(g)\rho(h)\operatorname{flow}_t(\Theta(g,h))=\rho(gh).
+$$
+[Uniqueness](Onsiteability/FlowPrimitive.lean) follows because the quotient of two positive solutions is a character of a finite group.
+
+对应[面补稿式 (4)、(6)](../input/supplement/face.md#原型的取得)。`ρ` 是该文正向指标的平方表。其正性和两种数值形式直接由分次代数推出。此处仅固定一张圆盘的物理截断，尚未把不同半径和方形面的指标对齐。

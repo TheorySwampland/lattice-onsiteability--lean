@@ -156,3 +156,7 @@
 ## 盘内设备的补齐与换码
 
 11:12–11:30 UTC。查本地 GDM、OpenAI、TNLean 源码路径索引中的局域块、MatrixUnit、Swap、Reindex 和 QCA。网上命中 [TNLean #5790](https://github.com/LionSR/TNLean/issues/5790) 的有限自旋链代数与直系嵌入议题，未将议题描述当成可直接调用的分次盘定理。原先移植的 GDM CAR 与有限块基础继续经本工程的满矩阵单位使用。实际复用 `Chart.swap`、`exchange_all`、`Pack.modes`、`Pack.disjoint_add`、`BosonChange` 和 `has_regular_padding`。单设备格式只许一个玻色因子，故把旧标签、余因子、群标签三者一次换入同维新标签。依赖锁中 [Mathlib 的阶乘整除和正性](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Data/Nat/Factorial/Basic.lean)直接引用。未新引入外部源码或改变许可。
+
+## 指标表的方向约定
+
+11:31–11:45 UTC。针对分次 QCA 指标、Majorana 位移及 GNVW 支撑因子查重，见 [TNLean #7122](https://github.com/LionSR/TNLean/issues/7122)。该项的相邻块支撑代数工作不足以直接调用为本题有限混合分次圈的定量重叠公式。实际复用本工程 `Cut.overlap_index_sq`、`overlapIndex_padding`、`CircleNet.Range.product`、`Band.shape`、`placed_perm` 与 `finite_positive_character`。同一有向量用有理数平方表示。无新增第三方源码。

@@ -223,3 +223,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Common disk · 任意切口的测量及相容构造
 
 [Face (3)](../input/supplement/face.md#共同边带) maps to [packing into one actual device](Cut.md#common-disk--不同盘切口的物理补齐). [Comparison (2)–(7)](../input/supplement/comparison.md) maps to [arbitrary-cut phase and degree comparison](Onsiteability/DiskComparison.lean), [completion](Onsiteability/CompleteDisk.lean), [two proved equivalences and the universal measurement test](Interval.md#arbitrary-cut--不同切口的合成与测量), and [audit](../work/check/disk-comparison-audit.log). 同一圆盘两种原始切口不必有相同格点和设备表。分次等价由实际玻色换码实现，含物理格点缺失情形。
+
+## Physical table · 面补稿式 (4)、(6)
+
+[Face (4), (6)](../input/supplement/face.md#原型的取得) map to the [disk table proof](Cut.md#physical-table--纯物理盘的有限指标表), [original-gate definitions](Onsiteability/PlainReference.lean) and [audit](../work/check/disk-table-audit.log). 式 (6) 采用正向支撑代数指标的平方。其与题面逆共轭重叠公式的关系已单独核验。当前单盘公式不依赖式 (5)。
