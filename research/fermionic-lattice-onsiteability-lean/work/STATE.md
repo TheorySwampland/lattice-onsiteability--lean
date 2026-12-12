@@ -339,3 +339,7 @@
 ## 环面电路到物理盘
 
 16:49–16:55 UTC。六模块净增 290 行，累计 51,951 行。由环面输入电路加一层实际逐点辅助表示，并同时截断基变换及其与输入的乘积。复用 `ValidCircuit.grow`、`ValidCircuit.patch`、`cutoff_on_disk`、`Blocking.region_split`、`ancillary_restriction`。[专项 15 项](check/calculated-disk-audit.log)和[根报告 364 项](check/result.log)公理仅标准三项的子集。
+
+## 三段弧与端点调整
+
+16:55–17:00 UTC。七模块净增 365 行，累计 52,316 行。复用 `CircleNet.Step.localize`、`LocalEven.trim`、`Cut.patch_factor`、`Disk.Long.caps` 和 `Blocking.calculated_disk`。由三个扇区电路及其准确乘积，给出原盘的实际截断、允许的两端调整和实际两半。[专项 16 项](check/sector-reading-audit.log)均为标准三项。根报告停在 364 项。

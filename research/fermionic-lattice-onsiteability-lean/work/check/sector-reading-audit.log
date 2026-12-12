@@ -1,0 +1,186 @@
+Checking AuditSectorReading at 2026-12-12T17:00:40Z
+def Onsiteability.Cut.sector : Cut → Disk → ℕ → Arc → Finset Site :=
+fun d D r I => d.expanded D r I.start I.length
+def Onsiteability.Cut.Sectors : {B : Type} →
+  Cut → Disk → Arc → ℝ → (Site → Region) → ℕ → ℕ → (B → B → U) → (B → B → U) → (B → B → U) → Prop :=
+fun {B} d D I t n r m P H Q =>
+  ∀ (g h : B),
+    Implemented n (↑(d.sector D r (I.first t))) 0 m (P g h) ∧
+      Implemented n (↑(d.sector D r (I.last t))) 0 m (H g h) ∧ Implemented n (↑(d.sector D r (I.outside D))) 0 m (Q g h)
+def Onsiteability.Arc.outside : Arc → Disk → Arc :=
+fun I D => { start := I.start + I.length, length := D.circumference - I.length }
+def Onsiteability.Blocking.sectorCost : ℕ → ℕ → ℕ :=
+fun j n => j + n + j + (j + n + j + (j + n + j))
+@CircleNet.Step.sector_quotient : ∀ {s : CircleNet} {a b e w : ℝ} {L m : ℕ} {C : Circuit} {p q : U},
+  s.Step L m e →
+    0 ≤ e →
+      ↑m * e ≤ w →
+        a + w ≤ b - w →
+          ValidCircuit s.n (↑s.active) L m C →
+            value C = q * p →
+              LocalEven (s.arc (a - w) (b + w)) p →
+                LocalEven (s.arc (b - w) (a + s.period + w)) q →
+                  LocalEven (s.arc (a - w) (a + w) ⊔ s.arc (b - w) (b + w)) (p * (value (cutoff (s.slice a b) C))⁻¹)
+@Cut.outside_slice : ∀ {D : Disk} {r : ℕ} (d : Cut) (c : Cell) (hd : D.Large r) (I : Arc),
+  (d.circle c hd).slice (I.start + I.length - ↑r) (I.start + (d.circle c hd).period + ↑r) = d.sector D r (I.outside D)
+@Cut.sector_quotient : ∀ {D : Disk} {I : Arc} {r m : ℕ} {d : Cut} {c : Cell} {C : Circuit} {p q : U},
+  D.Large r →
+    D.Long r I →
+      8 * m * m ≤ r →
+        ValidCircuit (d.net D r c) (↑(d.belt D r)) 0 m C →
+          value C = q * p →
+            LocalEven ((d.sector D r I).sup (d.net D r c)) p →
+              LocalEven ((d.sector D r (I.outside D)).sup (d.net D r c)) q →
+                LocalEven ((d.ends D r I).sup (d.net D r c)) (p * (value (cutoff (d.strip D r I.start I.length) C))⁻¹)
+@Cut.physical_caps : ∀ {D : Disk} {I : Arc} {r m : ℕ} {d : Cut} {c : Cell} {p : U},
+  D.Large r →
+    D.Long r I →
+      Bidirectional (d.net D r c) d.inside m p →
+        m ≤ 11 * (r * r) →
+          LocalEven ((d.ends D r I).sup (d.net D r c)) p →
+            ∃ x y, EndpointPair (d.endRegion D r c I.start) (d.endRegion D r c (I.start + I.length)) x y ∧ p = x * y
+Cut.sector_sub : ∀ (d : Cut) (D : Disk) (r : ℕ) (I : Arc), d.sector D r I ⊆ d.belt D r
+@Cut.sector_mono : ∀ {D : Disk} {I : Arc} {r : ℕ} {d : Cut} {J : Arc},
+  I.start ≤ J.start → J.start + J.length ≤ I.start + I.length → d.sector D r J ⊆ d.sector D r I
+@Cut.sector_adjust : ∀ {D : Disk} {I : Arc} {r m : ℕ} {d : Cut} {c : Cell} {C : Circuit} {q : U} {t : ℝ}
+  {P H : Circuit},
+  D.Large r →
+    D.Long r I →
+      8 * m * m ≤ r →
+        0 ≤ t →
+          t ≤ I.length →
+            ValidCircuit (d.net D r c) (↑(d.belt D r)) 0 m C →
+              ValidCircuit (d.net D r c) (↑(d.sector D r (I.first t))) 0 r P →
+                ValidCircuit (d.net D r c) (↑(d.sector D r (I.last t))) 0 r H →
+                  value C = q * (value P * value H) →
+                    LocalEven ((d.sector D r (I.outside D)).sup (d.net D r c)) q →
+                      ∃ x y,
+                        EndpointPair (d.endRegion D r c I.start) (d.endRegion D r c (I.start + I.length)) x y ∧
+                          x * y * value (cutoff (d.strip D r I.start I.length) C) = value P * value H
+@Restriction.sector_factors : ∀ {D : Disk} {I : Arc} {r m : ℕ} {c : Cell} {t : ℝ} {B : Type} {a : Restriction B}
+  {P H Q : B → B → U},
+  D.Large r →
+    D.Long r I →
+      8 * m * m ≤ r →
+        buffer r ≤ t →
+          t + buffer r ≤ I.length →
+            (∀ (g k : B), ValidCircuit (a.cut.net D r c) (↑(a.cut.belt D r)) 0 m (a.boundary g k)) →
+              (∀ (g k : B), Implemented (a.cut.net D r c) (↑(a.cut.sector D r (I.first t))) 0 r (P g k)) →
+                (∀ (g k : B), Implemented (a.cut.net D r c) (↑(a.cut.sector D r (I.last t))) 0 r (H g k)) →
+                  (∀ (g k : B), LocalEven ((a.cut.sector D r (I.outside D)).sup (a.cut.net D r c)) (Q g k)) →
+                    (∀ (g k : B), value (a.boundary g k) = Q g k * (P g k * H g k)) →
+                      ∀ (F G : B → B → B → U),
+                        ∃ i,
+                          i.Factors a D r I c ∧
+                            i.split = t ∧
+                              (i.interval a D r I = fun g k => P g k * H g k) ∧
+                                i.leftPart = P ∧ (∀ (g k : B), value (i.last g k) = H g k) ∧ i.gammaL = F ∧ i.gammaR = G
+@Cut.sector_boundary : ∀ {D : Disk} {I : Arc} {r m : ℕ} {d : Cut} {t : ℝ} {n : Site → Region} {u v z : U},
+  Implemented n (↑(d.sector D r (I.first t))) 0 m u →
+    Implemented n (↑(d.sector D r (I.last t))) 0 m v →
+      Implemented n (↑(d.sector D r (I.outside D))) 0 m z → Implemented n (↑(d.belt D r)) 0 (m + (m + m)) (z * (u * v))
+@Cut.patch_sector : ∀ {D : Disk} {I : Arc} {r m : ℕ} {d : Cut} {j : ℕ} (c : Cell),
+  D.Large r → m + 8 * j ≤ r → patch d.inside (d.sector D m I) j ⊆ d.sector D r I
+@Blocking.sector_implemented : ∀ {D : Disk} {I : Arc} {r m : ℕ} {c : Cell} {p : U} {L j k : ℕ} {b : Blocking L}
+  {W : Circuit},
+  D.Large r →
+    m + 8 * (j * j) ≤ r →
+      ValidCircuit (b.net c) (↑(b.inside D)) 0 j W →
+        Implemented (b.net c) (↑((b.cut D).sector D m I)) 0 k p →
+          Implemented ((b.cut D).net D r c) (↑((b.cut D).sector D r I)) 0 (j + k + j) (act (value W)⁻¹ p)
+@Blocking.cap_even : ∀ {D : Disk} {r m : ℕ} {c : Cell} {p : U} {t : ℝ} {L j : ℕ} {b : Blocking L} {W : Circuit},
+  D.Large r →
+    m + 8 * (j * j) ≤ r →
+      ValidCircuit (b.net c) (↑(b.inside D)) 0 j W →
+        LocalEven (((b.cut D).capSites D m t).sup (b.net c)) p →
+          LocalEven ((b.cut D).endRegion D r c t) (act (value W)⁻¹ p)
+@Cut.Sectors.pull : ∀ {D : Disk} {I : Arc} {r m : ℕ} {c : Cell} {t : ℝ} {L j k : ℕ} {b : Blocking L} {W : Circuit}
+  {B : Type} {P H Q : B → B → U},
+  (b.cut D).Sectors D I t (b.net c) m k P H Q →
+    D.Large r →
+      m + 8 * (j * j) ≤ r →
+        ValidCircuit (b.net c) (↑(b.inside D)) 0 j W →
+          (b.cut D).Sectors D I t ((b.cut D).net D r c) r (j + k + j) (pairIn (value W)⁻¹ P) (pairIn (value W)⁻¹ H)
+            (pairIn (value W)⁻¹ Q)
+@Cut.Sectors.build : ∀ {D : Disk} {I : Arc} {r m : ℕ} {d : Cut} {t : ℝ} {B : Type} {P H Q : B → B → U}
+  {n : Site → Region},
+  d.Sectors D I t n r m P H Q →
+    ∃ C, ∀ (g h : B), ValidCircuit n (↑(d.belt D r)) 0 (m + (m + m)) (C g h) ∧ value (C g h) = Q g h * (P g h * H g h)
+@Cut.Sectors.interval : ∀ {D : Disk} {I : Arc} {r m : ℕ} {d : Cut} {c : Cell} {t : ℝ} {B : Type} {a : Restriction B}
+  {P H Q : B → B → U},
+  d.Sectors D I t (d.net D r c) r m P H Q →
+    D.Large r →
+      D.Long r I →
+        buffer r ≤ t →
+          t + buffer r ≤ I.length →
+            8 * (m + (m + m)) * (m + (m + m)) ≤ r →
+              a.cut = d →
+                (∀ (g k : B),
+                    ValidCircuit (d.net D r c) (↑(d.belt D r)) 0 (m + (m + m)) (a.boundary g k) ∧
+                      value (a.boundary g k) = Q g k * (P g k * H g k)) →
+                  ∀ (F G : B → B → B → U),
+                    ∃ i,
+                      i.Factors a D r I c ∧
+                        i.split = t ∧
+                          (i.interval a D r I = fun g k => P g k * H g k) ∧
+                            i.leftPart = P ∧ (∀ (g k : B), value (i.last g k) = H g k) ∧ i.gammaL = F ∧ i.gammaR = G
+@Blocking.sector_reading : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {L r j k : ℕ} {b : Blocking L} {f : Family G} {Y : B → U} {D : Disk} {v : Site → G →* U} {W : Circuit} {l m n : ℕ}
+  {I : Arc} {t : ℝ} {P H Q : B → B → U},
+  D.Large (margin r) →
+    FitsDisk D L r →
+      b.Bounded r →
+        (∀ x ∈ b.anchor, Onsite e (b.auxiliary x) (v x)) →
+          (∀ (g : G), ValidCircuit f.cell.net (↑(torus L)) L k (f.volume L g)) →
+            (∀ (g : G),
+                ∀ X ∈ localAlg ((D.core (margin r)).sup f.cell.net), PlaneValue f g X ((conjugate (f.op L g)) X)) →
+              ValidCircuit (b.net f.cell) (↑(torus L)) L j W →
+                j + (k + 1) ≤ r →
+                  (∀ (g : B), Implemented (b.net f.cell) (↑(b.inside D)) 0 l (Y g)) →
+                    l ≤ r →
+                      (∀ (g : B),
+                          ∀ X ∈ localAlg ((patch (b.inside D) (D.core (margin r)) (j * j)).sup (b.net f.cell)),
+                            (conjugate (Y g)) X =
+                              (conjugate (act (value W) (f.op L (lift s g) * b.product v (lift s g)))) X) →
+                        D.Long (margin r) I →
+                          buffer (margin r) ≤ t →
+                            t + buffer (margin r) ≤ I.length →
+                              m + 8 * (j * j) ≤ margin r →
+                                8 * Blocking.sectorCost j n * Blocking.sectorCost j n ≤ margin r →
+                                  (b.cut D).Sectors D I t (b.net f.cell) m n P H Q →
+                                    (∀ (g h : B),
+                                        defect s (regionParity ((b.inside D).sup (b.net f.cell))) Y g h =
+                                          Q g h * (P g h * H g h)) →
+                                      ∀ (F G₀ : B → B → B → U),
+                                        have w := value (cutoff (b.inside D) W);
+                                        ∃ Z u i,
+                                          Onsite e (b.bulkReg D (margin r)) Z ∧
+                                            u.cut = b.cut D ∧
+                                              u.Agrees D (margin r) f s ∧
+                                                u.BoundaryValid D (margin r) f s ∧
+                                                  i.Factors u D (margin r) I f.cell ∧
+                                                    i.split = t ∧
+                                                      raisedLift s w u.disk Z = Y ∧
+                                                        (pairIn w (i.interval u D (margin r) I) = fun g k =>
+                                                            P g k * H g k) ∧
+                                                          pairIn w i.leftPart = P ∧
+                                                            (∀ (g k : B), ⋯ = H g k) ∧ i.gammaL = ⋯ ∧ i.gammaR = ⋯
+'Onsiteability.CircleNet.Step.sector_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.outside_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.sector_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.physical_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.sector_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.sector_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.sector_adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.sector_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.sector_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.patch_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.sector_implemented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.cap_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Sectors.pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Sectors.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Sectors.interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.sector_reading' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.69
+user 0.49
+sys 0.86

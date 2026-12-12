@@ -41,3 +41,11 @@ $$
 [CoreConjugacy](Onsiteability/CoreConjugacy.lean) cuts both $W$ and the product of $W$ with the actual input circuit. This second use checks the action of the cut $W$ on the output of the input circuit. [CoreCircuit](Onsiteability/CoreCircuit.lean) appends the true auxiliary product as a layer. [CalculatedDisk](Onsiteability/CalculatedDisk.lean) combines the two calculations. The only agreement inside the disk required of $Y$ is its action on the patch obtained by enlarging the core by the range of the cut $W$.
 
 [专项 15 项](../work/check/calculated-disk-audit.log)保留了完整类型。`Blocking.calculated_disk` 还需要实际的扩大盘电路、上述局域等式以及带内准确实现共轭缺陷的电路。原盘的宇称、平面作用、正逆传播和两个指标检验在此条件下都由证明给出。
+
+## Three sectors · 同一代表的两半区间
+
+[The long arc](../input/supplement/match.md#长弧的左端) is treated without identifying a prescribed sector circuit with the circuit produced by the cutoff. Write the full defect as $Q(PH)$, with $Q$ the omitted arc. On an input strictly in the middle, the inverse acts first by $Q^{-1}$, which fixes the input. The inverse circuit agrees there with the inverse cutoff. [SectorQuotient](Onsiteability/SectorQuotient.lean) therefore localizes $(PH)\,\mathrm{cutoff}^{-1}$ to the end regions. [SectorCap](Onsiteability/SectorCap.lean) and [SectorAdjust](Onsiteability/SectorAdjust.lean) use its propagation to split it into homogeneous endpoint factors in the physical caps of width $r$. The wider caps used for measuring degree enter only after this construction.
+
+[SectorFactors](Onsiteability/SectorFactors.lean) retains the given first and last circuits. [SectorPatch](Onsiteability/SectorPatch.lean) grows supports by the light cone of the basis change. [SectorProgram](Onsiteability/SectorProgram.lean) concatenates three genuine implementations and [SectorReading](Onsiteability/SectorReading.lean) recovers the exact prescribed values after raising the measured disk and interval back to the working basis.
+
+[专项 16 项](../work/check/sector-reading-audit.log)给出 `Blocking.sector_reading` 的完整前提和核验。这里用一套边带电路得到了允许的左右端点调整。分次齐次端点可以同为奇。尚需为两个下降阶段分别给出 `Y` 的内区比较、三个扇区的实际门表和精确乘积。

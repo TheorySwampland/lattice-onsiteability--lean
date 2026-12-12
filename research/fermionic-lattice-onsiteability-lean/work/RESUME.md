@@ -68,3 +68,5 @@
 16:48 UTC。由 `04db3e0` 接到 [LiftedReduction](../output/Onsiteability/LiftedReduction.lean)，正式 51,661 行。[专项 20 项](check/lifted-reduction-audit.log)已验。原盘与工作基的恒等式已接通，下一步在 `Blocking` 上用 `ancillary_restriction`、`region_split` 和 `cutoff_on_disk` 实现 `Cut.withoutBulk_agrees`。然后构造 (7) 的对角边带电路和截弧、(2)–(4) 的受控门。`GradeDisks`、`ScalarDisks` 仍是未证前提。
 
 16:55 UTC。由 `cd83a7c` 推到 [Blocking.calculated_disk](../output/Onsiteability/CalculatedDisk.lean)。正式 51,951 行，根报告 364 项。续接在 [Matching](../output/Matching.md#calculated-disk--从环面电路截到物理圆盘)。把全缺陷写作补弧乘第一段乘第二段，用逆电路在弧中部的作用计算与按支撑截断所得酉的商，再以 `Cut.patch_factor` 获得题面端帽。工作盘及三段物理电路、原作用的内区比较仍待实现。
+
+17:00 UTC。由 `705ea0a` 接到 [Blocking.sector_reading](../output/Onsiteability/SectorReading.lean)，正式 52,316 行。已解决同一盘电路的选弧、截断差与半区间。继续用 `Resolution.gate` 形成输出标记上的标量盘密度，合成真表示截面，再用 `defect_change` 和 `defect_phase` 算出三个扇区的精确乘积。要把测量时的标签投影局限在移位完整的读数区域。其后还需物理格点支撑、内区局域一致性及分次顶点版。

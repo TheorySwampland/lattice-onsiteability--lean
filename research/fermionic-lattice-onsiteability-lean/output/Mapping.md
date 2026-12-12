@@ -357,3 +357,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Calculated disk · 扩大盘缩回题面
 
 [Geometry and propagation](../input/supplement/match.md#几何和传播) and [transport](../input/supplement/comparison.md#运送原见证) use [the circuit and core comparison](Matching.md#calculated-disk--从环面电路截到物理圆盘) and its [audit](../work/check/calculated-disk-audit.log). 该处从给定工作盘回到满足题面检验的盘，工作盘的构造仍须补齐。
+
+## Three sectors · 两半与补弧
+
+[Match (4)–(5)](../input/supplement/match.md#长弧的左端) and the half-interval in (60) use [the explicit cutoff comparison](Matching.md#three-sectors--同一代表的两半区间) and [audit](../work/check/sector-reading-audit.log). 从补弧和两半电路出发，证明所需端点调整存在，同时保留同一左半酉。
