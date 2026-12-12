@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T05:45:13Z
-real 2.34
-user 0.60
-sys 0.99
-Checking AuditResult at 2026-12-12T05:45:16Z
+Checking Onsiteability at 2026-12-12T05:53:46Z
+real 2.23
+user 0.56
+sys 1.04
+Checking AuditResult at 2026-12-12T05:53:48Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -129,6 +129,36 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.RegularNet.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.OddEndpoint.four' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.OddEndpoint.correction_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 1.96
+@Route.pair_layers : ∀ {L r : ℕ} {n : Site → Region} {S : Set Site} {i k : Site} (f : Site → Address),
+  Route L r S i k →
+    (∀ a ∈ S, f a ∈ (n a).1) →
+      ∃ l d, ValidLayer n S L r l ∧ ValidLayer n (S \ {i}) L r d ∧ layerValue l * layerValue d = pairGate (f i) (f k)
+@OddEndpoint.regular_choice : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e)
+  {F : Family G} {D : Disk} {r : ℕ} {a : Restriction B} {A : Finset Site} [Finite B],
+  Central e →
+    a.Agrees D r F s →
+      a.BoundaryValid D r F s →
+        A ⊆ a.cut.belt D r →
+          (∀ u ∈ A, a.cut.pad u = none) →
+            2 * Nat.card B ≤ r →
+              ∃ a',
+                a'.cut.inside = a.cut.inside ∧
+                  a'.boundary = a.boundary ∧
+                    (∀ (g h : B), a'.omegaBoundary D r F s g h = a.omegaBoundary D r F s g h) ∧
+                      a'.Agrees D r F s ∧
+                        a'.BoundaryValid D r F s ∧
+                          (∀ (I : Arc) (i : IntervalChoice B), i.Valid a D r I F.cell → i.Valid a' D r I F.cell) ∧
+                            ∀ (I : Arc) (i : IntervalChoice B),
+                              i.Factors a D r I F.cell →
+                                i.EvenAssociators a D r I F.cell →
+                                  i.EndpointSupport a D r I F.cell →
+                                    OddEndpoint.Room i r →
+                                      ∀ (P : SlotPath a.cut D r I A i.split) (χ : B → B → Bit),
+                                        OddEndpoint.Closed χ →
+                                          ∀ (b : B → B → B → Phase),
+                                            ∃ j, OddEndpoint.Adjusted s a a' D r I F.cell i j χ P b
+'Onsiteability.Route.pair_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.regular_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.27
 user 0.62
-sys 0.97
+sys 1.07

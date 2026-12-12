@@ -1,0 +1,189 @@
+Checking Onsiteability/RegularChoice at 2026-12-12T05:53:12Z
+real 2.39
+user 0.72
+sys 1.01
+Checking AuditRegularChoice at 2026-12-12T05:53:15Z
+structure Onsiteability.SlotPath (d : Cut) (D : Disk) (r : ℕ) (I : Arc) (A : Finset Site) (t : ℝ) : Type
+number of parameters: 6
+fields:
+  Onsiteability.SlotPath.i : Site
+  Onsiteability.SlotPath.j : Site
+  Onsiteability.SlotPath.k : Site
+  Onsiteability.SlotPath.ij : self.i ≠ self.j
+  Onsiteability.SlotPath.jk : self.j ≠ self.k
+  Onsiteability.SlotPath.ik : self.i ≠ self.k
+  Onsiteability.SlotPath.start : self.i ∈ A ∧ self.i ∈ D.cap r I.start
+  Onsiteability.SlotPath.finish : self.k ∈ A ∧ self.k ∈ D.cap r (I.start + I.length)
+  Onsiteability.SlotPath.first : Route 0 r (↑A ∩ ↑(d.expanded D r I.start t)) self.i self.j
+  Onsiteability.SlotPath.last : Route 0 r (↑A ∩ ↑(d.expanded D r (I.start + t) (I.length - t))) self.j self.k
+constructor:
+  Onsiteability.SlotPath.mk {d : Cut} {D : Disk} {r : ℕ} {I : Arc} {A : Finset Site} {t : ℝ} (i j k : Site) (ij : i ≠ j)
+    (jk : j ≠ k) (ik : i ≠ k) (start : i ∈ A ∧ i ∈ D.cap r I.start) (finish : k ∈ A ∧ k ∈ D.cap r (I.start + I.length))
+    (first : Route 0 r (↑A ∩ ↑(d.expanded D r I.start t)) i j)
+    (last : Route 0 r (↑A ∩ ↑(d.expanded D r (I.start + t) (I.length - t))) j k) : SlotPath d D r I A t
+def Onsiteability.OddEndpoint.Adjusted : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        Section e →
+          {A : Finset Site} →
+            (a : Restriction B) →
+              Restriction B →
+                (D : Disk) →
+                  (r : ℕ) →
+                    (I : Arc) →
+                      Cell →
+                        (i : IntervalChoice B) →
+                          IntervalChoice B →
+                            (B → B → Bit) → SlotPath a.cut D r I A i.split → (B → B → B → Phase) → Prop :=
+fun {G B} [Group G] [Group B] {e} s {A} a a' D r I c i j χ P b =>
+  j.split = i.split ∧
+    j.cochain = b ∧
+      j.Factors a' D r I c ∧
+        j.EvenAssociators a' D r I c ∧
+          j.EndpointSupport a' D r I c ∧
+            (∀ (g h : B),
+                j.interval a' D r I g h =
+                  i.interval a D r I g h * cord χ (RegularNet.mode 1 P.i) (RegularNet.mode 1 P.k) g h) ∧
+              (∀ (g h : B),
+                  j.leftPart g h = i.leftPart g h * cord χ (RegularNet.mode 1 P.i) (RegularNet.mode 1 P.j) g h) ∧
+                (∀ (g h k l : B), j.four a' D r I g h k l = i.four a D r I g h k l * phase (correction s χ g h k l)) ∧
+                  (j.Valid a' D r I c ↔
+                    ∀ (g h k l : B), i.four a D r I g h k l * phase (correction s χ g h k l) = phase (d3 b g h k l))
+@Route.of_walk : ∀ {L r : ℕ} {S : Set Site} {i k : Site},
+  k ∈ S → Relation.ReflTransGen (fun a b => a ∈ S ∧ Onsiteability.Small L r {a, b}) i k → Route L r S i k
+@Route.pair_layers : ∀ {L r : ℕ} {n : Site → Region} {S : Set Site} {i k : Site} (f : Site → Address),
+  Route L r S i k →
+    (∀ a ∈ S, f a ∈ (n a).1) →
+      ∃ l d, ValidLayer n S L r l ∧ ValidLayer n (S \ {i}) L r d ∧ layerValue l * layerValue d = pairGate (f i) (f k)
+@Route.pair_implemented : ∀ {L r : ℕ} {n : Site → Region} {S : Set Site} {i k : Site} (f : Site → Address),
+  Route L r S i k →
+    (∀ a ∈ S, f a ∈ (n a).1) → 2 ≤ r → ∀ (b : Bit), Implemented n S L r (parityPower (pairGate (f i) (f k)) b)
+@RegularNet.action : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B} {d : Cut}
+  {D : Disk} {r : ℕ} {A : Finset Site} (s : Section e),
+  Central e →
+    ∀ (c : Cell),
+      d.Valid D r →
+        A ⊆ d.belt D r →
+          (∀ i ∈ A, d.pad i = none) →
+            2 * Nat.card B ≤ r →
+              ∃ p V,
+                p.add = RegularNet.partialNet B A ∧
+                  Onsite e (d.inside.sup p.add) V ∧
+                    (∀ (g : G), DiskQCA p.add d.inside r (V g)) ∧
+                      ∀ i ∈ A, SpinTwist V (RegularNet.mode 1 i) (RegularNet.label B 1 i)
+@SeparatedProduct.four : ∀ {R S : Region},
+  Disjoint R S →
+    ∀ {B : Type} [inst : Group B] {D D₁ D₂ : B → U} {O O₁ O₂ L L₁ L₂ : B → B → U} {Γ Γ₁ Γ₂ : B → B → B → U},
+      (∀ (g : B), SeparatedProduct R S (D g) (D₁ g) (D₂ g)) →
+        (∀ (g h : B), SeparatedProduct R S (O g h) (O₁ g h) (O₂ g h)) →
+          (∀ (g h : B), SeparatedProduct R S (L g h) (L₁ g h) (L₂ g h)) →
+            (∀ (g h k : B), SeparatedProduct R S (Γ g h k) (Γ₁ g h k) (Γ₂ g h k)) →
+              ∀ (g h k l : B), nu D O L Γ g h k l = nu D₁ O₁ L₁ Γ₁ g h k l * nu D₂ O₂ L₂ Γ₂ g h k l
+@EndpointPair.insert_modes : ∀ {L R : Region} {a b : U},
+  EndpointPair L R a b →
+    ∀ {x y : Address},
+      x ∈ L.1 →
+        y ∈ R.1 → ∀ (t : Bit), EndpointPair L R (a * parityPower (majorana x) t) (parityPower (majorana y) t * b)
+@attached_factors : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e) (V : G →* U)
+  (χ : B → B → Bit) {F : Family G} {D : Disk} {r : ℕ} {I : Arc} {a : Restriction B} {i : IntervalChoice B}
+  {A : Finset Site} (p : Collar a.cut D r F.cell) (P : SlotPath a.cut D r I A i.split),
+  a.BoundaryValid D r F s →
+    i.Factors a D r I F.cell →
+      A ⊆ a.cut.belt D r →
+        p.add = RegularNet.partialNet B A →
+          Room i r →
+            ∀ (b : B → B → B → Phase),
+              ∃ l q,
+                (attach s V χ i (RegularNet.mode 1 P.i) (RegularNet.mode 1 P.k) l q b).Factors
+                    (Restriction.enlarged s a p V) D r I F.cell ∧
+                  (∀ (g h : B), value (l g h) = cord χ (RegularNet.mode 1 P.i) (RegularNet.mode 1 P.j) g h) ∧
+                    ∀ (g h : B), value (q g h) = cord χ (RegularNet.mode 1 P.j) (RegularNet.mode 1 P.k) g h
+@attached_law : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e) {V : G →* U}
+  {χ : B → B → Bit} {F : Family G} {D : Disk} {r : ℕ} {I : Arc} {a : Restriction B} {i : IntervalChoice B}
+  (p : Collar a.cut D r F.cell) {x m y z t w : Address} {l : B → B → Circuit} (q : B → B → Circuit)
+  (b : B → B → B → Phase),
+  Central e →
+    a.Agrees D r F s →
+      a.BoundaryValid D r F s →
+        i.Factors a D r I F.cell →
+          i.EvenAssociators a D r I F.cell →
+            i.EndpointSupport a D r I F.cell →
+              Closed χ →
+                Onsite e (a.cut.inside.sup p.add) V →
+                  SpinTwist V x z →
+                    SpinTwist V m t →
+                      SpinTwist V y w →
+                        z ≠ w →
+                          x ≠ y →
+                            x ≠ m →
+                              y ≠ m →
+                                x ∈ (a.cut.inside.sup p.add).1 →
+                                  m ∈ (a.cut.inside.sup p.add).1 →
+                                    y ∈ (a.cut.inside.sup p.add).1 →
+                                      z ∈ (a.cut.inside.sup p.add).2 →
+                                        z ∈ (p.result.endRegion D r F.cell I.start).2 →
+                                          w ∈ (p.result.endRegion D r F.cell (I.start + I.length)).2 →
+                                            (∀ (g h : B), value (l g h) = cord χ x m g h) →
+                                              have j := attach s V χ i x y l q b;
+                                              have a' := Restriction.enlarged s a p V;
+                                              j.EvenAssociators a' D r I F.cell ∧
+                                                j.EndpointSupport a' D r I F.cell ∧
+                                                  ∀ (g h k u : B),
+                                                    j.four a' D r I g h k u =
+                                                      i.four a D r I g h k u * phase (correction s χ g h k u)
+@adjust : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e) {V : G →* U}
+  {χ : B → B → Bit} {F : Family G} {D : Disk} {r : ℕ} {I : Arc} {a : Restriction B} {i : IntervalChoice B}
+  {A : Finset Site},
+  Central e →
+    a.Agrees D r F s →
+      a.BoundaryValid D r F s →
+        A ⊆ a.cut.belt D r →
+          ∀ (p : Collar a.cut D r F.cell),
+            p.add = RegularNet.partialNet B A →
+              Onsite e (a.cut.inside.sup p.add) V →
+                (∀ u ∈ A, SpinTwist V (RegularNet.mode 1 u) (RegularNet.label B 1 u)) →
+                  i.Factors a D r I F.cell →
+                    i.EvenAssociators a D r I F.cell →
+                      i.EndpointSupport a D r I F.cell →
+                        Room i r →
+                          ∀ (P : SlotPath a.cut D r I A i.split),
+                            Closed χ →
+                              ∀ (b : B → B → B → Phase),
+                                ∃ j, Adjusted s a (Restriction.enlarged s a p V) D r I F.cell i j χ P b
+@regular_choice : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e) {F : Family G}
+  {D : Disk} {r : ℕ} {a : Restriction B} {A : Finset Site} [Finite B],
+  Central e →
+    a.Agrees D r F s →
+      a.BoundaryValid D r F s →
+        A ⊆ a.cut.belt D r →
+          (∀ u ∈ A, a.cut.pad u = none) →
+            2 * Nat.card B ≤ r →
+              ∃ a',
+                a'.cut.inside = a.cut.inside ∧
+                  a'.boundary = a.boundary ∧
+                    (∀ (g h : B), a'.omegaBoundary D r F s g h = a.omegaBoundary D r F s g h) ∧
+                      a'.Agrees D r F s ∧
+                        a'.BoundaryValid D r F s ∧
+                          (∀ (I : Arc) (i : IntervalChoice B), i.Valid a D r I F.cell → i.Valid a' D r I F.cell) ∧
+                            ∀ (I : Arc) (i : IntervalChoice B),
+                              i.Factors a D r I F.cell →
+                                i.EvenAssociators a D r I F.cell →
+                                  i.EndpointSupport a D r I F.cell →
+                                    Room i r →
+                                      ∀ (P : SlotPath a.cut D r I A i.split) (χ : B → B → Bit),
+                                        Closed χ →
+                                          ∀ (b : B → B → B → Phase), ∃ j, Adjusted s a a' D r I F.cell i j χ P b
+'Onsiteability.Route.of_walk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Route.pair_layers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Route.pair_implemented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.RegularNet.action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SeparatedProduct.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.EndpointPair.insert_modes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.attached_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.attached_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.regular_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.11
+user 0.62
+sys 1.00

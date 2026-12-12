@@ -39,3 +39,8 @@ open Onsiteability
 #print axioms RegularNet.realize
 #print axioms OddEndpoint.four
 #print axioms OddEndpoint.correction_closed
+
+#check @Route.pair_layers
+#check @OddEndpoint.regular_choice
+#print axioms Route.pair_layers
+#print axioms OddEndpoint.regular_choice

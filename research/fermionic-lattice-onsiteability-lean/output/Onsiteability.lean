@@ -12,6 +12,7 @@ import Onsiteability.DegreePrimitive
 import Onsiteability.CompatiblePadding
 import Onsiteability.OddCocycle
 import Onsiteability.RegularNet
+import Onsiteability.RegularChoice
 
 /-!
 # Atlas 96, periodic fermionic onsiteability

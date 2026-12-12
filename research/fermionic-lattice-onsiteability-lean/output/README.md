@@ -30,6 +30,7 @@ lake env lean AuditIndex.lean
 lake env lean AuditTensor.lean
 lake env lean AuditCollar.lean
 lake env lean AuditOdd.lean
+lake env lean AuditRegularChoice.lean
 lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```

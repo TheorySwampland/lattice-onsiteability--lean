@@ -58,3 +58,7 @@
 ## 分次正则端点
 
 05:34–05:43 UTC。重查三家索引与公开结果。对照 TNLean 的 [KitaevOpenMajorana](https://github.com/LionSR/TNLean/blob/4be0153a42371d519310898e7af23385dd84d729/TNLean/MPS/Examples/KitaevChain/KitaevOpenMajorana.lean)，其 Majorana 反交换、哈密顿量及边模采用自旋链有限矩阵和 Jordan–Wigner 串，源码导入 QICLean。此处混合 Fock 表示已经有适用的 CAR 关系，并且需在同一表示上反复使用盘宇称与玻色标签。继续复用已移植 PaperLib、Mathlib 的群扩张和 `Commute`，未引入 QICLean 或改用另一套矩阵表示。未检得可以代替完整式 (57)、(60) 的公开 Lean 声明。
+
+## 半区间调度
+
+05:42–05:54 UTC。检查 [Mathlib 的 Relation.ReflTransGen](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Logic/Relation.lean#L513) 与链、路径 API。采用其 `head_induction_on`，在题面门直径关系上消去回路。TNLean 的开链 Majorana 并不直接给出本题要求的厚化半区间门表、标量和实际截断。使用本单元的 `adjLayer_value`、`ValidLayer.adj` 推出两层精确门表，未增加外部依赖。
