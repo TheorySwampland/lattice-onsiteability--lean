@@ -1,5 +1,9 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 17:59 UTC 分次重置电路
+
+[分次计划](GRADE.md)第 1–2 项的通用重置已编至 `Profile.neutral`，列为三号纯玻色标签在全环面的分配。下步把 `Letters.single` 交给 `pattern_readout` 得 `LabelArray`，由 `Setup.first_schedule` 与 `second_schedule` 的相对作用取得 `L.residue`，再 `Uses.edge_action` 得 `Profile`。同时用 `Face.zones_window` 构造 `BlockChart`。式 (2)、(4) 共用的关键是带掩码的实际双线性门词和 `Profile.paired`。
+
 ## 2026-12-12 17:43 UTC 标量盘完成
 
 实际标量盘及奇阶商群已编并独立审计。续接 [ScalarResult](../output/Onsiteability/ScalarResult.lean) 的 `Setup.InstalledTail.sufficient_of_grade`。只缺 `GradeDisks`。沿 [match.md](../input/supplement/match.md) 式 (2)–(5)；复用 `Round.*`、`Packing.products`、`Registers.retained`、`TestFrame`、`InputVolumes`。分次电路依赖四邻标签、奇门词符号与扇区截断，需逐列实证。审计与命令见 STATE。

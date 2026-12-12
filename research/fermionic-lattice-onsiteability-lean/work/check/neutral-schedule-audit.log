@@ -1,0 +1,422 @@
+Checking AuditNeutralSchedule at 2026-12-12T17:58:05Z
+structure Onsiteability.ColumnAction {I J : Type} [Fintype I] [Fintype J] {R : Region} (p : Resolution R I)
+  (K : J → Region) (u : U) (F : I → U) (a : I → J → Density.Texture.F₂) : Prop
+number of parameters: 10
+fields:
+  Onsiteability.ColumnAction.sep : Disjoint (Finset.univ.sup K) R
+  Onsiteability.ColumnAction.physical : ∀ (i : I), BlockAction K (F i) (a i)
+  Onsiteability.ColumnAction.column : ∀ (i : I), SignWord.OnColumn (p.P i) u (F i)
+constructor:
+  Onsiteability.ColumnAction.mk {I J : Type} [Fintype I] [Fintype J] {R : Region} {p : Resolution R I} {K : J → Region}
+    {u : U} {F : I → U} {a : I → J → Density.Texture.F₂} (sep : Disjoint (Finset.univ.sup K) R)
+    (physical : ∀ (i : I), BlockAction K (F i) (a i)) (column : ∀ (i : I), SignWord.OnColumn (p.P i) u (F i)) :
+    ColumnAction p K u F a
+def Onsiteability.Profile : {I J : Type} →
+  [inst : Fintype I] →
+    [Fintype J] → {R : Region} → Resolution R I → (J → Region) → U → (I → J → Density.Texture.F₂) → Prop :=
+fun {I J} [Fintype I] [Fintype J] {R} p K u a => ∃ F, ColumnAction p K u F a
+def Onsiteability.Neutral : {I J : Type} →
+  [inst : Fintype I] → [Fintype J] → {R : Region} → Resolution R I → (J → Region) → Circuit → Prop :=
+fun {I J} [Fintype I] [Fintype J] {R} p K C => ∀ l ∈ C, ∀ g ∈ l, Profile p K g.op 0
+def Onsiteability.NeutralOn : {I J : Type} →
+  [inst : Fintype I] →
+    [Fintype J] → {R : Region} → Resolution R I → (J → Region) → (Site → Region) → Finset Site → ℕ → ℕ → U → Prop :=
+fun {I J} [Fintype I] [Fintype J] {R} p K n A L k u => ∃ C, ValidCircuit n (↑A) L k C ∧ Neutral p K C ∧ value C = u
+structure Onsiteability.LabelArray {B : Type} [Group B] [Fintype B] (n m : Site → Region) (T : Finset Site)
+  (P : Resolution (T.sup m) (↥T → B)) : Type
+number of parameters: 7
+fields:
+  Onsiteability.LabelArray.geo : Geometric n
+  Onsiteability.LabelArray.le : ∀ i ∈ T, m i ≤ n i
+  Onsiteability.LabelArray.single : (i : Site) → Resolution (m i) B
+  Onsiteability.LabelArray.pattern : Plaquette.IsPattern self.single P
+  Onsiteability.LabelArray.key : ↥T → B → U
+  Onsiteability.LabelArray.placed : ∀ (i : ↥T) (b : B), LocalEven (m ↑i) (self.key i b)
+  Onsiteability.LabelArray.moves : ∀ (i : ↥T) (g b : B),
+      (conjugate (self.key i g)) ((self.single ↑i).P b) = (self.single ↑i).P (g * b)
+constructor:
+  Onsiteability.LabelArray.mk {B : Type} [Group B] [Fintype B] {n m : Site → Region} {T : Finset Site}
+    {P : Resolution (T.sup m) (↥T → B)} (geo : Geometric n) (le : ∀ i ∈ T, m i ≤ n i)
+    (single : (i : Site) → Resolution (m i) B) (pattern : Plaquette.IsPattern single P) (key : ↥T → B → U)
+    (placed : ∀ (i : ↥T) (b : B), LocalEven (m ↑i) (key i b))
+    (moves : ∀ (i : ↥T) (g b : B), (conjugate (key i g)) ((single ↑i).P b) = (single ↑i).P (g * b)) : LabelArray n m T P
+def Onsiteability.LabelArray.turns : {B : Type} →
+  [inst : Group B] →
+    [inst_1 : Fintype B] →
+      {T : Finset Site} →
+        {m n : Site → Region} → {P : Resolution (T.sup m) (↥T → B)} → LabelArray n m T P → (↥T → B) → U :=
+fun {B} [Group B] [Fintype B] {T} {m n} {P} a g => Parallel.over Finset.univ fun i => a.key i (g i)
+def Onsiteability.LabelArray.back : {B : Type} → [Group B] → {T : Finset Site} → ↥T → B → (↥T → B) → ↥T → B :=
+fun {B} [Group B] {T} i b x => Function.update x i (b⁻¹ * x i)
+def Onsiteability.LabelArray.ratio : {B : Type} →
+  [inst : Group B] →
+    [inst_1 : Fintype B] →
+      {T : Finset Site} →
+        {m n : Site → Region} → {P : Resolution (T.sup m) (↥T → B)} → LabelArray n m T P → U → ↥T → B → U :=
+fun {B} [Group B] [Fintype B] {T} {m n} {P} a u i b => u * act (a.key i b) u⁻¹
+def Onsiteability.LabelArray.test : {B : Type} →
+  [inst : Group B] →
+    [inst_1 : Fintype B] →
+      {T : Finset Site} →
+        {m n : Site → Region} → {P : Resolution (T.sup m) (↥T → B)} → LabelArray n m T P → U → ↥T → B → (↥T → B) → U :=
+fun {B} [Group B] [Fintype B] {T} {m n} {P} a u i b g => act (a.turns g) (a.ratio u i b)
+def Onsiteability.LabelArray.resetKeys : {B : Type} → [Group B] → {T : Finset Site} → Finset ↥T → (↥T → B) → ↥T → B :=
+fun {B} [Group B] {T} M x i => if i ∈ M then x i else 1
+def Onsiteability.LabelArray.rest : {B : Type} → [Group B] → {T : Finset Site} → Finset ↥T → (↥T → B) → ↥T → B :=
+fun {B} [Group B] {T} M x => (LabelArray.resetKeys M x)⁻¹ * x
+def Onsiteability.LabelArray.toggle : {B : Type} →
+  [inst : Group B] →
+    [inst_1 : Fintype B] →
+      {T : Finset Site} →
+        {m n : Site → Region} →
+          {P : Resolution (T.sup m) (↥T → B)} → LabelArray n m T P → U → Finset ↥T → ↥T → (↥T → B) → U :=
+fun {B} [Group B] [Fintype B] {T} {m n} {P} a u M i x => a.test u i (LabelArray.rest M x i) (LabelArray.resetKeys M x)
+def Onsiteability.LabelArray.jump : {B : Type} →
+  [Group B] → {T : Finset Site} → ((↥T → B) → U) → Finset ↥T → ↥T → (↥T → B) → U :=
+fun {B} [Group B] {T} F M i x => F (LabelArray.rest M x) * (F (LabelArray.rest (insert i M) x))⁻¹
+def Onsiteability.LabelArray.prior : {T : Finset Site} → List ↥T → ↥T → Finset ↥T :=
+fun {T} l i => (List.takeWhile (fun j => j != i) l).toFinset
+structure Onsiteability.BlockChart {J : Type} (K : J → Region) (n : Site → Region) (L k : ℕ) (y : J → Site) : Prop
+number of parameters: 6
+fields:
+  Onsiteability.BlockChart.disjoint : ∀ (i j : J), i ≠ j → Disjoint (K i) (K j)
+  Onsiteability.BlockChart.injective : Function.Injective fun i => wrap L (y i)
+  Onsiteability.BlockChart.placed : ∀ (i : J), K i ≤ (window L k (y i)).sup n
+constructor:
+  Onsiteability.BlockChart.mk {J : Type} {K : J → Region} {n : Site → Region} {L k : ℕ} {y : J → Site}
+    (disjoint : ∀ (i j : J), i ≠ j → Disjoint (K i) (K j)) (injective : Function.Injective fun i => wrap L (y i))
+    (placed : ∀ (i : J), K i ≤ (window L k (y i)).sup n) : BlockChart K n L k y
+def Onsiteability.neutralCost : ℕ → ℕ → ℕ :=
+fun r k => coloringBound r + (1 + coloringBound k)
+@SignWord.OnColumn.flip : ∀ {u v : U} {P : Op}, SignWord.OnColumn P u v → Commute (↑v⁻¹) P → SignWord.OnColumn P u⁻¹ v⁻¹
+@SignWord.OnColumn.turn : ∀ {u v w : U} {P Q : Op},
+  SignWord.OnColumn P u v → (conjugate w) P = Q → SignWord.OnColumn Q (act w u) (act w v)
+@BlockAction.trivial : ∀ {J : Type} [inst : Fintype J] (K : J → Region), BlockAction K 1 0
+@ColumnAction.separate : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u : U} {F : I → U} {a : I → J → Density.Texture.F₂},
+  ColumnAction p K u F a → ∀ {z : U}, LocalEven (Finset.univ.sup K) z → ∀ (i : I), Commute (↑z) (p.P i)
+@ColumnAction.preserves : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u : U} {F : I → U} {a : I → J → Density.Texture.F₂}, ColumnAction p K u F a → p.preserves F
+@ColumnAction.value : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u : U} {F : I → U} {a : I → J → Density.Texture.F₂} (h : ColumnAction p K u F a),
+  u = Resolution.select ⋯
+@ColumnAction.fixed : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u : U} {F : I → U} {a : I → J → Density.Texture.F₂},
+  ColumnAction p K u F a → ∀ (i : I), (conjugate u) (p.P i) = p.P i
+@ColumnAction.mul : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u v : U} {F H : I → U} {a b : I → J → Density.Texture.F₂},
+  ColumnAction p K u F a → ColumnAction p K v H b → ColumnAction p K (u * v) (fun i => F i * H i) (a + b)
+@ColumnAction.inv : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u : U} {F : I → U} {a : I → J → Density.Texture.F₂},
+  ColumnAction p K u F a → ColumnAction p K u⁻¹ (fun i => (F i)⁻¹) a
+@ColumnAction.turn : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u w : U} {F : I → U} {a : I → J → Density.Texture.F₂},
+  ColumnAction p K u F a →
+    ∀ (y : I → I),
+      (∀ (i : I), (conjugate w) (p.P (y i)) = p.P i) →
+        IsEven ↑w → (∀ (j : J), Cut.Normalizes w (K j)) → ColumnAction p K (act w u) (fun i => act w (F (y i))) (a ∘ y)
+@Profile.one : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {K : J → Region}
+  (p : Resolution R I), Disjoint (Finset.univ.sup K) R → Profile p K 1 0
+@Profile.const : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {K : J → Region} {u : U}
+  (p : Resolution R I),
+  Disjoint (Finset.univ.sup K) R → ∀ {c : J → Density.Texture.F₂}, BlockAction K u c → Profile p K u fun x => c
+@Profile.fixed : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u : U} {a : I → J → Density.Texture.F₂}, Profile p K u a → ∀ (i : I), (conjugate u) (p.P i) = p.P i
+@Profile.mul : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I} {K : J → Region}
+  {u v : U} {a b : I → J → Density.Texture.F₂}, Profile p K u a → Profile p K v b → Profile p K (u * v) (a + b)
+@Profile.inv : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I} {K : J → Region}
+  {u : U} {a : I → J → Density.Texture.F₂}, Profile p K u a → Profile p K u⁻¹ a
+@Profile.turn : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u w : U} {a : I → J → Density.Texture.F₂},
+  Profile p K u a →
+    ∀ (y : I → I),
+      (∀ (i : I), (conjugate w) (p.P (y i)) = p.P i) →
+        IsEven ↑w → (∀ (j : J), Cut.Normalizes w (K j)) → Profile p K (act w u) (a ∘ y)
+@Profile.by_action : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u v : U} {a b : I → J → Density.Texture.F₂},
+  Profile p K u a → Profile p K v b → Profile p K (act v u) a
+@Profile.paired : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u v : U} {a : I → J → Density.Texture.F₂},
+  Profile p K u a → Profile p K v a → Profile p K (u * v⁻¹) 0
+@Profile.list : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {ι : Type} (l : List ι) (f : ι → U) (a : ι → I → J → Density.Texture.F₂),
+  Disjoint (Finset.univ.sup K) R →
+    (∀ i ∈ l, Profile p K (f i) (a i)) → Profile p K (List.map f l).prod (List.map a l).sum
+@Profile.neutral_mul : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u v : U}, Profile p K u 0 → Profile p K v 0 → Profile p K (u * v) 0
+@Profile.neutral_list : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region}, Disjoint (Finset.univ.sup K) R → ∀ {l : List U}, (∀ v ∈ l, Profile p K v 0) → Profile p K l.prod 0
+@Neutral.append : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {C D : Circuit}, Neutral p K C → Neutral p K D → Neutral p K (C ++ D)
+@Neutral.cut : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I} {K : J → Region}
+  {C : Circuit}, Neutral p K C → ∀ (T : Finset Site), Neutral p K (cutoff T C)
+@Neutral.product : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {C : Circuit}, Neutral p K C → Disjoint (Finset.univ.sup K) R → Profile p K (value C) 0
+@Neutral.scheduled : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {ι κ : Type} [inst_2 : Fintype ι] [inst_3 : DecidableEq κ] (keys : Finset κ) (key : ι → κ)
+  (g : ι → Gate), (∀ (i : ι), Profile p K (g i).op 0) → Neutral p K (schedule keys key g)
+@NeutralOn.implemented : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u : U} {n : Site → Region} {A : Finset Site} {L k : ℕ},
+  NeutralOn p K n A L k u → Implemented n (↑A) L k u
+@NeutralOn.mul : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u v : U} {n : Site → Region} {A : Finset Site} {L k r : ℕ},
+  NeutralOn p K n A L k u → NeutralOn p K n A L r v → NeutralOn p K n A L (k + r) (u * v)
+@NeutralOn.enlarge : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u : U} {n : Site → Region} {A : Finset Site} {L k : ℕ},
+  NeutralOn p K n A L k u → ∀ {T : Finset Site}, A ⊆ T → NeutralOn p K n T L k u
+@LabelArray.turns_local : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {T : Finset Site} {m n : Site → Region}
+  {P : Resolution (T.sup m) (↥T → B)} (a : LabelArray n m T P) (g : ↥T → B), LocalEven (T.sup m) (a.turns g)
+@LabelArray.turns_at : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {T : Finset Site} {m n : Site → Region}
+  {P : Resolution (T.sup m) (↥T → B)} (a : LabelArray n m T P) (g : ↥T → B) (i : ↥T),
+  Cut.AgreesOn (a.turns g) (a.key i (g i)) (n ↑i)
+@LabelArray.turns_shift : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {T : Finset Site} {m n : Site → Region}
+  {P : Resolution (T.sup m) (↥T → B)} (a : LabelArray n m T P) (g x : ↥T → B),
+  (conjugate (a.turns g)) (P.P (g⁻¹ * x)) = P.P x
+@LabelArray.turns_carries : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {T S : Finset Site} {m n : Site → Region}
+  {P : Resolution (T.sup m) (↥T → B)} (a : LabelArray n m T P) (g : ↥T → B),
+  S ⊆ T → Carries (a.turns g) (S.sup n) (S.sup n)
+@LabelArray.turns_agree : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {T S : Finset Site} {m n : Site → Region}
+  {P : Resolution (T.sup m) (↥T → B)} (a : LabelArray n m T P) {g h : ↥T → B},
+  S ⊆ T → (∀ (i : ↥T), ↑i ∈ S → g i = h i) → Cut.AgreesOn (a.turns g) (a.turns h) (S.sup n)
+@LabelArray.key_reset : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {T : Finset Site} {m n : Site → Region}
+  {P : Resolution (T.sup m) (↥T → B)} (a : LabelArray n m T P) (i : ↥T) (x : ↥T → B),
+  (conjugate (a.key i (x i))) (P.P (Function.update x i 1)) = P.P x
+@ColumnAction.translate : ∀ {J : Type} [inst : Fintype J] {K : J → Region} {u w : U} {I : Type} [inst_1 : Fintype I]
+  {R : Region} {p : Resolution R I} {f : I → U} {b : I → J → Density.Texture.F₂},
+  ColumnAction p K u f b →
+    ∀ {y : I → I},
+      LocalEven R w → (∀ (i : I), (conjugate w) (p.P (y i)) = p.P i) → ColumnAction p K (act w u) (f ∘ y) (b ∘ y)
+@LabelArray.key_back : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {T : Finset Site} {m n : Site → Region}
+  {P : Resolution (T.sup m) (↥T → B)} (a : LabelArray n m T P) (i : ↥T) (b : B) (x : ↥T → B),
+  (conjugate (a.key i b)) (P.P (LabelArray.back i b x)) = P.P x
+@LabelArray.ratio_columns : ∀ {B J : Type} [inst : Group B] [inst_1 : Fintype B] [inst_2 : Fintype J] {T : Finset Site}
+  {m n : Site → Region} {K : J → Region} {P : Resolution (T.sup m) (↥T → B)} {F : (↥T → B) → U} {u : U}
+  (a : LabelArray n m T P),
+  ColumnAction P K u F 0 →
+    ∀ (i : ↥T) (b : B), ColumnAction P K (a.ratio u i b) (fun x => F x * (F (LabelArray.back i b x))⁻¹) 0
+@LabelArray.test_columns : ∀ {B J : Type} [inst : Group B] [inst_1 : Fintype B] [inst_2 : Fintype J] {T : Finset Site}
+  {m n : Site → Region} {K : J → Region} {P : Resolution (T.sup m) (↥T → B)} {F : (↥T → B) → U} {u : U}
+  (a : LabelArray n m T P),
+  ColumnAction P K u F 0 →
+    ∀ (i : ↥T) (b : B) (g : ↥T → B),
+      ColumnAction P K (a.test u i b g) (fun x => F (g⁻¹ * x) * (F (LabelArray.back i b (g⁻¹ * x)))⁻¹) 0
+@LabelArray.test_fixed : ∀ {B J : Type} [inst : Group B] [inst_1 : Fintype B] [inst_2 : Fintype J] {T : Finset Site}
+  {m n : Site → Region} {K : J → Region} {P : Resolution (T.sup m) (↥T → B)} {F : (↥T → B) → U} {u : U}
+  (a : LabelArray n m T P),
+  ColumnAction P K u F 0 → ∀ (i : ↥T) (b : B) (g x : ↥T → B), Commute (↑(a.test u i b g)) (P.P x)
+@LabelArray.ratio_local : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {T S : Finset Site} {m n : Site → Region}
+  {P : Resolution (T.sup m) (↥T → B)} {u : U} (a : LabelArray n m T P),
+  IsEven ↑u → ∀ {i : ↥T}, ↑i ∈ S → Carries u (n ↑i) (S.sup n) → ∀ (b : B), LocalEven (S.sup n) (a.ratio u i b)
+@LabelArray.ratio_trivial : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {A T : Finset Site} {m n : Site → Region}
+  {P : Resolution (T.sup m) (↥T → B)} {u : U} (a : LabelArray n m T P),
+  LocalEven (A.sup n) u → ∀ {i : ↥T}, ↑i ∉ A → ∀ (b : B), a.ratio u i b = 1
+@LabelArray.rest_apply : ∀ {B : Type} [inst : Group B] {T : Finset Site} (M : Finset ↥T) (x : ↥T → B) (i : ↥T),
+  LabelArray.rest M x i = if i ∈ M then 1 else x i
+@LabelArray.rest_insert : ∀ {B : Type} [inst : Group B] {T : Finset Site} (M : Finset ↥T) (x : ↥T → B) (i : ↥T),
+  LabelArray.back i (LabelArray.rest M x i) (LabelArray.rest M x) = LabelArray.rest (insert i M) x
+@LabelArray.toggle_local : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {T S : Finset Site} {m n : Site → Region}
+  {P : Resolution (T.sup m) (↥T → B)} {u : U} (a : LabelArray n m T P),
+  IsEven ↑u →
+    ∀ {i : ↥T},
+      ↑i ∈ S →
+        S ⊆ T → Carries u (n ↑i) (S.sup n) → ∀ (M : Finset ↥T) (x : ↥T → B), LocalEven (S.sup n) (a.toggle u M i x)
+@LabelArray.toggle_same : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {T S : Finset Site} {m n : Site → Region}
+  {P : Resolution (T.sup m) (↥T → B)} {u : U} (a : LabelArray n m T P),
+  IsEven ↑u →
+    ∀ {i : ↥T},
+      ↑i ∈ S →
+        S ⊆ T →
+          Carries u (n ↑i) (S.sup n) →
+            ∀ (M : Finset ↥T) {x y : ↥T → B}, (∀ (j : ↥T), ↑j ∈ S → x j = y j) → a.toggle u M i x = a.toggle u M i y
+@LabelArray.toggle_column : ∀ {B J : Type} [inst : Group B] [inst_1 : Fintype B] [inst_2 : Fintype J] {T : Finset Site}
+  {m n : Site → Region} {K : J → Region} {P : Resolution (T.sup m) (↥T → B)} {F : (↥T → B) → U} {u : U}
+  (a : LabelArray n m T P),
+  ColumnAction P K u F 0 →
+    ∀ (M : Finset ↥T) (i : ↥T) (x : ↥T → B),
+      SignWord.OnColumn (P.P x) (a.toggle u M i x) (F (LabelArray.rest M x) * (F (LabelArray.rest (insert i M) x))⁻¹)
+@LabelArray.step : ∀ {B J : Type} [inst : Group B] [inst_1 : Fintype B] [inst_2 : Fintype J] {T S : Finset Site}
+  {m n : Site → Region} {K : J → Region} {P : Resolution (T.sup m) (↥T → B)} {F : (↥T → B) → U} {u : U}
+  (a : LabelArray n m T P),
+  ColumnAction P K u F 0 →
+    IsEven ↑u →
+      ∀ {i : ↥T},
+        ↑i ∈ S →
+          S ⊆ T →
+            Carries u (n ↑i) (S.sup n) →
+              ∀ (M : Finset ↥T),
+                ∃ v,
+                  LocalEven (S.sup n) v ∧
+                    ColumnAction P K v (LabelArray.jump F M i) 0 ∧
+                      ∀ (A : Finset Site), LocalEven (A.sup n) u → ↑i ∉ A → v = 1
+@LabelArray.prior_head : ∀ {T : Finset Site} (i : ↥T) (l : List ↥T), LabelArray.prior (i :: l) i = ∅
+@LabelArray.prior_tail : ∀ {T : Finset Site} {i j : ↥T} (l : List ↥T),
+  i ≠ j → LabelArray.prior (i :: l) j = insert i (LabelArray.prior l j)
+@LabelArray.rest_all : ∀ {B : Type} [inst : Group B] {T : Finset Site} (x : ↥T → B), LabelArray.rest Finset.univ x = 1
+@LabelArray.rest_none : ∀ {B : Type} [inst : Group B] {T : Finset Site} (x : ↥T → B), LabelArray.rest ∅ x = x
+@LabelArray.chain : ∀ {B J : Type} [inst : Group B] [inst_1 : Fintype B] [inst_2 : Fintype J] {T : Finset Site}
+  {m : Site → Region} {K : J → Region} {P : Resolution (T.sup m) (↥T → B)} {F : (↥T → B) → U} {u : U} {f : ↥T → U}
+  {l : List ↥T},
+  ColumnAction P K u F 0 →
+    ∀ (M : Finset ↥T),
+      l.Nodup →
+        (∀ i ∈ l, ColumnAction P K (f i) (LabelArray.jump F (M ∪ LabelArray.prior l i) i) 0) →
+          ColumnAction P K (List.map f l).prod
+            (fun x => F (LabelArray.rest M x) * (F (LabelArray.rest (M ∪ l.toFinset) x))⁻¹) 0
+@LabelArray.telescope : ∀ {B J : Type} [inst : Group B] [inst_1 : Fintype B] [inst_2 : Fintype J] {T : Finset Site}
+  {m : Site → Region} {K : J → Region} {P : Resolution (T.sup m) (↥T → B)} {F : (↥T → B) → U} {u : U} {f : ↥T → U}
+  {l : List ↥T},
+  ColumnAction P K u F 0 →
+    l.Nodup →
+      l.toFinset = Finset.univ →
+        (∀ (i : ↥T), ColumnAction P K (f i) (LabelArray.jump F (LabelArray.prior l i) i) 0) →
+          (List.map f l).prod = u * (F 1)⁻¹
+@LabelArray.before_order : ∀ {T : Finset Site} {κ : Type} [inst : DecidableEq κ] (keys : Finset κ) (key : ↥T → κ),
+  (∀ (i : ↥T), key i ∈ keys) → (scheduleOrder keys key).toFinset = Finset.univ
+layer_drop : ∀ (t : Gate → Bool) (l : Layer),
+  (∀ g ∈ l, t g = false → g.op = 1) → layerValue (List.filter t l) = layerValue l
+@cutoff_drop : ∀ {D : Finset Site} {C : Circuit},
+  (∀ l ∈ C, ∀ g ∈ l, ¬g.support ⊆ D → g.op = 1) → value (cutoff D C) = value C
+@schedule_drop : ∀ {D : Finset Site} {ι κ : Type} [inst : Fintype ι] [inst_1 : DecidableEq κ] (keys : Finset κ)
+  (key : ι → κ) (g : ι → Gate),
+  (∀ (i : ι), ¬(g i).support ⊆ D → (g i).op = 1) → value (cutoff D (schedule keys key g)) = value (schedule keys key g)
+@Near.window_mem : ∀ {L r : ℕ} {x y : Site}, Near L r x y → y ∈ torus L → y ∈ window L r x
+@near_of_window : ∀ {L r : ℕ} {x y : Site}, y ∈ window L r x → Near L r x y
+@window_self : ∀ {L : ℕ} {x : Site}, x ∈ torus L → ∀ (r : ℕ), x ∈ window L r x
+@Travels.window : ∀ {L r : ℕ} {n : Site → Region} {u : U},
+  Travels n (torus L) L r u → ∀ {i : Site}, i ∈ torus L → Carries u (n i) ((window L r i).sup n)
+@LabelArray.reset_schedule : ∀ {B J : Type} [inst : Group B] [inst_1 : Fintype B] [inst_2 : Fintype J]
+  {A S : Finset Site} {m n : Site → Region} {K : J → Region} {L r : ℕ}
+  {P : Resolution ((torus L).sup m) (↥(torus L) → B)} {F : (↥(torus L) → B) → U} {u : U}
+  (a : LabelArray n m (torus L) P),
+  ColumnAction P K u F 0 →
+    0 < L →
+      LocalEven (A.sup n) u →
+        Travels n (torus L) L r u →
+          2 * r + 1 ∣ L → (∀ i ∈ A, window L r i ⊆ S) → NeutralOn P K n S L (coloringBound r) (u * (F 1)⁻¹)
+@BlockAction.scalar : ∀ {J : Type} [inst : Fintype J] (K : J → Region) (z : Phase), BlockAction K (phase z) 0
+@BlockAction.single : ∀ {J : Type} [inst : Fintype J] {K : J → Region} {u : U},
+  (∀ (i j : J), i ≠ j → Disjoint (K i) (K j)) → ∀ (i : J), LocalEven (K i) u → BlockAction K u 0
+@BlockAction.active : ∀ {J : Type} [inst : Fintype J] {K : J → Region} {u : U},
+  BlockAction K u 0 →
+    (∀ (i j : J), i ≠ j → Disjoint (K i) (K j)) →
+      ∀ (f : J → Prop),
+        (∀ (i : J), ¬f i → Cut.AgreesOn u 1 (K i)) →
+          ∃ v z,
+            (∀ (i : J), LocalEven (K i) (v i)) ∧ (∀ (i : J), ¬f i → v i = 1) ∧ u = phase z * Parallel.over Finset.univ v
+@NeutralOn.phase_gate : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {K : J → Region}
+  {A : Finset Site} (p : Resolution R I),
+  Disjoint (Finset.univ.sup K) R →
+    ∀ (n : Site → Region) (L : ℕ), A.Nonempty → ∀ (z : Phase), NeutralOn p K n A L 1 (phase z)
+@BlockChart.constant : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {n : Site → Region} {L k : ℕ} {T : Finset Site} {y : J → Site},
+  BlockChart K n L k y →
+    Disjoint (Finset.univ.sup K) R →
+      0 < L →
+        2 * k + 1 ∣ L →
+          ∀ (v : J → U),
+            (∀ (i : J), LocalEven (K i) (v i)) →
+              (∀ (i : J), ¬window L k (y i) ⊆ T → v i = 1) →
+                NeutralOn p K n T L (coloringBound k) (Parallel.over Finset.univ v)
+@BlockChart.background : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {u : U} {n : Site → Region} {L k : ℕ} {A T : Finset Site} {y : J → Site},
+  BlockChart K n L k y →
+    Disjoint (Finset.univ.sup K) R →
+      0 < L →
+        2 * k + 1 ∣ L →
+          Separated n →
+            BlockAction K u 0 →
+              LocalEven (A.sup n) u →
+                T.Nonempty → (∀ x ∈ A, window L (2 * k) x ⊆ T) → NeutralOn p K n T L (1 + coloringBound k) u
+@Profile.neutral : ∀ {B J : Type} [inst : Group B] [inst_1 : Fintype B] [inst_2 : Fintype J] {A S : Finset Site}
+  {m n : Site → Region} {K : J → Region} {L r k : ℕ} {P : Resolution ((torus L).sup m) (↥(torus L) → B)} {u : U}
+  {y : J → Site},
+  Profile P K u 0 →
+    ∀ (a : LabelArray n m (torus L) P),
+      BlockChart K n L k y →
+        0 < L →
+          2 * k + 1 ∣ L →
+            2 * r + 1 ∣ L →
+              LocalEven (A.sup n) u →
+                A ⊆ torus L →
+                  Travels n (torus L) L r u →
+                    S.Nonempty → (∀ i ∈ A, window L (r + 2 * k) i ⊆ S) → NeutralOn P K n S L (neutralCost r k) u
+@Profile.entire : ∀ {B J : Type} [inst : Group B] [inst_1 : Fintype B] [inst_2 : Fintype J] {m n : Site → Region}
+  {K : J → Region} {L r k : ℕ} {P : Resolution ((torus L).sup m) (↥(torus L) → B)} {u : U} {y : J → Site},
+  Profile P K u 0 →
+    ∀ (a : LabelArray n m (torus L) P),
+      BlockChart K n L k y →
+        0 < L →
+          2 * k + 1 ∣ L → 2 * r + 1 ∣ L → Mobile n (torus L) L r u → NeutralOn P K n (torus L) L (neutralCost r k) u
+'Onsiteability.SignWord.OnColumn.flip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SignWord.OnColumn.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.BlockAction.trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnAction.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnAction.preserves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnAction.value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnAction.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnAction.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnAction.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnAction.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Profile.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Profile.const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Profile.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Profile.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Profile.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Profile.turn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Profile.by_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Profile.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Profile.list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Profile.neutral_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Profile.neutral_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Neutral.append' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Neutral.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Neutral.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Neutral.scheduled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.NeutralOn.implemented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.NeutralOn.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.NeutralOn.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.turns_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.turns_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.turns_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.turns_carries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.turns_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.key_reset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnAction.translate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.key_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.ratio_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.test_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.test_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.ratio_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.ratio_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.rest_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.rest_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.toggle_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.toggle_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.toggle_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.prior_head' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.prior_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.rest_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.rest_none' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.before_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.layer_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.cutoff_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.schedule_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Near.window_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.near_of_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.window_self' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Travels.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LabelArray.reset_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.BlockAction.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.BlockAction.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.BlockAction.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.NeutralOn.phase_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.BlockChart.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.BlockChart.background' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Profile.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Profile.entire' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.43
+user 0.60
+sys 0.82
