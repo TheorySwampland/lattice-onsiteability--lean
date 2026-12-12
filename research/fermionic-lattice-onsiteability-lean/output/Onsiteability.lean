@@ -23,6 +23,7 @@ import Onsiteability.FixedPoint
 import Onsiteability.SingleCut
 import Onsiteability.CutWiden
 import Onsiteability.CutOverlap
+import Onsiteability.IndexClass
 
 /-!
 # Atlas 96, periodic fermionic onsiteability

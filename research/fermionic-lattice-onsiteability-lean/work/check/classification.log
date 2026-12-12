@@ -1,0 +1,75 @@
+Checking AuditClassification at 2026-12-12T07:52:47Z
+@TauCeti.isStarProjection_cfc_indicator : ∀ {R : Type u_1} {A : Type u_2} {p : A → Prop} [inst : CommSemiring R]
+  [inst_1 : StarRing R] [inst_2 : MetricSpace R] [inst_3 : IsTopologicalSemiring R] [inst_4 : ContinuousStar R]
+  [inst_5 : Ring A] [inst_6 : StarRing A] [inst_7 : TopologicalSpace A] [inst_8 : Algebra R A]
+  [inst_9 : ContinuousFunctionalCalculus R A p] (a : A) (Ω : Set R), IsStarProjection (cfc (Ω.indicator 1) a)
+@CStarAlgebra.isSemisimpleRing_of_finiteDimensional : ∀ {A : Type u_1} [inst : CStarAlgebra A] [FiniteDimensional ℂ A],
+  IsSemisimpleRing A
+@CStarAlgebra.exists_starAlgEquiv_matrix_of_isSimpleRing : ∀ {A : Type u_1} [inst : CStarAlgebra A]
+  [FiniteDimensional ℂ A] [IsSimpleRing A], ∃ n, ∃ (_ : NeZero n), Nonempty (A ≃⋆ₐ[ℂ] Matrix (Fin n) (Fin n) ℂ)
+@CStarAlgebra.exists_minCentralStarProj_partition : ∀ {A : Type u_1} [inst : CStarAlgebra A] [FiniteDimensional ℂ A]
+  [Nontrivial A],
+  ∃ k,
+    ∃ (_ : NeZero k),
+      ∃ z, (∀ (i : Fin k), CStarAlgebra.IsMinCentralStarProj (z i)) ∧ (Pairwise fun i j => z i * z j = 0) ∧ ∑ i, z i = 1
+@CStarAlgebra.isSimpleRing_centralCorner_of_min : ∀ {A : Type u_1} [inst : CStarAlgebra A] [FiniteDimensional ℂ A]
+  {z : A} (hz : CStarAlgebra.IsMinCentralStarProj z), IsSimpleRing ↥(CStarAlgebra.centralCorner ⋯ ⋯)
+@Corner.orbit : ∀ {A : Type} [inst : CStarAlgebra A] (g : A ≃⋆ₐ[ℂ] A) {z : A},
+  Function.Involutive ⇑g →
+    Corner.Indecomposable g → CStarAlgebra.IsMinCentralStarProj z → z = 1 ∨ z * g z = 0 ∧ z + g z = 1
+@Corner.exchanged : {A : Type} →
+  [inst : CStarAlgebra A] →
+    (g : A ≃⋆ₐ[ℂ] A) →
+      {z : A} →
+        Function.Involutive ⇑g →
+          (hz : CStarAlgebra.IsMinCentralStarProj z) →
+            z * g z = 0 → z + g z = 1 → A ≃⋆ₐ[ℂ] ↥(Corner.Block hz) × ↥(Corner.Block hz)
+@Corner.classify : ∀ {A : Type} [inst : CStarAlgebra A] (g : A ≃⋆ₐ[ℂ] A) [FiniteDimensional ℂ A] [Nontrivial A],
+  Function.Involutive ⇑g →
+    Corner.Indecomposable g → ∃ n, NeZero n ∧ (Nonempty (A ≃⋆ₐ[ℂ] Corner.Mat n) ∨ ∃ f, ∀ (x : A), f (g x) = (f x).swap)
+Corner.nonsquare : ∀ (m n : ℕ), 0 < n → m ^ 2 ≠ 2 * n ^ 2
+@Corner.full : ∀ {A : Type} [inst : CStarAlgebra A] [FiniteDimensional ℂ A] [Nontrivial A] (g : A ≃⋆ₐ[ℂ] A),
+  Function.Involutive ⇑g →
+    Corner.Indecomposable g → ∀ {d : ℕ}, Module.finrank ℂ A = d ^ 2 → Nonempty (A ≃⋆ₐ[ℂ] Corner.Mat d)
+@Cut.graded_dimension : ∀ {C : Cut.Algebra} {R : Region},
+  C ≤ localAlg R →
+    Cut.Graded C →
+      Cut.ScalarEvenCenter R C → ∃ n, 0 < n ∧ (Module.finrank ℂ ↥C = n ^ 2 ∨ Module.finrank ℂ ↥C = 2 * n ^ 2)
+@Cut.graded_full : ∀ {C : Cut.Algebra} {R : Region},
+  C ≤ localAlg R →
+    Cut.Graded C → Cut.ScalarEvenCenter R C → ∀ {d : ℕ}, Module.finrank ℂ ↥C = d ^ 2 → Nonempty (↥C ≃⋆ₐ[ℂ] Corner.Mat d)
+@Cut.Band.shape : ∀ {u : U} {I L R O P : Region},
+  Cut.Band u L R I O P →
+    ∃ n, 0 < n ∧ (Module.finrank ℂ ↥(Cut.edge u L I O) = n ^ 2 ∨ Module.finrank ℂ ↥(Cut.edge u L I O) = 2 * n ^ 2)
+@Cut.index_values : ∀ {u : U} {S K J I V W L R O P : Region},
+  ↑u ∈ localAlg S →
+    Cut.Window u⁻¹ S K J I W L R O P →
+      Cut.Window u⁻¹ S J K I V R L P O →
+        I = V ⊔ W → Disjoint V W → ∃ q, 0 < q ∧ (overlapIndex S K J u = ↑q ∨ overlapIndex S K J u = √2 * ↑q)
+@Cut.index_one_blocks : ∀ {u : U} {S K J I V W L R O P : Region},
+  ↑u ∈ localAlg S →
+    Cut.Window u⁻¹ S K J I W L R O P →
+      Cut.Window u⁻¹ S J K I V R L P O →
+        I = V ⊔ W →
+          Disjoint V W →
+            IndexOneAt S K J u →
+              Nonempty (↥(Cut.edge u⁻¹ L I O) ≃⋆ₐ[ℂ] ↥(localAlg V)) ∧
+                Nonempty (↥(Cut.edge u⁻¹ R I P) ≃⋆ₐ[ℂ] ↥(localAlg W))
+'TauCeti.isStarProjection_cfc_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CStarAlgebra.isSemisimpleRing_of_finiteDimensional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CStarAlgebra.exists_starAlgEquiv_matrix_of_isSimpleRing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CStarAlgebra.exists_minCentralStarProj_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CStarAlgebra.isSimpleRing_centralCorner_of_min' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Corner.orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Corner.exchanged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Corner.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Corner.nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Corner.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.graded_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.graded_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Band.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.index_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.index_one_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.58
+user 0.51
+sys 0.97

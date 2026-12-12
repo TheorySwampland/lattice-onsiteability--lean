@@ -92,3 +92,7 @@
 ## 有限迹平均
 
 07:34–07:45 UTC。针对补稿 (5)–(6) 查 Mathlib 的 trace、Lie trace form，以及 GDM 的 partial trace、commutant 和 TNLean 的 QuasiLocalCommutant 题录。未见可直接用于此双分次乘积的迹比结果。采用前述 PaperLib 混合表示和 Mathlib 的 `Module.finBasis`、`Basis.coord`、`basisOfLinearIndependentOfCardEqFinrank'`，在物理局域代数上取归一化迹对偶。平均、分次扭转及两次求迹都以可展开的有限和实现。对应 [FPPV 的有限重叠公式](https://arxiv.org/pdf/1703.07360#page=6)，在本题所用逆共轭约定下核验。
+
+## 有限维 C* 代数分类
+
+07:46–07:54 UTC。新增实际复用 Google DeepMind [FiniteDimensional](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/CStarAlgebra/FiniteDimensional.lean) 的四段以及其锁定依赖 TauCeti [Projection](https://github.com/TauCetiProject/TauCeti/blob/d91980bdc255e6e50506be147ad9bcb88eb9fcc0/TauCeti/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Projection.lean) 的两个谱投影证明。与依赖 GroupVonNeumann 的 FiberMatrixUnits 路线逐项比较后，选用此最小依赖链。原命题适用于任意有限维复 C* 代数，单块结论要求简单环。对当前对象从有限维闭合和局域中心性质导出所需条件。截取了中心角简单性定理，分次置换另证。[输入、哈希、两项 Apache 许可和移植方式](../output/PaperLib/README.md#finite-matrix-decomposition)及[公理](check/classification.log)已落盘。

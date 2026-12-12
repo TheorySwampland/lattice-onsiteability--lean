@@ -69,3 +69,13 @@ $$
 Applying this identity to $C=X$, $A=A_W$ gives the dimension factor in (5). [DropFactor](Onsiteability/DropFactor.lean) removes the remote factors via trace projection. [ObservedOverlap](Onsiteability/ObservedOverlap.lean) specializes the trace dual to adjoints of normalized matrix units and keeps the direction of conjugation.
 
 [完整审计](../work/check/cut-overlap-audit.log)给出原始测试、窗口与维数比的定义和传递公理。这里证明了满足窗口条件时的等价。尚需对题面每个允许的圆环用实际弧长和格点坐标构造所需窗口，尤其是短窗口延长及边界余量。也尚未证明指标一的偶电路正规形。
+
+## Block type · 分次矩阵块分类
+
+The dimension calculation alone does not determine the grading. We use a [minimal central corner](PaperLib/Analysis/CStarAlgebra/FiniteCorner.lean) and [the matrix theorem for simple C* algebras](PaperLib/Analysis/CStarAlgebra/FiniteSimple.lean) from Google DeepMind. The [port record](PaperLib/README.md#finite-matrix-decomposition) includes the additional spectral projection dependency from TauCeti.
+
+The product and sum of a minimal central projection $z$ and its graded image determine the two cases. Their product is an invariant central projection. If it is one, $z=1$. Otherwise they are orthogonal, and their sum is a nonzero invariant central projection and therefore one. [Corner.classify](Onsiteability/CornerExchange.lean) proves a star isomorphism to a single matrix block or to two identical matrix blocks exchanged by the grading. [Corner.nonsquare](Onsiteability/CornerDimension.lean) excludes the latter when the dimension is an integer square, using irrationality of $\sqrt2$.
+
+For the very same windows of (5), [Cut.index_values and Cut.index_one_blocks](Onsiteability/IndexClass.lean) give the value in $\mathbb Q_{>0}\cup\sqrt2\,\mathbb Q_{>0}$, and at index one a star isomorphism of each band factor with the full algebra on its corresponding half. The [audit](../work/check/classification.log) includes the imported and derived statements.
+
+分次不变中心幂等元的平凡性由前面证明的标量偶中心得出。平方维数排除双块，但单块上的分次尚可有不同的偶奇维数。要得到保持分次的酉共轭，还须处理辅助模式和奇偶性。

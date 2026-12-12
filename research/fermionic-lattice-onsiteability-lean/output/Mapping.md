@@ -147,3 +147,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Overlap and commutant · 重叠与分次对易子
 
 [Cut equations (5) and (6)](../input/supplement/cut.md) and the [original finite overlap](Onsiteability/Index.lean) meet in [Cut.index_one_iff](Onsiteability/CutOverlap.lean). The proof uses the inverse of the same unitary for both windows, preserving the direction of the definition. 双线性迹、奇部扭转、实际矩阵单位的逐项对照和几何适用范围详见[专题](Cut.md#finite-overlap--实际切口测试)及[审计](../work/check/cut-overlap-audit.log)。
+
+## Matrix block · 单块与双块分类
+
+[Cut after (1) and first normalization layer](../input/supplement/cut.md) map to [CornerSplit](Onsiteability/CornerSplit.lean), [CornerExchange](Onsiteability/CornerExchange.lean), [CornerDimension](Onsiteability/CornerDimension.lean), [CutClassification](Onsiteability/CutClassification.lean) and [IndexClass](Onsiteability/IndexClass.lean). 给出完整指标值域和指标一的两个星代数同构，尚未把同构直接视为偶酉。See [scope](Cut.md#block-type--分次矩阵块分类) and [audit](../work/check/classification.log).

@@ -134,3 +134,12 @@ open Onsiteability
 #print axioms Cut.Window.reduce
 #print axioms Cut.overlap_index_sq
 #print axioms Cut.index_one_iff
+
+#check @Corner.classify
+#check @Cut.graded_full
+#check @Cut.index_values
+#check @Cut.index_one_blocks
+#print axioms Corner.classify
+#print axioms Cut.graded_full
+#print axioms Cut.index_values
+#print axioms Cut.index_one_blocks

@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T07:44:52Z
-real 1.85
-user 0.62
-sys 0.88
-Checking AuditResult at 2026-12-12T07:44:54Z
+Checking Onsiteability at 2026-12-12T07:52:50Z
+real 1.40
+user 0.48
+sys 0.82
+Checking AuditResult at 2026-12-12T07:52:51Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -437,6 +437,30 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.Cut.Window.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Cut.overlap_index_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Cut.index_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 1.92
-user 0.73
-sys 0.91
+@Corner.classify : ∀ {A : Type} [inst : CStarAlgebra A] (g : A ≃⋆ₐ[ℂ] A) [FiniteDimensional ℂ A] [Nontrivial A],
+  Function.Involutive ⇑g →
+    Corner.Indecomposable g → ∃ n, NeZero n ∧ (Nonempty (A ≃⋆ₐ[ℂ] Corner.Mat n) ∨ ∃ f, ∀ (x : A), f (g x) = (f x).swap)
+@Cut.graded_full : ∀ {C : Cut.Algebra} {R : Region},
+  C ≤ localAlg R →
+    Cut.Graded C → Cut.ScalarEvenCenter R C → ∀ {d : ℕ}, Module.finrank ℂ ↥C = d ^ 2 → Nonempty (↥C ≃⋆ₐ[ℂ] Corner.Mat d)
+@Cut.index_values : ∀ {u : U} {S K J I V W L R O P : Region},
+  ↑u ∈ localAlg S →
+    Cut.Window u⁻¹ S K J I W L R O P →
+      Cut.Window u⁻¹ S J K I V R L P O →
+        I = V ⊔ W → Disjoint V W → ∃ q, 0 < q ∧ (overlapIndex S K J u = ↑q ∨ overlapIndex S K J u = √2 * ↑q)
+@Cut.index_one_blocks : ∀ {u : U} {S K J I V W L R O P : Region},
+  ↑u ∈ localAlg S →
+    Cut.Window u⁻¹ S K J I W L R O P →
+      Cut.Window u⁻¹ S J K I V R L P O →
+        I = V ⊔ W →
+          Disjoint V W →
+            IndexOneAt S K J u →
+              Nonempty (↥(Cut.edge u⁻¹ L I O) ≃⋆ₐ[ℂ] ↥(localAlg V)) ∧
+                Nonempty (↥(Cut.edge u⁻¹ R I P) ≃⋆ₐ[ℂ] ↥(localAlg W))
+'Onsiteability.Corner.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.graded_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.index_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.index_one_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.48
+user 0.63
+sys 0.79
