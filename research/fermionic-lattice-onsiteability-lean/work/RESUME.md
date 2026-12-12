@@ -52,3 +52,5 @@
 15:31 UTC。`cdc2c44` 的四段控制已接到 [`Potential.stable`](../output/Onsiteability/ProgramTail.lean)。正式 47,072 行，[根报告 290 项](check/result.log)。已解决带原系统的逐格点装配和单设备回填。下一步用标签二的既有分次正则表示实现 `Texture.Modes`，把第四层像条件接到 `Setup.QuantumAt.finish`。固定相位的局域增量、盘三类和四类比较仍待证明。`Potential` 是带跨体积同一原像的充分条件，不代替一般下降。
 
 15:43 UTC。由 `a08ac71` 继续完成[第四层像条件](../output/Descent.md#scalar-image--第四层的像条件)，正式 47,816 行，[根报告 300 项](check/result.log)。`DensityTail.single` 在给定同一强四类提升的像检验下结到原题。要在 `UniformEdge` 后选 `regular_columns` 取得带实际投影的 `q`，再对这个 `q` 构造 `Setup` 与 `Erases`，不能从任意 `RegularCopy` 推出 `HasColumns`。下一步以粗场单点比值导出 `DensityTail`，另须证明原盘比较给出对应强三类消失和四类落像。盘见证尚未直接推出这些条件。
+
+15:51 UTC。由 `0a6e19d` 继续完成[同一见证下的归约](../output/Descent.md#reset-comparison--单格点重置与原盘入口)。正式 48,238 行，[专项 27 项](check/reset-density-audit.log)，根报告停在 300 项。下一步证明 `Setup.ResetLocal`，从 `Face.vary_product` 逐层传递物理酉之商。需共用坐标变换。符号边门词用 `Texture.unit_mul` 只取改变的边和交叉符号。原盘强三类、四类匹配仍另待证明。

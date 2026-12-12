@@ -102,3 +102,20 @@ Here $c_{g,N}$ may depend on the size. `Potential.stable` takes this equation an
 [ScalarStage](Onsiteability/ScalarStage.lean) and [QuantumStage](Onsiteability/QuantumStage.lean) invoke the signed texture circuit on the intermediate action. [ImageCorrection](Onsiteability/ImageCorrection.lean) pulls the scalar density back on the first coordinate and uses the second for $T_\omega$. [ImageTail](Onsiteability/ImageTail.lean) chooses a single allowed period for the six parts of the conjugator. [ImageLift](Onsiteability/ImageLift.lean) proves invariance of the image test under new lifts and constant conventions for the same density.
 
 [对应判据第 3 步](../input/supplement/criterion.md#有限判据)和[补稿末段](../input/supplement/match.md#标量的圆盘计算)。[核验报告](../work/check/scalar-image-audit.log)中 `DensityTail.single` 只需一份与实际相位相符的密度及其一次提升，允许强四类为非零的像元素。修正使用既有第二槽在最后标量化后的分次正则表示，控制字母与原面字母不同。辅助维数仍为 $4D|B|^2$。尚需证明同一顶点表允许 `Erases`，实际标量在所有大体积有统一密度，以及原盘检验给出这份密度的像条件。
+
+## Reset comparison · 单格点重置与原盘入口
+
+[InstalledTail](Onsiteability/InstalledTail.lean) fixes the labelled regular copy before installing the vertex rule on all sizes. `Vanishing.labelled_grid` constructs these data from the disk test. `InstalledTail.extraction` and `InstalledTail.primitive` then refer to exactly these operators and this lift.
+
+[CoarseRatio](Onsiteability/CoarseRatio.lean) writes $V_J(x,y)=J(x)J(y)^{-1}$ for the relative operator of the four controls, before the readout is added. The input law gives the exact ratio
+
+$$
+\mathrm{Ad}_{A(s(g))} V_J(x,y)\ V_J(gx,gy)^{-1}
+=\lambda_g(x)\lambda_g(y)^{-1}\,1.
+$$
+
+[Variation](Onsiteability/Variation.lean) requires one coordinate change for the two relative operators **and** the conjugation of the input. For [ResetRule](Onsiteability/ResetRule.lean), $y$ differs from $x$ by resetting one whole coarse cell to the background. At a sufficiently large reference size, fill any finite box with the requested letters and evaluate the reset at the origin. [ResetDensity](Onsiteability/ResetDensity.lean) proves that its restricted past gives a common density, provided the comparison holds for matching boxes. There is no premise about the value of the volume phase.
+
+[ThreeTests](Onsiteability/ThreeTests.lean) displays the three outstanding comparisons in `InstalledTail.sufficient`. For odd order the norm calculation solves the degree test. For a cyclic quotient the previously verified fourth-degree primitive solves the image test. [OddCyclic](Onsiteability/OddCyclic.lean) therefore reduces this subclass to the reset comparison.
+
+[原稿局域代数事实与两次下降](../input/supplement/descent.md)以及[原盘匹配](../input/supplement/match.md)在此分开。一般情形仍要证明三类消失、单格点重置的跨体积局域比较和四类落像。奇阶循环商群也还保留重置比较。见[专项报告](../work/check/reset-density-audit.log)。

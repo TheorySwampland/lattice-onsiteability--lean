@@ -307,3 +307,7 @@
 ## 第四层像条件
 
 15:32–15:43 UTC。十二模块净增 744 行，累计 47,816 行。`DensityTail.single` 允许强四类落在修正像内，给出精确 `StablyOnsite`。两种标签和一个物理模式的兼容性见[说明](../output/Descent.md#scalar-image--第四层的像条件)。[专项 34 项](check/scalar-image-audit.log)中两项无需公理，其余同[根报告 300 项](check/result.log)限标准三项的子集。复用 `Pack.LocalColumn`、`Pack.multiply_mode`、`Texture.transfer`、`Texture.cancel_iff` 和 `Density.periodic_primitive`，无新依赖。
+
+## 重置比较
+
+15:44–15:51 UTC。七模块净增 422 行，累计 48,238 行。`Vanishing.labelled_grid` 直接构造带可读分次正则槽的同一网格。`Setup.Uses.recover_density` 由一个原型上的重置比较取得跨体积密度。`InstalledTail.sufficient` 逐项给出尚需证明的三个比较，奇阶循环商群只余重置比较。[专项 27 项](check/reset-density-audit.log)均标准三项公理，根报告保留 300 项。调用 `Interaction.Increment.total`、`weakPrimitive_spec`、`Density.Cyclic.primitive₄`。无新依赖。

@@ -90,6 +90,7 @@ lake env lean AuditControlAssembly.lean
 lake env lean AuditQuantumReduction.lean
 lake env lean AuditProgramTail.lean
 lake env lean AuditScalarImage.lean
+lake env lean AuditResetDensity.lean
 lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```

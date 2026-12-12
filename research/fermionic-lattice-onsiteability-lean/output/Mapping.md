@@ -325,3 +325,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Scalar image · 第四层的像条件
 
 [Criterion, step 3](../input/supplement/criterion.md#有限判据) maps to [the two readouts, signed circuit and final correction](Descent.md#scalar-image--第四层的像条件), [`DensityTail.single`](Onsiteability/ImageLift.lean) and [audit](../work/check/scalar-image-audit.log). 改选同一密度的提升和常数规范不改变像检验。仍以同一顶点表的次数消去、标量密度和四类像条件为前提。
+
+## Coarse reset · 粗格点重置
+
+[Local algebra fact and two descents](../input/supplement/descent.md) map to the [physical phase ratio and comparison](Descent.md#reset-comparison--单格点重置与原盘入口) and [audit](../work/check/reset-density-audit.log). [`InstalledTail.sufficient`](Onsiteability/ThreeTests.lean) 逐项列出剩余条件，奇阶循环商群的两项上同调检验见 [OddCyclic](Onsiteability/OddCyclic.lean)。

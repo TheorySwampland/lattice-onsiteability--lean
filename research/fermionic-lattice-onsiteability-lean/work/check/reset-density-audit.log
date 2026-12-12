@@ -1,0 +1,287 @@
+Checking AuditResetDensity at 2026-12-12T15:50:57Z
+def Onsiteability.Face.ratio : {B G : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} → {Y : Type} → [MulAction B Y] → Section e → (G →* U) → (Y → U) → B → Y → Y → U :=
+fun {B G} [Group G] [Group B] {e} {Y} [MulAction B Y] s A J g x y =>
+  act (A (lift s g)) (Face.variation J x y) * (Face.variation J (g • x) (g • y))⁻¹
+def Onsiteability.Face.Linked : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {n N d : ℕ} →
+          (G →* U) →
+            (G →* U) →
+              Section e →
+                ((Grid (d * n) → B) → U) →
+                  ((Grid (d * N) → B) → U) →
+                    B → (Grid (d * n) → B) → (Grid (d * n) → B) → (Grid (d * N) → B) → (Grid (d * N) → B) → Prop :=
+fun {G B} [Group G] [Group B] {e} {n N d} A A' s C D g x y a b =>
+  ∃ w R,
+    ↑(Face.variation C x y) ∈ localAlg R ∧
+      Interlaces w (A (lift s g)) (A' (lift s g)) R ∧
+        act w (Face.variation C x y) = Face.variation D a b ∧
+          act w (Face.variation C (g • x) (g • y)) = Face.variation D (g • a) (g • b)
+def Onsiteability.Face.Setup.ResetComparison : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {s : Section e} →
+          {f : Family G} →
+            {M N D j r k m n b : ℕ} →
+              {pn : 0 < n} →
+                {v R : Site → G →* U} →
+                  {X : G → U} →
+                    {S : Face.Mesh s f D j r k m pn v R X M} →
+                      {q : Site → G →* U} →
+                        {C : Face.EdgeRule B} →
+                          {d : ℕ} →
+                            [NeZero d] →
+                              {R_1 : ℕ} →
+                                [NeZero R_1] →
+                                  [NeZero N] →
+                                    Face.Setup S q b C (d * R_1) →
+                                      Face.Setup S q b C (d * N) →
+                                        Face.VertexRule B →
+                                          Density.Texture.Bits B → Density.Texture.Bits B → (Grid d → B) → ℕ → Prop :=
+fun {G B} [Group G] [Group B] {e} {s} {f} {M N D j r k m n b} {pn} {v R} {X} {S} {q} {C} {d} [NeZero d] {R_1}
+    [NeZero R_1] [NeZero N] H L V u t o a =>
+  ∀ (g : B) (x : Texture.Square R_1 → Grid d → B) (i : Texture.Square N) (y : Texture.Square N → Grid d → B),
+    Interaction.MatchAt a 0 x i y →
+      Face.Linked H.A L.A s (H.explicitControl V u t) (L.explicitControl V u t) g (Face.board x)
+        (Face.board (Function.update x 0 o)) (Face.board y) (Face.board (Function.update y i o))
+def Onsiteability.Face.Setup.ResetLocal : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {s : Section e} →
+          {f : Family G} →
+            {M D j r k m n b : ℕ} →
+              {pn : 0 < n} →
+                {v R : Site → G →* U} →
+                  {X : G → U} →
+                    {S : Face.Mesh s f D j r k m pn v R X M} →
+                      {q : Site → G →* U} →
+                        {C : Face.EdgeRule B} →
+                          Face.Setup S q b C M →
+                            Face.VertexPhase B →
+                              Density.Texture.Bits B → Density.Texture.Bits B → (d : ℕ) → [NeZero d] → Prop :=
+fun {G B} [Group G] [Group B] {e} {s} {f} {M D j r k m n b} {pn} {v R} {X} {S} {q} {C} H α u t d [NeZero d] =>
+  ∃ a R_1,
+    ∃ (x : NeZero R_1),
+      ∃ P,
+        P.Uses H.rule α ∧
+          2 * a < R_1 ∧
+            ∃ K,
+              ∀ (N : ℕ) [inst_3 : NeZero N],
+                K ≤ N → ∃ L, L.Uses H.rule α ∧ P.ResetComparison L H.rule u t (fun x => 1) a
+def Onsiteability.Face.Setup.InstalledTail : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {s : Section e} →
+          {f : Family G} →
+            {M D j r k m n b : ℕ} →
+              {pn : 0 < n} →
+                {v R : Site → G →* U} →
+                  {X : G → U} →
+                    {S : Face.Mesh s f D j r k m pn v R X M} →
+                      {q : Site → G →* U} →
+                        {C : Face.EdgeRule B} → [Fintype B] → Face.Setup S q b C M → Face.VertexPhase B → Prop :=
+fun {G B} [Group G] [Group B] {e} {s} {f} {M D j r k m n b} {pn} {v R} {X} {S} {q} {C} [Fintype B] H α =>
+  Face.RegularCopy e q ∧
+    Face.HasColumns s q ∧
+      0 < D ∧ Face.gridWidth r k j ≤ b ∧ Face.vertexSize b r j m ≤ n ∧ H.Law α ∧ ∀ N ≥ M, ∃ L, L.Uses H.rule α
+def Onsiteability.LabelledGrid : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → [Fintype B] → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} [Fintype B] s f =>
+  ∃ q D j r k m b n, ∃ (pn : 0 < n), ∃ v R X M S C H α, H.InstalledTail α
+@Interaction.fill_eq : ∀ {X : Type} {r M : ℕ} (o : X) (x : Density.Config X),
+  2 * r < M → ∀ {z : Site}, z ∈ box r → Interaction.fill o M r x ((Texture.reduce M) z) = x z
+@Interaction.fill_congr : ∀ {X : Type} {r : ℕ} (o : X) (M : ℕ) {x y : Density.Config X},
+  (∀ z ∈ box r, x z = y z) → Interaction.fill o M r x = Interaction.fill o M r y
+@Interaction.reset_depends : ∀ {A X : Type} [inst : AddCommGroup A] {M : ℕ} (o : X) (r : ℕ)
+  (H : (Texture.Square M → X) → A), Interaction.Depends r (Interaction.resetRule o r H)
+@Interaction.reset_increment : ∀ {A X : Type} [inst : AddCommGroup A] {r M N : ℕ} (o : X)
+  {H : (Texture.Square M → X) → A} {K : (Texture.Square N → X) → A},
+  2 * r < M →
+    (∀ (x : Texture.Square M → X) (i : Texture.Square N) (y : Texture.Square N → X),
+        Interaction.MatchAt r 0 x i y → Interaction.change H o x 0 = Interaction.change K o y i) →
+      Interaction.Increment o (Interaction.resetRule o r H) K
+@Face.board_at : ∀ {B : Type} {N d : ℕ} [inst : NeZero N] (x : Texture.Square N → Grid d → B) (i : Texture.Square N)
+  (j : Grid d), Face.board x ((Face.blockEquiv d N) (i, j)) = x i j
+@Face.board_coarse : ∀ {B : Type} {N : ℕ} [inst : NeZero N] (d : ℕ) (x : Density.Config B),
+  (Face.board fun i => Face.coarse d x (Texture.rep i)) = Face.onGrid (d * N) x
+@Face.ScalarLaw.forward : ∀ {B : Type} {N : ℕ} {G : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {J : (Grid N → B) → U} {A T : G →* U} {δ : B → (Grid N → B) → Phase},
+  Face.ScalarLaw s A T J δ →
+    ∀ (g : B) (x : Grid N → B), A (lift s g) * J x = phase (Face.inputPhase δ g x) * (J (g • x) * T (lift s g))
+@Face.ScalarLaw.ratio : ∀ {B : Type} {N : ℕ} {G : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {J : (Grid N → B) → U} {A T : G →* U} {δ : B → (Grid N → B) → Phase},
+  Face.ScalarLaw s A T J δ →
+    ∀ (g : B) (x y : Grid N → B), Face.ratio s A J g x y = phase (Face.inputPhase δ g x * (Face.inputPhase δ g y)⁻¹)
+@Face.reading_change : ∀ {B : Type} {N d : ℕ} [inst : NeZero N] {G : Type} [inst_1 : Group G] [inst_2 : Group B]
+  {e : Extension G B} {s : Section e} {A T : G →* U} {J : (Grid (d * N) → B) → U} {δ : B → (Grid (d * N) → B) → Phase},
+  Face.ScalarLaw s A T J δ →
+    ∀ (g : B) (o : Grid d → B) (i : Texture.Square N) (x : Texture.Square N → Grid d → B),
+      phase (Additive.toMul (Interaction.change (Face.reading δ g) o x i)) =
+        Face.ratio s A J g (Face.board x) (Face.board (Function.update x i o))
+@Face.variation_mul : ∀ {X : Type} (J K : X → U) (x y : X),
+  Face.variation (fun z => J z * K z) x y = act (J x) (Face.variation K x y) * Face.variation J x y
+@Face.vary_conjugate : ∀ {X Y : Type} {J : X → U} {F : Y → U} {x y : X} {a b : Y} {w u v : U} {R : Region},
+  Interlaces w u v R →
+    ↑(Face.variation J x y) ∈ localAlg R →
+      act w (Face.variation J x y) = Face.variation F a b →
+        act w (act u (Face.variation J x y)) = act v (Face.variation F a b)
+@Face.vary_product : ∀ {X Y : Type} {J K : X → U} {F H : Y → U} {x y : X} {a b : Y} {w : U} {R : Region},
+  Interlaces w (J x) (F a) R →
+    ↑(Face.variation K x y) ∈ localAlg R →
+      act w (Face.variation J x y) = Face.variation F a b →
+        act w (Face.variation K x y) = Face.variation H a b →
+          act w (Face.variation (fun z => J z * K z) x y) = Face.variation (fun z => F z * H z) a b
+@Face.Linked.transport : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {n N d : ℕ} {A T A' : G →* U} {δ : B → (Grid (d * n) → B) → Phase} {C : (Grid (d * n) → B) → U}
+  {D : (Grid (d * N) → B) → U} {g : B} {x y : Grid (d * n) → B} {a b : Grid (d * N) → B},
+  Face.Linked A A' s C D g x y a b → Face.ScalarLaw s A T C δ → Face.ratio s A C g x y = Face.ratio s A' D g a b
+@Face.Linked.change_eq : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {n N d : ℕ} [inst_2 : NeZero n] [inst_3 : NeZero N] {A T A' T' : G →* U} {δ : B → (Grid (d * n) → B) → Phase}
+  {δ' : B → (Grid (d * N) → B) → Phase} {C : (Grid (d * n) → B) → U} {D : (Grid (d * N) → B) → U} {g : B}
+  {o : Grid d → B} {i : Texture.Square n} {j : Texture.Square N} {x : Texture.Square n → Grid d → B}
+  {y : Texture.Square N → Grid d → B},
+  Face.Linked A A' s C D g (Face.board x) (Face.board (Function.update x i o)) (Face.board y)
+      (Face.board (Function.update y j o)) →
+    Face.ScalarLaw s A T C δ →
+      Face.ScalarLaw s A' T' D δ' →
+        Interaction.change (Face.reading δ g) o x i = Interaction.change (Face.reading δ' g) o y j
+@Face.recover_at : ∀ {B : Type} [inst : Group B] {a d R N : ℕ} [inst_1 : NeZero R] [inst_2 : NeZero N] {o : Grid d → B}
+  {δ : B → (Grid (d * R) → B) → Phase} {δ' : B → (Grid (d * N) → B) → Phase},
+  2 * a < R →
+    4 * a < N →
+      (∀ (g : B) (x : Texture.Square R → Grid d → B) (i : Texture.Square N) (y : Texture.Square N → Grid d → B),
+          Interaction.MatchAt a 0 x i y →
+            Interaction.change (Face.reading δ g) o x 0 = Interaction.change (Face.reading δ' g) o y i) →
+        Face.DensityAt d N δ' (Face.recovered o a δ)
+@Face.Setup.Uses.recover_density : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} {R_1 : ℕ} [inst_3 : NeZero R_1]
+  {H : Face.Setup S q b C (d * R_1)},
+  H.Uses V α →
+    Face.RegularCopy e q →
+      Face.vertexSize b r j m ≤ n →
+        Face.Erases V d u t →
+          ∀ {o : Grid d → B},
+            2 * a < R_1 →
+              (∃ K, ∀ (N : ℕ) [inst_4 : NeZero N], K ≤ N → ∃ L, L.Uses V α ∧ H.ResetComparison L V u t o a) →
+                ∃ δ,
+                  Face.ScalarLaw s H.A H.T (H.explicitControl V u t) δ ∧
+                    Face.DensityTail s S q b C V α u t d (Face.recovered o a δ)
+@UniformEdge.labelled : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [inst_2 : Fintype B], UniformEdge s f → Central e → LabelledGrid s f
+@Vanishing.labelled_grid : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [inst_2 : Fintype B] [Finite G], Vanishing s f → Central e → Admissible e f → LabelledGrid s f
+@Face.Setup.InstalledTail.descent : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} [inst_2 : Fintype B]
+  {H : Face.Setup S q b C M} {α : Face.VertexPhase B}, H.InstalledTail α → Face.Descent H.rule
+@Face.Setup.InstalledTail.extraction : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} [inst_2 : Fintype B]
+  {H : Face.Setup S q b C M} {α : Face.VertexPhase B},
+  H.InstalledTail α →
+    let d := Nat.card B;
+    have x := ⋯;
+    H.Extraction α d
+@Face.Setup.InstalledTail.primitive : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} [inst_2 : Fintype B]
+  {H : Face.Setup S q b C M} {α : Face.VertexPhase B},
+  H.InstalledTail α →
+    ∀ {x y : B → Density.Texture.Bits B} {c : B → B → Density.Texture.Bits B},
+      Density.Degree.Lifts (Face.inputBits H.rule) x y c →
+        Density.Degree.StrongZero c → ∃ u t, Face.Erases H.rule (Nat.card B) u t
+@Face.Setup.InstalledTail.density : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} [inst_3 : Fintype B] {H : Face.Setup S q b C M},
+  H.InstalledTail α → Face.Erases H.rule d u t → H.ResetLocal α u t d → ∃ F, Face.DensityTail s S q b C H.rule α u t d F
+@Face.Setup.InstalledTail.scalar_class : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} [inst_3 : Fintype B] {H : Face.Setup S q b C M},
+  H.InstalledTail α →
+    Face.Erases H.rule d u t →
+      H.ResetLocal α u t d →
+        ∃ F z a₁ a₂ c,
+          Face.DensityTail s S q b C H.rule α u t d F ∧
+            Density.Lifts (Density.recenter F z) a₁ a₂ c ∧
+              (∀ (g h k l : B),
+                  Density.d₃ Density.pull c g h k l = (Density.const (Grid d → B)) (Density.strong 1 c g h k l)) ∧
+                ∀ (g h k l m : B), Density.d₄ Density.trivial (Density.strong 1 c) g h k l m = 0
+@Face.Setup.InstalledTail.sufficient : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {α : Face.VertexPhase B}
+  [inst_2 : Fintype B] {H : Face.Setup S q b C M},
+  H.InstalledTail α →
+    Admissible e f →
+      Central e →
+        (∃ x y c, Density.Degree.Lifts (Face.inputBits H.rule) x y c ∧ Density.Degree.StrongZero c) →
+          (let d := Nat.card B;
+            have x := ⋯;
+            ∀ (u t : Density.Texture.Bits B), Face.Erases H.rule d u t → H.ResetLocal α u t d) →
+            (let d := Nat.card B;
+              have x := ⋯;
+              ∀ (u t : Density.Texture.Bits B),
+                Face.Erases H.rule d u t →
+                  ∀ (F : B → Density.Rule (Grid d → B) Angle),
+                    Face.DensityTail s S q b C H.rule α u t d F →
+                      ∃ z a₁ a₂ c, Density.Lifts (Density.recenter F z) a₁ a₂ c ∧ InImage s (Density.strong 1 c)) →
+              StablyOnsite e f
+@Density.Degree.Lifts.odd_order : ∀ {B X : Type} [inst : Group B] [Fintype B] [inst_2 : MulAction B X]
+  {d a b : B → Density.Texture.Bits X} {c : B → B → Density.Texture.Bits X},
+  Density.Degree.Lifts d a b c → ∀ (o : X), Odd (Nat.card B) → Density.Degree.StrongZero c
+@InImage.cyclic : ∀ {G B X : Type} [inst : Group G] [inst_1 : Group B] [Fintype B] [inst_3 : MulAction B X]
+  {e : Extension G B} [IsCyclic B] {d : B → Density.Rule X Angle} {a b : B → B → Density.Rule X Angle}
+  {c : B → B → B → Density.Rule X Angle} (s : Section e) (o : X), Density.Lifts d a b c → InImage s (Density.strong o c)
+@Face.Setup.InstalledTail.odd_cyclic : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  {e : Extension G B} {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U}
+  {X₀ : G → U} {S : Face.Mesh s f D j r k m pn v R X₀ M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  {H : Face.Setup S q b C M} {α : Face.VertexPhase B} [IsCyclic B],
+  H.InstalledTail α →
+    Admissible e f →
+      Central e →
+        Odd (Nat.card B) →
+          (let d := Nat.card B;
+            have x := ⋯;
+            ∀ (u t : Density.Texture.Bits B), Face.Erases H.rule d u t → H.ResetLocal α u t d) →
+            StablyOnsite e f
+'Onsiteability.Interaction.fill_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Interaction.fill_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Interaction.reset_depends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Interaction.reset_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.board_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.board_coarse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.ScalarLaw.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.ScalarLaw.ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.reading_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.variation_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.vary_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.vary_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Linked.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Linked.change_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.recover_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.Uses.recover_density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.UniformEdge.labelled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.labelled_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.extraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.scalar_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Degree.Lifts.odd_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.InImage.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.odd_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.71
+user 0.52
+sys 0.84
