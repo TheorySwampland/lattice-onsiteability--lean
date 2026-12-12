@@ -1,0 +1,107 @@
+Checking Onsiteability/RegularNet at 2026-12-12T05:45:04Z
+real 2.65
+user 0.91
+sys 1.00
+Checking Onsiteability/OddCocycle at 2026-12-12T05:45:06Z
+real 1.68
+user 0.63
+sys 0.87
+Checking AuditOdd at 2026-12-12T05:45:08Z
+@regular_twist : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} [inst_2 : Fintype B]
+  [inst_3 : DecidableEq B] (s : Section e) (he : Central e) {R : Region} (m : MatrixFactor (localAlg R) B)
+  {x : Address},
+  x ∈ R.1 →
+    ∀ (g : G), ↑(majoranaTwist (regularRep s m he) x g) = m.column id fun b => phase (bitSign (multiplier s g⁻¹ b))
+@regular_spinTwist : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} [inst_2 : Fintype B]
+  [inst_3 : DecidableEq B] (s : Section e) (he : Central e) {R : Region} {x : Address},
+  x ∈ R.1 →
+    ∀ {z : Address} (hz : z ∉ R.2) (σ : B ≃ Fin (level z + 1)), SpinTwist (regularRep s (labelFactor hz σ) he) x z
+@twist_lift : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {V : G →* U} {x : Address}
+  (s : Section e),
+  Central e →
+    ∀ {R : Region},
+      Onsite e R V →
+        x ∈ R.1 →
+          ∀ (g k : B),
+            act (V (lift s g)) (majoranaTwist V x (lift s k)) * majoranaTwist V x (lift s g) =
+              phase (bitSign (omega s g k)) * majoranaTwist V x (lift s (g * k))
+@RegularNet.realize : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} [Finite B] (s : Section e),
+  Central e →
+    ∀ (tag : ℕ) (A : Finset Site) (r : ℕ),
+      ∃ v V,
+        (∀ (i : Site), Onsite e (RegularNet.slot B tag i) (v i) ∧ Reference e (RegularNet.slot B tag i) (v i)) ∧
+          Onsite e (A.sup (RegularNet.slot B tag)) V ∧
+            (∀ (g : G), V g = onsiteProduct A.toList v g) ∧
+              (∀ (g : G), DiskQCA (RegularNet.slot B tag) A r (V g)) ∧
+                ∀ i ∈ A, SpinTwist V (RegularNet.mode tag i) (RegularNet.label B tag i)
+@OddEndpoint.split : ∀ {B : Type} (χ : B → B → Bit) (x m y : Address) (g h : B),
+  OddEndpoint.cord χ x y g h = OddEndpoint.cord χ x m g h * OddEndpoint.cord χ m y g h
+@OddEndpoint.associator : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e)
+  {V : G →* U} {χ : B → B → Bit} {x y z w : Address},
+  SpinTwist V x z →
+    SpinTwist V y w →
+      z ≠ w →
+        x ≠ y →
+          OddEndpoint.Closed χ →
+            ∀ (g h k : B),
+              gamma (⇑V ∘ lift s) (OddEndpoint.cord χ x y) g h k =
+                OddEndpoint.left s V χ x g h k * OddEndpoint.right s V χ y g h k
+@OddEndpoint.discrepancy : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e)
+  {V : G →* U} {R : Region} {x m y z t : Address} (χ : B → B → Bit),
+  Central e →
+    Onsite e R V →
+      SpinTwist V x z →
+        SpinTwist V m t →
+          x ∈ R.1 →
+            m ∈ R.1 →
+              x ≠ y →
+                x ≠ m →
+                  y ≠ m →
+                    ∀ (g h k l : B),
+                      delta (⇑V ∘ lift s) (OddEndpoint.cord χ x y) (OddEndpoint.cord χ x m) g h k l =
+                        phase (crossingSign (χ g h) (χ k l))
+@OddEndpoint.total : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e) {V : G →* U}
+  {R : Region} {x y z w : Address} (χ : B → B → Bit),
+  Central e →
+    Onsite e R V →
+      SpinTwist V x z →
+        SpinTwist V y w →
+          x ∈ R.1 →
+            y ∈ R.1 → ∀ (g h k l : B), delta (⇑V ∘ lift s) (OddEndpoint.cord χ x y) (OddEndpoint.cord χ x y) g h k l = 1
+@OddEndpoint.four : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e) {V : G →* U}
+  {R : Region} {x m y z t w : Address} {χ : B → B → Bit},
+  Central e →
+    Onsite e R V →
+      SpinTwist V x z →
+        SpinTwist V y w →
+          SpinTwist V m t →
+            z ≠ w →
+              x ∈ R.1 →
+                m ∈ R.1 →
+                  x ≠ y →
+                    x ≠ m →
+                      y ≠ m →
+                        OddEndpoint.Closed χ →
+                          ∀ (g h k l : B),
+                            nu (⇑V ∘ lift s) (OddEndpoint.cord χ x y) (OddEndpoint.cord χ x m)
+                                (OddEndpoint.left s V χ x) g h k l =
+                              phase (OddEndpoint.correction s χ g h k l)
+@OddEndpoint.correction_closed : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {χ : B → B → Bit} (s : Section e),
+  Central e → OddEndpoint.Closed χ → ∀ (g h k l m : B), d4 (OddEndpoint.correction s χ) g h k l m = 1
+@OddEndpoint.correction_two : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e)
+  (χ : B → B → Bit) (g h k l : B), OddEndpoint.correction s χ g h k l * OddEndpoint.correction s χ g h k l = 1
+'Onsiteability.regular_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.regular_spinTwist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.twist_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.RegularNet.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.associator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.correction_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.correction_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.71
+user 0.59
+sys 0.88

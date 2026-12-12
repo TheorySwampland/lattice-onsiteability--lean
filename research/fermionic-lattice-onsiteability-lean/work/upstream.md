@@ -54,3 +54,7 @@
 05:06–05:28 UTC。Mathlib 的 [FiniteCyclic](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/RepresentationTheory/Homological/GroupCohomology/FiniteCyclic.lean) 提供以范数映射计算偶数次群上同调的范畴同构。这里使用具体非齐次上链，直接调用 `IsCyclic.exists_monoid_generator`、`pow_inj_mod`、`pow_mod_orderOf`、`Complex.norm_eq_one_iff`、`Complex.exp_natCast_mul` 和 `CStarRing.norm_coe_unitary` 构造原像。没有引入额外范畴依赖。
 
 有限矩阵基沿用本单元已移植 PaperLib 的 `fermionicCreation_conj_repr_apply` 和 `registerAmplify_apply`。与原版 PaperLib [FermionicFock](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/CStarAlgebra/FermionicFock.lean) 一致，前者在占据数基中给出产生算符每一行的系数。后续证明使用 Mathlib `Module.Basis.mk` 和 `basisOfLinearIndependentOfCardEqFinrank'`。没有假定旁观表示不可约。原始双重求和、[FPPV](https://arxiv.org/pdf/1703.07360#page=6) 的归一化比值及本机 [cut.md](../input/continuation/cut.md) 的切口支撑代数分开记录。
+
+## 分次正则端点
+
+05:34–05:43 UTC。重查三家索引与公开结果。对照 TNLean 的 [KitaevOpenMajorana](https://github.com/LionSR/TNLean/blob/4be0153a42371d519310898e7af23385dd84d729/TNLean/MPS/Examples/KitaevChain/KitaevOpenMajorana.lean)，其 Majorana 反交换、哈密顿量及边模采用自旋链有限矩阵和 Jordan–Wigner 串，源码导入 QICLean。此处混合 Fock 表示已经有适用的 CAR 关系，并且需在同一表示上反复使用盘宇称与玻色标签。继续复用已移植 PaperLib、Mathlib 的群扩张和 `Commute`，未引入 QICLean 或改用另一套矩阵表示。未检得可以代替完整式 (57)、(60) 的公开 Lean 声明。

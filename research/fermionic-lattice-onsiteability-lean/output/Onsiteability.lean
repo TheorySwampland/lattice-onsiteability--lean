@@ -7,6 +7,11 @@ import Onsiteability.Padding
 import Onsiteability.Majorana
 import Onsiteability.Late
 import Onsiteability.WallCoefficient
+import Onsiteability.CyclicScalar
+import Onsiteability.DegreePrimitive
+import Onsiteability.CompatiblePadding
+import Onsiteability.OddCocycle
+import Onsiteability.RegularNet
 
 /-!
 # Atlas 96, periodic fermionic onsiteability

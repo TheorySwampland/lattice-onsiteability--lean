@@ -77,3 +77,15 @@ The source is [descent.md](../input/continuation/descent.md) in the follow-up ma
 ## Compatible extension · 同一见证的延拓
 
 [Face (3)](../input/continuation/face.md) and [comparison, first step](../input/continuation/comparison.md) map to [DiskQCA.tensor](Onsiteability/DiskTensor.lean), [Collar.index](Onsiteability/Collar.lean) and [compatible_padding](Onsiteability/CompatiblePadding.lean). These extend one restriction on its existing cutoff, with the same boundary circuits and every original valid interval choice. [Audit](../work/check/collar.log). 新增寄存器与原网分离，固定盘、截断和界下的扩充须仍满足几何约束。每一点添加真表示，盘提升乘以该表示的截面，盘宇称覆盖新增费米因子。该结果未将不同截断或不同寄存器编码自动搬到同一网。
+
+## Graded regular endpoint · 分次正则端点
+
+[Comparison (4)–(6)](../input/continuation/comparison.md) uses a genuine graded representation of the extension, with its full grading at the central element. The same mode at the left end appears in both the entire interval and its first half. [Independent audit](../work/check/odd.log).
+
+| Step | Lean result | Scope |
+| --- | --- | --- |
+| Rotation sign | [regular_twist](Onsiteability/MajoranaTwist.lean), [twist_lift](Onsiteability/SpinTwist.lean) | 在输出标签上用逆群元的乘子求旋转符号。The spin operator is diagonal on the actual label factor. The section law retains the kernel sign. |
+| Slots on a finite set | [RegularNet.realize](Onsiteability/RegularNet.lean) | 每点一个复模式、一个商群标签和一个偶不变射线。All sites have the same disk action, with zero propagation. |
+| (4) and (45) | [split](Onsiteability/Crossing.lean), [associator](Onsiteability/OddAssociator.lean) | 两个半区间确切相乘，整数进位归入右端。Left and right use the actual rotation signs. |
+| (5) and (60) | [discrepancy, total](Onsiteability/OddDiscrepancy.lean) | 全区间差异为一，左半有一个交叉符号。The difference follows from anticommutation of the two bilinears. |
+| (6) and (57) | [four](Onsiteability/OddPhase.lean), [correction_closed, correction_two](Onsiteability/OddCocycle.lean) | 算出两项杯积的四相位，并证明闭性和两次相乘为一。No splitting, vanishing of this class, or comparison of arbitrary disk lifts is assumed or concluded. |

@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T04:47:33Z
-real 2.23
-user 0.58
-sys 1.00
-Checking AuditResult at 2026-12-12T04:47:35Z
+Checking Onsiteability at 2026-12-12T05:45:13Z
+real 2.34
+user 0.60
+sys 0.99
+Checking AuditResult at 2026-12-12T05:45:16Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -43,6 +43,92 @@ def Onsiteability.Late.Claim : Prop :=
 'Onsiteability.scalar_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.has_regular_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.fixed_scalar_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 2.31
-user 0.58
-sys 0.95
+@FullScalar.extract : ∀ {G B X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B X] {e : Extension G B}
+  {F : Family G} {d : B → Density.Rule X Angle},
+  FullScalar e F d →
+    Admissible e F →
+      ∀ (o : X),
+        ∃ z a b c,
+          Density.Lifts (Density.recenter d z) a b c ∧
+            (∀ (g h i j k : B), Density.d₄ Density.trivial (Density.strong o c) g h i j k = 0) ∧
+              (Density.StrongTrivial d ↔
+                ∃ t, ∀ (g h i j : B), Density.strong o c g h i j = Density.d₃ Density.trivial t g h i j)
+@Density.Degree.primitive : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L]
+  [inst_3 : Fintype G] (q : L → G) {d a b : G → Density.Rule L A} {c : G → G → Density.Rule L A},
+  Density.Degree.Lifts d a b c →
+    Density.Degree.StrongZero c →
+      (∀ (g : G) (a : L), q (g • a) = g * q a) →
+        have N := Fintype.card G;
+        ∃ u v,
+          ∀ (g : G),
+            (Density.square (Density.move Density.ex) (Density.move Density.ey) N) (d g) =
+              Density.d₀ Density.pull (Density.div (Density.move Density.ex ^ N) (Density.move Density.ey ^ N) u v) g
+@cyclic_scalar_onsite : ∀ {G B X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B X] [Finite B]
+  [IsCyclic B] {e : Extension G B} {F : Family G} {d : B → Density.Rule X Angle},
+  Admissible e F →
+    FullScalar e F d → ∀ (o : X) (base : X → B), (∀ (g : B) (x : X), base (g • x) = g * base x) → StablyOnsite e F
+indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapIndex R A B u = 1
+@overlapIndex_tensor : ∀ {R T A B P Q : Region} {u w : U},
+  Disjoint R T →
+    A ≤ R →
+      B ≤ R →
+        P ≤ T →
+          Q ≤ T →
+            LocalEven R u →
+              LocalEven T w → overlapIndex (R ⊔ T) (A ⊔ P) (B ⊔ Q) (u * w) = overlapIndex R A B u * overlapIndex T P Q w
+@compatible_padding : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e)
+  {F : Family G} {D : Disk} {r : ℕ} {a : Restriction B} (p : Collar a.cut D r F.cell),
+  a.Agrees D r F s →
+    a.BoundaryValid D r F s →
+      ∀ {v : Site → G →* U},
+        (∀ x ∈ a.cut.inside, Onsite e (p.add x) (v x)) →
+          ∃ a',
+            a'.cut = p.result ∧
+              a'.boundary = a.boundary ∧
+                (∀ (g : B), a'.disk g = a.disk g * onsiteProduct a.cut.inside.toList v (lift s g)) ∧
+                  a'.Agrees D r F s ∧
+                    a'.BoundaryValid D r F s ∧
+                      (∀ (g h : B), a'.omegaBoundary D r F s g h = a.omegaBoundary D r F s g h) ∧
+                        ∀ (I : Arc) (i : IntervalChoice B), i.Valid a D r I F.cell → i.Valid a' D r I F.cell
+@RegularNet.realize : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} [Finite B] (s : Section e),
+  Central e →
+    ∀ (tag : ℕ) (A : Finset Site) (r : ℕ),
+      ∃ v V,
+        (∀ (i : Site), Onsite e (RegularNet.slot B tag i) (v i) ∧ Reference e (RegularNet.slot B tag i) (v i)) ∧
+          Onsite e (A.sup (RegularNet.slot B tag)) V ∧
+            (∀ (g : G), V g = onsiteProduct A.toList v g) ∧
+              (∀ (g : G), DiskQCA (RegularNet.slot B tag) A r (V g)) ∧
+                ∀ i ∈ A, SpinTwist V (RegularNet.mode tag i) (RegularNet.label B tag i)
+@OddEndpoint.four : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e) {V : G →* U}
+  {R : Region} {x m y z t w : Address} {χ : B → B → Bit},
+  Central e →
+    Onsite e R V →
+      SpinTwist V x z →
+        SpinTwist V y w →
+          SpinTwist V m t →
+            z ≠ w →
+              x ∈ R.1 →
+                m ∈ R.1 →
+                  x ≠ y →
+                    x ≠ m →
+                      y ≠ m →
+                        OddEndpoint.Closed χ →
+                          ∀ (g h k l : B),
+                            nu (⇑V ∘ lift s) (OddEndpoint.cord χ x y) (OddEndpoint.cord χ x m)
+                                (OddEndpoint.left s V χ x) g h k l =
+                              phase (OddEndpoint.correction s χ g h k l)
+@OddEndpoint.correction_closed : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {χ : B → B → Bit} (s : Section e),
+  Central e → OddEndpoint.Closed χ → ∀ (g h k l m : B), d4 (OddEndpoint.correction s χ) g h k l m = 1
+'Onsiteability.FullScalar.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Degree.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.cyclic_scalar_onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.indexOneAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.overlapIndex_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.compatible_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.RegularNet.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.correction_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.96
+user 0.62
+sys 0.97

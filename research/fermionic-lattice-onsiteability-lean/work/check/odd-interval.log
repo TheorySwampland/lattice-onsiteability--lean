@@ -1,0 +1,12 @@
+Checking Onsiteability/OddAssociator at 2026-12-12T05:44:29Z
+real 2.59
+user 1.01
+sys 1.02
+Checking Onsiteability/OddDiscrepancy at 2026-12-12T05:44:31Z
+real 2.19
+user 1.17
+sys 0.86
+Checking Onsiteability/OddPhase at 2026-12-12T05:44:34Z
+real 2.97
+user 1.44
+sys 0.88
