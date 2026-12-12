@@ -1,5 +1,9 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 17:37 UTC 余下标量几何
+
+`7f06065` 后 [DensityTail.round](../output/Onsiteability/DensityTrial.lean) 已编。只差 `∀ j h, Face.RoundTrials j n d h` 可得 `ScalarDisks`，此项无算符前提。下一步用中心零、半径 `p*N+padding` 的真圆盘，数字盘 `cells N`，`p=2*n*d*d`。角向按 `angular_near`、`Disk.cap_close`，东半弧由南到北。`GradeDisks` 仍需分次构造。
+
 ## 2026-12-12 17:33 UTC 标量内区
 
 从 `4a805a3` 续到 [ScalarCore](../output/Onsiteability/ScalarCore.lean) 和 [36 项专项](check/scalar-core-audit.log)。`Packing.products/change`、`packed_input`、`Copies.density` 提供单设备物理计算。下步 `Registers.retained` + `pattern_readout` 选择盘和全体积，再 `scalar_core` + `TestFrame.scalar`。给定 `Admissible.choose_volume` 取 `2*n*(d*(d*N))`，要求控制着色整除；`Layout` 和 `Covers` 由数字圆盘对真圆盘的内缩估计给出。分次侧需另构造。

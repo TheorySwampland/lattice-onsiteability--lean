@@ -1,0 +1,162 @@
+Checking AuditDensityTrial at 2026-12-12T17:36:47Z
+def Onsiteability.scalarWidth : ℕ → ℕ → ℕ → ℕ :=
+fun n d h => 2 * n * d + 2 * n * d * h
+def Onsiteability.scalarArcCost : ℕ → ℕ → ℕ → ℕ :=
+fun n d h => Plaquette.arcCost (2 * n * d) (2 * n * d) h
+def Onsiteability.ScalarGeometry : Disk → Arc → ℕ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun D A r j n d h =>
+  D.Long (margin r) A ∧
+    (D.sites 0).Nonempty ∧
+      ∃ M l i m t,
+        buffer (margin r) ≤ t ∧
+          t + buffer (margin r) ≤ A.length ∧
+            m + 8 * (j * j) ≤ margin r ∧
+              (∀ (z : Cut), z.inside = D.sites 0 → Plaquette.Layout D z A t M l i (2 * n * d) d (2 * n * d) h m) ∧
+                Plaquette.Covers (patch (D.sites 0) (D.core (margin r)) (j * j)) M (2 * n * d * d) (scalarWidth n d h)
+structure Onsiteability.Face.InputVolume {G : Type} (f : Family G) (D : Disk) (L r k : ℕ) : Prop
+number of parameters: 6
+fields:
+  Onsiteability.Face.InputVolume.large : D.Large (margin r)
+  Onsiteability.Face.InputVolume.fit : FitsDisk D L r
+  Onsiteability.Face.InputVolume.valid : ∀ (g : G), ValidCircuit f.cell.net (↑(torus L)) L k (f.volume L g)
+  Onsiteability.Face.InputVolume.plane : ∀ (g : G),
+      ∀ X ∈ localAlg ((D.core (margin r)).sup f.cell.net), PlaneValue f g X ((conjugate (f.op L g)) X)
+constructor:
+  Onsiteability.Face.InputVolume.mk {G : Type} {f : Family G} {D : Disk} {L r k : ℕ} (large : D.Large (margin r))
+    (fit : FitsDisk D L r) (valid : ∀ (g : G), ValidCircuit f.cell.net (↑(torus L)) L k (f.volume L g))
+    (plane :
+      ∀ (g : G), ∀ X ∈ localAlg ((D.core (margin r)).sup f.cell.net), PlaneValue f g X ((conjugate (f.op L g)) X)) :
+    Face.InputVolume f D L r k
+structure Onsiteability.Face.ScalarRoom (B : Type) (K r j k n d h : ℕ) : Prop
+number of parameters: 8
+fields:
+  Onsiteability.Face.ScalarRoom.dim : (Face.Bundle.device K (Nat.card B)).dim ≤ r
+  Onsiteability.Face.ScalarRoom.sum : j + (k + 1) ≤ r
+  Onsiteability.Face.ScalarRoom.bulk : coloringBound (scalarWidth n d h) + 1 ≤ r
+  Onsiteability.Face.ScalarRoom.arc : 8 * Blocking.sectorCost j (scalarArcCost n d h) *
+        Blocking.sectorCost j (scalarArcCost n d h) ≤
+      margin r
+constructor:
+  Onsiteability.Face.ScalarRoom.mk {B : Type} {K r j k n d h : ℕ} (dim : (Face.Bundle.device K (Nat.card B)).dim ≤ r)
+    (sum : j + (k + 1) ≤ r) (bulk : coloringBound (scalarWidth n d h) + 1 ≤ r)
+    (arc : 8 * Blocking.sectorCost j (scalarArcCost n d h) * Blocking.sectorCost j (scalarArcCost n d h) ≤ margin r) :
+    Face.ScalarRoom B K r j k n d h
+def Onsiteability.Face.InputVolumes : {G : Type} → Family G → ℕ → Prop :=
+fun {G} f k =>
+  ∀ (D : Disk) (r q P M : ℕ),
+    D.Large (margin r) → 0 < q → f.cell.q ∣ q → 0 < P → ∃ N ≥ M, P ∣ q * N ∧ Face.InputVolume f D (q * N) r k
+def Onsiteability.Face.RoundTrials : ℕ → ℕ → ℕ → ℕ → Prop :=
+fun j n d h => ∃ R, ∀ r ≥ R, ∀ N ≥ margin r, ∃ D A, D.Large N ∧ D.Long N A ∧ ScalarGeometry D A r j n d h
+@Face.bundled_inside : ∀ {D : Disk} {L r : ℕ},
+  FitsDisk D L r → ∀ (K : ℕ) (B : Type), (Face.bundled L K B).inside D = D.sites 0
+@Blocking.TestFrame.measured : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  {e : Extension G B} {s : Section e} {f : Family G} {D : Disk} {A : Arc} {L r j k n d h N : ℕ} {b : Blocking L}
+  {a y : B → B → Density.Rule (Grid d → B) Angle} {v : B → Density.Rule (Grid d → B) Angle}
+  {c : B → B → B → Density.Rule (Grid d → B) Angle} {W : Circuit} {u U₀ : Site → G →* U} {Y : G → U}
+  {p : (i : Site) → Resolution (b.net f.cell i) B} {P : Resolution ((torus L).sup (b.net f.cell)) (↥(torus L) → B)}
+  [NeZero N],
+  Blocking.TestFrame e f b U₀ D W r j k →
+    b.inside D = D.sites 0 →
+      ScalarGeometry D A r j n d h →
+        0 < d →
+          0 < n →
+            ∀ (vol : 0 < L),
+              L = 2 * n * d * d * N →
+                Density.BlockLift d v a y c →
+                  Plaquette.ScalarRange d h v a y c →
+                    Registers e (b.net f.cell) (torus L) p u Y →
+                      Plaquette.IsPattern p P →
+                        coloringBound (scalarWidth n d h) + 1 ≤ r →
+                          8 * Blocking.sectorCost j (scalarArcCost n d h) *
+                                Blocking.sectorCost j (scalarArcCost n d h) ≤
+                              margin r →
+                            ∀ {t : B → Angle},
+                              (∀ (g : B),
+                                  Plaquette.InputPhase P (act (value W) (f.op L (lift s g) * b.product U₀ (lift s g)))
+                                    (Y (lift s g)) fun x =>
+                                    t g + Density.total (d * N) (Plaquette.coarseTorus vol n d x) (v g)) →
+                                ScalarTrial s f d a y c D (margin r) A
+@Face.InputVolume.trial : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  {e : Extension G B} {s : Section e} {f : Family G} {D : Disk} {A : Arc} {r j k n d h N K : ℕ} {W : Circuit}
+  {a y : B → B → Density.Rule (Grid d → B) Angle} {v : B → Density.Rule (Grid d → B) Angle}
+  {c : B → B → B → Density.Rule (Grid d → B) Angle} {δ : B → (Grid (d * (d * N)) → B) → Phase}
+  {p : Face.Letters e (2 * n * (d * (d * N))) I} {X Y : G → U} [NeZero N],
+  Face.InputVolume f D (2 * n * (d * (d * N))) r k →
+    Face.ScalarRoom B K r j k n d h →
+      ScalarGeometry D A r j n d h →
+        0 < d →
+          0 < n →
+            0 < K →
+              ∀ {z : B → Angle},
+                Density.BlockLift d (Density.recenter v z) a y c →
+                  Plaquette.ScalarRange d h (Density.recenter v z) a y c →
+                    (Face.Products e f K (2 * n * (d * (d * N))) (fun g => X g * p.action g) fun g =>
+                        Y g * p.action g) →
+                      (∀ (g : G), LocalEven ((torus (2 * n * (d * (d * N)))).sup (Face.balanced f.cell K B)) (Y g)) →
+                        ValidCircuit (Face.recorded f.cell K B) (↑(torus (2 * n * (d * (d * N)))))
+                            (2 * n * (d * (d * N))) j W →
+                          Face.DensityAt d (d * N) δ v →
+                            (∀ (g : G) (i : I),
+                                SignWord.OnColumn (p.joint.P i) ((value W)⁻¹ * (X g * p.action g) * value W)
+                                  (phase (Face.inputPhase δ (e.rightHom g) (Face.onGrid (d * (d * N)) (p.field i))) *
+                                    (Y g * p.action g))) →
+                              ScalarTrial s f d a y c D (margin r) A
+@Admissible.input_volumes : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  [Finite G], Admissible e f → ∃ k, Face.InputVolumes f k
+@Face.InputVolumes.scalar : ∀ {G : Type} {f : Family G} {D : Disk} {r k n d : ℕ},
+  Face.InputVolumes f k →
+    D.Large (margin r) →
+      0 < n →
+        0 < d →
+          f.cell.q ∣ 2 * n →
+            ∀ (a m : ℕ),
+              ∃ N ≥ 2,
+                m ≤ d * N ∧
+                  Face.colorsPeriod n 0 (Face.reach a d) ∣ 2 * n * (d * (d * N)) ∧
+                    Face.InputVolume f D (2 * n * (d * (d * N))) r k
+Face.scalar_room : ∀ (B : Type) (K j k n d h : ℕ), ∃ R, ∀ r ≥ R, Face.ScalarRoom B K r j k n d h
+@Face.DensityTail.trial : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M K j r k m n b a h l i : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f K j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} [Fintype B]
+  {F : B → Density.Rule (Grid d → B) Angle} {z : B → Angle} {A E : B → B → Density.Rule (Grid d → B) Angle}
+  {c : B → B → B → Density.Rule (Grid d → B) Angle} {D : Disk} {J : Arc},
+  Face.DensityTail s S q b C V α u t d F →
+    Central e →
+      Face.RegularCopy e q →
+        0 < K →
+          Face.vertexSize b r j m ≤ n →
+            Face.Erases V d u t →
+              Face.Bounds a u t →
+                Density.BlockLift d (Density.recenter F z) A E c →
+                  Plaquette.ScalarRange d h (Density.recenter F z) A E c →
+                    Face.InputVolumes f i →
+                      Face.ScalarRoom B K l (Face.totalCost n 0 a d) i n d h →
+                        D.Large (margin l) →
+                          ScalarGeometry D J l (Face.totalCost n 0 a d) n d h → ScalarTrial s f d A E c D (margin l) J
+@Face.DensityTail.round : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M K j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f K j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} [Fintype B]
+  {F : B → Density.Rule (Grid d → B) Angle} {z : B → Angle} {A E : B → B → Density.Rule (Grid d → B) Angle}
+  {c : B → B → B → Density.Rule (Grid d → B) Angle} [Finite G],
+  Face.DensityTail s S q b C V α u t d F →
+    Central e →
+      Admissible e f →
+        Face.RegularCopy e q →
+          0 < K →
+            Face.vertexSize b r j m ≤ n →
+              Face.Erases V d u t →
+                Density.BlockLift d (Density.recenter F z) A E c →
+                  (∀ (j h : ℕ), Face.RoundTrials j n d h) → ScalarDisks s f d A E c
+'Onsiteability.Face.bundled_inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.TestFrame.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.InputVolume.trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.input_volumes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.InputVolumes.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.scalar_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.DensityTail.trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.DensityTail.round' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.29
+user 0.47
+sys 0.80

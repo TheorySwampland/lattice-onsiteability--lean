@@ -1,0 +1,10 @@
+Checking Onsiteability/InputVolumes at 2026-12-12T17:35:35Z
+Onsiteability/InputVolumes.lean:28:0: warning: automatically included section variable(s) unused in theorem `Onsiteability.Face.InputVolumes.scalar`:
+  [Group G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+real 1.36
+user 0.54
+sys 0.80

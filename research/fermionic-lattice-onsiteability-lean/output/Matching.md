@@ -63,3 +63,7 @@ $$
 ## Scalar core · 标量内区比较
 
 [PackedRegisters](Onsiteability/PackedRegisters.lean) returns all three auxiliary slots to a single device. [PackedDensity](Onsiteability/PackedDensity.lean) uses the actual quantum program's columns and keeps the volume scalar, including the shift from recentering. [AnchorCover](Onsiteability/AnchorCover.lean) lifts each periodic window meeting the core back to the plane. When every such anchor is retained and its window fits, [ExcessDensity](Onsiteability/ExcessDensity.lean) expresses the remaining sum on exterior labels alone. [ScalarCore](Onsiteability/ScalarCore.lean) locates the excess gate on the complement and obtains exact conjugation on the whole core algebra. The retained size and covering assumptions remain geometric obligations. [Audit of 36 declarations](../work/check/scalar-core-audit.log).
+
+## Physical scalar trial · 实际周期计算的盘检验
+
+[DensityTrial](Onsiteability/DensityTrial.lean) takes the very same extracted density after parity erasure. The control period, color cost, density range and device size predate the disk. [InputVolumes](Onsiteability/InputVolumes.lean) chooses a compatible volume after the disk. [PackedTrial](Onsiteability/PackedTrial.lean) then constructs the physical measurement. The remaining hypothesis of the geometric reduction is `RoundTrials`, stated solely in terms of the disk, arc, masks and windows. [Audit of 8 declarations](../work/check/density-trial-audit.log).

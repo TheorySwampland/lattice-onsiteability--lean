@@ -361,3 +361,7 @@
 ## 2026-12-12 17:33 UTC 标量内区
 
 17:25–17:33 UTC。正式九模块净增 529 行，累计 53,758 行。`Bundle.global`、`Setup.products`、`Letters.select`、`tile_square`、`blocked_grid`、`Resolution.gate_on` 复用。`scalar_core` 证明只要内区锚点被保留，全环面公式就给出实际盘的局域比较。`PackedDensity` 使用同一 `recenter`；余量常数被保留。[独立 36 项](check/scalar-core-audit.log)只含标准三公理的子集。
+
+## 2026-12-12 17:37 UTC 余下标量几何
+
+17:34–17:37 UTC。四模块净增 239 行，累计 53,997 行。`InputVolume.trial` 从真实周期计算得到一次检验。`DensityTail.round` 复用 `Admissible.choose_volume`、`Setup.Uses.quantum`、`Setup.products`，保留统一界的先后次序，标量侧余下 `RoundTrials`。独立[8 项专项](check/density-trial-audit.log)只有标准三公理。
