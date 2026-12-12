@@ -1,0 +1,60 @@
+Checking Onsiteability/Support at 2026-12-12T04:21:30Z
+real 11.32
+user 3.96
+sys 1.27
+Checking Onsiteability/Character at 2026-12-12T04:21:42Z
+real 3.20
+user 1.41
+sys 1.08
+Checking Onsiteability/ScalarLift at 2026-12-12T04:21:45Z
+real 4.50
+user 1.94
+sys 1.06
+Checking AuditScalar at 2026-12-12T04:21:50Z
+@MatrixFactor.HasEntries.eliminate : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {A : Type}
+  [inst_2 : Ring A] [inst_3 : StarRing A] [inst_4 : Algebra ℂ A] [inst_5 : StarModule ℂ A] {S : StarSubalgebra ℂ A}
+  {m : MatrixFactor S ι} {X : A}, m.HasEntries X → ∀ (o : ι), (∀ (i j : ι), Commute X (m.E i j)) → X ∈ S
+@supported_iff : ∀ {R : Region} {u : U}, Supported R u ↔ LocalEven R u
+@scalar_of_equal_ad : ∀ {R : Region} {u v : U},
+  LocalEven R u → LocalEven R v → (∀ X ∈ localAlg R, (conjugate u) X = (conjugate v) X) → ∃ z, u = phase z * v
+@character_of_phase : ∀ {G : Type} [inst : Group G] {A V : G →* U} {p : G},
+  A p = V p → (∀ (g : G), ∃ z, A g = phase z * V g) → ∃ χ, χ p = 1 ∧ ∀ (g : G), A g = phase (χ g) * V g
+@correct_target : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {L : ℕ} (b : Blocking L)
+  (c : Cell),
+  ∀ x ∈ b.anchor,
+    ∀ {u : Site → G →* U},
+      (∀ y ∈ b.anchor, Onsite e (b.enlarged c y) (u y)) →
+        ∀ (A V : G →* U),
+          (∀ (g : G), V g = b.product u g) →
+            A (parity e) = V (parity e) →
+              (∀ (g : G), ∃ z, A g = phase z * V g) →
+                ∃ u', (∀ y ∈ b.anchor, Onsite e (b.enlarged c y) (u' y)) ∧ ∀ (g : G), A g = b.product u' g
+def Onsiteability.OnsiteAdAt : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → Extension G B → Family G → ℕ → ℕ → Prop :=
+fun {G B} [Group G] [Group B] e F r L =>
+  ∃ b v u W,
+    b.Bounded r ∧
+      (∀ x ∈ b.anchor,
+          Onsite e (b.auxiliary x) (v x) ∧ Reference e (b.auxiliary x) (v x) ∧ Onsite e (b.enlarged F.cell x) (u x)) ∧
+        ValidCircuit (b.net F.cell) (↑(torus L)) L r W ∧
+          ∀ (g : G),
+            ∀ X ∈ localAlg ((torus L).sup (b.net F.cell)),
+              (conjugate (value W * (F.op L g * b.product v g) * (value W)⁻¹)) X = (conjugate (b.product u g)) X
+@OnsiteAdAt.to_exact : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {F : Family G} {L r : ℕ},
+  OnsiteAdAt e F r L →
+    0 < L → ∀ (U₀ : G →* U), Onsite e ((torus L).sup F.cell.net) U₀ → (∀ (g : G), U₀ g = F.op L g) → OnsiteAt e F r L
+def Onsiteability.StablyAd : {G B : Type} → [inst : Group G] → [inst_1 : Group B] → Extension G B → Family G → Prop :=
+fun {G B} [Group G] [Group B] e F =>
+  ∃ q' N r, 0 < q' ∧ F.cell.q ∣ q' ∧ ∀ (L : ℕ), Compatible q' N L → OnsiteAdAt e F r L
+@scalar_lift : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {F : Family G},
+  Admissible e F → (StablyAd e F ↔ StablyOnsite e F)
+'Onsiteability.MatrixFactor.HasEntries.eliminate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.supported_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.scalar_of_equal_ad' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.character_of_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.correct_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OnsiteAdAt.to_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.scalar_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 3.14
+user 0.62
+sys 1.01

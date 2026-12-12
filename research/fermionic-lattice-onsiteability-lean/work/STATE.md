@@ -39,3 +39,7 @@
 ## 充分性待证
 
 本机审查要求单列原稿中仍缺论证的环节。先读 [local-sewing-route](../input/manuscript/work/local-sewing-route.md) 41、47、64、83、85 行，以及 [constructive-route](../input/manuscript/work/constructive-route.md) 569–585 行。不能从圆盘的传播有界限制直接取得方格上支撑适配的电路。有限边的指标正规形需要先于面尺度的统一界。两套限制若用不同的盘或矩阵扩充，扩到共同区域时还须保持有效宇称。标量在有限周期体积上的修正、局部标签恒等式及任一符号计算都不能替代这些步骤。尚无 `Sufficiency` 或 `Atlas96` 的证明。
+
+## 支撑与精确相位
+
+04:18–04:22。MatrixFactor、Support、Character、ScalarLift 新增 566 行，已编译主源码累计 4,214 行。[独立核验](check/scalar.log)中 7 个声明仅依赖标准三公理。已证 `supported_iff`，所用操作支撑等价于指定有限局域代数中的偶酉。已证 `scalar_lift`，在给定整套共轭作用后恢复每个相容有限体积的精确酉等式。该定理保留原辅助表示和电路，允许在一个目标块吸收特征标。它与从固定周期标量密度的强类消失构造电路是两个不同结论。后者待证。见[双语映射](../output/Mapping.md)。已阅读本机 research-discussion 的 `zoo/lean/review/onsite-update.md`。

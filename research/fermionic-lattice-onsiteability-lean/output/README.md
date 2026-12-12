@@ -1,6 +1,6 @@
 # Atlas 96 · Fermionic lattice onsiteability
 
-[Statement review](Statement.md) · [Dependency provenance](PaperLib/README.md) · [Lean entry](Onsiteability.lean)
+[Statement review](Statement.md) · [Proof map](Mapping.md) · [Dependency provenance](PaperLib/README.md) · [Lean entry](Onsiteability.lean)
 
 This package contains an independent **statement candidate** and reusable proofs. `Onsiteability.Atlas96` is a proposition. A type check or an axiom report for that proposition does not constitute a proof of the equivalence.
 
@@ -16,6 +16,8 @@ lake exe cache get
 lake build Onsiteability
 lake env lean AuditStatement.lean
 lake env lean AuditFoundation.lean
+lake env lean AuditNecessity.lean
+lake env lean AuditScalar.lean
 shasum -a 256 -c PaperLib/SHA256
 ```
 
