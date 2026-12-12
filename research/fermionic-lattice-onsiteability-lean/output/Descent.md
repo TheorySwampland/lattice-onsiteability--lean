@@ -13,3 +13,20 @@ The projective action on each vertex gives $d_{gh}(x)=d_g(h\cdot x)+d_h(x)$. [Ve
 The [spatial lift](Onsiteability/Degree.lean) gives a constant three-cocycle. Its vanishing test is independent of the lift for the given density. The [primitive](Onsiteability/DegreePrimitive.lean) under that test gives two finite-coordinate edge controls after blocking by the group order.
 
 [下降补稿式 (1)–(3)](../input/supplement/descent.md#强类与分块)在这里使用输入标签。左模上链与本工程右作用约定之间的换元在一次上链处已显式完成。三上闭链取自当前的顶点表。**仍需把该类与原盘见证匹配**，才能由题设的偶结合子推出强三类消失。这里未把消失判据当作原题新前提。
+
+## Block extraction · 分块与实际边门
+
+[WeakDegree](Onsiteability/WeakDegree.lean) clears both constant weak terms after blocking by the group order. The finite sum of the weak cocycle in its last argument contributes exactly the required multiple. This keeps the face cochain $c$ itself and hence the same constant three-cocycle. It works with any abelian coefficients.
+
+[CoarseGrid](Onsiteability/CoarseGrid.lean) identifies the actual vertices of the fine torus with a pair consisting of a coarse vertex and a position inside its block. [BlockSample](Onsiteability/BlockSample.lean) follows this equivalence through the periodic seams. [BlockBoundary](Onsiteability/BlockBoundary.lean) proves the three incidence and coboundary identities of [match (1)](../input/supplement/match.md#次数的算符实现) for the input convention.
+
+[MajoranaDegree](Onsiteability/MajoranaDegree.lean) reads the degree of the existing sign-corrected word by conjugating with each block parity on the complete algebra. [BlockSite](Onsiteability/BlockSite.lean) uses the regular mode at the first vertex of each coarse block. These modes are already present and pairwise distinct. In [ZoneDegree](Onsiteability/ZoneDegree.lean), the ordered product of the residual operator and the inverse edge word has zero degree at every block. This uses multiplication of parity eigenvalues even when the site operator and its mode do not commute.
+
+[BlockExtraction](Onsiteability/BlockExtraction.lean) supplies one pair of finite edge controls for all sufficiently large volumes with the prescribed blocking. For each full label configuration [the actual decomposition](Onsiteability/EvenBlocks.lean) gives
+$$
+D_g(z)=\lambda_{g,z}\left(\prod_iY_i(g,z)\right)M_g(z),
+\qquad Y_i(g,z)\text{ even on the }i\text{th block}.
+$$
+Both $M$ and the $Y_i$ refer to the same residual action. The phase is unique for these choices. The [audit](../work/check/block-extraction-audit.log) records the expanded definitions.
+
+这里落实的是[匹配式 (2)](../input/supplement/match.md#次数的算符实现)在每个固定标签下的算符分解。采用已核验的 `Texture.unit`，双线性门顺序为终点再起点，带原工程的交叉符号修正。顶点块使用已有正则槽，偶因子由实际商的局部共轭选取。与补稿另添独立模式、直接写成 `V_v` 乘一根 Majorana 的步骤存在表示差别。现阶段已证其逐块次数和相位分解，未据此宣称整个量子控制、截盘步骤或相位密度已完成。

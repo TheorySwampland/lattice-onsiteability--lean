@@ -279,3 +279,7 @@
 ## 次数下降
 
 14:28–14:31 UTC。三模块净增 167 行，累计 43,877 行。`Vanishing.vertex_descent` 由实际四面顶点表得到 `Density.Degree.Laws`、空间提升和强三类。见[说明](../output/Descent.md)、[专项 13 项](check/vertex-class-audit.log)和[根审计 254 项](check/result.log)。公理限于标准三项的子集。强三类消失仍需实际盘比较，分块边原像仅有条件成立。使用当前 `Density.Degree`、`Texture.period_shift`、`blocked_grid` 和 Mathlib 的 `toAdd_prod`，无新包。
+
+## 分块和边门
+
+14:32–14:46 UTC。十一模块净增 781 行，累计 44,658 行。`Vanishing.block_extraction` 已取到固定标签下的边门词与偶块分解。见[原文映射与约定](../output/Descent.md#block-extraction--分块与实际边门)、[专项 29 项](check/block-extraction-audit.log)。公理均为标准三项。根报告留在 254 项。下一步从明确的三类消失条件给出实际的两次控制和标量化，独立保留盘匹配问题。

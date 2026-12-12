@@ -212,3 +212,7 @@
 ## 跨体积电路
 
 14:03–14:16 UTC。沿用前述平移查重和本机 TNLean 源码索引。该项目的 `QCA/State/BlockingStateTransport.lean` 题域为分块的态，当前需逐门搬移和完整物理、载体、新槽三种分次生成元上的等式。实际依赖本单元 `close_of_near_box`、`Reindexes.aggregate`、`per_slot`、`Transports.covariant`、`PlaneValue.unique`、`Admissible.patch`，没有移入新包。
+
+## 分块和边门
+
+14:32–14:46 UTC。沿用上述群上同调与 KitaevOpenMajorana 查重。实际分块调用 Mathlib [`finProdFinEquiv`](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Logic/Equiv/Fin/Basic.lean#L330) 和 [`Equiv.prodProdProdComm`](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Logic/Equiv/Prod.lean)，空间提升和符号分别复用本单元 `Degree.average_spec`、`Texture.period_shift`、`Texture.unit_rotates`、`SignWord.step_op` 与 `EndDegree`。无依赖变动。

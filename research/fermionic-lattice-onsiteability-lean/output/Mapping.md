@@ -297,3 +297,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Vertex descent · 顶点次数的实际来源
 
 [Descent (1)–(3)](../input/supplement/descent.md#强类与分块) now uses the [degree of the actual translated operators](Descent.md), [`Vanishing.vertex_descent`](Onsiteability/VertexClass.lean) and [audit](../work/check/vertex-class-audit.log). 已得同一顶点表的周期总次数约束、空间提升、常值三上闭链及消失判据对提升选择的不变性。由强三类消失得到分块散度原像的步骤有条件，盘匹配待证。
+
+## Block extraction · 分块与实际边门
+
+[Match (1)–(2)](../input/supplement/match.md#次数的算符实现) maps to [the weak correction, physical grouping, Majorana word and even blocks](Descent.md#block-extraction--分块与实际边门), [`Vanishing.block_extraction`](Onsiteability/BlockExtraction.lean) and [audit](../work/check/block-extraction-audit.log). 固定标签的分解使用第一顶点已有的正则模式，保留门序符号与整体相位。尚未把它截到新圆盘。
