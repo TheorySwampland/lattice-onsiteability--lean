@@ -88,3 +88,7 @@
 ## 两切口
 
 07:28–07:34 UTC。接用 [Mathlib 的平坦模张量积单射](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/RingTheory/Flat/Basic.lean#L478)与 `Submodule.mulMap_comp_map_inclusion`，由已核的整个内部乘积导出子乘积的维数。在复合步骤对照 TNLean 的普通 GNVW 群同态，当前证明直接在同一环境的三个有限区间上使用正反传播，没有导入其普通链假设。
+
+## 有限迹平均
+
+07:34–07:45 UTC。针对补稿 (5)–(6) 查 Mathlib 的 trace、Lie trace form，以及 GDM 的 partial trace、commutant 和 TNLean 的 QuasiLocalCommutant 题录。未见可直接用于此双分次乘积的迹比结果。采用前述 PaperLib 混合表示和 Mathlib 的 `Module.finBasis`、`Basis.coord`、`basisOfLinearIndependentOfCardEqFinrank'`，在物理局域代数上取归一化迹对偶。平均、分次扭转及两次求迹都以可展开的有限和实现。对应 [FPPV 的有限重叠公式](https://arxiv.org/pdf/1703.07360#page=6)，在本题所用逆共轭约定下核验。

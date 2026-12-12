@@ -143,3 +143,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Segment · 两切口区间
 
 [Cut equations (2)–(4)](../input/supplement/cut.md) map to [Segment.interval](Onsiteability/CutSegment.lean), [ratio_eq](Onsiteability/CutRatio.lean), [composite_factor](Onsiteability/CutComposition.lean) and [widen_ratio](Onsiteability/CutWiden.lean). 采用指标的平方。各条的几何前提见[专题](Cut.md#segment--两切口与指标平方)和[审计](../work/check/segment.log)。
+
+## Overlap and commutant · 重叠与分次对易子
+
+[Cut equations (5) and (6)](../input/supplement/cut.md) and the [original finite overlap](Onsiteability/Index.lean) meet in [Cut.index_one_iff](Onsiteability/CutOverlap.lean). The proof uses the inverse of the same unitary for both windows, preserving the direction of the definition. 双线性迹、奇部扭转、实际矩阵单位的逐项对照和几何适用范围详见[专题](Cut.md#finite-overlap--实际切口测试)及[审计](../work/check/cut-overlap-audit.log)。

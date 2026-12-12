@@ -125,3 +125,12 @@ open Onsiteability
 #print axioms Cut.Segment.composite_ratio
 #print axioms Cut.Segment.widen_ratio
 #print axioms Cut.ratio_fixed
+
+#check @Cut.DualBasis.complement
+#check @Cut.Window.reduce
+#check @Cut.overlap_index_sq
+#check @Cut.index_one_iff
+#print axioms Cut.DualBasis.complement
+#print axioms Cut.Window.reduce
+#print axioms Cut.overlap_index_sq
+#print axioms Cut.index_one_iff

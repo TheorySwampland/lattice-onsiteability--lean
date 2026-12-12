@@ -1,0 +1,120 @@
+Checking AuditCutOverlap at 2026-12-12T07:44:50Z
+def Onsiteability.Cut.Window : U →
+  Region → Region → Region → Region → Region → Region → Region → Region → Region → Prop :=
+fun u S K J I W L R O P =>
+  K ≤ S ∧
+    I ≤ S ∧
+      W ≤ I ∧
+        ∃ M F A H U₀ T Z,
+          Cut.Segment u K M F A H U₀ T R L I P O ∧
+            J = W ⊔ Z ∧ Disjoint I Z ∧ Disjoint (I ⊔ Z) (H ⊔ M) ∧ Z ≤ S ∧ H ⊔ M ≤ S
+def Onsiteability.IndexOneAt : Region → Region → Region → U → Prop :=
+fun R A B u => overlapSq R A B u 1 = overlapSq R A B 1 u
+def Onsiteability.Cut.ratio : U → Region → Region → Region → Region → ℚ :=
+fun u L I O V => ↑(Module.finrank ℂ ↥(Cut.edge u L I O)) / ↑(states V) ^ 2
+@Cut.DualBasis.exists_basis : ∀ {R : Region} {C : Cut.Algebra},
+  C ≤ localAlg R → Nonempty (Cut.DualBasis R C (Fin (Module.finrank ℂ ↥C)))
+@Cut.DualBasis.avg_independent : ∀ {R : Region} {C : Cut.Algebra} {I J : Type} [inst : Fintype I] [inst_1 : Fintype J]
+  (p : Cut.DualBasis R C I) (q : Cut.DualBasis R C J) (X : Op), p.avg X = q.avg X
+@Cut.DualBasis.avg_pair : ∀ {R : Region} {C : Cut.Algebra} {I : Type} [inst : Fintype I] {X Z : Op}
+  (p : Cut.DualBasis R C I),
+  Cut.Graded C →
+    Cut.ScalarEvenCenter R C →
+      Z ∈ localAlg R →
+        (∀ Y ∈ C, Commute Z Y) →
+          X ∈ localAlg R → normalizedTrace R (Z * p.avg X) = ↑(Module.finrank ℂ ↥C) * normalizedTrace R (Z * X)
+@Cut.DualBasis.trace_sandwich : ∀ {R : Region} {I : Type} [inst : Fintype I] {X : Op}
+  (p : Cut.DualBasis R (localAlg R) I),
+  X ∈ localAlg R →
+    ∀ (Y : Op),
+      ∑ i, normalizedTrace R (p.F i * (X * p.E i * Y)) = ↑(states R) ^ 2 * normalizedTrace R X * normalizedTrace R Y
+@Cut.trace_twist : ∀ {R : Region} {X Y : Op},
+  X ∈ localAlg R →
+    Y ∈ localAlg R → normalizedTrace R (Y * Cut.twist R X) = normalizedTrace R (Cut.transposeTwist R Y * X)
+@Cut.DualBasis.avg_projects : ∀ {C D : Cut.Algebra} {R : Region} {X : Op} {I : Type} [inst : Fintype I]
+  (p : Cut.DualBasis R C I),
+  C ⊔ D = localAlg R →
+    Cut.Graded C →
+      Cut.Graded D →
+        Cut.Supercommute C D →
+          X ∈ localAlg R → Cut.Projects R D (↑(Module.finrank ℂ ↥C) • Cut.twist R X) (Cut.twist R (p.avg X))
+@Cut.DualBasis.trace_graded : ∀ {R : Region} {C D : Cut.Algebra} {I J T : Type} [inst : Fintype I] [inst_1 : Fintype J]
+  [inst_2 : Fintype T] (p : Cut.DualBasis R C I) (q : Cut.DualBasis R D J) (r : Cut.DualBasis R (localAlg R) T)
+  {A B : Cut.Algebra} {S U₀ : Type} [inst_3 : Fintype S] [inst_4 : Fintype U₀] (s : Cut.DualBasis R A S)
+  (t : Cut.DualBasis R B U₀),
+  C ⊔ D = localAlg R →
+    Cut.Graded C →
+      Cut.Graded D →
+        Cut.Supercommute C D →
+          A ⊔ B = localAlg R →
+            Cut.Graded A →
+              Cut.Graded B →
+                Cut.Supercommute A B →
+                  ∑ i, normalizedTrace R (r.F i * p.avg (s.avg (r.E i))) =
+                    ↑(Module.finrank ℂ ↥C) * ↑(Module.finrank ℂ ↥A) * q.overlap t
+@Cut.DualBasis.trace_average : ∀ {R : Region} {C A : Cut.Algebra} {I S K : Type} [inst : Fintype I] [inst_1 : Fintype S]
+  [inst_2 : Fintype K] (p : Cut.DualBasis R C I) (s : Cut.DualBasis R A S) (r : Cut.DualBasis R (localAlg R) K),
+  ∑ i, normalizedTrace R (r.F i * p.avg (s.avg (r.E i))) = ↑(states R) ^ 2 * p.overlap s
+@Cut.DualBasis.complement : ∀ {R : Region} {C D A B : Cut.Algebra} {I J S T : Type} [inst : Fintype I]
+  [inst_1 : Fintype J] [inst_2 : Fintype S] [inst_3 : Fintype T] (p : Cut.DualBasis R C I) (q : Cut.DualBasis R D J)
+  (s : Cut.DualBasis R A S) (t : Cut.DualBasis R B T),
+  C ⊔ D = localAlg R →
+    Cut.Graded C →
+      Cut.Graded D →
+        Cut.Supercommute C D →
+          A ⊔ B = localAlg R →
+            Cut.Graded A →
+              Cut.Graded B →
+                Cut.Supercommute A B →
+                  ↑(Module.finrank ℂ ↥C) * ↑(Module.finrank ℂ ↥A) * q.overlap t = ↑(states R) ^ 2 * p.overlap s
+@Cut.DualBasis.drop_right : ∀ {C D A B : Cut.Algebra} {R S W : Region} {I J K : Type} [inst : Fintype I]
+  [inst_1 : Fintype J] [inst_2 : Fintype K] (p : Cut.DualBasis R C I) (q : Cut.DualBasis R D J)
+  (b : Cut.DualBasis R B K),
+  B = C ⊔ A →
+    S ≤ R →
+      W ≤ R →
+        Disjoint S W →
+          C ≤ localAlg S → D ≤ localAlg S → A ≤ localAlg W → Cut.Graded C → Cut.Graded A → q.overlap b = q.overlap p
+@TraceBasis.measured : ∀ {R A B : Region} {u : U} {I J : Type} [inst : Fintype I] [inst_1 : Fintype J]
+  (p : TraceBasis A I) (q : TraceBasis B J) (a : A ≤ R) (b : B ≤ R) (hu : ↑u⁻¹ ∈ localAlg R),
+  (p.moved a hu).overlap (q.paired b) = ↑(normalizedOverlapSq R A B u 1)
+@Cut.Window.reduce : ∀ {u : U} {S K J I W L R O P : Region},
+  ↑u⁻¹ ∈ localAlg S →
+    Cut.Window u⁻¹ S K J I W L R O P →
+      ∀ {ι κ : Type} [inst : Fintype ι] [inst_1 : Fintype κ] (p : Cut.DualBasis I (Cut.edge u⁻¹ L I O) ι)
+        (q : Cut.DualBasis I (localAlg W) κ), ↑(normalizedOverlapSq S K J u 1) = p.overlap q
+@Cut.overlap_balance : ∀ {u : U} {S K J I V W L R O P : Region},
+  ↑u ∈ localAlg S →
+    Cut.Window u⁻¹ S K J I W L R O P →
+      Cut.Window u⁻¹ S J K I V R L P O →
+        I = V ⊔ W →
+          Disjoint V W →
+            ↑(Module.finrank ℂ ↥(Cut.edge u⁻¹ L I O)) * ↑(normalizedOverlapSq S K J 1 u) =
+              ↑(states V) ^ 2 * ↑(normalizedOverlapSq S K J u 1)
+@Cut.overlap_index_sq : ∀ {u : U} {S K J I V W L R O P : Region},
+  ↑u ∈ localAlg S →
+    Cut.Window u⁻¹ S K J I W L R O P →
+      Cut.Window u⁻¹ S J K I V R L P O → I = V ⊔ W → Disjoint V W → overlapIndex S K J u ^ 2 = ↑(Cut.ratio u⁻¹ L I O V)
+@Cut.index_one_iff : ∀ {u : U} {S K J I V W L R O P : Region},
+  ↑u ∈ localAlg S →
+    Cut.Window u⁻¹ S K J I W L R O P →
+      Cut.Window u⁻¹ S J K I V R L P O →
+        I = V ⊔ W → Disjoint V W → (IndexOneAt S K J u ↔ Module.finrank ℂ ↥(Cut.edge u⁻¹ L I O) = states V ^ 2)
+'Onsiteability.Cut.DualBasis.exists_basis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.DualBasis.avg_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.DualBasis.avg_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.DualBasis.trace_sandwich' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.trace_twist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.DualBasis.avg_projects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.DualBasis.trace_graded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.DualBasis.trace_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.DualBasis.complement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.DualBasis.drop_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.TraceBasis.measured' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Window.reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.overlap_balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.overlap_index_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.index_one_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.79
+user 0.60
+sys 0.95

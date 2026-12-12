@@ -43,4 +43,29 @@ The internal product proof avoids classifying finite graded simple algebras. [Fa
 * [Segment.composite_factor](Onsiteability/CutComposition.lean) proves (4) for three aligned segments of $v,u,uv$. The $v$ segment has middle $N$, the $u$ segment acts on $N$, and the latter and the composite have the same middle. Their output bands must be nested and $u$ must transport the two old bands into the new ones. The two endpoint factors can overlap. Their dimensions multiply because their inverse images under $u$ are in disjoint regions. For the disjoint union of the two denominator halves this proves multiplication of the ratios.
 * [Segment.widen_ratio](Onsiteability/CutWiden.lean) compares nested cuts of the same input interval. The new band covers the old right band and an additional portion of the old middle, and misses the opposite band and the remaining middle. The new denominator adds this same portion. [Cut.ratio_fixed](Onsiteability/CutWiden.lean) computes one when the relevant input is untouched.
 
-这里单独验证代数推导。实际调用还须指定有限列、环向顺序和各个窗口，证明它们满足相应的包含和分离，详见[完整参数和审计](../work/check/segment.log)。尚未由此将题面重叠比替换为支撑维数比。
+这里单独验证代数推导。实际调用还须指定有限列、环向顺序和各个窗口，证明它们满足相应的包含和分离，详见[完整参数和审计](../work/check/segment.log)。同一窗口满足下一节条件时还可与题面重叠比比较。
+
+## Finite overlap · 实际切口测试
+
+[Cut.Window](Onsiteability/CutWindow.lean) makes the window conditions in (5) explicit. Let $S$ be the finite ambient region and $K,J$ the two measured windows. The statement [uses inverse conjugations](Onsiteability/Index.lean). Set $\alpha=\operatorname{Ad}_{u^{-1}}$. Write $I=V\sqcup W$ for the common band and fix left and right input neighborhoods $L,R$ and their respective exteriors $O,P$.
+
+* A segment for $K$ ends at this band with inward input $L$. Its middle and far band are disjoint from the common band and the remote part of $J$, which meets the common band exactly in $W$.
+* The reversed calculation uses a segment for $J$ with inward input $R$. The same conditions apply with $V,W$ and the two sides exchanged. Both segments use the same $u^{-1},S,I,L,R,O,P$ with the corresponding orientation. The auxiliary far bands can be chosen separately.
+
+[Cut.overlap_index_sq](Onsiteability/CutOverlap.lean) gives
+$$
+\operatorname{overlapIndex}(S,K,J,u)^2
+=\frac{\dim_{\mathbb C} X}{d_V^2},
+\qquad X=(\alpha(A_L)\vee A_O)\cap A_I.
+$$
+In particular [Cut.index_one_iff](Onsiteability/CutOverlap.lean) proves that the original unnormalized equality of sums of squared matrix entries holds exactly when $\dim_{\mathbb C} X=d_V^2$. No root or logarithm choices are used in that equality.
+
+For (6), [DualBasis](Onsiteability/DualBasis.lean) chooses a basis $e_i$ of a subalgebra $C$ and its dual $f_i$ for the normalized bilinear trace. The [Casimir sum](Onsiteability/Casimir.lean) $T_C(x)=\sum_i e_i x f_i$ commutes with every element of $C$. It is basis independent. Its value on one is even. The scalar even center and trace normalization therefore give $T_C(1)=\dim(C)\,1$. [CasimirTrace](Onsiteability/CasimirTrace.lean) verifies the defining trace pairing on the ordinary commutant. [TraceTwist](Onsiteability/TraceTwist.lean) and [TwistedAverage](Onsiteability/TwistedAverage.lean) convert it into the projection onto the graded commutant. In the bilinear trace the transpose of right multiplication by the band parity on the odd part acts on the left.
+
+[TwistTrace](Onsiteability/TwistTrace.lean) and [DoubleTrace](Onsiteability/DoubleTrace.lean) compute the same double sum in two ways. For two graded factors $C,A$ of a band with $n$ states and their graded commutants $D,B$ this gives
+$$
+\dim(C)\dim(A)\,\eta(D,B)^2=n^2\,\eta(C,A)^2 .
+$$
+Applying this identity to $C=X$, $A=A_W$ gives the dimension factor in (5). [DropFactor](Onsiteability/DropFactor.lean) removes the remote factors via trace projection. [ObservedOverlap](Onsiteability/ObservedOverlap.lean) specializes the trace dual to adjoints of normalized matrix units and keeps the direction of conjugation.
+
+[完整审计](../work/check/cut-overlap-audit.log)给出原始测试、窗口与维数比的定义和传递公理。这里证明了满足窗口条件时的等价。尚需对题面每个允许的圆环用实际弧长和格点坐标构造所需窗口，尤其是短窗口延长及边界余量。也尚未证明指标一的偶电路正规形。
