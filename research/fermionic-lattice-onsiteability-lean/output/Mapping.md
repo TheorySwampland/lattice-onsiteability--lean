@@ -191,3 +191,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Third criterion · 二元三上链的消去
 
 [Comparison (3)–(4)](../input/supplement/comparison.md) and the third-layer clause of the [problem](../input/atlas/source/entry.md) map to [the cochain construction](Interval.md#third-criterion--消去第三层障碍), [Restriction.kill_third and third_iff_even](Onsiteability/ThirdCriterion.lean). [Types and axioms](../work/check/third-criterion-audit.log). 对每条弧可换用不同的二上链，扩充盘及电路表对所有弧固定。此项等价只到第三层。
+
+## Representative change · 同盘不同总区间算子
+
+[Pentagon (13)–(16)](../input/supplement/pentagon.md#换回真实共轭并比较端点) with identical disk actions and [comparison (2)–(6)](../input/supplement/comparison.md) map to [even comparison](Onsiteability/GaugeComparison.lean), [common disk phase](Onsiteability/CommonDiskPhase.lean) and [transfer from a valid choice](Onsiteability/PhaseTransfer.lean). [Scope and proof map](Interval.md#common-disk--同盘不同边界代表的四相位), [audit](../work/check/common-disk.log). 两张代表表的相对二上链在原盘上读出，公式保留非分裂扩张的第二个符号。

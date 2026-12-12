@@ -261,3 +261,16 @@ open Onsiteability
 #print axioms OddEndpoint.uniform_degree
 #print axioms Restriction.kill_third
 #print axioms third_iff_even
+
+#check @IntervalChoice.short_difference
+#check @IntervalChoice.gauge_phase
+#check @IntervalChoice.even_comparison
+#check @OddEndpoint.even_after
+#check @IntervalChoice.common_disk_phase
+#check @IntervalChoice.Valid.transfer
+#print axioms IntervalChoice.short_difference
+#print axioms IntervalChoice.gauge_phase
+#print axioms IntervalChoice.even_comparison
+#print axioms OddEndpoint.even_after
+#print axioms IntervalChoice.common_disk_phase
+#print axioms IntervalChoice.Valid.transfer

@@ -93,3 +93,20 @@ In particular, when both associators have even endpoint factors, $\chi$ is a bin
 The witness in [Restriction.kill_third](Onsiteability/ThirdCriterion.lean) preserves the original inside sites, boundary circuits and operator defects. The new disk precedes the choice of arc and cochain. The original interval operator may change by the attached endpoint pair. This construction does not impose a terminal phase test. [Independent audit](../work/check/third-criterion-audit.log).
 
 原盘和扩充盘均按完整宇称计算。第三层次数可用任意二上链改动，已为偶时保持偶性才要求该二上链闭合。第四层仍须在改动后的同一区间见证上计算。
+
+## Common disk · 同盘不同边界代表的四相位
+
+[IntervalChoice.common_disk_phase](Onsiteability/CommonDiskPhase.lean) compares **the two original four-operators**. The cut and disk lifts are fixed. The two tables of representative circuits, total interval operators, adjustments, split points, half circuits and endpoint decompositions may differ. Each side satisfies `BoundaryValid`, `Factors` and `EvenAssociators`. The proof takes a disk and arc large for any $R\ge\operatorname{regularBound}(B,r)$ where $r$ bounds the two sets of input data. Neither `EndpointSupport` nor phase exactness is an input.
+
+With the relative bit $\chi$ read from $O'_{g,h}O_{g,h}^{-1}$, the theorem proves $\delta\chi=1$ and constructs a phase three-cochain $z$ satisfying
+$$
+\nu'(g,h,k,l)=(\delta z)(g,h,k,l)\,\nu(g,h,k,l)
+(-1)^{\chi(g,h)\chi(k,l)+\omega(g,h)\chi(k,l)}.
+$$
+The Lean equality uses the scalar embedding into the unitary group. The relative bit is unique. The three-cochain need not be unique. [IntervalChoice.Valid.transfer](Onsiteability/PhaseTransfer.lean) specializes this to a supplied vanishing witness.
+
+* [ShortDifference](Onsiteability/ShortDifference.lean) uses inverse light cones to narrow both factors of a degree-zero change to angular caps of width $r+8r^2$ on the original belt. [GaugePair](Onsiteability/GaugePair.lean) reconstructs the left and right parts of the transformed associator and compares them to the supplied parts.
+* For an even left change $P$, the new left factor is (15) in [pentagon.md](../input/supplement/pentagon.md#换回真实共轭并比较端点) with unchanged disk conjugations. [GaugeTop](Onsiteability/GaugeTop.lean) and [GaugeBottom](Onsiteability/GaugeBottom.lean) compute the changes of the three-step and two-step products separately. Their source and target factors agree. [GaugeRatio](Onsiteability/GaugeRatio.lean) cancels these factors using scalarity. [GaugeHalves](Onsiteability/GaugeHalves.lean) checks (60) with the new witness's actual half circuit. [GaugeComparison](Onsiteability/GaugeComparison.lean) proves all requisite commutations and the even comparison.
+* In the odd case, one enlarged disk and one honest reference representation serve both tables. [EvenAfterAttachment](Onsiteability/EvenAfterAttachment.lean) cancels the relative degree. [PhaseAfterAttachment](Onsiteability/PhaseAfterAttachment.lean) applies the even comparison to the resulting operators. The enlargement and the change of split are eliminated from the resulting phase equation.
+
+[Independent audit](../work/check/common-disk.log). 同盘两组代表的精确相位比较已核验。此处比较的是任意总区间算子，仍要求切口及盘提升相同。若两套盘提升不同，须先证明传送及其截断相容性。

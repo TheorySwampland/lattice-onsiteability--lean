@@ -136,3 +136,7 @@
 ## 恢复与消去第三层
 
 09:50–09:56 UTC。复核 `research-atlas-cache@1144556c`、题源与原稿版本，检查手稿仓 `sidecar/fermionic-onsiteability@290c6583` 及复核的 Final assessment。公共索引中的 [GDM TwistedCocycle](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Algebra/Loop/TwistedCocycle.lean) 以加法交换底群和 loop 扩张为对象，本题允许非交换商群，并需在具体盘酉和区间电路上实现修正。故沿用本单元 `OddEndpoint.attached_factors`、`gamma_pad`、`degree_change`、`slot_path` 和 `automatic_support`，无新依赖。
+
+## 同盘四相位
+
+09:56–10:10 UTC。核对 [TNLean 的融合张量规范自由度](https://github.com/LionSR/TNLean/blob/4be0153a42371d519310898e7af23385dd84d729/blueprint/src/chapter/ch29_mpu_cocycles_fusion_gauge.tex)，其标量三上闭链及融合张量基变换没有实现本题的四元酉与奇端点修正。按 pentagon.md (13)–(16) 的相同盘提升特例，直接复用前一阶段的五边形路径、光锥分解、局域代数交集及奇端点调节。实际新源码推导两条路径共同的首尾因子，无新增第三方依赖。

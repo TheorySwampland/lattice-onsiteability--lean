@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T09:55:10Z
-real 1.44
-user 0.48
-sys 0.86
-Checking AuditResult at 2026-12-12T09:55:41Z
+Checking Onsiteability at 2026-12-12T10:09:47Z
+real 3.52
+user 0.49
+sys 1.04
+Checking AuditResult at 2026-12-12T10:10:07Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -1236,6 +1236,135 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.OddEndpoint.uniform_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Restriction.kill_third' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.third_iff_even' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 7.72
-user 0.84
-sys 1.36
+@IntervalChoice.short_difference : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a b : Restriction B} {i j : IntervalChoice B}
+  (hd : D.Large r),
+  D.Long r I →
+    a.BoundaryValid D r F s →
+      b.BoundaryValid D r F s →
+        b.cut = a.cut →
+          b.disk = a.disk →
+            i.Factors a D r I F.cell →
+              j.Factors b D r I F.cell →
+                ∀ (g h : B),
+                  ∃ x y,
+                    EndpointPair (a.cut.shortRegion F.cell hd I.start)
+                        (a.cut.shortRegion F.cell hd (I.start + I.length)) x y ∧
+                      j.interval b D r I g h * (i.interval a D r I g h)⁻¹ = x * y
+@IntervalChoice.gauge_phase : ∀ {D : Disk} {I : Arc} {r : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {s : Section e} {F : Family G} {a b : Restriction B} {i j : IntervalChoice B} {P Q : B → B → U}
+  (hd : D.Large r),
+  D.Long r I →
+    a.Agrees D r F s →
+      i.Factors a D r I F.cell →
+        i.EvenAssociators a D r I F.cell →
+          b.cut = a.cut →
+            b.disk = a.disk →
+              j.EvenAssociators b D r I F.cell →
+                (∀ (g h : B), LocalEven (a.cut.shortRegion F.cell hd I.start) (P g h)) →
+                  (∀ (g h : B), LocalEven (a.cut.shortRegion F.cell hd (I.start + I.length)) (Q g h)) →
+                    (j.interval b D r I = Pentagon.adjusted (i.interval a D r I) fun x y => P x y * Q x y) →
+                      have Γ := Pentagon.redefine a.disk (i.interval a D r I) i.gammaL P;
+                      ∃ z,
+                        j.gammaL = rephase phase z Γ ∧
+                          ∀ (g h k : B), LocalEven (a.cut.endRegion D r F.cell I.start) (Γ g h k)
+@IntervalChoice.even_comparison : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a b : Restriction B} {i j : IntervalChoice B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          b.Agrees D r F s →
+            b.BoundaryValid D r F s →
+              b.cut = a.cut →
+                b.disk = a.disk →
+                  i.Factors a D r I F.cell →
+                    j.Factors b D r I F.cell →
+                      i.EvenAssociators a D r I F.cell →
+                        j.EvenAssociators b D r I F.cell →
+                          (∀ (g h : B),
+                              EndDegree (a.cut.capRegion D r F.cell I.start)
+                                (j.interval b D r I g h * (i.interval a D r I g h)⁻¹) 1) →
+                            ∃ z, ∀ (g h k l : B), j.four b D r I g h k l = phase (d3 z g h k l) * i.four a D r I g h k l
+@OddEndpoint.even_after : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a : Restriction B} {i j : IntervalChoice B} {C : B → B → Circuit}
+  {χ : B → B → Bit} {A : Finset Site} {V : G →* U},
+  D.Large r →
+    D.Long r I →
+      a.BoundaryValid D r F s →
+        (a.withTable C).BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            j.Factors (a.withTable C) D r I F.cell →
+              (∀ (g h : B),
+                  EndDegree (a.cut.capRegion D r F.cell I.start)
+                    (j.interval (a.withTable C) D r I g h * (i.interval a D r I g h)⁻¹) (χ g h)) →
+                A ⊆ a.cut.belt D r →
+                  ∀ {p : Collar a.cut D r F.cell},
+                    p.add = RegularNet.partialNet B A →
+                      ∀ {k : IntervalChoice B} (P : SlotPath a.cut D r I A i.split),
+                        (∀ (g h : B),
+                            k.interval (Restriction.enlarged s a p V) D r I g h =
+                              i.interval a D r I g h *
+                                OddEndpoint.cord χ (RegularNet.mode 1 P.i) (RegularNet.mode 1 P.k) g h) →
+                          ∀ (g h : B),
+                            EndDegree (p.result.capRegion D r F.cell I.start)
+                              (j.interval (Restriction.enlarged s (a.withTable C) p V) D r I g h *
+                                (k.interval (Restriction.enlarged s a p V) D r I g h)⁻¹)
+                              1
+@IntervalChoice.common_disk_phase : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r R : ℕ} {a b : Restriction B} {i j : IntervalChoice B},
+  Central e →
+    D.Large R →
+      regularBound B r ≤ R →
+        D.Long R I →
+          a.Agrees D r F s →
+            a.BoundaryValid D r F s →
+              b.BoundaryValid D r F s →
+                b.cut = a.cut →
+                  b.disk = a.disk →
+                    i.Factors a D r I F.cell →
+                      j.Factors b D r I F.cell →
+                        i.EvenAssociators a D r I F.cell →
+                          j.EvenAssociators b D r I F.cell →
+                            ∃! χ,
+                              OddEndpoint.Closed χ ∧
+                                (∀ (g h : B),
+                                    EndDegree (a.cut.capRegion D r F.cell I.start)
+                                      (j.interval b D r I g h * (i.interval a D r I g h)⁻¹) (χ g h)) ∧
+                                  ∃ z,
+                                    ∀ (g h k l : B),
+                                      j.four b D r I g h k l =
+                                        phase (d3 z g h k l) *
+                                          (i.four a D r I g h k l * phase (OddEndpoint.correction s χ g h k l))
+@IntervalChoice.Valid.transfer : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r R : ℕ} {a b : Restriction B} {i j : IntervalChoice B},
+  i.Valid a D r I F.cell →
+    Central e →
+      D.Large R →
+        regularBound B r ≤ R →
+          D.Long R I →
+            a.Agrees D r F s →
+              a.BoundaryValid D r F s →
+                b.BoundaryValid D r F s →
+                  b.cut = a.cut →
+                    b.disk = a.disk →
+                      j.Factors b D r I F.cell →
+                        j.EvenAssociators b D r I F.cell →
+                          ∃ χ,
+                            OddEndpoint.Closed χ ∧
+                              (∀ (g h : B),
+                                  EndDegree (a.cut.capRegion D r F.cell I.start)
+                                    (j.interval b D r I g h * (i.interval a D r I g h)⁻¹) (χ g h)) ∧
+                                ∃ z,
+                                  ∀ (g h k l : B),
+                                    j.four b D r I g h k l * phase (OddEndpoint.correction s χ g h k l) =
+                                      phase (d3 z g h k l)
+'Onsiteability.IntervalChoice.short_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.gauge_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.even_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.even_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.common_disk_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.Valid.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 3.75
+user 0.89
+sys 1.06

@@ -34,6 +34,7 @@ import Onsiteability.ComputedCriterion
 import Onsiteability.PhaseAmbiguity
 import Onsiteability.EvenDegree
 import Onsiteability.ThirdCriterion
+import Onsiteability.PhaseTransfer
 
 /-!
 # Atlas 96, periodic fermionic onsiteability

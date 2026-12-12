@@ -175,3 +175,7 @@
 ## 恢复与第三层消去
 
 09:50–09:56 UTC。Owner 重新授权。本端低优先级、单线程，每次增量只编一个模块且逐项释放 ising.lock。恢复稿比对原 SHA-256 一致，直接复用其 [09:46 编译](check/degree-extension.log) 产物。新写五模块 282 行，连同原稿 60 行纳入正式工程，累计 26,994 行。`third_iff_even` 在盘级全宇称约定下闭合第三层余边界与偶端点选择的等价。[十二项专项审计](check/third-criterion-audit.log)、[一百一十六项根审计](check/result.log)均在标准三项公理内。下一步处理同盘不同区间代表之间的四相位比较。
+
+## 同一盘提升的相位比较
+
+09:56–10:10 UTC。十六模块新增 1,012 行，累计 28,006 行。`even_comparison`、`common_disk_phase` 和 `Valid.transfer` 已核，见[说明](../output/Interval.md#common-disk--同盘不同边界代表的四相位)、[十九项专项](check/common-disk.log)与[一百二十二项根审计](check/result.log)。公理均在标准三项内。任意代表表允许不同，仍需共同切口和相同盘酉。下一步处理不同盘提升的商。

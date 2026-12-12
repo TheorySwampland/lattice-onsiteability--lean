@@ -1,0 +1,317 @@
+Checking AuditCommonDisk at 2026-12-12T10:09:28Z
+def Onsiteability.Pentagon.redefine : {A B : Type} →
+  [Group A] → [Group B] → (B → A) → (B → B → A) → (B → B → B → A) → (B → B → A) → B → B → B → A :=
+fun {A B} [Group A] [Group B] D O γ P g h k =>
+  P g h * act (O g h) (P (g * h) k) * γ g h k * (act (D g) (P h k) * act (act (D g) (O h k)) (P g (h * k)))⁻¹
+def Onsiteability.OddEndpoint.correction : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → (B → B → Bit) → B → B → B → B → Phase :=
+fun {G B} [Group G] [Group B] {e} s χ g h k l => crossingSign (χ g h) (χ k l) * crossingSign (omega s g h) (χ k l)
+def Onsiteability.EndDegree : Region → U → Bit → Prop :=
+fun R u b => act (regionParity R) u = phase (bitSign b) * u
+@Pentagon.top_change : ∀ {A B : Type} [inst : Group A] [inst_1 : Group B] (D : B → A) (O P : B → B → A)
+  (γ β : B → B → B → A) (g h k l : B),
+  (∀ (a b c : B), γ a b c * β a b c = gamma D O a b c) →
+    Commute (β g h k) (act (Pentagon.right D O g h k) (P (g * h * k) l)) →
+      Commute (act (D g) (β h k l)) (act (act (D g) (Pentagon.right D O h k l)) (P g (h * (k * l)))) →
+        numerator D (Pentagon.adjusted O P) (Pentagon.redefine D O γ P) g h k l =
+          Pentagon.targetChange O P g h k l * numerator D O γ g h k l * (Pentagon.sourceChange D O P g h k l)⁻¹
+@Pentagon.bottom_change : ∀ {A B : Type} [inst : Group A] [inst_1 : Group B] (D : B → A) (O P : B → B → A)
+  (γ : B → B → B → A) (g h k l : B) {u v : A},
+  O k l = u * v →
+    Commute (act (Pentagon.F D O g h) v) (act (O g h) (P (g * h) (k * l))) →
+      Commute (act (Pentagon.H D g h) v) (act (D g) (P h (k * l))) →
+        Commute (act (Pentagon.H D g h) v) (act (act (D g) (O h (k * l))) (P g (h * (k * l)))) →
+          act (Pentagon.adjusted O P g h) (Pentagon.redefine D O γ P (g * h) k l) *
+              Pentagon.edge D (Pentagon.adjusted O P) (Pentagon.redefine D O γ P) g h (k * l) (P k l * u) =
+            Pentagon.targetChange O P g h k l * (act (O g h) (γ (g * h) k l) * Pentagon.edge D O γ g h (k * l) u) *
+              (Pentagon.sourceChange D O P g h k l)⁻¹
+@Pentagon.ratio_change : ∀ {A B : Type} [inst : Group A] [inst_1 : Group B] (D : B → A) (O L : B → B → A)
+  (γ : B → B → B → A) (P : B → B → A) (β : B → B → B → A) (g h k l : B),
+  (∀ (a b c : B), γ a b c * β a b c = gamma D O a b c) →
+    Commute (β g h k) (act (Pentagon.right D O g h k) (P (g * h * k) l)) →
+      Commute (act (D g) (β h k l)) (act (act (D g) (Pentagon.right D O h k l)) (P g (h * (k * l)))) →
+        ∀ {v : A},
+          O k l = L k l * v →
+            Commute (act (Pentagon.F D O g h) v) (act (O g h) (P (g * h) (k * l))) →
+              Commute (act (Pentagon.H D g h) v) (act (D g) (P h (k * l))) →
+                Commute (act (Pentagon.H D g h) v) (act (act (D g) (O h (k * l))) (P g (h * (k * l)))) →
+                  Commute (Pentagon.ratio D O L γ g h k l) (Pentagon.targetChange O P g h k l) →
+                    Pentagon.ratio D (Pentagon.adjusted O P) (Pentagon.adjusted L P) (Pentagon.redefine D O γ P) g h k
+                        l =
+                      Pentagon.ratio D O L γ g h k l
+@Pentagon.ratio_remove : ∀ {A B : Type} [inst : Group A] [inst_1 : Group B] (D : B → A) (O L : B → B → A)
+  (γ : B → B → B → A) (P Q : B → B → A) (g h k l : B),
+  Commute (act (D g) (Q h k)) (act (act (D g) (O h k)) (γ g (h * k) l)) →
+    Commute (Q g h) (act (O g h) (γ (g * h) k l)) →
+      Commute (Q g h) (act (Pentagon.F D O g h) (L k l)) →
+        Pentagon.ratio D (Pentagon.adjusted O fun a b => P a b * Q a b) L γ g h k l =
+          Pentagon.ratio D (Pentagon.adjusted O P) L γ g h k l
+Cut.short_separate : ∀ (d : Cut) (c : Cell) {D : Disk} {r j : ℕ} (hd : D.Large r) {I : Arc},
+  D.Long r I →
+    j ≤ 11 * (r * r) → Disjoint (patch d.inside (d.shortCap c hd I.start) j) (d.shortCap c hd (I.start + I.length))
+@IntervalChoice.inverse_inner : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a : Restriction B} {i : IntervalChoice B} (hd : D.Large r),
+  D.Long r I →
+    a.BoundaryValid D r F s →
+      i.Factors a D r I F.cell →
+        ∀ (g h : B) {X : Op},
+          X ∈ localAlg ((a.cut.innerArc F.cell hd I).sup (a.cut.net D r F.cell)) →
+            (conjugate (i.interval a D r I g h)⁻¹) X = (conjugate (a.omegaBoundary D r F s g h)⁻¹) X
+@IntervalChoice.short_difference : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a b : Restriction B} {i j : IntervalChoice B}
+  (hd : D.Large r),
+  D.Long r I →
+    a.BoundaryValid D r F s →
+      b.BoundaryValid D r F s →
+        b.cut = a.cut →
+          b.disk = a.disk →
+            i.Factors a D r I F.cell →
+              j.Factors b D r I F.cell →
+                ∀ (g h : B),
+                  ∃ x y,
+                    EndpointPair (a.cut.shortRegion F.cell hd I.start)
+                        (a.cut.shortRegion F.cell hd (I.start + I.length)) x y ∧
+                      j.interval b D r I g h * (i.interval a D r I g h)⁻¹ = x * y
+@IntervalChoice.even_difference : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a b : Restriction B} {i j : IntervalChoice B} (hd : D.Large r),
+  D.Long r I →
+    a.BoundaryValid D r F s →
+      b.BoundaryValid D r F s →
+        b.cut = a.cut →
+          b.disk = a.disk →
+            i.Factors a D r I F.cell →
+              j.Factors b D r I F.cell →
+                (∀ (g h : B),
+                    EndDegree (a.cut.capRegion D r F.cell I.start) (j.interval b D r I g h * (i.interval a D r I g h)⁻¹)
+                      1) →
+                  ∃ P Q,
+                    (∀ (g h : B), LocalEven (a.cut.shortRegion F.cell hd I.start) (P g h)) ∧
+                      (∀ (g h : B), LocalEven (a.cut.shortRegion F.cell hd (I.start + I.length)) (Q g h)) ∧
+                        j.interval b D r I = fun g h => P g h * Q g h * i.interval a D r I g h
+@IntervalChoice.gauge_pair : ∀ {D : Disk} {I : Arc} {r : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {s : Section e} {F : Family G} {a : Restriction B} {i : IntervalChoice B} {P Q : B → B → U}
+  (hd : D.Large r),
+  D.Long r I →
+    a.Agrees D r F s →
+      i.Factors a D r I F.cell →
+        i.EvenAssociators a D r I F.cell →
+          (∀ (g h : B), LocalEven (a.cut.shortRegion F.cell hd I.start) (P g h)) →
+            (∀ (g h : B), LocalEven (a.cut.shortRegion F.cell hd (I.start + I.length)) (Q g h)) →
+              ∀ (g h k : B),
+                have O := i.interval a D r I;
+                SeparatedProduct (a.cut.endpoint D r F.cell I.start) (a.cut.endpoint D r F.cell (I.start + I.length))
+                  (gamma a.disk (Pentagon.adjusted O fun x y => P x y * Q x y) g h k)
+                  (Pentagon.redefine a.disk O i.gammaL P g h k) (Pentagon.redefine a.disk O i.gammaR Q g h k)
+@IntervalChoice.gauge_phase : ∀ {D : Disk} {I : Arc} {r : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {s : Section e} {F : Family G} {a b : Restriction B} {i j : IntervalChoice B} {P Q : B → B → U}
+  (hd : D.Large r),
+  D.Long r I →
+    a.Agrees D r F s →
+      i.Factors a D r I F.cell →
+        i.EvenAssociators a D r I F.cell →
+          b.cut = a.cut →
+            b.disk = a.disk →
+              j.EvenAssociators b D r I F.cell →
+                (∀ (g h : B), LocalEven (a.cut.shortRegion F.cell hd I.start) (P g h)) →
+                  (∀ (g h : B), LocalEven (a.cut.shortRegion F.cell hd (I.start + I.length)) (Q g h)) →
+                    (j.interval b D r I = Pentagon.adjusted (i.interval a D r I) fun x y => P x y * Q x y) →
+                      have Γ := Pentagon.redefine a.disk (i.interval a D r I) i.gammaL P;
+                      ∃ z,
+                        j.gammaL = rephase phase z Γ ∧
+                          ∀ (g h k : B), LocalEven (a.cut.endRegion D r F.cell I.start) (Γ g h k)
+@IntervalChoice.corrected_delta : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a b : Restriction B} {i j : IntervalChoice B} {P Q : B → B → U}
+  (hd : D.Large r),
+  D.Long r I →
+    b.Agrees D r F s →
+      b.BoundaryValid D r F s →
+        b.cut = a.cut →
+          i.Factors a D r I F.cell →
+            j.Factors b D r I F.cell →
+              (∀ (g h : B), LocalEven (a.cut.shortRegion F.cell hd I.start) (P g h)) →
+                (∀ (g h : B), LocalEven (a.cut.shortRegion F.cell hd (I.start + I.length)) (Q g h)) →
+                  (j.interval b D r I = Pentagon.adjusted (i.interval a D r I) fun x y => P x y * Q x y) →
+                    j.deltaL b D r I = delta b.disk (j.interval b D r I) (Pentagon.adjusted i.leftPart P)
+@IntervalChoice.left_ratio : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a : Restriction B} {i : IntervalChoice B} {P : B → B → U}
+  (hd : D.Large r),
+  D.Long r I →
+    a.Agrees D r F s →
+      a.BoundaryValid D r F s →
+        i.Factors a D r I F.cell →
+          i.EvenAssociators a D r I F.cell →
+            (∀ (g h : B), LocalEven (a.cut.shortRegion F.cell hd I.start) (P g h)) →
+              ∀ (g h k l : B),
+                have O := i.interval a D r I;
+                Pentagon.ratio a.disk (Pentagon.adjusted O P) (Pentagon.adjusted i.leftPart P)
+                    (Pentagon.redefine a.disk O i.gammaL P) g h k l =
+                  i.four a D r I g h k l
+@IntervalChoice.right_invisible : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a : Restriction B} {i : IntervalChoice B} {P Q : B → B → U}
+  (hd : D.Large r),
+  D.Long r I →
+    a.Agrees D r F s →
+      i.Factors a D r I F.cell →
+        (∀ (g h : B), LocalEven (a.cut.shortRegion F.cell hd I.start) (P g h)) →
+          (∀ (g h : B), LocalEven (a.cut.shortRegion F.cell hd (I.start + I.length)) (Q g h)) →
+            ∀ {Γ : B → B → B → U},
+              (∀ (g h k : B), LocalEven (a.cut.endRegion D r F.cell I.start) (Γ g h k)) →
+                ∀ (g h k l : B),
+                  have O := i.interval a D r I;
+                  Pentagon.ratio a.disk (Pentagon.adjusted O fun x y => P x y * Q x y) (Pentagon.adjusted i.leftPart P)
+                      Γ g h k l =
+                    Pentagon.ratio a.disk (Pentagon.adjusted O P) (Pentagon.adjusted i.leftPart P) Γ g h k l
+@IntervalChoice.even_comparison : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a b : Restriction B} {i j : IntervalChoice B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          b.Agrees D r F s →
+            b.BoundaryValid D r F s →
+              b.cut = a.cut →
+                b.disk = a.disk →
+                  i.Factors a D r I F.cell →
+                    j.Factors b D r I F.cell →
+                      i.EvenAssociators a D r I F.cell →
+                        j.EvenAssociators b D r I F.cell →
+                          (∀ (g h : B),
+                              EndDegree (a.cut.capRegion D r F.cell I.start)
+                                (j.interval b D r I g h * (i.interval a D r I g h)⁻¹) 1) →
+                            ∃ z, ∀ (g h k l : B), j.four b D r I g h k l = phase (d3 z g h k l) * i.four a D r I g h k l
+@IntervalChoice.enlarged_phase : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a : Restriction B} {i : IntervalChoice B},
+  a.Agrees D r F s →
+    i.Factors a D r I F.cell →
+      i.EvenAssociators a D r I F.cell →
+        ∀ (p : Collar a.cut D r F.cell) {V : G →* U},
+          Onsite e (a.cut.inside.sup p.add) V →
+            have a' := Restriction.enlarged s a p V;
+            i.Factors a' D r I F.cell ∧ i.EvenAssociators a' D r I F.cell ∧ i.four a' D r I = i.four a D r I
+@OddEndpoint.even_after : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a : Restriction B} {i j : IntervalChoice B} {C : B → B → Circuit}
+  {χ : B → B → Bit} {A : Finset Site} {V : G →* U},
+  D.Large r →
+    D.Long r I →
+      a.BoundaryValid D r F s →
+        (a.withTable C).BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            j.Factors (a.withTable C) D r I F.cell →
+              (∀ (g h : B),
+                  EndDegree (a.cut.capRegion D r F.cell I.start)
+                    (j.interval (a.withTable C) D r I g h * (i.interval a D r I g h)⁻¹) (χ g h)) →
+                A ⊆ a.cut.belt D r →
+                  ∀ {p : Collar a.cut D r F.cell},
+                    p.add = RegularNet.partialNet B A →
+                      ∀ {k : IntervalChoice B} (P : SlotPath a.cut D r I A i.split),
+                        (∀ (g h : B),
+                            k.interval (Restriction.enlarged s a p V) D r I g h =
+                              i.interval a D r I g h *
+                                OddEndpoint.cord χ (RegularNet.mode 1 P.i) (RegularNet.mode 1 P.k) g h) →
+                          ∀ (g h : B),
+                            EndDegree (p.result.capRegion D r F.cell I.start)
+                              (j.interval (Restriction.enlarged s (a.withTable C) p V) D r I g h *
+                                (k.interval (Restriction.enlarged s a p V) D r I g h)⁻¹)
+                              1
+@OddEndpoint.compare_after : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a : Restriction B} {i j : IntervalChoice B} {C : B → B → Circuit}
+  {χ : B → B → Bit} {A : Finset Site} {V : G →* U},
+  Central e →
+    D.Large r →
+      D.Long r I →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            (a.withTable C).BoundaryValid D r F s →
+              i.Factors a D r I F.cell →
+                j.Factors (a.withTable C) D r I F.cell →
+                  i.EvenAssociators a D r I F.cell →
+                    j.EvenAssociators (a.withTable C) D r I F.cell →
+                      i.EndpointSupport a D r I F.cell →
+                        OddEndpoint.Room i r →
+                          OddEndpoint.Closed χ →
+                            (∀ (g h : B),
+                                EndDegree (a.cut.capRegion D r F.cell I.start)
+                                  (j.interval (a.withTable C) D r I g h * (i.interval a D r I g h)⁻¹) (χ g h)) →
+                              A ⊆ a.cut.belt D r →
+                                ∀ {p : Collar a.cut D r F.cell},
+                                  p.add = RegularNet.partialNet B A →
+                                    Onsite e (a.cut.inside.sup p.add) V →
+                                      (∀ (g : G), DiskQCA p.add a.cut.inside r (V g)) →
+                                        (∀ u ∈ A, SpinTwist V (RegularNet.mode 1 u) (RegularNet.label B 1 u)) →
+                                          ∀ (P : SlotPath a.cut D r I A i.split),
+                                            ∃ z,
+                                              ∀ (g h k l : B),
+                                                j.four (a.withTable C) D r I g h k l =
+                                                  phase (d3 z g h k l) *
+                                                    (i.four a D r I g h k l *
+                                                      phase (OddEndpoint.correction s χ g h k l))
+@IntervalChoice.common_disk_phase : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r R : ℕ} {a b : Restriction B} {i j : IntervalChoice B},
+  Central e →
+    D.Large R →
+      regularBound B r ≤ R →
+        D.Long R I →
+          a.Agrees D r F s →
+            a.BoundaryValid D r F s →
+              b.BoundaryValid D r F s →
+                b.cut = a.cut →
+                  b.disk = a.disk →
+                    i.Factors a D r I F.cell →
+                      j.Factors b D r I F.cell →
+                        i.EvenAssociators a D r I F.cell →
+                          j.EvenAssociators b D r I F.cell →
+                            ∃! χ,
+                              OddEndpoint.Closed χ ∧
+                                (∀ (g h : B),
+                                    EndDegree (a.cut.capRegion D r F.cell I.start)
+                                      (j.interval b D r I g h * (i.interval a D r I g h)⁻¹) (χ g h)) ∧
+                                  ∃ z,
+                                    ∀ (g h k l : B),
+                                      j.four b D r I g h k l =
+                                        phase (d3 z g h k l) *
+                                          (i.four a D r I g h k l * phase (OddEndpoint.correction s χ g h k l))
+@IntervalChoice.Valid.transfer : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r R : ℕ} {a b : Restriction B} {i j : IntervalChoice B},
+  i.Valid a D r I F.cell →
+    Central e →
+      D.Large R →
+        regularBound B r ≤ R →
+          D.Long R I →
+            a.Agrees D r F s →
+              a.BoundaryValid D r F s →
+                b.BoundaryValid D r F s →
+                  b.cut = a.cut →
+                    b.disk = a.disk →
+                      j.Factors b D r I F.cell →
+                        j.EvenAssociators b D r I F.cell →
+                          ∃ χ,
+                            OddEndpoint.Closed χ ∧
+                              (∀ (g h : B),
+                                  EndDegree (a.cut.capRegion D r F.cell I.start)
+                                    (j.interval b D r I g h * (i.interval a D r I g h)⁻¹) (χ g h)) ∧
+                                ∃ z,
+                                  ∀ (g h k l : B),
+                                    j.four b D r I g h k l * phase (OddEndpoint.correction s χ g h k l) =
+                                      phase (d3 z g h k l)
+'Onsiteability.Pentagon.top_change' depends on axioms: [propext]
+'Onsiteability.Pentagon.bottom_change' depends on axioms: [propext]
+'Onsiteability.Pentagon.ratio_change' depends on axioms: [propext]
+'Onsiteability.Pentagon.ratio_remove' depends on axioms: [propext]
+'Onsiteability.Cut.short_separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.inverse_inner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.short_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.even_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.gauge_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.gauge_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.corrected_delta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.left_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.right_invisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.even_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.enlarged_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.even_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.compare_after' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.common_disk_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.Valid.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.76
+user 0.56
+sys 1.01
