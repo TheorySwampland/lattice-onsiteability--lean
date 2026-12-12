@@ -38,7 +38,11 @@ Owner 可按[实际类型](../work/check/statement.log)逐层检查。统一界�
 
 ## Proof status
 
-[The necessity theorem](Onsiteability/Necessity.lean) proves the reverse implication for this candidate. Its [audit](../work/check/necessity.log) checks the full type and transitive axioms. In particular, no comparison of two different boundary choices enters the proof. [Sufficiency for every finite odd-order quotient](Onsiteability/OddOrderResult.lean) is proved with the same `Vanishing` and `StablyOnsite` definitions. [The physical scalar disk](Onsiteability/ScalarResult.lean) covers every finite quotient after the graded step. General sufficiency still needs [the graded disk measurement](Matching.md).
+[The proof](Onsiteability/AtlasResult.lean) establishes `atlas96 : Atlas96` for every finite quotient. [Necessity](Onsiteability/Necessity.lean) constructs a common trivial defect from the stable action. [The graded disk](Onsiteability/GradeResult.lean) and [the scalar disk](Onsiteability/ScalarResult.lean) give the forward implication using the same vanishing hypothesis. The [independent audit](../work/check/atlas-result-audit.log) prints the definitions, both proof types and the expanded equivalence. All three final declarations use only `propext`, `Classical.choice` and `Quot.sound`. The [older odd-order result](Onsiteability/OddOrderResult.lean) remains available separately.
+
+### Disk restriction · 盘限制的版本
+
+The first draft `d62b5d0` required `Implemented` for each chosen disk lift. [Shirley et al.](../input/manuscript/input/arxiv-2507.21267v1/source/main.tex) lines 134, 151 and 170 distinguish the existence of a truncation of a circuit from the freedom to modify it by a one-dimensional boundary QCA. [Chavda–Kobayashi](../input/manuscript/input/arxiv-2608.12455v3/source/draft.tex) lines 528 and 539–549 use that freedom and then truncate an actual defect circuit. Commit `8c45322` changed this clause of `Restriction.Agrees` to [DiskQCA](Onsiteability/Propagation.lean). It retains exact core agreement, finite even support and uniform propagation in both directions. The input family, boundary defects and interval implementations retain their circuit requirements. The [version note](../work/restriction.md) explains why necessity for a disk QCA gives no disk circuit on the remaining registers after ancillary cancellation.
 
 ## When the collar is enlarged · 扩充时点
 
@@ -46,17 +50,17 @@ This distinction affects necessity. The Atlas card explicitly mentions ordinary 
 
 | Choice | Available when choosing the disk lift | Grading used for its defect | Scope |
 | --- | --- | --- | --- |
-| [Vanishing](Onsiteability/Restriction.lean) | Original system and ordinary bounded matrix factors confined to the collar, including complex fermions | Parity of those actual registers | [necessity](Onsiteability/Necessity.lean) is proved for this choice |
-| [After.Vanishing false](Onsiteability/After.lean) | Physical registers only | Initial physical parity, then full parity including the added registers | The extended section uses honest onsite representations |
-| [After.Vanishing true](Onsiteability/After.lean) | Physical registers with optional bosonic devices | Same full grading rule after the initial test | Literal extension of the initial register net |
-| [Bare.Vanishing](Onsiteability/Bare.lean) | Physical registers throughout and a disk circuit | Physical parity | No test ancillas at any stage |
-| [Late.Vanishing](Onsiteability/Late.lean) | Original system and any bosonic padding. Extra fermions may enter the circuit calculus only after the defect is computed. | Original fermion parity | [Late.Claim](Onsiteability/Late.lean) is a different candidate with the same onsite conclusion. No general necessity result here |
+| [Vanishing](Onsiteability/Restriction.lean) | Original system and ordinary bounded matrix factors confined to the collar, including complex fermions | Parity of those actual registers | [Both directions](Onsiteability/AtlasResult.lean) for the current disk QCA convention |
+| [After.Vanishing false](Onsiteability/After.lean) | Physical registers only | Initial physical parity, then full parity including the added registers | [Sufficiency](Onsiteability/TimingResult.lean) by the honest enlarged section |
+| [After.Vanishing true](Onsiteability/After.lean) | Physical registers with optional bosonic devices | Same full grading rule after the initial test | [Sufficiency](Onsiteability/TimingResult.lean) with the same full grading |
+| [Bare.Vanishing](Onsiteability/Bare.lean) | Physical registers throughout and a disk circuit | Physical parity | [Sufficiency](Onsiteability/TimingResult.lean) without test ancillas |
+| [Late.Vanishing](Onsiteability/Late.lean) | Original system and any bosonic padding. Extra fermions may enter the circuit calculus only after the defect is computed. | Original fermion parity | [Sufficiency when the selected section is multiplicative](Onsiteability/TimingResult.lean) |
 
 In all predicates the input is the original action. The disk must agree on its full physical core. The collar admits no independent auxiliary symmetry with inverse index. Only one common witness is used at each stage. All extra modes used for the onsite conclusion have honest parity representations in every reading.
 
 The [local wall analysis](../input/patch/wall.md) proposes separating the predicates by pulling back a purely bosonic wall-translation symmetry along the quotient from the cyclic group of order four to that of order two. The [coefficient proof](Onsiteability/WallCoefficient.lean) verifies the entire four-by-four cochain equation. If the original index is two on odd-odd label pairs and one otherwise, a strictly positive rational correction is impossible, while the odd-label value √2/2 works over the enlarged value group. The [audit](../work/check/convention.log) also checks the change of defect when an extra mode is merely counted in the grading. These results do not prove the microscopic wall model, its index or its onsiteability.
 
-必要性定理的适用范围是**选盘提升时已经可以使用普通边带矩阵因子**。若只在原缺陷通过完整指标检验后才开放费米因子且随后采用完整分次，应查 `After.Claim false` 或 `After.Claim true`。若后续盘共轭在新增模式上仍为恒等，应查 `Late.Claim`。这些陈述均需独立复核必要性。
+必要性定理的适用范围是**选盘提升时已经可以使用普通边带矩阵因子**。若只在原缺陷通过完整指标检验后才开放费米因子且随后采用完整分次，应查 `After.Claim false` 或 `After.Claim true`。若后续盘共轭在新增模式上仍为恒等，应查 `Late.Claim`。[时点专项](../work/check/timing-result-audit.log)核过两种 `After` 与 `Bare` 的一般充分性。`Late` 只覆盖所选截面本身为同态的情形。盘级必要性不覆盖这四种读法或 `d62b5d0` 的强盘电路要求。
 
 ### Two post-defect conventions
 

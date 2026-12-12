@@ -1,5 +1,9 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 18:48 UTC 扩充时点验收
+
+`7d02fa8` 的盘级双向已核。[TimingResult](../output/Onsiteability/TimingResult.lean) 已附两种 After、Bare 的一般充分性及 Late 在指定截面乘法时的投影。旧稿和现稿见[版本记录](restriction.md)。实测周余 1%，下一步完成同盘配对与交付汇总。
+
 ## 2026-12-12 18:45 UTC 原盘级一般双向已编
 
 周余实测 1%。[AtlasResult](../output/Onsiteability/AtlasResult.lean) 已编 `sufficiency : Sufficiency`、`atlas96 : Atlas96`，附展开的 `vanishing_iff_stablyOnsite`。新入口导入 `Onsiteability.AtlasResult`，原题与主干未改。已通过 [独立导入](check/atlas-result-audit.log)。完成核对任务范围与文档，Comparator 维持 Blocked。

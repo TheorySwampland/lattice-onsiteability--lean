@@ -1,0 +1,15 @@
+Checking AuditTimingResult at 2026-12-12T18:47:05Z
+@After.sufficiency : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] {e : Extension G B}
+  {s : Section e} {f : Family G} {allowBoson : Bool},
+  Central e → Admissible e f → After.Vanishing allowBoson s f → StablyOnsite e f
+@Bare.sufficiency : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] {e : Extension G B}
+  {s : Section e} {f : Family G}, Central e → Admissible e f → Bare.Vanishing s f → StablyOnsite e f
+@Late.sufficiency_of_split : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B]
+  {e : Extension G B} {s : Section e} {f : Family G},
+  Central e → Admissible e f → (∀ (g h : B), omega s g h = 1) → Late.Vanishing s f → StablyOnsite e f
+'Onsiteability.After.sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Bare.sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Late.sufficiency_of_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.25
+user 0.44
+sys 0.80
