@@ -385,3 +385,7 @@
 ## 2026-12-12 18:24 UTC 三段合成
 
 18:21–18:24 UTC。四模块净增 270 行，累计 56,986 行。[专项 17 项](check/sector-join-audit.log)均为三标准公理子集。扩充 `ConeSplit` 追踪逐门来源，复用 `CircleNet.Step.cone`、`Implemented.restrict_change`、`Cut.patch_sector`、`Profile.by_action`。精确吸收一个已有边带实现的零次数余量，尚须给出余量实现。
+
+## 2026-12-12 18:26 UTC 分次边带
+
+18:24–18:26 UTC。三模块净增 214 行，累计 57,200 行。复用 `relative_belt`、`Profile.neutral`、`NeutralOn.join_sectors`、`rim_remainder` 得出带几何条件的三段分次电路，能给定向弧的精确逐列次数。独立[7 项](check/belt-words-audit.log)为三标准公理子集。

@@ -1,5 +1,9 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 18:26 UTC 分次边带
+
+周余 1%。已到 [wired_sectors](../output/Onsiteability/BeltWords.lean)。由 `Wired.crop` 得盘内条件，`BeltRoom`、`WordPlacement` 只剩实际几何和数值余量。下步取 ζ=2*rimRoom，w=2*n*d+gradeWidth n a d+ζ，τ=Round.pad w，ρ₀=Round.wide w+τ+diskCost，β=defectReach (margin ρ₀) (diskCost^2)。m 覆盖 β、rimRoom、8*rimDepth²、wide；i=m+8*(wordCost+wordCost)^2。`D=Round.disk (2*n*d) ℓ w`。另须端帽总和及装配。
+
 ## 2026-12-12 18:24 UTC 三段合成
 
 周余 1%。`NeutralOn.join_sectors` 已编，见 [数量界](GRADE.md)。接 `relative_belt`、`rim_remainder` 和 `Profile.neutral`，用 `Implemented.unroll`、`NeutralOn.unroll` 送入三段合成，再拼几何和设备。

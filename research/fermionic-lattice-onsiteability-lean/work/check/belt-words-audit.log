@@ -1,0 +1,169 @@
+Checking AuditBeltWords at 2026-12-12T18:26:13Z
+def Onsiteability.Face.rimSet : Disk → ℕ → ℕ → Finset Site :=
+fun D ζ β => D.core ζ \ D.core β
+def Onsiteability.Face.rimRange : ℕ → ℕ → ℕ :=
+fun j k => j * j + j * j + j * j + (k * k + (k * k + k * k))
+def Onsiteability.Face.rimDepth : ℕ → ℕ → ℕ → ℕ :=
+fun j k p => neutralCost (Face.rimRange j k) p
+def Onsiteability.Face.rimRoom : ℕ → ℕ → ℕ → ℕ :=
+fun j k p => Face.rimRange j k + 2 * p
+structure Onsiteability.Face.BeltRoom (d : Cut) (D : Disk) (A : Arc) (t : ℝ) (r j k h ζ β m i : ℕ) : Prop
+number of parameters: 12
+fields:
+  Onsiteability.Face.BeltRoom.inside : d.inside = D.sites 0
+  Onsiteability.Face.BeltRoom.large : D.Large i
+  Onsiteability.Face.BeltRoom.lo : 0 ≤ t
+  Onsiteability.Face.BeltRoom.hi : t ≤ A.length
+  Onsiteability.Face.BeltRoom.end_le : A.length ≤ D.circumference
+  Onsiteability.Face.BeltRoom.belt : (d.belt D m).Nonempty
+  Onsiteability.Face.BeltRoom.square : j * j ≤ r
+  Onsiteability.Face.BeltRoom.edge : k ≤ r
+  Onsiteability.Face.BeltRoom.aperture : Face.rimRoom j k h ≤ r
+  Onsiteability.Face.BeltRoom.inner : 2 * Face.rimRoom j k h ≤ ζ
+  Onsiteability.Face.BeltRoom.outer : β + 2 * Face.rimRoom j k h ≤ m
+  Onsiteability.Face.BeltRoom.depth : Face.rimDepth j k h ≤ r
+  Onsiteability.Face.BeltRoom.split : 8 * Face.rimDepth j k h * Face.rimDepth j k h ≤ m
+  Onsiteability.Face.BeltRoom.expand : m + 8 * ((k + k) * (k + k)) ≤ i
+constructor:
+  Onsiteability.Face.BeltRoom.mk {d : Cut} {D : Disk} {A : Arc} {t : ℝ} {r j k h ζ β m i : ℕ}
+    (inside : d.inside = D.sites 0) (large : D.Large i) (lo : 0 ≤ t) (hi : t ≤ A.length)
+    (end_le : A.length ≤ D.circumference) (belt : (d.belt D m).Nonempty) (square : j * j ≤ r) (edge : k ≤ r)
+    (aperture : Face.rimRoom j k h ≤ r) (inner : 2 * Face.rimRoom j k h ≤ ζ) (outer : β + 2 * Face.rimRoom j k h ≤ m)
+    (depth : Face.rimDepth j k h ≤ r) (split : 8 * Face.rimDepth j k h * Face.rimDepth j k h ≤ m)
+    (expand : m + 8 * ((k + k) * (k + k)) ≤ i) : Face.BeltRoom d D A t r j k h ζ β m i
+def Onsiteability.Face.rimCost : ℕ → ℕ → ℕ → ℕ :=
+fun j k h => joinCost (Face.rimDepth j k h) k
+def Onsiteability.Face.WordPlacement : {B : Type} →
+  [inst : Fintype B] →
+    {N n d a : ℕ} →
+      [inst_1 : NeZero N] →
+        {net aux : Site → Region} →
+          {K : Texture.Square N → Region} →
+            {f : Texture.Square N → Address} →
+              {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)} →
+                Face.PhysicalPanel P K net a f → Disk → Cut → Arc → ℝ → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun {B} [Fintype B] {N n d a} [NeZero N] {net aux} {K} {f} {P} p D₀ d₀ A₀ b₀ l ζ β m =>
+  ∀ (z : Texture.Edge (Texture.Square N)),
+    ∀ r ∈ [Density.ex, Density.ey],
+      Plaquette.round l (Plaquette.coord z.2) ≠ Plaquette.round l (Plaquette.coord z.2 + r) →
+        PairPanel.supp p z ⊆ Face.rimSet D₀ ζ β ∧
+          (Plaquette.backHalf (Plaquette.coord z.2) = true → PairPanel.supp p z ⊆ d₀.sector D₀ m (A₀.outside D₀)) ∧
+            (Plaquette.bottom (Plaquette.coord z.2) = true → PairPanel.supp p z ⊆ d₀.sector D₀ m (A₀.first b₀)) ∧
+              (Plaquette.top (Plaquette.coord z.2) = true → PairPanel.supp p z ⊆ d₀.sector D₀ m (A₀.last b₀))
+Face.rim_subset : ∀ (D : Disk) (ζ β : ℕ), Face.rimSet D ζ β ⊆ D.sites 0
+@Face.rim_enlarge : ∀ {L r k m : ℕ} {D : Disk} {ζ β : ℕ} {d : Cut},
+  FitsDisk D L r →
+    d.inside = D.sites 0 → k ≤ r → 2 * k ≤ ζ → β + 2 * k ≤ m → ∀ x ∈ Face.rimSet D ζ β, window L k x ⊆ d.belt D m
+@Face.rim_spread : ∀ {L j k : ℕ} {S : Finset Site} {n : Site → Region} {u v w : U} {B : Type} [inst : Group B]
+  {Z U₀ : B → U},
+  Separated n →
+    S ⊆ torus L →
+      (∀ (i : B), Mobile n (torus L) L 0 (Z i)) →
+        (∀ (i : B), Mobile n (torus L) L (j * j) (U₀ i)) →
+          Implemented n (↑S) L k u →
+            Implemented n (↑S) L k v →
+              Implemented n (↑S) L k w →
+                ∀ (g i : B), Mobile n (torus L) L (Face.rimRange j k) (Face.residueDefect Z U₀ g i * (u * (v * w))⁻¹)
+@Face.rim_local : ∀ {L r j k q : ℕ} {D : Disk} {n : Site → Region} {u v w : U} {B : Type} [inst : Group B]
+  {Z U₀ U₁ : B → U} {ζ β : ℕ},
+  FitsDisk D L r →
+    j * j ≤ r →
+      (∀ (i : B), Mobile n (torus L) L 0 (Z i)) →
+        (∀ (i : B), Mobile n (torus L) L (j * j) (U₀ i)) →
+          (∀ (i l : B), Face.residueDefect Z U₁ i l = 1) →
+            (∀ (i : B), Cut.AgreesOn (U₀ i) (U₁ i) ((D.core q).sup n)) →
+              (∀ (i : B), Implemented n (↑(D.core ζ)) L j (U₀ i)) →
+                β = Face.defectReach q (j * j) →
+                  Implemented n (↑(Face.rimSet D ζ β)) L k u →
+                    Implemented n (↑(Face.rimSet D ζ β)) L k v →
+                      Implemented n (↑(Face.rimSet D ζ β)) L k w →
+                        ∀ (g l : B),
+                          LocalEven ((Face.rimSet D ζ β).sup n) (Face.residueDefect Z U₀ g l * (u * (v * w))⁻¹)
+@Face.belt_implementation : ∀ {J : Type} [inst : Fintype J] {K : J → Region} {D : Disk} {A : Arc} {d : Cut}
+  {n : Site → Region} {L r m j k : ℕ} {t : ℝ} {B : Type} [inst_1 : Group B] [inst_2 : Fintype B] {Z U₀ U₁ : B → U}
+  {aux : Site → Region} {P : Resolution ((torus L).sup aux) (↥(torus L) → B)} {ζ β i q h : ℕ} {y : J → Site},
+  Face.BeltRoom d D A t r j k h ζ β m i →
+    FitsDisk D L r →
+      0 < L →
+        2 * h + 1 ∣ L →
+          2 * Face.rimRange j k + 1 ∣ L →
+            ∀ (array : LabelArray n aux (torus L) P),
+              BlockChart K n L h y →
+                (∀ (g : B), Mobile n (torus L) L 0 (Z g)) →
+                  (∀ (g k : B), Face.residueDefect Z U₁ g k = 1) →
+                    (∀ (g : B), Cut.AgreesOn (U₀ g) (U₁ g) ((D.core q).sup n)) →
+                      (∀ (g : B), Implemented n (↑(D.core ζ)) L j (U₀ g)) →
+                        β = Face.defectReach q (j * j) →
+                          ∀ {Q F H : U},
+                            Implemented n (↑(Face.rimSet D ζ β)) L k Q →
+                              Implemented n (↑(Face.rimSet D ζ β)) L k F →
+                                Implemented n (↑(Face.rimSet D ζ β)) L k H →
+                                  ∀ {g l : B},
+                                    Profile P K (Face.residueDefect Z U₀ g l * (Q * (F * H))⁻¹) 0 →
+                                      NeutralOn P K n (d.belt D m) 0 (Face.rimDepth j k h)
+                                        (Face.residueDefect Z U₀ g l * (Q * (F * H))⁻¹)
+@Face.WordPlacement.realize : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d m a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {p : Face.PhysicalPanel P K net a f} {u t : B → Density.Texture.Bits B} {c₀ : B → B → Density.Texture.Bits B}
+  {v : 0 < 2 * n * (d * N)} {l : ℕ} {M : Plaquette.Mask} {D₀ : Disk} {ζ ρ : ℕ} {A₀ : Arc} {d₀ : Cut} {b₀ : ℝ} {β : ℕ},
+  Face.WordPlacement p D₀ d₀ A₀ b₀ l ζ β m →
+    Face.Wired p →
+      Face.GradeRange a u t c₀ →
+        FitsDisk D₀ (2 * n * (d * N)) ρ →
+          Face.wordCost n a d ≤ ρ →
+            ∀ {J : Arc},
+              (∀ (z : Texture.Edge (Texture.Square N)),
+                  PairPanel.supp p z ⊆ Face.rimSet D₀ ζ β ∧
+                      (Plaquette.backHalf (Plaquette.coord z.2) = true →
+                          PairPanel.supp p z ⊆ d₀.sector D₀ m (A₀.outside D₀)) ∧
+                        (Plaquette.bottom (Plaquette.coord z.2) = true →
+                            PairPanel.supp p z ⊆ d₀.sector D₀ m (A₀.first b₀)) ∧
+                          (Plaquette.top (Plaquette.coord z.2) = true →
+                            PairPanel.supp p z ⊆ d₀.sector D₀ m (A₀.last b₀)) →
+                    M (Plaquette.coord z.2) = true → PairPanel.supp p z ⊆ d₀.sector D₀ m J) →
+                ∀ (g k : B),
+                  Implemented net (↑(Face.rimSet D₀ ζ β)) (2 * n * (d * N)) (Face.wordCost n a d)
+                      (Face.rimWord p v l M c₀ g k) ∧
+                    Implemented net (↑(d₀.sector D₀ m J)) 0 (Face.wordCost n a d) (Face.rimWord p v l M c₀ g k)
+@Face.wired_sectors : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d j m a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {p : Face.PhysicalPanel P K net a f} {u t : B → Density.Texture.Bits B} {c₀ : B → B → Density.Texture.Bits B}
+  {v : 0 < 2 * n * (d * N)} {l : ℕ} {Z U₀ : B → U} {e₀ : B → Density.Texture.Bits B} {D₀ : Disk} {q ζ ρ : ℕ}
+  {y : Texture.Square N → Site} {A₀ : Arc} {d₀ : Cut} {b₀ : ℝ} {β i : ℕ} {U₁ : B → U},
+  Face.Wired p →
+    Face.GradeRange a u t c₀ →
+      Density.Degree.BlockLift d e₀ u t c₀ →
+        BlockChart K net (2 * n * (d * N)) (2 * n * d) y →
+          2 * (l + 1 + 1) < N →
+            FitsDisk D₀ (2 * n * (d * N)) ρ →
+              Face.BeltRoom d₀ D₀ A₀ b₀ ρ j (Face.wordCost n a d) (2 * n * d) ζ β m i →
+                Face.WordPlacement p D₀ d₀ A₀ b₀ l ζ β m →
+                  2 * (2 * n * d) + 1 ∣ 2 * n * (d * N) →
+                    2 * Face.rimRange j (Face.wordCost n a d) + 1 ∣ 2 * n * (d * N) →
+                      (∀ (g : B), Mobile net (torus (2 * n * (d * N))) (2 * n * (d * N)) 0 (Z g)) →
+                        (∀ (g : B) (x : ↥(torus (2 * n * (d * N))) → B), (conjugate (Z g)) (P.P (g⁻¹ • x)) = P.P x) →
+                          (∀ (g : B) (i : Texture.Square N), Cut.Normalizes (Z g) (K i)) →
+                            (∀ (g k : B), Face.residueDefect Z U₁ g k = 1) →
+                              (∀ (g : B), Cut.AgreesOn (U₀ g) (U₁ g) ((D₀.core q).sup net)) →
+                                (∀ (g : B), Implemented net (↑(D₀.core ζ)) (2 * n * (d * N)) j (U₀ g)) →
+                                  β = Face.defectReach q (j * j) →
+                                    (∀ (g : B), Profile P K (U₀ g) (Face.zoneBits v l u t g)) →
+                                      ∀ (c : Cell),
+                                        ∃ F H Q,
+                                          d₀.Sectors D₀ A₀ b₀ net i (Face.rimCost j (Face.wordCost n a d) (2 * n * d)) F
+                                              H Q ∧
+                                            (∀ (g k : B), Face.residueDefect Z U₀ g k = Q g k * ⋯) ∧
+                                              ∀ (g k : B),
+                                                Profile P K (F g k * H g k) (Face.arcBits v l Plaquette.east c₀ g k)
+'Onsiteability.Face.rim_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.rim_enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.rim_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.rim_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.belt_implementation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.WordPlacement.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.wired_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.31
+user 0.48
+sys 0.81
