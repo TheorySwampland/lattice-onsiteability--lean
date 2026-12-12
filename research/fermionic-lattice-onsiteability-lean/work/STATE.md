@@ -247,3 +247,7 @@
 ## 环境共轭
 
 13:16–13:24 UTC。八模块净增 577 行，累计 39,431 行。`CircleNet.Step.ambient`、`Face.TileData.error_index` 和 `Face.TileData.edge_index` 已证。[专项 17 项](check/ambient-flow-audit.log)均标准三项公理。条件和结论见[格网指标](../output/Grid.md#ambient-conjugation--环境共轭与格网读数)。还需实际构造中段坐标和开边电路。
+
+## 开边
+
+13:25–13:34 UTC。十模块净增 784 行，累计 40,215 行。`CircleNet.Straight.four`、`Face.TileData.straight_index`、`Admissible.edge_table` 和 `Vanishing.edge_table` 均已核。见[格网](../output/Grid.md#open-edge--真实开边上的四层偶电路)、[专项 22 项](check/edge-table-audit.log)及[根审计 210 项](check/result.log)。公理限于标准三项的子集。后续需将这些边电路放到同一套现场作用上，证明顶点支撑和跨体积原型，再处理下降及匹配。

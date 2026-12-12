@@ -41,3 +41,13 @@ The [localized swap](Onsiteability/LocalizedSwap.lean) only copies the supported
 [AmbientFlow](Onsiteability/AmbientFlow.lean) cancels the conjugator's flow, then removes the formal copies by the spectator comparison. No coloring is needed for this index identity. [ErrorIndex](Onsiteability/ErrorIndex.lean) uses the nonabelian law of $E$ and the [four-layer product](Onsiteability/GridCircuit.lean) to obtain a positive multiplicative character of the finite group. [InitialIndex](Onsiteability/InitialIndex.lean) treats the label-dependent defects and applies the same ambient comparison to the inverse controlled unitary at fixed labels.
 
 依据[有限边补稿式 (7)–(8)](../input/supplement/cut.md#环境共轭和相向支撑的交换子)和[格网公式](../input/supplement/face.md#消去边的作用)。这里证明格网上满足传播放大和周期界的任意圆周坐标的结论。复制槽仅用于指标比较。[专项报告](../work/check/ambient-flow-audit.log)保留了全部几何前提。下一步须给出读到指定直边的具体坐标。
+
+## Open edge · 真实开边上的四层偶电路
+
+[EdgeTable](Onsiteability/EdgeTable.lean) proves that, for every sufficiently large compatible face and grid size, each pair of adjacent labels has a four-layer even implementation on the rectangle of its own edge. [Admissible.edge_table](Onsiteability/EdgeTable.lean) needs only the first disk test, with a single restriction satisfying both the full core action and the initial test. [Vanishing.edge_table](Onsiteability/EdgeTable.lean) derives it from the candidate statement. The full dependence on the witnesses is printed in the [audit](../work/check/edge-table-audit.log).
+
+[EdgeChart](Onsiteability/EdgeChart.lean) puts the selected edge on the first coordinate axis. In a strip of half-width $b$, [EdgeCircle](Onsiteability/EdgeCircle.lean) sends a central run of length $2M$ once around a circle and all other points to the seam. [EdgeStrip](Onsiteability/EdgeStrip.lean) excludes every nearby off-edge branch. `Side.circle` supplies the coordinate data. `measured` installs the physical and auxiliary site algebras **before** any ratio is taken. [EdgeWindow](Onsiteability/EdgeWindow.lean) identifies each non-wrapping measurement window with the actual sites and proves the unit index on the specified edge.
+
+[OpenMesh](Onsiteability/OpenMesh.lean) uses blocks of length $4w$, with $w=J^2$ and $J$ given by `Face.radius`. The first block buffers the parity correction. [OpenCircuit](Onsiteability/OpenCircuit.lean) applies the cut alignment and the parity sweep only to the non-wrapping chain. [EdgeImplementation](Onsiteability/EdgeImplementation.lean) returns a circuit with gate bound $4+2b+16J^2$ in the periodic metric.
+
+[面补稿式 (10) 后](../input/supplement/face.md#消去边的作用)要求的开边正规形现有统一的量词界。边带保留半宽 $b$，端部先减去 $b+J$，在再减去 $6J^2$ 的中段上对整个扩大代数实现规定共轭。所有常数均先于面边长选取。当前 `OpenGates` 允许在不同边和不同环面选不同电路。仍须落实固定原型复用和受控调度，继续处理角点及下降。

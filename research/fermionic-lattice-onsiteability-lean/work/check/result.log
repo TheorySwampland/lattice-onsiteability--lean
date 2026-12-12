@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T13:04:10Z
-real 1.52
-user 0.52
-sys 0.86
-Checking AuditResult at 2026-12-12T13:04:21Z
+Checking Onsiteability at 2026-12-12T13:34:08Z
+real 3.92
+user 0.50
+sys 1.09
+Checking AuditResult at 2026-12-12T13:34:14Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -2401,6 +2401,137 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.Face.Side.faces' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Face.TileData.grid_equations' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Vanishing.grid_table' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 3.84
-user 1.19
-sys 1.03
+@Tangent.frame_diameter : ∀ {n r : ℕ} {x y : Site},
+  x ∈ Tangent.frame n r →
+    y ∈ Tangent.frame n r →
+      r < n →
+        ∀ (j : ℤ),
+          ‖position x - position y‖ ≤
+            2 * ↑r + 12 * |↑n * ((Tangent.vector n x).arg - (Tangent.vector n y).arg - ↑j * (2 * Real.pi))|
+@Face.frame_circuit : ∀ {n r N : ℕ} (c : Cell) (D : ℕ) (B : Type) (pn : 0 < n),
+  Tangent.threshold (bufferNat (r + 1)) ≤ n →
+    ∀ (i : Grid N) {u : U},
+      (Face.rimAt c D r pn i).Reads u (6 * Tangent.width r) 1 →
+        ∃ C,
+          List.length C = 4 ∧
+            ValidCircuit (Face.balanced c D B) (↑(Finset.image (Face.placeAt n i) (Tangent.frame n (r + 1))))
+                (2 * n * N) (Tangent.frameBound r) C ∧
+              value C = u
+@Face.TileData.parallel_fault : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {N n D r k j : ℕ}
+  {pn : 0 < n} {f : Family G} {v R : Site → G →* U} {Y : Grid N → G → U},
+  Face.TileData e f D j r k pn v R Y →
+    Tangent.threshold (bufferNat (r + 1)) ≤ n →
+      ∀ (g l : Grid N → G),
+        ∃ C,
+          List.length C = 4 ∧
+            ValidCircuit (Face.balanced f.cell D B) (↑(Face.strip n N (r + 1))) (2 * n * N) (Tangent.frameBound r) C ∧
+              value C = Face.across fun i => Face.fault (Y i) (g i) (l i)
+@Face.localized_swap : ∀ {j : ℕ} {t : Site → Region} {v : U} {n N k : ℕ},
+  0 < n →
+    0 < N →
+      Geometric t →
+        Mobile t (torus (2 * n * N)) (2 * n * N) j v →
+          have m := Relabel.doubled t (2 * n * N);
+          ∃ w,
+            LocalEven ((Face.strip n N (k + j)).sup m) w ∧
+              Mobile m (torus (2 * n * N)) (2 * n * N) (j + j) w ∧
+                ∀ (u : U), LocalEven ((Face.strip n N k).sup t) u → act w u = act v u
+@CircleNet.Step.ambient : ∀ {s : CircleNet} {j m k b J n N : ℕ} {w : ℝ} {u v : U},
+  s.Step (2 * n * N) J w →
+    0 ≤ w →
+      24 * w ≤ s.period →
+        0 < n →
+          0 < N →
+            Geometric s.n →
+              s.active = Face.strip n N b →
+                k + j ≤ b →
+                  j + m + j ≤ J →
+                    Mobile s.n (torus (2 * n * N)) (2 * n * N) m u →
+                      LocalEven ((Face.strip n N k).sup s.n) u →
+                        Mobile s.n (torus (2 * n * N)) (2 * n * N) j v →
+                          s.Range (act v u) w ∧ ∀ (t : ℝ), s.flow (act v u) w t = s.flow u w t
+@Face.TileData.error_index : ∀ {N n D j k r m b : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  [Finite B] {e : Extension G B} {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {A T : G →* U}
+  {P : Grid N → G →* U} {s : Section e},
+  Face.TileData e f D j r k pn v R Y →
+    Face.GridEquations s f n D j r k m Y v R A T P →
+      0 < N →
+        ∀ {z : CircleNet},
+          Tangent.threshold (bufferNat (r + 1)) ≤ n →
+            z.Step (2 * n * N) (Face.radius r j m) ↑(Face.radius r j m) →
+              24 * Face.scale r j m ≤ z.period →
+                z.active = Face.strip n N b →
+                  Face.gridWidth r k j ≤ b →
+                    ∀ (g : G), (Face.measured z f.cell D).Reads (Face.error A Y g) (Face.scale r j m) 1
+@Face.Side.circle_step : ∀ {n N w M J : ℕ},
+  0 < n →
+    3 ≤ N →
+      ∀ (pm : 0 < M),
+        M + w + J ≤ n → ∀ (d : Face.Side) (i : Grid N), (Face.Side.circle n w pm i d).Step (2 * n * N) J ↑J
+@Face.TileData.straight_index : ∀ {N n D j k r m b M : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  [Finite B] {e : Extension G B} {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {A T : G →* U}
+  {P : Grid N → G →* U} {s : Section e},
+  Face.TileData e f D j r k pn v R Y →
+    Face.GridEquations s f n D j r k m Y v R A T P →
+      3 ≤ N →
+        Tangent.threshold (bufferNat (r + 1)) ≤ n →
+          ∀ (pm : 0 < M),
+            24 * Face.scale r j m ≤ 2 * ↑M →
+              Face.gridWidth r k j ≤ b →
+                M + b + Face.radius r j m ≤ n →
+                  ∀ (d : Face.Side) (i : Grid N) (x y : B),
+                    (Face.measured (Face.Side.circle n b pm i d) f.cell D).Reads
+                      (Face.edge s A T Y P i (Face.Side.next i d) x y) (Face.scale r j m) 1
+@CircleNet.Straight.four : ∀ {s : CircleNet} {t : Site → Region} {L r : ℕ} {w : ℝ} {u : U},
+  s.Straight t L r w →
+    s.Reads u w 1 →
+      ∃ C,
+        List.length C = 4 ∧
+          ValidCircuit (s.n ⊔ t) (↑(CircleNet.OpenMesh.arena s w)) L r C ∧
+            Cut.AgreesOn (value C) u ((s.slice (6 * w) (s.period - 6 * w)).sup (s.n ⊔ t))
+@Face.Side.implementation : ∀ {n N M b J : ℕ} {d : Face.Side} {i : Grid N},
+  0 < n →
+    3 ≤ N →
+      ∀ (pm : 0 < M),
+        0 < b →
+          M + b ≤ n →
+            0 < J →
+              12 * (J * J) ≤ M →
+                ∀ {c : Cell} {D : ℕ} (B : Type) {u : U},
+                  (Face.measured (Face.Side.circle n b pm i d) c D).Reads u (↑J * ↑J) 1 →
+                    ∃ C,
+                      List.length C = 4 ∧
+                        ValidCircuit (Face.balanced c D B) (↑(Face.Side.middle n b (n - M) i d)) (2 * n * N)
+                            (Face.gateBound b J) C ∧
+                          Cut.AgreesOn (value C) u
+                            ((Face.Side.middle n b (n - M + 6 * (J * J)) i d).sup (Face.balanced c D B))
+@Face.TileData.open_gates : ∀ {N n D j k r m b : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {A T : G →* U} {P : Grid N → G →* U}
+  {s : Section e} [Finite B],
+  Face.TileData e f D j r k pn v R Y →
+    Face.GridEquations s f n D j r k m Y v R A T P →
+      3 ≤ N →
+        Face.gridWidth r k j ≤ b →
+          Face.edgeSize r b (Face.radius r j m) ≤ n → ∃ E, Face.OpenGates s f.cell D n b (Face.radius r j m) A T Y P E
+@Admissible.edge_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B],
+  Admissible e f →
+    Central e → (∃ r, ∀ (D : Disk), D.Large r → ∃ a, a.Agrees D r f s ∧ After.Initial a D r f s) → EdgeTable s f
+@Vanishing.edge_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B], Vanishing s f → Central e → Admissible e f → EdgeTable s f
+'Onsiteability.Tangent.frame_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.frame_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.parallel_fault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.localized_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Step.ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.error_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.circle_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.straight_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Straight.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.implementation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.open_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.edge_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.edge_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.08
+user 1.10
+sys 0.86

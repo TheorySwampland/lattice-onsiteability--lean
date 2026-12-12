@@ -433,3 +433,30 @@ open Onsiteability
 #print axioms Face.Side.faces
 #print axioms Face.TileData.grid_equations
 #print axioms Vanishing.grid_table
+
+#check @Tangent.frame_diameter
+#check @Face.frame_circuit
+#check @Face.TileData.parallel_fault
+#check @Face.localized_swap
+#check @CircleNet.Step.ambient
+#check @Face.TileData.error_index
+#check @Face.Side.circle_step
+#check @Face.TileData.straight_index
+#check @CircleNet.Straight.four
+#check @Face.Side.implementation
+#check @Face.TileData.open_gates
+#check @Admissible.edge_table
+#check @Vanishing.edge_table
+#print axioms Tangent.frame_diameter
+#print axioms Face.frame_circuit
+#print axioms Face.TileData.parallel_fault
+#print axioms Face.localized_swap
+#print axioms CircleNet.Step.ambient
+#print axioms Face.TileData.error_index
+#print axioms Face.Side.circle_step
+#print axioms Face.TileData.straight_index
+#print axioms CircleNet.Straight.four
+#print axioms Face.Side.implementation
+#print axioms Face.TileData.open_gates
+#print axioms Admissible.edge_table
+#print axioms Vanishing.edge_table

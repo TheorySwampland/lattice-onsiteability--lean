@@ -265,3 +265,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Ambient flow · 环境共轭
 
 [Cut (7)–(8)](../input/supplement/cut.md#环境共轭和相向支撑的交换子) and the [grid error argument](../input/supplement/face.md#消去边的作用) map to the [doubled strip proof](Grid.md#ambient-conjugation--环境共轭与格网读数) and [audit](../work/check/ambient-flow-audit.log). 环境共轭与有限群特征消去已核，结论以传播放大及周期界为前提。
+
+## Open edge · 开边正规形
+
+[Face after (10)](../input/supplement/face.md#消去边的作用) and the [open parity-buffer construction](../input/supplement/cut.md#指标一的偶门构造) map to [one-edge coordinates and implementation](Grid.md#open-edge--真实开边上的四层偶电路), [the quantified table](Onsiteability/EdgeTable.lean) and [audit](../work/check/edge-table-audit.log). 已落实端部损失和门径界的先后顺序。仍待固定跨环面原型并完成控制和顶点拼接。

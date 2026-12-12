@@ -196,3 +196,7 @@
 ## 环境共轭
 
 13:16–13:24 UTC。沿用分次 QCA 查重和 [Kwan–Long–Haah](https://arxiv.org/abs/2609.09317) 的双份系统背景。具体局部化依补稿 cut.md，并用 `Relabel.per_slot` 直接实现复制，复用 `CircleNet.Range.flow_act`、`Range.same_flow`、`Finite.of_equiv` 和 `finite_positive_character`。无需为比较算子安排门调度。无新增外部源码。
+
+## 开边
+
+13:25–13:34 UTC。沿用有限边与双份系统查重，没有找到可直接用于混合分次的开边有限链正规形。实际调用 `Cut.four_open`、`CircleNet.Range.segment`、`Near` 和 Mathlib 的 [`Nat.floor_le`](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Algebra/Order/Floor/Semiring.lean)。两个端点合为一个圆周坐标，只在不经过该点的弧窗上安排物理门。无新依赖。

@@ -1,0 +1,236 @@
+Checking AuditEdgeTable at 2026-12-12T13:33:48Z
+def Onsiteability.Face.Side.circle : {N M : ℕ} → ℕ → ℕ → 0 < M → Grid N → Face.Side → CircleNet :=
+fun {N M} n w pm i d =>
+  { n := fun x => ⊥, separated := Face.Side.circle._proof_1, active := Face.strip n N w,
+    coord := fun x => ↑(Face.Side.along M w (Face.Side.chart n i d x)), period := 2 * ↑M, pos := ⋯ }
+def Onsiteability.Face.measured : CircleNet → Cell → ℕ → CircleNet :=
+fun s c D => s.replaceNet ⋯
+structure Onsiteability.CircleNet.Straight (s : CircleNet) (t : Site → Region) (L r : ℕ) (w : ℝ) : Prop
+number of parameters: 5
+fields:
+  Onsiteability.CircleNet.Straight.pos : 0 < w
+  Onsiteability.CircleNet.Straight.room : 24 * w ≤ s.period
+  Onsiteability.CircleNet.Straight.bound : 4 ≤ r
+  Onsiteability.CircleNet.Straight.sep : Separated (s.n ⊔ t)
+  Onsiteability.CircleNet.Straight.fresh : Disjoint s.whole (s.active.sup t)
+  Onsiteability.CircleNet.Straight.small : ∀ (a b : ℝ),
+      0 < a → b ≤ s.period → b ≤ a + 8 * w → Onsiteability.Small L r (s.slice a b)
+  Onsiteability.CircleNet.Straight.mode : ∀ (a b : ℝ),
+      0 < a → b ≤ s.period → a + w ≤ b → ((s.slice a b).sup t).1.Nonempty
+constructor:
+  Onsiteability.CircleNet.Straight.mk {s : CircleNet} {t : Site → Region} {L r : ℕ} {w : ℝ} (pos : 0 < w)
+    (room : 24 * w ≤ s.period) (bound : 4 ≤ r) (sep : Separated (s.n ⊔ t)) (fresh : Disjoint s.whole (s.active.sup t))
+    (small : ∀ (a b : ℝ), 0 < a → b ≤ s.period → b ≤ a + 8 * w → Onsiteability.Small L r (s.slice a b))
+    (mode : ∀ (a b : ℝ), 0 < a → b ≤ s.period → a + w ≤ b → ((s.slice a b).sup t).1.Nonempty) : s.Straight t L r w
+def Onsiteability.Face.gateBound : ℕ → ℕ → ℕ :=
+fun b J => 4 + 2 * b + 16 * (J * J)
+def Onsiteability.Face.edgeMargin : ℕ → ℕ → ℕ :=
+fun b J => b + J
+def Onsiteability.Face.edgeLoss : ℕ → ℕ → ℕ :=
+fun b J => Face.edgeMargin b J + 6 * (J * J)
+def Onsiteability.Face.edgeSize : ℕ → ℕ → ℕ → ℕ :=
+fun r b J => max (Tangent.threshold (bufferNat (r + 1))) (Face.edgeMargin b J + 12 * (J * J))
+def Onsiteability.Face.OpenGates : {N : ℕ} →
+  {G B : Type} →
+    [inst : Group G] →
+      [inst_1 : Group B] →
+        {e : Extension G B} →
+          Section e →
+            Cell →
+              ℕ →
+                ℕ →
+                  ℕ →
+                    ℕ →
+                      (G →* U) →
+                        (G →* U) →
+                          (Grid N → G → U) → (Grid N → G →* U) → (Face.Side → Grid N → B → B → Circuit) → Prop :=
+fun {N} {G B} [Group G] [Group B] {e} s c D n b J A T Y P E =>
+  ∀ (d : Face.Side) (i : Grid N) (x y : B),
+    List.length (E d i x y) = 4 ∧
+      ValidCircuit (Face.balanced c D B) (↑(Face.Side.middle n b (Face.edgeMargin b J) i d)) (2 * n * N)
+          (Face.gateBound b J) (E d i x y) ∧
+        Cut.AgreesOn (value (E d i x y)) (Face.edge s A T Y P i (Face.Side.next i d) x y)
+          ((Face.Side.middle n b (Face.edgeLoss b J) i d).sup (Face.balanced c D B))
+def Onsiteability.EdgeTable : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} s f =>
+  ∃ D j r k m J,
+    0 < D ∧
+      ∀ b ≥ Face.gridWidth r k j,
+        ∀ n ≥ max J (Face.edgeSize r b (Face.radius r j m)),
+          ∀ (pn : 0 < n),
+            f.cell.q ∣ 2 * n →
+              ∃ v R X a,
+                ∀ N ≥ a,
+                  3 ≤ N →
+                    ∃ W v' R' A T P E,
+                      Face.Tiling f.cell (Tangent.Carrier.device D) n W ∧
+                        Face.TileData e f D j r k pn v' R' (Face.copy W X) ∧
+                          Face.KernelLaw e (Face.copy W X) ∧
+                            (∀ (i : Grid N),
+                                ∀ y ∈ Tangent.square n,
+                                  v' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (v y) ∧
+                                    R' (Face.placeAt n i y) = (MulEquiv.toMonoidHom (MulAut.conj (W i))).comp (R y)) ∧
+                              Face.GridEquations s f n D j r k m (Face.copy W X) v' R' A T P ∧
+                                Face.OpenGates s f.cell D n b (Face.radius r j m) A T (Face.copy W X) P E
+@Near.move : ∀ {x y : Site} {L a : ℕ}, Near L a x y → ∀ (z : Site), Near L a (Relabel.move L z x) (Relabel.move L z y)
+@Face.Side.point_chart : ∀ {x : Site} {n N : ℕ} (d : Face.Side) (i : Grid N),
+  x ∈ torus (2 * n * N) → Face.Side.point n i d (Face.Side.chart n i d x) = x
+@Face.Side.transverse : ∀ {n N w : ℕ} {x : Site},
+  0 < n →
+    ∀ (d : Face.Side) (i : Grid N),
+      Face.Side.point n i d x ∈ Face.strip n N w →
+        -↑n + ↑w ≤ x.1 ∧ x.1 < ↑n - ↑w → -2 * ↑n + ↑w ≤ x.2 ∧ x.2 < 2 * ↑n - ↑w → Face.Side.inside w x.2
+@Face.Side.no_branch : ∀ {n N w M J : ℕ} {x y : Site} {i : Grid N} {d : Face.Side},
+  0 < n →
+    3 ≤ N →
+      M + w + J ≤ n →
+        Face.Side.span M w (Face.Side.chart n i d x) →
+          y ∈ Face.strip n N w → Near (2 * n * N) J x y → Face.Side.inside w (Face.Side.chart n i d y).2
+@Face.Side.gap : ∀ {n N w M J : ℕ} {x y : Site},
+  0 < n →
+    3 ≤ N →
+      M + w + J ≤ n →
+        ∀ (d : Face.Side) (i : Grid N),
+          x ∈ Face.strip n N w →
+            y ∈ Face.strip n N w →
+              Near (2 * n * N) J x y →
+                ∃ l,
+                  |Face.Side.along M w (Face.Side.chart n i d x) - Face.Side.along M w (Face.Side.chart n i d y) -
+                        l * (2 * ↑M)| ≤
+                    ↑J
+@Face.Side.circle_step : ∀ {n N w M J : ℕ},
+  0 < n →
+    3 ≤ N →
+      ∀ (pm : 0 < M),
+        M + w + J ≤ n → ∀ (d : Face.Side) (i : Grid N), (Face.Side.circle n w pm i d).Step (2 * n * N) J ↑J
+@Face.Side.reading_slice : ∀ {N M : ℕ} {x : Site} (pm : 0 < M) (d : Face.Side) (i : Grid N) (n w : ℕ) {a b : ℝ},
+  0 < a →
+    b ≤ 2 * ↑M →
+      (x ∈ (Face.Side.circle n w pm i d).slice a b ↔
+        x ∈ Face.strip n N w ∧
+          Face.Side.span M w (Face.Side.chart n i d x) ∧
+            a ≤ ↑(Face.Side.chart n i d x).1 + ↑M ∧ ↑(Face.Side.chart n i d x).1 + ↑M < b)
+@Face.Side.window_small : ∀ {n N b M J : ℕ} {a c : ℝ} (d : Face.Side) (i : Grid N),
+  0 < n →
+    3 ≤ N →
+      ∀ (pm : 0 < M),
+        0 < a →
+          c ≤ 2 * ↑M →
+            c ≤ a + 16 * (↑J * ↑J) →
+              Onsiteability.Small (2 * n * N) (Face.gateBound b J) ((Face.Side.circle n b pm i d).slice a c)
+@Face.Side.window_site : ∀ {n N b M : ℕ} {a c : ℝ} (d : Face.Side) (i : Grid N),
+  0 < n →
+    3 ≤ N →
+      ∀ (pm : 0 < M),
+        0 < b → M + b ≤ n → 0 < a → c ≤ 2 * ↑M → a + 1 ≤ c → ((Face.Side.circle n b pm i d).slice a c).Nonempty
+@Face.TileData.straight_index : ∀ {N n D j k r m b M : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  [Finite B] {e : Extension G B} {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {A T : G →* U}
+  {P : Grid N → G →* U} {s : Section e},
+  Face.TileData e f D j r k pn v R Y →
+    Face.GridEquations s f n D j r k m Y v R A T P →
+      3 ≤ N →
+        Tangent.threshold (bufferNat (r + 1)) ≤ n →
+          ∀ (pm : 0 < M),
+            24 * Face.scale r j m ≤ 2 * ↑M →
+              Face.gridWidth r k j ≤ b →
+                M + b + Face.radius r j m ≤ n →
+                  ∀ (d : Face.Side) (i : Grid N) (x y : B),
+                    (Face.measured (Face.Side.circle n b pm i d) f.cell D).Reads
+                      (Face.edge s A T Y P i (Face.Side.next i d) x y) (Face.scale r j m) 1
+@CircleNet.OpenMesh.last : ∀ {s : CircleNet} {t : Site → Region} {L r : ℕ} {w : ℝ},
+  s.Straight t L r w →
+    s.period - 6 * w ≤ CircleNet.OpenMesh.point w (CircleNet.OpenMesh.count s w + 1) ∧
+      CircleNet.OpenMesh.point w (CircleNet.OpenMesh.count s w + 1) ≤ s.period - 2 * w
+@CircleNet.OpenMesh.path : ∀ {s : CircleNet} {t : Site → Region} {L r : ℕ} {w : ℝ},
+  s.Straight t L r w → Cut.Path (s.n ⊔ t) L r (CircleNet.OpenMesh.chain s w)
+@CircleNet.OpenMesh.valid : ∀ {s : CircleNet} {t : Site → Region} {L r : ℕ} {w : ℝ} {u : U} (m : s.Straight t L r w),
+  s.Reads u w 1 → ∀ d ∈ CircleNet.OpenMesh.cuts m, d.Valid u s.whole (s.n ⊔ t) (↑(CircleNet.OpenMesh.arena s w)) L r
+@CircleNet.OpenMesh.between : ∀ {s : CircleNet} {t : Site → Region} {L r : ℕ} {w : ℝ} {u : U} (m : s.Straight t L r w),
+  s.Range u w →
+    ∀ c ∈ CircleNet.OpenMesh.body s w (CircleNet.OpenMesh.count s w),
+      Cut.Between (s.n ⊔ t) s.whole u (CircleNet.OpenMesh.cuts m) c
+@CircleNet.Straight.four : ∀ {s : CircleNet} {t : Site → Region} {L r : ℕ} {w : ℝ} {u : U},
+  s.Straight t L r w →
+    s.Reads u w 1 →
+      ∃ C,
+        List.length C = 4 ∧
+          ValidCircuit (s.n ⊔ t) (↑(CircleNet.OpenMesh.arena s w)) L r C ∧
+            Cut.AgreesOn (value C) u ((s.slice (6 * w) (s.period - 6 * w)).sup (s.n ⊔ t))
+@Face.Side.interior_window : ∀ {n N M b J : ℕ} (d : Face.Side) (i : Grid N),
+  0 < n →
+    3 ≤ N →
+      ∀ (pm : 0 < M),
+        M + b ≤ n →
+          0 < J →
+            6 * (J * J) ≤ M →
+              Face.Side.middle n b (n - M + 6 * (J * J)) i d ⊆
+                (Face.Side.circle n b pm i d).slice (6 * (↑J * ↑J)) (2 * ↑M - 6 * (↑J * ↑J))
+@Face.Side.layout : ∀ {n N M b J : ℕ} (d : Face.Side) (i : Grid N),
+  0 < n →
+    3 ≤ N →
+      ∀ (pm : 0 < M),
+        0 < b →
+          M + b ≤ n →
+            0 < J →
+              12 * (J * J) ≤ M →
+                ∀ (c : Cell) (D : ℕ) (B : Type),
+                  (Face.measured (Face.Side.circle n b pm i d) c D).Straight (RegularNet.slot B 2) (2 * n * N)
+                    (Face.gateBound b J) (↑J * ↑J)
+@Face.Side.implementation : ∀ {n N M b J : ℕ} {d : Face.Side} {i : Grid N},
+  0 < n →
+    3 ≤ N →
+      ∀ (pm : 0 < M),
+        0 < b →
+          M + b ≤ n →
+            0 < J →
+              12 * (J * J) ≤ M →
+                ∀ {c : Cell} {D : ℕ} (B : Type) {u : U},
+                  (Face.measured (Face.Side.circle n b pm i d) c D).Reads u (↑J * ↑J) 1 →
+                    ∃ C,
+                      List.length C = 4 ∧
+                        ValidCircuit (Face.balanced c D B) (↑(Face.Side.middle n b (n - M) i d)) (2 * n * N)
+                            (Face.gateBound b J) C ∧
+                          Cut.AgreesOn (value C) u
+                            ((Face.Side.middle n b (n - M + 6 * (J * J)) i d).sup (Face.balanced c D B))
+@Face.TileData.open_gates : ∀ {N n D j k r m b : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {A T : G →* U} {P : Grid N → G →* U}
+  {s : Section e} [Finite B],
+  Face.TileData e f D j r k pn v R Y →
+    Face.GridEquations s f n D j r k m Y v R A T P →
+      3 ≤ N →
+        Face.gridWidth r k j ≤ b →
+          Face.edgeSize r b (Face.radius r j m) ≤ n → ∃ E, Face.OpenGates s f.cell D n b (Face.radius r j m) A T Y P E
+@GridTable.edge_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B], GridTable s f → EdgeTable s f
+@Admissible.edge_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B],
+  Admissible e f →
+    Central e → (∃ r, ∀ (D : Disk), D.Large r → ∃ a, a.Agrees D r f s ∧ After.Initial a D r f s) → EdgeTable s f
+@Vanishing.edge_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B], Vanishing s f → Central e → Admissible e f → EdgeTable s f
+'Onsiteability.Near.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.point_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.transverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.no_branch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.circle_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.reading_slice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.window_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.window_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.straight_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.OpenMesh.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.OpenMesh.path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.OpenMesh.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.OpenMesh.between' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Straight.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.interior_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.layout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.implementation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.open_gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.GridTable.edge_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.edge_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.edge_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.54
+user 0.54
+sys 0.87
