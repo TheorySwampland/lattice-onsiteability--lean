@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T16:17:32Z
-real 1.33
-user 0.45
-sys 0.83
-Checking AuditResult at 2026-12-12T16:17:39Z
+Checking Onsiteability at 2026-12-12T16:41:04Z
+real 1.31
+user 0.44
+sys 0.82
+Checking AuditResult at 2026-12-12T16:41:08Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -3604,6 +3604,185 @@ Face.schedulable : ∀ (n a d M : ℕ) [NeZero d],
 'Onsiteability.odd_cyclic_square_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.odd_cyclic_index_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.atlas96_odd_cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 2.43
-user 1.44
-sys 0.85
+@Plaquette.disk_endpoints : ∀ {A : Type} [inst : AddCommGroup A] (n : ℕ) (z : A) (i : Density.Point),
+  Plaquette.current (Plaquette.round n) Plaquette.east (fun x => z) i =
+    (if i = Plaquette.lower (-↑n) then z else 0) - if i = Plaquette.upper ↑n then z else 0
+@Plaquette.defect_current : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] {d : ℕ}
+  {e a b : G → Density.Rule L A} {c : G → G → Density.Rule L A},
+  Density.Degree.BlockLift d e a b c →
+    ∀ (F : Plaquette.Mask) (x : Density.Config L) (g k : G),
+      Plaquette.diskValue F d a b k x - Plaquette.diskValue F d a b (g * k) x + Plaquette.diskValue F d a b g (k • x) =
+        (Plaquette.arcValue F (fun x => true) d x) (c g k)
+@Plaquette.arc_degree : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L]
+  {e : G → Density.Rule L A} {c : G → G → Density.Rule L A} {F : Plaquette.Mask} {l h : ℤ}
+  {a₀ b₀ : G → Density.Rule L A},
+  Density.Degree.Lifts e a₀ b₀ c →
+    ∀ (o : L),
+      Plaquette.Column F l h →
+        l ≤ h →
+          ∀ (d : ℕ) (x : Density.Config L) (g j k : G) (i : Density.Point),
+            (Plaquette.arcValue F Plaquette.east d x) (c j k) i -
+                    (Plaquette.arcValue F Plaquette.east d x) (c (g * j) k) i +
+                  (Plaquette.arcValue F Plaquette.east d x) (c g (j * k)) i -
+                (Plaquette.arcValue F Plaquette.east d (k • x)) (c g j) i =
+              (if i = Plaquette.lower l then Density.Degree.strong o c g j k else 0) -
+                if i = Plaquette.upper h then Density.Degree.strong o c g j k else 0
+@Plaquette.degree_of_columns : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I]
+  {F : Plaquette.Mask} {l h : ℤ} {S : Finset Density.Point} {R T : Region} {e a b : B → Density.Texture.Bits L}
+  {c : B → B → Density.Texture.Bits L} {D : B → U} {C : B → B → U} (p : Resolution T I) (x : I → Density.Config L),
+  Density.Degree.Lifts e a b c →
+    ∀ (o : L),
+      Plaquette.Column F l h →
+        l ≤ h →
+          Plaquette.lower l ∈ S →
+            Plaquette.upper h ∉ S →
+              ∀ (d : ℕ),
+                (∀ (g : B) (i : I),
+                    ∃ j z, x j = g⁻¹ • x i ∧ (conjugate (D g)) (p.P j) = p.P i ∧ ColumnGrade R (p.P j) (D g) z) →
+                  (∀ (g k : B) (i : I),
+                      (conjugate (C g k)) (p.P i) = p.P i ∧
+                        ColumnGrade R (p.P i) (C g k) (Plaquette.score F d S c g k (x i))) →
+                    ∀ (g j k : B),
+                      EndDegree R (gamma D C g j k) (Multiplicative.ofAdd (Density.Degree.strong o c g j k))
+@IntervalChoice.GradedColumns.measure : ∀ {B L : Type} [inst : Group B] [inst_1 : MulAction B L]
+  {v a b : B → Density.Texture.Bits L} {c : B → B → Density.Texture.Bits L} {t : IntervalChoice B} {u : Restriction B}
+  {D : Disk} {r d : ℕ} {I : Arc} {m : Cell},
+  t.GradedColumns u D r I m d c →
+    Density.Degree.Lifts v a b c →
+      ∀ (o : L), t.HasDegree u D r I m fun g j k => Multiplicative.ofAdd (Density.Degree.strong o c g j k)
+@Vanishing.measured_grade : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  {e : Extension G B} {s : Section e} {f : Family G} {v a b : B → Density.Texture.Bits L}
+  {c : B → B → Density.Texture.Bits L} [Finite B],
+  Vanishing s f →
+    Central e →
+      Admissible e f →
+        Density.Degree.Lifts v a b c →
+          ∀ (o : L) (d : ℕ),
+            (∀ (r₀ : ℕ),
+                ∃ r ≥ r₀,
+                  ∀ N ≥ r,
+                    ∃ D u I t,
+                      D.Large N ∧
+                        u.Agrees D r f s ∧
+                          u.BoundaryValid D r f s ∧
+                            D.Long N I ∧ t.Factors u D r I f.cell ∧ t.GradedColumns u D r I f.cell d c) →
+              Density.Degree.StrongZero c
+@Density.Lifts.clear : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] [Finite G]
+  {d : G → Density.Rule L A} {a b : G → G → Density.Rule L A} {c : G → G → G → Density.Rule L A},
+  Density.Lifts d a b c → ∀ (o : L), ∃ x y, Density.BlockLift (Nat.card G) d x y c
+@Plaquette.defect_phase : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] {d : ℕ}
+  {u : G → Density.Rule L A} {a b : G → G → Density.Rule L A} {c : G → G → G → Density.Rule L A},
+  Density.BlockLift d u a b c →
+    ∀ (M : Finset Density.Point) (x : Density.Config L) (g k : G),
+      have t := fun i => (Density.square (Density.move Density.ex) (Density.move Density.ey) d) (u i);
+      Plaquette.faceSum M d x (t k) - Plaquette.faceSum M d x (t (g * k)) + Plaquette.faceSum M d (k • x) (t g) =
+        Plaquette.arcSum M (fun x => true) d x (a g k) (b g k)
+@Plaquette.flux_rim : ∀ {A : Type} [inst : AddCommGroup A] (M : Finset Density.Point) (I : Plaquette.Mask)
+  (a b : Density.Point → A),
+  (Plaquette.flux M I) (a, b) = Plaquette.rim M I Density.ex a + Plaquette.rim M I Density.ey b
+@Plaquette.arc_phase : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] {d : ℕ}
+  {u : G → Density.Rule L A} {a b : G → G → Density.Rule L A} {c : G → G → G → Density.Rule L A}
+  {M : Finset Density.Point} {l : ℤ} {n : ℕ},
+  Density.BlockLift d u a b c →
+    Plaquette.Spans M l n →
+      ∀ (x : Density.Config L) (g j k : G),
+        Plaquette.arcSum M Plaquette.rightHalf d x (a j k) (b j k) -
+                Plaquette.arcSum M Plaquette.rightHalf d x (a (g * j) k) (b (g * j) k) +
+              Plaquette.arcSum M Plaquette.rightHalf d x (a g (j * k)) (b g (j * k)) -
+            Plaquette.arcSum M Plaquette.rightHalf d (k • x) (a g j) (b g j) =
+          (Plaquette.sample d x) (c g j k) (Plaquette.pole l) -
+            (Plaquette.sample d x) (c g j k) (Plaquette.pole (l + ↑n))
+@Plaquette.discrepancy : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I] {R : Region}
+  {p : Resolution R I} {x : I → Density.Config L} {D : B → U} {C H : B → B → U},
+  Plaquette.Shifts p x D →
+    (∀ (g h : B), Plaquette.Diagonal p x (C g h)) →
+      (∀ (g h : B), Plaquette.Diagonal p x (H g h)) → ∀ (g h k l : B), delta D C H g h k l = 1
+@Plaquette.gamma_factors : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I] {R : Region}
+  {p : Resolution R I} {x : I → Density.Config L} {D : B → U} {C : B → B → U} {u : B → Density.Rule L Angle}
+  {a b : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle} {M : Finset Density.Point} {l : ℤ}
+  {n d : ℕ},
+  Density.BlockLift d u a b c →
+    Plaquette.Spans M l n →
+      Plaquette.Shifts p x D →
+        (∀ (g h : B), Plaquette.Values p x (C g h) (Plaquette.arcAngle M d a b g h)) →
+          ∀ (g h k : B) {U V : Onsiteability.U},
+            (Plaquette.Values p x U fun y => -Plaquette.endpoint d (Plaquette.pole l) c g h k y) →
+              Plaquette.Values p x V (Plaquette.endpoint d (Plaquette.pole (l + ↑n)) c g h k) → gamma D C g h k = U * V
+@Plaquette.four_operator : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I] {R : Region}
+  {p : Resolution R I} {x : I → Density.Config L} {D : B → U} {C H : B → B → U} {G : B → B → B → U}
+  {u : B → Density.Rule L Angle} {a b : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle} {d : ℕ},
+  Density.Lifts u a b c →
+    ∀ (o : L) {i : Density.Point},
+      Plaquette.Shifts p x D →
+        (∀ (g h : B), Plaquette.Diagonal p x (C g h)) →
+          (∀ (g h : B), Plaquette.Diagonal p x (H g h)) →
+            (∀ (g h k : B), Plaquette.Values p x (G g h k) fun z => -Plaquette.endpoint d i c g h k z) →
+              ∀ (g h k r : B), nu D C H G g h k r = phase (Additive.toMul (-Density.strong o c g h k r))
+@IntervalChoice.ScalarColumns.measure : ∀ {B L : Type} [inst : Group B] [inst_1 : MulAction B L]
+  {v : B → Density.Rule L Angle} {a b a' b' : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle}
+  {t : IntervalChoice B} {u : Restriction B} {D : Disk} {r d : ℕ} {I : Arc} {m : Cell},
+  t.ScalarColumns u D r I m d a b c →
+    Density.BlockLift d v a b c →
+      Density.Lifts v a' b' c →
+        ∀ (o : L),
+          t.EvenAssociators u D r I m ∧
+            (∀ (g i j k : B), t.deltaL u D r I g i j k = 1) ∧
+              ∀ (g i j k : B), t.four u D r I g i j k = phase (Additive.toMul (-Density.strong o c g i j k))
+@Vanishing.measured_scalar : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  {e : Extension G B} {s : Section e} {f : Family G} {v : B → Density.Rule L Angle}
+  {a b a' b' : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle} {d : ℕ} [Finite B],
+  Vanishing s f →
+    Central e →
+      Admissible e f →
+        Density.BlockLift d v a b c →
+          Density.Lifts v a' b' c →
+            ∀ (o : L),
+              (CofinalTest s f fun t u D r I => t.ScalarColumns u D r I f.cell d a b c) → InImage s (Density.strong o c)
+@Face.Setup.InstalledTail.sufficient_of_columns : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {α : Face.VertexPhase B}
+  [inst_2 : Fintype B] [Finite G] {H : Face.Setup S q b C M},
+  H.InstalledTail α →
+    Admissible e f →
+      Central e →
+        Vanishing s f →
+          (have d := Nat.card B;
+            ∀ (x y : B → Density.Rule B Density.Texture.F₂) (c : B → B → Density.Rule B Density.Texture.F₂),
+              Density.Degree.Lifts (Face.inputBits H.rule) x y c →
+                ∀ (u t : B → Density.Rule B Density.Texture.F₂),
+                  Density.Degree.BlockLift d (Face.inputBits H.rule) u t c →
+                    CofinalTest s f fun i w D r I => i.GradedColumns w D r I f.cell d c) →
+            (let d := Nat.card B;
+              have x := ⋯;
+              ∀ (u t : Density.Texture.Bits B),
+                Face.Erases H.rule d u t →
+                  ∀ (F : B → Density.Rule (Grid d → B) Angle),
+                    Face.DensityTail s S q b C H.rule α u t d F →
+                      ∀ (Z : B → Angle) (x y : B → B → Density.Rule (Grid d → B) Angle)
+                        (c : B → B → B → Density.Rule (Grid d → B) Angle),
+                        Density.Lifts (Density.recenter F Z) x y c →
+                          ∀ (u' t' : B → B → Density.Rule (Grid d → B) Angle),
+                            Density.BlockLift d (Density.recenter F Z) u' t' c →
+                              CofinalTest s f fun i w D r I => i.ScalarColumns w D r I f.cell d u' t' c) →
+              StablyOnsite e f
+'Onsiteability.Plaquette.disk_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.defect_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.arc_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.degree_of_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.GradedColumns.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.measured_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Lifts.clear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.defect_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.flux_rim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.arc_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.discrepancy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.gamma_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.four_operator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.ScalarColumns.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.measured_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.sufficient_of_columns' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+real 2.52
+user 1.48
+sys 0.84

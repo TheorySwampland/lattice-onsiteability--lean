@@ -711,3 +711,36 @@ open Onsiteability
 #print axioms odd_cyclic_square_iff
 #print axioms odd_cyclic_index_iff
 #print axioms atlas96_odd_cyclic
+
+#check @Plaquette.disk_endpoints
+#check @Plaquette.defect_current
+#check @Plaquette.arc_degree
+#check @Plaquette.degree_of_columns
+#check @IntervalChoice.GradedColumns.measure
+#check @Vanishing.measured_grade
+#check @Density.Lifts.clear
+#check @Plaquette.defect_phase
+#check @Plaquette.flux_rim
+#check @Plaquette.arc_phase
+#check @Plaquette.discrepancy
+#check @Plaquette.gamma_factors
+#check @Plaquette.four_operator
+#check @IntervalChoice.ScalarColumns.measure
+#check @Vanishing.measured_scalar
+#check @Face.Setup.InstalledTail.sufficient_of_columns
+#print axioms Plaquette.disk_endpoints
+#print axioms Plaquette.defect_current
+#print axioms Plaquette.arc_degree
+#print axioms Plaquette.degree_of_columns
+#print axioms IntervalChoice.GradedColumns.measure
+#print axioms Vanishing.measured_grade
+#print axioms Density.Lifts.clear
+#print axioms Plaquette.defect_phase
+#print axioms Plaquette.flux_rim
+#print axioms Plaquette.arc_phase
+#print axioms Plaquette.discrepancy
+#print axioms Plaquette.gamma_factors
+#print axioms Plaquette.four_operator
+#print axioms IntervalChoice.ScalarColumns.measure
+#print axioms Vanishing.measured_scalar
+#print axioms Face.Setup.InstalledTail.sufficient_of_columns

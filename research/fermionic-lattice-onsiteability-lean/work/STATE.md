@@ -327,3 +327,7 @@
 ## 原盘的次数比较
 
 16:19–16:30 UTC。九模块净增 502 行，累计 50,617 行。单列掩码直接证明 (3)、(5) 的格点计算，另从实际区间与盘酉逐列次数推到整体关联子和 `Vanishing.measured_grade`。见[范围](../output/Matching.md)和[专项 37 项](check/measured-grade-audit.log)。公理为标准三项的子集。仍缺实际物理盘和逐列证书的构造。
+
+## 标量端点与同一装配
+
+16:31–16:41 UTC。十一模块净增 606 行，正式 51,223 行。[标量匹配](../output/Matching.md#oriented-scalar-arc--标量层与有向长弧)已从分块算到 `deltaL = 1`、左端负四相位及由比较读出的像条件。`InstalledTail.sufficient_of_columns` 以两套实际盘的逐列实现为前提。复用 `weakPrimitive_spec`、`Finset.sum_range_sub'`、`Finset.sum_sdiff_sub_sum_sdiff`、`Vanishing.measurements` 与 `DensityTail.single`。[专项 37 项](check/measured-scalar-audit.log)与[根报告 347 项](check/result.log)公理限标准三项的子集。

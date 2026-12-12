@@ -345,3 +345,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Endpoint degree · 数字圆盘的左端次数
 
 [Match (1)–(5)](../input/supplement/match.md#次数的算符实现) maps to [the two-point identity and grade on every column](Matching.md), [conditional comparison](Onsiteability/MeasuredGrade.lean) and [audit](../work/check/measured-grade-audit.log). 尚须在足够大的物理圆盘上构造具备这些逐列性质的实际酉。
+
+## Oriented scalar arc · 有向标量弧
+
+[Match (6)–(7)](../input/supplement/match.md#标量的圆盘计算) and the original (45), (57), (60) map to [the oriented scalar computation](Matching.md#oriented-scalar-arc--标量层与有向长弧), [the conditional two-step implication](Onsiteability/ColumnReduction.lean) and its [audit](../work/check/measured-scalar-audit.log). 左端取负号。两种检验分别使用原见证的次数比较和四相位比较。给定逐列实现才能据此结束一般充分性。

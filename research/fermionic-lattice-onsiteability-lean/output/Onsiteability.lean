@@ -55,6 +55,7 @@ import Onsiteability.QuantumReduction
 import Onsiteability.ProgramTail
 import Onsiteability.ImageLift
 import Onsiteability.TwoLifts
+import Onsiteability.ColumnReduction
 
 /-!
 # Atlas 96, periodic fermionic onsiteability

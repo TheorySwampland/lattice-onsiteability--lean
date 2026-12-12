@@ -62,3 +62,5 @@
 16:18 UTC。由 `ee4e16e` 的四层比较取得真正的 `ResetLocal` 和 `InstalledTail.common_density`。正式 50,115 行，[根审计 331 项](check/result.log)。[奇阶循环商群双向等价](../output/Onsiteability/OddCyclicResult.lean)已核，见[专项 18 项](check/odd-cyclic-audit.log)。一般充分性从 [`Vanishing.labelled_grid`](../output/Onsiteability/InstalledTail.lean) 和 [`InstalledTail.two_lifts`](../output/Onsiteability/TwoLifts.lean) 续接。剩余为 [match.md](../input/supplement/match.md) 上端点次数与强三类、标量四相位与强四类模修正像的两次匹配。不要复查已验主干。比较须作用于完整盘级真表示与同一组区间数据，先处理圈上有向边和截断关联子的次数。
 
 16:30 UTC。由 `b481c82` 接到[数字圆盘和端点次数](../output/Matching.md)，正式 50,617 行，[专项 37 项](check/measured-grade-audit.log)。`IntervalChoice.GradedColumns` 只涉及盘和区间，现有证明给出结合子次数与强三类。物理上要把分次门表示 (2) 截到内缩盘，证明 (4) 的实际边带电路并选一条半平面弧，运回原盘。标量层应继续作 (6)–(7) 以及同一半区间作用的精确四相位。
+
+16:41 UTC。由 `ef79875` 接到[标量端点和两次条件检验](../output/Matching.md#oriented-scalar-arc--标量层与有向长弧)。正式 51,223 行，根审计 347 项。两次检验已连到同一装配。续接请从 [ColumnReduction](../output/Onsiteability/ColumnReduction.lean) 和 [comparison](../input/supplement/comparison.md) 的扩大盘回到原盘。应先处理正则槽深部真表示的消去与盘级乘子，证明共轭把结合子、两半差异和四相位运回原盘。次数须在有余量的小帽上分解后用 `EndDegree.pair_transport`，不应假设整盘酉在固定题面帽上逐列齐次。实际 (2)、(4)、(7) 电路及弧几何、物理支撑和传播界仍待证。
