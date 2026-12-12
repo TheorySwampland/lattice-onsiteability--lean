@@ -1,0 +1,98 @@
+Checking Onsiteability/SingleCut at 2026-12-12T07:26:26Z
+real 3.79
+user 2.02
+sys 1.13
+Checking AuditSingleCut at 2026-12-12T07:26:29Z
+def Onsiteability.Cut.support : Region → Region → Cut.Algebra → Cut.Algebra :=
+fun I O M => (M ⊔ localAlg O) ⊓ localAlg I
+def Onsiteability.Cut.Preserves : U → Prop :=
+fun u => ∀ (X : Op), grade ((conjugate u) X) = (conjugate u) (grade X)
+structure Onsiteability.Cut.Band (u : U) (L R I O P : Region) : Prop
+number of parameters: 6
+fields:
+  Onsiteability.Cut.Band.preserves : Cut.Preserves u
+  Onsiteability.Cut.Band.lr : Disjoint L R
+  Onsiteability.Cut.Band.io : Disjoint I O
+  Onsiteability.Cut.Band.ip : Disjoint I P
+  Onsiteability.Cut.Band.op : Disjoint O P
+  Onsiteability.Cut.Band.left : Carries u L (I ⊔ O)
+  Onsiteability.Cut.Band.right : Carries u R (I ⊔ P)
+  Onsiteability.Cut.Band.back : Carries u⁻¹ I (L ⊔ R)
+constructor:
+  Onsiteability.Cut.Band.mk {u : U} {L R I O P : Region} (preserves : Cut.Preserves u) (lr : Disjoint L R)
+    (io : Disjoint I O) (ip : Disjoint I P) (op : Disjoint O P) (left : Carries u L (I ⊔ O))
+    (right : Carries u R (I ⊔ P)) (back : Carries u⁻¹ I (L ⊔ R)) : Cut.Band u L R I O P
+def Onsiteability.Cut.edge : U → Region → Region → Region → Cut.Algebra :=
+fun u L I O => Cut.support I O (Cut.image u (localAlg L))
+@Cut.local_pair : ∀ {R S : Region}, Disjoint R S → Cut.Supercommute (localAlg R) (localAlg S)
+@Cut.Projects.test : ∀ {R : Region} {C D : Cut.Algebra} {P X : Op},
+  Cut.Projects R C X P → C ≤ localAlg R → Cut.Graded C → X ∈ localAlg R → D ≤ C → Cut.Test D X → Cut.Test D P
+@Cut.intermediate : ∀ {A B C : Cut.Algebra} {R : Region},
+  A ⊔ B = localAlg R →
+    Cut.Graded A → Cut.Graded B → Cut.Supercommute A B → B ≤ C → C ≤ localAlg R → Cut.Graded C → C ⊓ A ⊔ B = C
+@Cut.intersection : ∀ {A B D : Cut.Algebra} {R : Region},
+  A ⊔ B = localAlg R → Cut.Graded A → Cut.Graded B → Cut.Supercommute A B → D ≤ A → Cut.Graded D → (D ⊔ B) ⊓ A = D
+@Cut.support_iff : ∀ {I O : Region} {M A : Cut.Algebra},
+  Disjoint I O →
+    Cut.Graded M → M ≤ localAlg (I ⊔ O) → A ≤ localAlg I → Cut.Graded A → (Cut.support I O M ≤ A ↔ M ≤ A ⊔ localAlg O)
+@Cut.support_exterior : ∀ {I O P : Region} {M : Cut.Algebra},
+  Disjoint I O → Disjoint I P → O ≤ P → Cut.Graded M → M ≤ localAlg (I ⊔ O) → Cut.support I P M = Cut.support I O M
+@Cut.support_pair : ∀ {I O P : Region} {M N : Cut.Algebra},
+  Disjoint I O →
+    Disjoint I P →
+      Disjoint O P →
+        Cut.Graded M →
+          Cut.Graded N →
+            M ≤ localAlg (I ⊔ O) →
+              N ≤ localAlg (I ⊔ P) → Cut.Supercommute M N → Cut.Supercommute (Cut.support I O M) (Cut.support I P N)
+@Cut.support_generate : ∀ {I O P : Region} {M N : Cut.Algebra},
+  Disjoint I O →
+    Disjoint I P →
+      Cut.Graded M →
+        Cut.Graded N →
+          M ≤ localAlg (I ⊔ O) →
+            N ≤ localAlg (I ⊔ P) → localAlg I ≤ M ⊔ N → Cut.support I O M ⊔ Cut.support I P N = localAlg I
+@Cut.support_dimensions : ∀ {I O P : Region} {M N : Cut.Algebra},
+  Disjoint I O →
+    Disjoint I P →
+      Disjoint O P →
+        Cut.Graded M →
+          Cut.Graded N →
+            M ≤ localAlg (I ⊔ O) →
+              N ≤ localAlg (I ⊔ P) →
+                Cut.Supercommute M N →
+                  localAlg I ≤ M ⊔ N →
+                    Module.finrank ℂ ↥(Cut.support I O M) * Module.finrank ℂ ↥(Cut.support I P N) = states I ^ 2
+@Cut.preserves_even : ∀ {u : U}, IsEven ↑u → Cut.Preserves u
+@Cut.Band.pair : ∀ {u : U} {L R I O P : Region},
+  Cut.Band u L R I O P → Cut.Supercommute (Cut.edge u L I O) (Cut.edge u R I P)
+@Cut.Band.generate : ∀ {u : U} {L R I O P : Region},
+  Cut.Band u L R I O P → Cut.edge u L I O ⊔ Cut.edge u R I P = localAlg I
+@Cut.Band.commutant : ∀ {u : U} {L R I O P : Region},
+  Cut.Band u L R I O P → Cut.relative I (Cut.edge u R I P) = Cut.edge u L I O
+@Cut.Band.decompose : {u : U} →
+  {L R I O P : Region} →
+    Cut.Band u L R I O P → TensorProduct ℂ ↥(Cut.edge u L I O) ↥(Cut.edge u R I P) ≃ₗ[ℂ] ↥(localAlg I)
+@Cut.Band.pure : ∀ {u : U} {L R I O P : Region} (h : Cut.Band u L R I O P) (x : ↥(Cut.edge u L I O))
+  (y : ↥(Cut.edge u R I P)), ↑(h.decompose (x ⊗ₜ[ℂ] y)) = ↑x * ↑y
+@Cut.Band.dimension : ∀ {u : U} {L R I O P : Region},
+  Cut.Band u L R I O P → Module.finrank ℂ ↥(Cut.edge u L I O) * Module.finrank ℂ ↥(Cut.edge u R I P) = states I ^ 2
+'Onsiteability.Cut.local_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Projects.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.intermediate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.intersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.support_exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.support_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.support_generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.support_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.preserves_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Band.pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Band.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Band.commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Band.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Band.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Band.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.59
+user 0.63
+sys 0.91

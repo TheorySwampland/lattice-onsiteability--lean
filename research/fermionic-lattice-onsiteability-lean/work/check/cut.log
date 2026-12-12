@@ -1,0 +1,71 @@
+Checking Onsiteability/CutCommutant at 2026-12-12T07:20:13Z
+real 4.79
+user 2.32
+sys 1.08
+Checking AuditCut at 2026-12-12T07:20:18Z
+def Onsiteability.Cut.Graded : Cut.Algebra → Prop :=
+fun C => ∀ X ∈ C, grade X ∈ C
+def Onsiteability.Cut.Supercommute : Cut.Algebra → Cut.Algebra → Prop :=
+fun C D => ∀ Y ∈ D, ∀ X ∈ C, (IsEven Y → Commute Y X) ∧ (IsOdd Y → Y * X = grade X * Y)
+def Onsiteability.Cut.Test : Cut.Algebra → Op → Prop :=
+fun D X => ∀ Y ∈ D, (IsEven Y → Commute Y X) ∧ (IsOdd Y → Y * X = grade X * Y)
+@normalizedTrace_faithful : ∀ {R : Region} {X : Op}, X ∈ localAlg R → normalizedTrace R (star X * X) = 0 → X = 0
+@local_center_trace : ∀ {R : Region} {X : Op},
+  X ∈ localAlg R → (∀ Y ∈ localAlg R, Commute X Y) → X = normalizedTrace R X • 1
+@Cut.perfect : ∀ {R : Region} {C : Cut.Algebra}, C ≤ localAlg R → Function.Bijective ⇑(Cut.pairing R C)
+@Cut.project : ∀ {R : Region} {C : Cut.Algebra},
+  C ≤ localAlg R → ∀ (Y : Op), ∃ P ∈ C, ∀ X ∈ C, normalizedTrace R (X * P) = normalizedTrace R (X * Y)
+@Cut.factor : ∀ {C D : Cut.Algebra} {R : Region} {X Y : Op},
+  C ⊔ D = localAlg R →
+    Cut.Graded C →
+      Cut.Graded D →
+        Cut.Supercommute C D → X ∈ C → Y ∈ D → normalizedTrace R (X * Y) = normalizedTrace R X * normalizedTrace R Y
+@Cut.multiplication_range : ∀ {C D : Cut.Algebra} {R : Region},
+  C ⊔ D = localAlg R →
+    Cut.Graded C → Cut.Graded D → Cut.Supercommute C D → (Cut.multiplication C D).range = Cut.space (localAlg R)
+@Cut.multiplication_injective : ∀ {C D : Cut.Algebra} {R : Region},
+  C ⊔ D = localAlg R → Cut.Graded C → Cut.Graded D → Cut.Supercommute C D → Function.Injective ⇑(Cut.multiplication C D)
+@Cut.internal : {C D : Cut.Algebra} →
+  {R : Region} →
+    C ⊔ D = localAlg R → Cut.Graded C → Cut.Graded D → Cut.Supercommute C D → TensorProduct ℂ ↥C ↥D ≃ₗ[ℂ] ↥(localAlg R)
+@Cut.internal_pure : ∀ {C D : Cut.Algebra} {R : Region} (h : C ⊔ D = localAlg R) (hc : Cut.Graded C) (hd : Cut.Graded D)
+  (hs : Cut.Supercommute C D) (x : ↥C) (y : ↥D), ↑((Cut.internal h hc hd hs) (x ⊗ₜ[ℂ] y)) = ↑x * ↑y
+@Cut.internal_even : ∀ {C D : Cut.Algebra} {R : Region} (h : C ⊔ D = localAlg R) (hc : Cut.Graded C) (hd : Cut.Graded D)
+  (hs : Cut.Supercommute C D) (x z : ↥C) (y w : ↥D),
+  IsEven ↑y →
+    ↑((Cut.internal h hc hd hs) (x ⊗ₜ[ℂ] y)) * ↑((Cut.internal h hc hd hs) (z ⊗ₜ[ℂ] w)) =
+      ↑((Cut.internal h hc hd hs) ((x * z) ⊗ₜ[ℂ] (y * w)))
+@Cut.internal_odd : ∀ {C D : Cut.Algebra} {R : Region} (h : C ⊔ D = localAlg R) (hc : Cut.Graded C) (hd : Cut.Graded D)
+  (hs : Cut.Supercommute C D) (x z : ↥C) (y w : ↥D),
+  IsOdd ↑y →
+    ↑((Cut.internal h hc hd hs) (x ⊗ₜ[ℂ] y)) * ↑((Cut.internal h hc hd hs) (z ⊗ₜ[ℂ] w)) =
+      ↑((Cut.internal h hc hd hs) ((x * ⟨grade ↑z, ⋯⟩) ⊗ₜ[ℂ] (y * w)))
+@Cut.dimensions : ∀ {C D : Cut.Algebra} {R : Region},
+  C ⊔ D = localAlg R →
+    Cut.Graded C → Cut.Graded D → Cut.Supercommute C D → Module.finrank ℂ ↥C * Module.finrank ℂ ↥D = states R ^ 2
+@Cut.maximal_left : ∀ {C D : Cut.Algebra} {R : Region},
+  C ⊔ D = localAlg R →
+    Cut.Graded C →
+      Cut.Graded D →
+        Cut.Supercommute C D → ∀ {A : Cut.Algebra}, C ≤ A → A ≤ localAlg R → Cut.Graded A → Cut.Supercommute A D → C = A
+@Cut.mem_relative : ∀ {D : Cut.Algebra} {R : Region} {X : Op}, X ∈ Cut.relative R D ↔ X ∈ localAlg R ∧ Cut.Test D X
+@Cut.mutual_relative : ∀ {C D : Cut.Algebra} {R : Region},
+  C ⊔ D = localAlg R → Cut.Graded C → Cut.Graded D → Cut.Supercommute C D → Cut.relative R D = C ∧ Cut.relative R C = D
+'Onsiteability.normalizedTrace_faithful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.local_center_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.perfect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.project' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.multiplication_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.multiplication_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.internal_pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.internal_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.internal_odd' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.maximal_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.mem_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.mutual_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.88
+user 0.61
+sys 1.00

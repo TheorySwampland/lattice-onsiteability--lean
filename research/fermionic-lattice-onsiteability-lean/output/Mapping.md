@@ -135,3 +135,7 @@ The source is [descent.md](../input/continuation/descent.md) in the follow-up ma
 ## Phase ratio · 从矩阵元恢复密度
 
 [Descent §1](../input/supplement/descent.md) and [criterion](../input/supplement/criterion.md), with the anchored coefficients of the [original diagonal route](../input/manuscript/work/diagonal-route.md), map to [Mobius](Onsiteability/Mobius.lean), [PatchOrder](Onsiteability/PatchOrder.lean), [LocalIncrement](Onsiteability/LocalIncrement.lean), [ReadRatio](Onsiteability/ReadRatio.lean) and [RatioModel](Onsiteability/RatioModel.lean). The new [FixedPoint](Onsiteability/FixedPoint.lean) corollary works for any finite quotient with an invariant letter. 适用范围及相位约定见[局域相位比](FixedScalar.md#local-ratio--从局域相位比到固定密度)。[分项审计](../work/check/ratio.log)与[最终类型和公理](../work/check/result.log)分列。
+
+## Internal product · 单切口内部张量分解
+
+The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompose](Onsiteability/SingleCut.lean). [Proof and scope](Cut.md) record the three actual support tests, exact extraction by intersection, minimality, graded multiplication, trace, dimension and mutual graded commutants. 这些是有限边正规形所需的局部代数结论。分次简单代数分类、统一电路以及沿圆盘的几何组织仍须另证。

@@ -97,3 +97,18 @@ open Onsiteability
 #print axioms cyclic_ratio_onsite
 #print axioms Density.strong_fixed
 #print axioms fixed_point_ratio_onsite
+
+#check @Cut.factor
+#check @Cut.internal
+#check @Cut.mutual_relative
+#check @Cut.support_iff
+#check @Cut.Band.decompose
+#check @Cut.Band.dimension
+#check @Cut.Band.commutant
+#print axioms Cut.factor
+#print axioms Cut.internal
+#print axioms Cut.mutual_relative
+#print axioms Cut.support_iff
+#print axioms Cut.Band.decompose
+#print axioms Cut.Band.dimension
+#print axioms Cut.Band.commutant

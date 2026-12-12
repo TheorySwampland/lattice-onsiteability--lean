@@ -78,3 +78,9 @@
 ## 局域相位比
 
 06:59–07:09 UTC。在已有三家索引中检出 Google DeepMind [SubsetInclusion](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Order/MobiusInversion/SubsetInclusion.lean#L57-L219)，保留[原始 589 行](../draft/upstream/SubsetInclusion.lean)与[来源说明](../output/PaperLib/README.md)。第一节的所有证明逐字沿用，调整头部与导入，在锁定环境只编译这一节。已用 `diff` 比较移植件第 14 行到尾与上游 57–219 行，无差异。该结果适用任意交换环上的模。取整数作用于加法交换群可直接处理扭元和圆群，无需在相位上作除法。实例化、混合差分、局域最大点和物理矩阵元的[审计](check/ratio.log)均通过。
+
+## 支撑代数
+
+07:09–07:27 UTC。再次用 `git ls-remote` 比较 TNLean 和 GDM Formal Papers，HEAD 仍为本机记录的 `4be0153a` 和 `6fbdced1`。直接查阅 [SupportAlgebraFactors](https://github.com/LionSR/TNLean/blob/4be0153a42371d519310898e7af23385dd84d729/TNLean/QCA/SupportAlgebra/SupportAlgebraFactors.lean) 的通常中心与矩阵块结论，导入 QICLean，处理普通自旋链。费米带的奇生成元需要分次对易子。查 [FiberMatrixUnits](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/OperatorAlgebraClassification/FiberMatrixUnits.lean) 及 [Inclusion/ConditionalExpectation](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/CStarAlgebra/Inclusion/ConditionalExpectation.lean)，前者依赖 GroupVonNeumann，后者导入 TauCeti、NormalTraceTomita 和 PimsnerPopa。此步只需有限维投影的迹配对泛性质。未引入上述重依赖。
+
+实际沿用已移植的混合 Fock 表示，调用锁定 Mathlib 的 [Subspace.dual_finrank_eq](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/LinearAlgebra/Dual/Lemmas.lean#L542)、[Submodule.mulMap](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/LinearAlgebra/TensorProduct/Submodule.lean#L47)、[TensorProduct.equivFinsuppOfBasisLeft](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/LinearAlgebra/TensorProduct/Basis.lean#L161) 及维数公式。上游的向量空间映射允许非交换环境。此处独立核实其分次乘法、单射及像。

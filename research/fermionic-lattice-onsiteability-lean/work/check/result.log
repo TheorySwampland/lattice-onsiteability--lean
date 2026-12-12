@@ -1,12 +1,8 @@
-Checking Onsiteability/FixedPoint at 2026-12-12T07:08:42Z
-real 10.68
-user 0.79
-sys 1.72
-Checking Onsiteability at 2026-12-12T07:08:53Z
-real 1.92
-user 0.56
-sys 0.97
-Checking AuditResult at 2026-12-12T07:08:55Z
+Checking Onsiteability at 2026-12-12T07:26:40Z
+real 2.20
+user 0.66
+sys 1.05
+Checking AuditResult at 2026-12-12T07:26:42Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -344,6 +340,33 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.cyclic_ratio_onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Density.strong_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.fixed_point_ratio_onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 1.58
-user 0.62
-sys 0.84
+@Cut.factor : ∀ {C D : Cut.Algebra} {R : Region} {X Y : Op},
+  C ⊔ D = localAlg R →
+    Cut.Graded C →
+      Cut.Graded D →
+        Cut.Supercommute C D → X ∈ C → Y ∈ D → normalizedTrace R (X * Y) = normalizedTrace R X * normalizedTrace R Y
+@Cut.internal : {C D : Cut.Algebra} →
+  {R : Region} →
+    C ⊔ D = localAlg R → Cut.Graded C → Cut.Graded D → Cut.Supercommute C D → TensorProduct ℂ ↥C ↥D ≃ₗ[ℂ] ↥(localAlg R)
+@Cut.mutual_relative : ∀ {C D : Cut.Algebra} {R : Region},
+  C ⊔ D = localAlg R → Cut.Graded C → Cut.Graded D → Cut.Supercommute C D → Cut.relative R D = C ∧ Cut.relative R C = D
+@Cut.support_iff : ∀ {I O : Region} {M A : Cut.Algebra},
+  Disjoint I O →
+    Cut.Graded M → M ≤ localAlg (I ⊔ O) → A ≤ localAlg I → Cut.Graded A → (Cut.support I O M ≤ A ↔ M ≤ A ⊔ localAlg O)
+@Cut.Band.decompose : {u : U} →
+  {L R I O P : Region} →
+    Cut.Band u L R I O P → TensorProduct ℂ ↥(Cut.edge u L I O) ↥(Cut.edge u R I P) ≃ₗ[ℂ] ↥(localAlg I)
+@Cut.Band.dimension : ∀ {u : U} {L R I O P : Region},
+  Cut.Band u L R I O P → Module.finrank ℂ ↥(Cut.edge u L I O) * Module.finrank ℂ ↥(Cut.edge u R I P) = states I ^ 2
+@Cut.Band.commutant : ∀ {u : U} {L R I O P : Region},
+  Cut.Band u L R I O P → Cut.relative I (Cut.edge u R I P) = Cut.edge u L I O
+'Onsiteability.Cut.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.internal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.mutual_relative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.support_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Band.decompose' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Band.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Band.commutant' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.93
+user 0.79
+sys 0.96

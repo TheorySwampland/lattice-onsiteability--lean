@@ -20,6 +20,7 @@ import Onsiteability.ImageOnsite
 import Onsiteability.ImageChange
 import Onsiteability.ImageSection
 import Onsiteability.FixedPoint
+import Onsiteability.SingleCut
 
 /-!
 # Atlas 96, periodic fermionic onsiteability
