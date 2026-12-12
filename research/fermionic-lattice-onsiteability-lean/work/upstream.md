@@ -188,3 +188,7 @@
 ## 格网余量
 
 12:52–13:04 UTC。沿用平移、QCA 和群扩张筛查。复用 `LocalEven.trim`、`assemble_finset`、`onsite_pair`、`multiplier_spec`、`residue_mul` 和 `residue_parity`。`KernelLaw` 来自 `Face.full_kernel`，不能从表的两个特殊值推出。数值约定和标签次序按 face.md，未移植其他源码。
+
+## 方形圈的四层实现
+
+13:08–13:15 UTC。沿用角度窗口、分次 QCA 及实际环面调度的查重。新增几何直接复用 `polar_lift`、`angular_near`、`arc_diameter` 和 [Mathlib 的 `abs_max_sub_max_le_max`](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Algebra/Order/Group/MinMax.lean)，并调用 `CircleNet.normal_form` 与 `RegularNet.single`。无新依赖。

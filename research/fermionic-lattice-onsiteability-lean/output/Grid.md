@@ -23,3 +23,13 @@
 * [GridReadout](Onsiteability/GridReadout.lean) shows that the action at $x$ depends only on the labels of the tiles meeting its radius $m+j$ neighborhood. [EdgeLabel](Onsiteability/EdgeLabel.lean) fixes the other labels to the identity. [EdgeRectangle](Onsiteability/EdgeRectangle.lean) proves the two-face condition for both orientations on the whole middle rectangle, including wraparound. The resulting equation (10) is equality on the full graded algebra of that rectangle.
 
 `Face.edge` 由一对面标签选定，仍是全环面的偶酉。已证的式 (10) 涉及中段上的共轭。须另证 $E$ 和所选 $D^0$ 在直边切口的指标一，才可用开边四层构造替换全环面算子。尚未把固定标签的传播界用作受控门的完整传播界。
+
+## Four layers · 格网面缺陷的精确四层实现
+
+[GridCircuit](Onsiteability/GridCircuit.lean) takes arbitrary pairs of group elements on the tiles. It implements the product of their **actual** multiplication defects on the grid strip. All layers have disjoint gate supports. Circuit value is equality in the ambient unitary group, with the identity on the new regular slots. One fixed tag-two slot per site suffices for all the choices. [Audit](../work/check/grid-circuit-audit.log).
+
+* [FrameAnchor](Onsiteability/FrameAnchor.lean) samples a ray at maximum coordinate magnitude $n-1/2$ and rounds both coordinates. The sample belongs to the half-open rim, with lifted error at most $8$.
+* [FrameDiameter](Onsiteability/FrameDiameter.lean) scales the longer radius to the shorter one. The maximum norm bounds the scaling cost, including near the corners. [FrameLayout](Onsiteability/FrameLayout.lean) converts this to a uniform gate bound before the face size is chosen.
+* [FacePadding](Onsiteability/FacePadding.lean) supplies the balancing modes and applies the closed four-layer theorem. [CircuitPlacement](Onsiteability/CircuitPlacement.lean) changes the declared support to the actual wrapped addresses. [ParallelCircuit](Onsiteability/ParallelCircuit.lean) combines all face circuits without increasing depth.
+
+对应[有限边补稿的圈构造](../input/supplement/cut.md#指标一的偶门构造)及[面补稿中 $K$ 的乘积](../input/supplement/face.md#消去边的作用)。`Face.TileData.four_faults` 允许第二个群元依面而变，`four_uniform` 取同一对。此处的分次正则槽为额外的现场张量因子，合并为正式稳定化设备还需换码。结论不包含全局误差 $E$ 的电路实现。

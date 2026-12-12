@@ -1,0 +1,133 @@
+Checking AuditGridCircuit at 2026-12-12T13:14:54Z
+def Onsiteability.Tangent.frameBound : ℕ → ℕ :=
+fun r => 4 + 2 * (r + 1) + 192 * bufferNat (r + 1)
+def Onsiteability.Face.balanced : Cell → ℕ → Type → Site → Region :=
+fun c D B => Face.enlarged c D ⊔ RegularNet.slot B 2
+def Onsiteability.Face.framePad : {n N : ℕ} → Type → ℕ → 0 < n → Grid N → CircleNet :=
+fun {n N} B r pn i => (Tangent.belt n (r + 1) ⋯ pn).relocated ⋯ ⋯
+@Tangent.radial_lower : ∀ {n r : ℕ} {x : Site}, x ∈ Tangent.frame n r → ↑n - ↑r ≤ Tangent.radial (Tangent.vector n x)
+@Tangent.square_sample : ∀ {n : ℕ} {z : ℂ},
+  Tangent.radial z = ↑n - 1 / 2 → ∃ x ∈ Tangent.rim n, ‖Tangent.vector n x - z‖ ≤ 2
+@Tangent.square_ray : ∀ {n : ℕ},
+  0 < n → ∀ (θ : ℝ), ∃ z, Tangent.radial z = ↑n - 1 / 2 ∧ ∃ j, θ = z.arg + ↑j * (2 * Real.pi)
+@Tangent.frame_anchor : ∀ {n : ℕ},
+  2 ≤ n → ∀ (t : ℝ), ∃ x ∈ Tangent.rim n, ∃ j, |Tangent.coord n x + ↑j * (Tangent.disk n).circumference - t| ≤ 8
+@Tangent.radial_bound : ∀ {x y : ℂ} {n r : ℝ},
+  0 < ‖x‖ →
+    ‖x‖ ≤ ‖y‖ →
+      n - r ≤ Tangent.radial x →
+        Tangent.radial y ≤ n → ∀ (j : ℤ), ‖x - y‖ ≤ 2 * r + 12 * |n * (x.arg - y.arg - ↑j * (2 * Real.pi))|
+@Tangent.frame_diameter : ∀ {n r : ℕ} {x y : Site},
+  x ∈ Tangent.frame n r →
+    y ∈ Tangent.frame n r →
+      r < n →
+        ∀ (j : ℤ),
+          ‖position x - position y‖ ≤
+            2 * ↑r + 12 * |↑n * ((Tangent.vector n x).arg - (Tangent.vector n y).arg - ↑j * (2 * Real.pi))|
+@Tangent.frame_small : ∀ {s : CircleNet} {n r : ℕ},
+  Tangent.threshold (bufferNat (r + 1)) ≤ n →
+    s.active = Tangent.frame n (r + 1) →
+      s.coord = Tangent.coord n →
+        s.period = (Tangent.disk n).circumference →
+          ∀ (x y : ℝ), y ≤ x + 16 * (6 * Tangent.width r) → Onsiteability.Small 0 (Tangent.frameBound r) (s.slice x y)
+@Tangent.frame_mode : ∀ {s : CircleNet} {n r : ℕ},
+  Tangent.threshold (bufferNat (r + 1)) ≤ n →
+    s.active = Tangent.frame n (r + 1) →
+      s.coord = Tangent.coord n →
+        s.period = (Tangent.disk n).circumference →
+          (∀ x ∈ s.active, (s.n x).1.Nonempty) → ∀ (x : ℝ), (s.arc x (x + 6 * Tangent.width r)).1.Nonempty
+@Tangent.frame_form : ∀ {s : CircleNet} {n r : ℕ} {p : CircleNet} {u : U},
+  Tangent.threshold (bufferNat (r + 1)) ≤ n →
+    s.period = (Tangent.disk n).circumference →
+      s.Padding p (6 * Tangent.width r) (Tangent.frameBound r) →
+        s.Reads u (6 * Tangent.width r) 1 →
+          ∃ C, List.length C = 4 ∧ ValidCircuit (s.joined p) (↑p.active) 0 (Tangent.frameBound r) C ∧ value C = u
+@ValidCircuit.place : ∀ {f : Site → Site} {t m : Site → Region} {A : Finset Site} {C : Circuit} {L r : ℕ},
+  ValidCircuit t (↑A) 0 r C →
+    Set.InjOn f ↑A →
+      (∀ x ∈ A, t x ≤ m (f x)) →
+        (∀ (x y : Site), close r x y → Near L r (f x) (f y)) →
+          ValidCircuit m (↑(Finset.image f A)) L r (pushCircuit f C)
+@Face.frame_padding : ∀ {n r N : ℕ} (c : Cell) (D : ℕ) (B : Type) (pn : 0 < n),
+  Tangent.threshold (bufferNat (r + 1)) ≤ n →
+    ∀ (i : Grid N),
+      (Face.rimAt c D r pn i).Padding (Face.framePad B r pn i) (6 * Tangent.width r) (Tangent.frameBound r)
+@Face.frame_circuit : ∀ {n r N : ℕ} (c : Cell) (D : ℕ) (B : Type) (pn : 0 < n),
+  Tangent.threshold (bufferNat (r + 1)) ≤ n →
+    ∀ (i : Grid N) {u : U},
+      (Face.rimAt c D r pn i).Reads u (6 * Tangent.width r) 1 →
+        ∃ C,
+          List.length C = 4 ∧
+            ValidCircuit (Face.balanced c D B) (↑(Finset.image (Face.placeAt n i) (Tangent.frame n (r + 1))))
+                (2 * n * N) (Tangent.frameBound r) C ∧
+              value C = u
+@ValidCircuit.side_by_side : ∀ {t : Site → Region} {L r : ℕ} {C D : Circuit} {A B : Finset Site},
+  Separated t →
+    Disjoint A B →
+      ValidCircuit t (↑A) L r C →
+        ValidCircuit t (↑B) L r D →
+          List.length C = List.length D →
+            ∃ E, List.length E = List.length C ∧ ValidCircuit t (↑(A ∪ B)) L r E ∧ value E = value C * value D
+@Parallel.circuit : ∀ {t : Site → Region} {L r k : ℕ} {ι : Type} {S : ι → Finset Site} {u : ι → U},
+  Separated t →
+    k ≤ r →
+      ∀ {I : Finset ι},
+        (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (S i) (S j)) →
+          (∀ i ∈ I, ∃ C, List.length C = k ∧ ValidCircuit t (↑(S i)) L r C ∧ value C = u i) →
+            ∃ C, List.length C = k ∧ ValidCircuit t (↑(I.biUnion S)) L r C ∧ value C = Parallel.over I u
+@Face.balanced_slots : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} [Finite B]
+  (s : Section e),
+  Central e →
+    ∀ (c : Cell) (D : ℕ),
+      ∃ b,
+        ∀ (x : Site),
+          Onsite e (RegularNet.slot B 2 x) (b x) ∧
+            Reference e (RegularNet.slot B 2 x) (b x) ∧ Disjoint (Face.enlarged c D x) (RegularNet.slot B 2 x)
+@Face.TileData.parallel_fault : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {N n D r k j : ℕ}
+  {pn : 0 < n} {f : Family G} {v R : Site → G →* U} {Y : Grid N → G → U},
+  Face.TileData e f D j r k pn v R Y →
+    Tangent.threshold (bufferNat (r + 1)) ≤ n →
+      ∀ (g l : Grid N → G),
+        ∃ C,
+          List.length C = 4 ∧
+            ValidCircuit (Face.balanced f.cell D B) (↑(Face.strip n N (r + 1))) (2 * n * N) (Tangent.frameBound r) C ∧
+              value C = Face.across fun i => Face.fault (Y i) (g i) (l i)
+@Face.TileData.four_faults : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {N n D r k j : ℕ}
+  {pn : 0 < n} {f : Family G} {v R : Site → G →* U} {Y : Grid N → G → U},
+  Face.TileData e f D j r k pn v R Y →
+    Tangent.threshold (bufferNat (r + 1)) ≤ n →
+      ∀ (g : G) (l : Grid N → G),
+        ∃ C,
+          List.length C = 4 ∧
+            ValidCircuit (Face.balanced f.cell D B) (↑(Face.strip n N (r + 1))) (2 * n * N) (Tangent.frameBound r) C ∧
+              value C = Face.faults Y g l
+@Face.TileData.four_uniform : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {N n D r k j : ℕ}
+  {pn : 0 < n} {f : Family G} {v R : Site → G →* U} {Y : Grid N → G → U},
+  Face.TileData e f D j r k pn v R Y →
+    Tangent.threshold (bufferNat (r + 1)) ≤ n →
+      ∀ (g l : G),
+        ∃ C,
+          List.length C = 4 ∧
+            ValidCircuit (Face.balanced f.cell D B) (↑(Face.strip n N (r + 1))) (2 * n * N) (Tangent.frameBound r) C ∧
+              value C = Face.fault (Face.faces Y) g l
+'Onsiteability.Tangent.radial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.square_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.square_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.frame_anchor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.radial_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.frame_diameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.frame_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.frame_mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.frame_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ValidCircuit.place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.frame_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.frame_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ValidCircuit.side_by_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Parallel.circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.balanced_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.parallel_fault' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.four_faults' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.four_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 14.01
+user 0.60
+sys 1.97

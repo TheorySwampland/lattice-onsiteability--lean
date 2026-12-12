@@ -239,3 +239,7 @@
 ## 格网余量
 
 12:52–13:04 UTC。十一新模块及 `TiledTable` 增补，净增 908 行，累计 38,328 行。按公式 (9) 的实际需要保留核乘法并对[格网面表 28 项](check/tiled-table-audit.log)作增量复核。`Vanishing.grid_table` 已验。见[公式与范围](../output/Grid.md#residue--标签下的格网余量)、[专项 31 项](check/grid-table-audit.log)、[根审计 197 项](check/result.log)。传递公理均限于标准三项的子集。下一步处理直边中段上全局余量的完整指标和偶门实现。
+
+## 同层并放
+
+13:08–13:15 UTC。八模块净增 526 行，累计 38,854 行。[格网面缺陷](../output/Grid.md#four-layers--格网面缺陷的精确四层实现)的整表四层实现已核，[专项 18 项](check/grid-circuit-audit.log)均标准公理。根审计暂在格网余量阶段。下一步沿一条选定开边的中段取有向切口，利用电路化的 $K$ 与环境共轭处理 $E$。

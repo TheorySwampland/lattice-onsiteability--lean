@@ -257,3 +257,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Grid · 面补稿式 (8)–(10)
 
 [Face (8)–(10)](../input/supplement/face.md#消去边的作用) maps to [the output residue](Grid.md#residue--标签下的格网余量), [uniform statement](Onsiteability/GridTable.lean) and [audit](../work/check/grid-table-audit.log). 同一面表给出真实格网支撑与两方向矩形中段上的两标签公式。受控的开边电路实现另待处理。
+
+## Defect product · $K$ 的统一正规形
+
+[Closed case of the finite-edge construction](../input/supplement/cut.md#指标一的偶门构造) gives the [four-layer grid circuit](Grid.md#four-layers--格网面缺陷的精确四层实现). Each face may take its own pair of group elements. [Audit](../work/check/grid-circuit-audit.log). 使用单一分次正则槽，门径界与面数和面大小无关。
