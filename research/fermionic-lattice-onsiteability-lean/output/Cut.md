@@ -135,3 +135,20 @@ For a disk take $w=\operatorname{buffer}(r)/2=50(r+1)^2$. The old active belt ma
 `After.initial_iff_circuits` gives both directions uniformly over large disks, either forbidding or permitting initial bosonic devices. Both sides require disk agreement and support on the initial belt. The reverse implication uses the circuit test on the enlarged system and invariance under adjoining idle registers. Neither side assumes a choice of interval data. See [final types and axiom report](../work/check/boundary.log).
 
 原盘先测完整指标，再在内侧六格宽的环带统一补现场真表示。零费米密度的盘也适用。四层电路表示同一批原始缺陷，随后盘的共轭须用扩充后的盘酉。未证明任意旧盘可换作方格原型，亦未推出区间奇偶障碍或四上闭链类消失。
+
+## Relative lifts · 不同盘提升的商
+
+[Admissible.common_comparison](Onsiteability/CommonComparison.lean) fixes the input bound and obtains a larger uniform bound **before** the disk or cut. On each cut one product of genuine onsite representations with even invariant reference rays serves all systems of lifts that satisfy `Agrees` and `BoundaryValid`. For every pair of systems on that cut the actual quotient $B_g=U'_gU_g^{-1}$ is realized by a four-layer even circuit, with its full scalar. Both systems retain their original tables and defects. Each given even interval calculation can be retained separately, including its four-operator. [Audit](../work/check/lift-index.log).
+
+The proof of [face (4)](../input/supplement/face.md) here uses the original periodic circuit as a common reference for conjugation. The two disk restrictions themselves can be general two-sided finite-propagation operators.
+
+* [CircleFlow](Onsiteability/CircleFlow.lean) proves multiplicativity of the positive rational **squared** index on the real circle. When $v$ has width $y$, composition by $u$ uses the cut at $t-y$ after the middle shrinks. Constancy moves it back to $t$. [FlowCalculus](Onsiteability/FlowCalculus.lean) proves invariance under widening and inner conjugation at a controlled common scale. [FlowCharacter](Onsiteability/FlowCharacter.lean) uses the finite order of the quotient labels.
+* [PhysicalCut](Onsiteability/PhysicalCut.lean) restricts the periodic input circuit to physical sites in the core, using its exact action on every local input, including odd ones. For this reference $W_g$, both $W_g^{-1}U_g$ and $W_g^{-1}U'_g$ are supported on the input belt. Nothing requires the reference defects to be circuits inside that belt.
+* [BeltConjugation](Onsiteability/BeltConjugation.lean) proves that the two residuals put $B_g$ on a slightly wider belt. On that belt it is enough to keep only the light cone of $W_g$ to compute the conjugation by $U_g$. Given physical bound $m$, the narrow belt has width $m+8m^2$ and $R\ge m+16m^2$ suffices for the new conjugator. This argument avoids any independent assumption of conjugation invariance for arbitrary ambient maps.
+* [RelativeIndex](Onsiteability/RelativeIndex.lean) and [PhysicalComparison](Onsiteability/PhysicalComparison.lean) use
+$$
+B_g\,\operatorname{Ad}_{U_g}(B_h)\,\Omega_{g,h}=\Omega'_{g,h}\,B_{gh}
+$$
+with both actual tables of index one. The squared index of $B_g$ is a positive character on a finite group and hence one. [ChangeCircuit](Onsiteability/ChangeCircuit.lean) applies the physical four-layer theorem. [ChangeExtension](Onsiteability/ChangeExtension.lean) retains the original interval operators under one simultaneous enlargement.
+
+这一步建立同切口不同盘酉的实际四层商电路。不同切口之间缺失因子的配齐以及由商电路传送总区间与四相位是另外两步。

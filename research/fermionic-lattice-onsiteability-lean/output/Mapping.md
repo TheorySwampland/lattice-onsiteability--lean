@@ -195,3 +195,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Representative change · 同盘不同总区间算子
 
 [Pentagon (13)–(16)](../input/supplement/pentagon.md#换回真实共轭并比较端点) with identical disk actions and [comparison (2)–(6)](../input/supplement/comparison.md) map to [even comparison](Onsiteability/GaugeComparison.lean), [common disk phase](Onsiteability/CommonDiskPhase.lean) and [transfer from a valid choice](Onsiteability/PhaseTransfer.lean). [Scope and proof map](Interval.md#common-disk--同盘不同边界代表的四相位), [audit](../work/check/common-disk.log). 两张代表表的相对二上链在原盘上读出，公式保留非分裂扩张的第二个符号。
+
+## Lift comparison · 盘提升之商的指标与实现
+
+[Face (3)–(4)](../input/supplement/face.md), on a fixed common cut, maps to [the localized conjugator and actual quotient circuits](Cut.md#relative-lifts--不同盘提升的商), [uniform enlargement](Onsiteability/CommonComparison.lean) and [audit](../work/check/lift-index.log). 两套盘酉可不同。真实周期电路提供共同物理截断，未要求任意给定盘提升本身有电路。

@@ -274,3 +274,18 @@ open Onsiteability
 #print axioms OddEndpoint.even_after
 #print axioms IntervalChoice.common_disk_phase
 #print axioms IntervalChoice.Valid.transfer
+
+#check @CircleNet.Range.product
+#check @CircleNet.flow_character
+#check @Admissible.physical_cut
+#check @physical_conjugator
+#check @Restriction.physical_comparison
+#check @Admissible.change_circuits
+#check @Admissible.common_comparison
+#print axioms CircleNet.Range.product
+#print axioms CircleNet.flow_character
+#print axioms Admissible.physical_cut
+#print axioms physical_conjugator
+#print axioms Restriction.physical_comparison
+#print axioms Admissible.change_circuits
+#print axioms Admissible.common_comparison

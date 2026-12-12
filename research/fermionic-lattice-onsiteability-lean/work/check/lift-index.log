@@ -1,0 +1,227 @@
+Checking AuditLiftIndex at 2026-12-12T10:20:20Z
+def Onsiteability.CircleNet.flow : CircleNet → U → ℝ → ℝ → ℚ :=
+fun s u w t => Cut.ratio u (s.left w t) (s.band w t) (s.outsideL w t) (s.halfL w t)
+def Onsiteability.Restriction.change : {B : Type} → Restriction B → Restriction B → B → U :=
+fun {B} a b g => b.disk g * (a.disk g)⁻¹
+def Onsiteability.Restriction.backed : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] → {e : Extension G B} → Restriction B → Cut → Section e → (G →* U) → Restriction B :=
+fun {G B} [Group G] [Group B] {e} a d s V => { cut := d, disk := padLift s a.disk V, boundary := a.boundary }
+@CircleNet.Range.product_at : ∀ {s : CircleNet} {u v : U} {x y : ℝ},
+  s.Range u x →
+    s.Range v y →
+      0 ≤ x → 0 ≤ y → 8 * (x + y) ≤ s.period → ∀ (t : ℝ), s.flow (u * v) (x + y) t = s.flow u x (t - y) * s.flow v y t
+@CircleNet.Range.product : ∀ {s : CircleNet} {u v : U} {x y : ℝ},
+  s.Range u x →
+    s.Range v y →
+      0 ≤ x → 0 ≤ y → 8 * (x + y) ≤ s.period → ∀ (t : ℝ), s.flow (u * v) (x + y) t = s.flow u x t * s.flow v y t
+@CircleNet.Range.scale : ∀ {s : CircleNet} {x y : ℝ} {u : U},
+  s.Range u x → 0 ≤ x → x ≤ y → 8 * y ≤ s.period → ∀ (t : ℝ), s.flow u y t = s.flow u x t
+@CircleNet.Range.flow_inv : ∀ {s : CircleNet} {w : ℝ} {u : U},
+  s.Range u w → 0 ≤ w → 16 * w ≤ s.period → ∀ (t : ℝ), s.flow u⁻¹ w t = (s.flow u w t)⁻¹
+@CircleNet.Range.flow_act : ∀ {s : CircleNet} {w : ℝ} {u v : U},
+  s.Range u w → s.Range v w → 0 ≤ w → 24 * w ≤ s.period → ∀ (t : ℝ), s.flow (act u v) (3 * w) t = s.flow v w t
+@CircleNet.flow_character : ∀ {s : CircleNet} {w : ℝ} {B : Type} [inst : Group B] [Finite B] {x T : B → U}
+  {f g : B → B → U},
+  0 ≤ w →
+    40 * w ≤ s.period →
+      (∀ (a : B), s.Range (x a) w) →
+        (∀ (a : B), s.Range (T a) w) →
+          (∀ (a b : B), s.Range (f a b) w) →
+            (∀ (a b : B), s.Range (g a b) w) →
+              ∀ (t : ℝ),
+                (∀ (a b : B), s.flow (f a b) w t = 1) →
+                  (∀ (a b : B), s.flow (g a b) w t = 1) →
+                    (∀ (a b : B), x a * act (T a) (x b) * f a b = g a b * x (a * b)) → ∀ (a : B), s.flow (x a) w t = 1
+@Admissible.physical_cut : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {F : Family G},
+  Admissible e F →
+    ∀ (s : Section e) (r : ℕ),
+      ∃ m ≥ r,
+        ∀ (D : Disk) (d : Cut),
+          d.Valid D r →
+            ∃ W,
+              ∀ (g : B),
+                ValidCircuit (d.net D r F.cell) (↑d.inside) 0 m (W g) ∧
+                  ∀ X ∈ localAlg ((D.core m).sup F.cell.net), PlaneValue F (lift s g) X ((conjugate (value (W g))) X)
+@Restriction.Agrees.residual : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {r m : ℕ} {D : Disk} {a : Restriction B},
+  a.Agrees D r F s →
+    r ≤ m →
+      ∀ {W : Circuit} {g : B},
+        ValidCircuit (a.cut.net D r F.cell) (↑a.cut.inside) 0 m W →
+          (∀ X ∈ localAlg ((D.core m).sup F.cell.net), PlaneValue F (lift s g) X ((conjugate (value W)) X)) →
+            LocalEven ((a.cut.belt D m).sup (a.cut.net D r F.cell)) ((value W)⁻¹ * a.disk g)
+@physical_quotient : ∀ {n : Site → Region} {D : Disk} {d : Cut} {m : ℕ} {u v : U} {C : Circuit},
+  ValidCircuit n (↑d.inside) 0 m C →
+    Geometric n →
+      LocalEven ((d.belt D m).sup n) ((value C)⁻¹ * u) →
+        LocalEven ((d.belt D m).sup n) ((value C)⁻¹ * v) → LocalEven ((d.belt D (m + 8 * (m * m))).sup n) (v * u⁻¹)
+@physical_conjugator : ∀ {n : Site → Region} {D : Disk} {d : Cut} {m R : ℕ} {u : U} {C : Circuit},
+  ValidCircuit n (↑d.inside) 0 m C →
+    Geometric n →
+      LocalEven ((d.belt D m).sup n) ((value C)⁻¹ * u) →
+        Bidirectional n d.inside (m * m) u →
+          m + 16 * (m * m) ≤ R →
+            ∃ t,
+              LocalEven ((d.belt D R).sup n) t ∧
+                Bidirectional n d.inside (3 * (m * m)) t ∧
+                  ∀ (z : U), LocalEven ((d.belt D (m + 8 * (m * m))).sup n) z → act t z = act u z
+@Cut.comparison_range : ∀ {D : Disk} {m R : ℕ} {d : Cut} {c : Cell} {u : U} (hd : D.Large R),
+  m + 16 * (m * m) ≤ R →
+    LocalEven ((d.belt D R).sup (d.net D R c)) u →
+      Bidirectional (d.net D R c) d.inside (3 * (m * m)) u → (d.circle c hd).Range u (buffer R / 10)
+@Cut.index_of_flow : ∀ {D : Disk} {R : ℕ} {d : Cut} {c : Cell} {u : U} (hd : D.Large R),
+  LocalEven ((d.belt D R).sup (d.net D R c)) u →
+    (d.circle c hd).Range u (buffer R / 10) →
+      (∀ (t : ℝ), (d.circle c hd).flow u (buffer R / 10) t = 1) → d.IndexOne D R c u
+@Cut.relative_index : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B} {D : Disk}
+  {d : Cut} {c : Cell} {m R : ℕ} (s : Section e),
+  D.Large R →
+    m + 16 * (m * m) ≤ R →
+      ∀ (U₀ X T : B → U),
+        (∀ (g : B),
+            LocalEven ((d.belt D R).sup (d.net D R c)) (X g) ∧
+              Bidirectional (d.net D R c) d.inside (3 * (m * m)) (X g)) →
+          (∀ (g : B),
+              LocalEven ((d.belt D R).sup (d.net D R c)) (T g) ∧
+                Bidirectional (d.net D R c) d.inside (3 * (m * m)) (T g)) →
+            (∀ (g h : B), act (T g) (X h) = act (U₀ g) (X h)) →
+              (∀ (g h : B), Implemented (d.net D R c) (↑(d.belt D R)) 0 R (defect s (d.P D R c) U₀ g h)) →
+                (∀ (g h : B),
+                    Implemented (d.net D R c) (↑(d.belt D R)) 0 R (defect s (d.P D R c) (fun k => X k * U₀ k) g h)) →
+                  ∀ (g : B), d.IndexOne D R c (X g)
+@Restriction.physical_comparison : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {r m R : ℕ} {a b : Restriction B} [Finite B],
+  D.Large R →
+    r ≤ m →
+      m + 16 * (m * m) ≤ R →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            b.Agrees D r F s →
+              b.BoundaryValid D r F s →
+                b.cut = a.cut →
+                  ∀ {W : B → Circuit},
+                    (∀ (g : B),
+                        ValidCircuit (a.cut.net D r F.cell) (↑a.cut.inside) 0 m (W g) ∧
+                          ∀ X ∈ localAlg ((D.core m).sup F.cell.net),
+                            PlaneValue F (lift s g) X ((conjugate (value (W g))) X)) →
+                      have d := a.cut.retain D r;
+                      ∀ (g : B),
+                        LocalEven ((d.belt D R).sup (d.net D R F.cell)) (a.change b g) ∧
+                          Bidirectional (d.net D R F.cell) d.inside (3 * (m * m)) (a.change b g) ∧
+                            d.IndexOne D R F.cell (a.change b g)
+@Admissible.change_circuits : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {F : Family G},
+  Admissible e F →
+    ∀ (s : Section e) (r : ℕ),
+      ∃ R ≥ r,
+        ∀ (D : Disk),
+          D.Large R →
+            ∀ (a b : Restriction B),
+              a.Agrees D r F s →
+                a.BoundaryValid D r F s →
+                  b.Agrees D r F s →
+                    b.BoundaryValid D r F s →
+                      b.cut = a.cut →
+                        have d := a.cut.retain D r;
+                        (∀ (g : B),
+                            LocalEven ((d.belt D R).sup (d.net D R F.cell)) (a.change b g) ∧
+                              d.IndexOne D R F.cell (a.change b g)) ∧
+                          ∃ C,
+                            ∀ (g : B),
+                              List.length (C g) = 4 ∧
+                                ValidCircuit (a.cut.net D r F.cell ⊔ RegularNet.partialNet B (innerBand D R))
+                                    (↑(a.cut.belt D (R + 6))) 0 (beltBound R) (C g) ∧
+                                  value (C g) = b.disk g * (a.disk g)⁻¹
+@Restriction.backing : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {r R : ℕ} {a : Restriction B} {d : Cut},
+  D.Large R →
+    beltBound r ≤ R →
+      ∀ (p : Collar (d.retain D r) D R F.cell) {V : G →* U},
+        Onsite e (d.inside.sup p.add) V →
+          (∀ (g : G), DiskQCA p.add d.inside R (V g)) →
+            a.cut = d →
+              a.Agrees D r F s →
+                a.BoundaryValid D r F s →
+                  have b := a.backed p.result s V;
+                  b.Agrees D R F s ∧
+                    b.BoundaryValid D R F s ∧
+                      (∀ (g h : B), b.omegaBoundary D R F s g h = a.omegaBoundary D r F s g h) ∧
+                        ∀ (I : Arc),
+                          D.Long R I →
+                            ∀ (i : IntervalChoice B),
+                              i.Factors a D r I F.cell →
+                                i.EvenAssociators a D r I F.cell →
+                                  ∃ j,
+                                    j.Factors b D R I F.cell ∧
+                                      j.EvenAssociators b D R I F.cell ∧
+                                        j.interval b D R I = i.interval a D r I ∧
+                                          j.four b D R I = i.four a D r I ∧
+                                            j.cochain = i.cochain ∧ j.split = I.length / 2 ∧ OddEndpoint.Room j R
+@Admissible.common_comparison : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {F : Family G},
+  Admissible e F →
+    Central e →
+      ∀ (s : Section e) (r : ℕ),
+        ∃ S ≥ r,
+          ∀ (D : Disk),
+            D.Large S →
+              ∀ (d : Cut),
+                d.Valid D r →
+                  ∃ p v V,
+                    (∀ (i : Site), Onsite e (p.add i) (v i) ∧ Reference e (p.add i) (v i)) ∧
+                      (∀ (g : G), V g = onsiteProduct d.inside.toList v g) ∧
+                        (∀ (a : Restriction B),
+                            a.cut = d →
+                              a.Agrees D r F s →
+                                a.BoundaryValid D r F s →
+                                  have b := a.backed p.result s V;
+                                  b.Agrees D S F s ∧
+                                    b.BoundaryValid D S F s ∧
+                                      (∀ (g k : B), b.omegaBoundary D S F s g k = a.omegaBoundary D r F s g k) ∧
+                                        ∀ (I : Arc),
+                                          D.Long S I →
+                                            ∀ (i : IntervalChoice B),
+                                              i.Factors a D r I F.cell →
+                                                i.EvenAssociators a D r I F.cell →
+                                                  ∃ j,
+                                                    j.Factors b D S I F.cell ∧
+                                                      j.EvenAssociators b D S I F.cell ∧
+                                                        j.interval b D S I = i.interval a D r I ∧
+                                                          j.four b D S I = i.four a D r I ∧
+                                                            j.cochain = i.cochain ∧
+                                                              j.split = I.length / 2 ∧ OddEndpoint.Room j S) ∧
+                          ∀ (a b : Restriction B),
+                            a.cut = d →
+                              b.cut = d →
+                                a.Agrees D r F s →
+                                  a.BoundaryValid D r F s →
+                                    b.Agrees D r F s →
+                                      b.BoundaryValid D r F s →
+                                        ∃ C,
+                                          ∀ (g : B),
+                                            List.length (C g) = 4 ∧
+                                              ValidCircuit (p.result.net D S F.cell) (↑(p.result.belt D S)) 0 S (C g) ∧
+                                                value (C g) = b.disk g * (a.disk g)⁻¹ ∧
+                                                  (b.backed p.result s V).disk g =
+                                                    value (C g) * (a.backed p.result s V).disk g
+'Onsiteability.CircleNet.Range.product_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Range.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Range.scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Range.flow_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Range.flow_act' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.flow_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.physical_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.Agrees.residual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.physical_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.physical_conjugator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.comparison_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.index_of_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.relative_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.physical_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.change_circuits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.backing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.common_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 4.12
+user 0.55
+sys 1.10

@@ -179,3 +179,7 @@
 ## 同一盘提升的相位比较
 
 09:56–10:10 UTC。十六模块新增 1,012 行，累计 28,006 行。`even_comparison`、`common_disk_phase` 和 `Valid.transfer` 已核，见[说明](../output/Interval.md#common-disk--同盘不同边界代表的四相位)、[十九项专项](check/common-disk.log)与[一百二十二项根审计](check/result.log)。公理均在标准三项内。任意代表表允许不同，仍需共同切口和相同盘酉。下一步处理不同盘提升的商。
+
+## 不同盘提升的商电路
+
+10:11–10:22 UTC。十一模块新增 652 行，累计 28,658 行。`Admissible.common_comparison` 允许相同切口上任意两套盘提升，先造共同物理参照，再局部化共轭，得完整指标一及精确四层商电路。同一参考扩充保持两张缺陷表与各自四相位。见[证明路线](../output/Cut.md#relative-lifts--不同盘提升的商)、[十七项专项](check/lift-index.log)、[一百二十九项根审计](check/result.log)，传递公理均在标准三项内。仍需从商电路推出区间与相位传送，处理不同切口的缺失因子。
