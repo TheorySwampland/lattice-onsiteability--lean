@@ -64,3 +64,10 @@ open Onsiteability
 #check @Density.Texture.cancel_iff
 #print axioms Density.Texture.exact_class
 #print axioms Density.Texture.cancel_iff
+
+#check @Texture.unit_gradient
+#check @Texture.conjugation
+#check @Texture.image_sufficient
+#print axioms Texture.unit_gradient
+#print axioms Texture.conjugation
+#print axioms Texture.image_sufficient

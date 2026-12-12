@@ -1,0 +1,204 @@
+Checking Onsiteability/ImageOnsite at 2026-12-12T06:31:57Z
+real 2.50
+user 0.72
+sys 0.96
+Checking AuditImage at 2026-12-12T06:31:59Z
+def Onsiteability.Texture.Modes : {G B L I : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [inst_2 : Fintype I] →
+        {e : Extension G B} →
+          Section e →
+            (L → B) →
+              {n d r : ℕ} →
+                {net : Site → Region} → Readout L I net (d * n) d n r → (G → U) → (Texture.Square n → Address) → Prop :=
+fun {G B L I} [Group G] [Group B] [Fintype I] {e} s q {n d r} {net} p V f =>
+  Function.Injective f ∧
+    Texture.Placed net d r f ∧
+      ∀ (g : B) (i : I) (v : Texture.Square n),
+        SignWord.Rotates (p.P i) (V (lift s g)) (majorana (f v))
+          (Density.Texture.coeff (omega s) g (q (p.label i (Texture.rep v))))
+def Onsiteability.Texture.Monomial : {G B L I : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [MulAction B L] →
+        [inst_3 : Fintype I] →
+          {n d r : ℕ} →
+            {net : Site → Region} →
+              Extension G B → Readout L I net (d * n) d n r → (G → U) → (G → U) → (B → Density.Rule L Angle) → Prop :=
+fun {G B L I} [Group G] [Group B] [MulAction B L] [Fintype I] {n d r} {net} e p A V a =>
+  ∀ (g : G),
+    ∃ z,
+      ∀ (i : I),
+        ∃ j,
+          p.label j = e.rightHom g • p.label i ∧
+            p.P j * (↑(V g) * p.P i) = ↑(V g) * p.P i ∧
+              ↑(A g) * p.P i = scalar (z + Density.total n (p.label i) (a (e.rightHom g))) * (↑(V g) * p.P i)
+def Onsiteability.Texture.ScalarModesAt : {G B L : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [MulAction B L] →
+        {e : Extension G B} → Section e → Family G → (L → B) → (B → Density.Rule L Angle) → ℕ → ℕ → ℕ → Prop :=
+fun {G B L} [Group G] [Group B] [MulAction B L] {e} s F q a d n r =>
+  ∃ b v u,
+    b.Bounded r ∧
+      (∀ x ∈ b.anchor,
+          Onsite e (b.auxiliary x) (v x) ∧ Reference e (b.auxiliary x) (v x) ∧ Onsite e (b.enlarged F.cell x) (u x)) ∧
+        ∃ I x p f,
+          Texture.Modes s q p (b.product u) f ∧
+            Texture.Monomial e p (fun g => F.op (d * n) g * b.product v g) (b.product u) a
+def Onsiteability.Texture.ScalarModes : {G B L : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [MulAction B L] → {e : Extension G B} → Section e → Family G → (L → B) → (B → Density.Rule L Angle) → Prop :=
+fun {G B L} [Group G] [Group B] [MulAction B L] {e} s F q a =>
+  ∃ d M r, 0 < d ∧ F.cell.q ∣ d ∧ ∀ (n : ℕ), M ≤ n → Texture.ScalarModesAt s F q a d n r
+@SignWord.corrected_prod : ∀ {ι : Type} [inst : DecidableEq ι] (K : SignWord.Form ι) (u : ι → U) {l : List ι},
+  l.Nodup →
+    ∀ (a : ι → Density.Texture.F₂),
+      (List.map (fun i => SignWord.corrected K u l i a) l).prod = (SignWord.ordered K u l a).op
+@Resolution.select_local : ∀ {R S : Region} {I : Type} [inst : Fintype I] {p : Resolution R I} {u : I → U}
+  (h : p.preserves u), (∀ (i : I), LocalEven S (u i)) → p.distinguishes u S → LocalEven S (Resolution.select h)
+@schedule_word : ∀ {ι κ : Type} [inst : Fintype ι] [DecidableEq κ] (keys : Finset κ) (key : ι → κ) {I : Type}
+  [inst_2 : Fintype I] {R : Region} {n : Site → Region} {S : Set Site} {L r : ℕ} [inst_3 : DecidableEq ι]
+  {K : SignWord.Form ι} {u : ι → U},
+  (∀ (i : ι), key i ∈ keys) →
+    keys.card ≤ r →
+      ∀ (supp : ι → Finset Site),
+        (∀ (i : ι), { support := supp i, op := u i }.Valid n S L r) →
+          (∀ (i j : ι), i ≠ j → key i = key j → Disjoint (supp i) (supp j)) →
+            SignWord.Relations K u →
+              ∀ (p : Resolution R I) (a : I → ι → Density.Texture.F₂),
+                (∀ (i : ι) (j : I), Commute (↑(u i)) (p.P j)) →
+                  (∀ (l : List ι) (i : ι),
+                      p.distinguishes (fun j => SignWord.corrected K u l i (a j)) ((supp i).sup n)) →
+                    ∃ C,
+                      ValidCircuit n S L r C ∧
+                        ∀ (j : I), SignWord.OnColumn (p.P j) (value C) (SignWord.product K u (a j))
+@Texture.periodic_column : ∀ {L B G : Type} [inst : Group B] [inst_1 : Group G] [inst_2 : MulAction B L]
+  {e : Extension G B} {n : ℕ} [inst_3 : NeZero n] (s : Section e) (q : L → B) {χ : B → B → Bit},
+  (∀ (g : B) (a : L), q (g • a) = g * q a) →
+    OddEndpoint.Closed χ →
+      ∀ {w : Density.Config L},
+        Density.Periodic n w →
+          2 ≤ n →
+            ∀ {f : Texture.Square n → Address},
+              Function.Injective f →
+                ∀ {P : Op} {V : U} (g : B),
+                  (∀ (v : Texture.Square n),
+                      SignWord.Rotates P V (majorana (f v))
+                        (Density.Texture.coeff (omega s) g (q (w (Texture.rep v))))) →
+                    SignWord.OnColumn P (V * Texture.unit (Texture.X n) (Texture.Y n) f (Texture.assignment q χ w))
+                      (phase (Additive.toMul (Density.total n w (Density.Texture.density s q χ g))) *
+                        (Texture.unit (Texture.X n) (Texture.Y n) f (Texture.assignment q χ (g • w)) * V))
+@Texture.corrected_detectable : ∀ {L B : Type} [inst : Group B] (q : L → B) (χ : B → B → Bit) {n : ℕ}
+  [inst_1 : NeZero n] {I : Type} [inst_2 : Fintype I] {net : Site → Region} {s r : ℕ}
+  (p : Readout L I net (s * n) s n r) (u : Texture.Edge (Texture.Square n) → U)
+  (l : List (Texture.Edge (Texture.Square n))) (i : Texture.Edge (Texture.Square n)),
+  p.distinguishes
+    (fun j => SignWord.corrected (Texture.form (Texture.X n) (Texture.Y n)) u l i (Texture.assignment q χ (p.label j)))
+    ((window (s * n) (r + s * 2) (shift s (Texture.rep i.2))).sup net)
+@Texture.circuit : ∀ {n s r : ℕ} [inst : NeZero n] {net : Site → Region} {f : Texture.Square n → Address} {L B I : Type}
+  [inst_1 : Fintype I] [inst_2 : Group B] (q : L → B) (χ : B → B → Bit) (p : Readout L I net (s * n) s n r),
+  0 < s →
+    2 ≤ n →
+      2 * (r + s * 2) + 1 ∣ s * n →
+        Function.Injective f →
+          Texture.Placed net s r f →
+            (∀ (v : Texture.Square n) (j : I), Commute (↑(majorana (f v))) (p.P j)) →
+              ∃ C,
+                ValidCircuit net (↑(torus (s * n))) (s * n) (Texture.depth s r) C ∧
+                  ∀ (j : I),
+                    SignWord.OnColumn (p.P j) (value C)
+                      (Texture.unit (Texture.X n) (Texture.Y n) f (Texture.assignment q χ (p.label j)))
+@Texture.conjugation : ∀ {G B L I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {q : L → B} {n d r : ℕ} [NeZero n] {net : Site → Region}
+  {p : Readout L I net (d * n) d n r} {V : G →* U} {f : Texture.Square n → Address} {χ : B → B → Bit},
+  (∀ (g : B) (a : L), q (g • a) = g * q a) →
+    OddEndpoint.Closed χ →
+      0 < d →
+        2 ≤ n →
+          2 * (r + d * 2) + 1 ∣ d * n →
+            Onsite e ((torus (d * n)).sup net) V →
+              Texture.RegularModes s q p V f →
+                ∃ C,
+                  ValidCircuit net (↑(torus (d * n))) (d * n) (Texture.depth d r) C ∧
+                    (∀ (i : I), Commute (↑(value C)) (p.P i)) ∧
+                      ∀ (g : G) (i : I),
+                        SignWord.OnColumn (p.P i) ((value C)⁻¹ * V g * value C)
+                          (phase
+                              (Additive.toMul
+                                (Density.total n (p.label i) (Density.Texture.density s q χ (e.rightHom g)))) *
+                            V g)
+@Texture.transfer : ∀ {G B L I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L] [inst_3 : Fintype I]
+  {e : Extension G B} {s : Section e} {q : L → B} {n d r : ℕ} {net : Site → Region} {p : Readout L I net (d * n) d n r}
+  {a : B → Density.Rule L Angle} {A V : G → U} {f : Texture.Square n → Address} [NeZero n] {χ : B → B → Bit},
+  (∀ (g : B) (a : L), q (g • a) = g * q a) →
+    OddEndpoint.Closed χ →
+      0 < d →
+        2 ≤ n →
+          2 * (r + d * 2) + 1 ∣ d * n →
+            Texture.Monomial e p A V a →
+              Texture.Modes s q p V f →
+                ∀ {W : G →* U},
+                  Onsite e ((torus (d * n)).sup net) W →
+                    (∀ (g : G), W g = V g) →
+                      ∃ C,
+                        ValidCircuit net (↑(torus (d * n))) (d * n) (Texture.depth d r) C ∧
+                          Texture.Monomial e p (fun g => (value C)⁻¹ * A g * value C) V fun g =>
+                            a g + Density.Texture.density s q χ g
+@Texture.ScalarModesAt.onsite : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  {e : Extension G B} {s : Section e} {F : Family G} {q : L → B} {a : B → Density.Rule L Angle} {d r n k N t : ℕ}
+  {χ : B → B → Bit},
+  Texture.ScalarModesAt s F q a d (N * n) r →
+    (∀ (g : B) (a : L), q (g • a) = g * q a) →
+      OddEndpoint.Closed χ →
+        ∀ {f : Density.Rule L Angle} {z : B → Angle},
+          (∀ (x y : Density.Config L), (∀ z ∈ box k, x z = y z) → (Density.evaluate x) f = (Density.evaluate y) f) →
+            (∀ (x : Density.Config L),
+                Density.Periodic (N * n) x →
+                  ∀ (g : B),
+                    Density.total (N * n) x (Density.recenter (fun g => a g + Density.Texture.density s q χ g) z g) =
+                      Density.blocked N n (g • x) f - Density.blocked N n x f) →
+              0 < d * (N * n) →
+                0 < d →
+                  0 < N →
+                    2 ≤ N * n →
+                      2 * (r + d * 2) + 1 ∣ d * (N * n) →
+                        2 * (r + d * k) + 1 ∣ d * (N * n) →
+                          r ≤ t → coloringBound (r + d * k) ≤ t → OnsiteAdAt e F (t + Texture.depth d r) (d * (N * n))
+@Texture.scalar_modes_sufficient : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [Fintype B]
+  [inst_3 : MulAction B L] {e : Extension G B} {s : Section e} {F : Family G} {q : L → B} {a : B → Density.Rule L Angle}
+  {χ : B → B → Bit},
+  Admissible e F →
+    Texture.ScalarModes s F q a →
+      (∀ (g : B) (u : L), q (g • u) = g * q u) →
+        OddEndpoint.Closed χ → (Density.StrongTrivial fun g => a g + Density.Texture.density s q χ g) → StablyOnsite e F
+@Texture.image_sufficient : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [Fintype B] [inst_3 : MulAction B L]
+  {e : Extension G B} {s : Section e} {F : Family G} {q : L → B} {a : B → Density.Rule L Angle} {χ : B → B → Bit},
+  Central e →
+    Admissible e F →
+      Texture.ScalarModes s F q a →
+        (∀ (g : B) (u : L), q (g • u) = g * q u) →
+          OddEndpoint.Closed χ →
+            ∀ (o : L) {z : B → Angle} {a₁ a₂ : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle},
+              Density.Lifts (Density.recenter a z) a₁ a₂ c →
+                (∃ u,
+                    ∀ (g h k l : B),
+                      Density.strong o c g h k l - Additive.ofMul (OddEndpoint.correction s χ g h k l) =
+                        Density.d₃ Density.trivial u g h k l) →
+                  StablyOnsite e F
+'Onsiteability.SignWord.corrected_prod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Resolution.select_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.schedule_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.periodic_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.corrected_detectable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.ScalarModesAt.onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.scalar_modes_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.image_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.96
+user 0.63
+sys 0.92

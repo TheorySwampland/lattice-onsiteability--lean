@@ -16,6 +16,7 @@ import Onsiteability.RegularChoice
 import Onsiteability.AfterSection
 import Onsiteability.SplitSpectator
 import Onsiteability.TextureCancel
+import Onsiteability.ImageOnsite
 
 /-!
 # Atlas 96, periodic fermionic onsiteability

@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T06:12:20Z
-real 3.93
+Checking Onsiteability at 2026-12-12T06:33:59Z
+real 1.94
 user 0.56
-sys 1.10
-Checking AuditResult at 2026-12-12T06:12:25Z
+sys 0.99
+Checking AuditResult at 2026-12-12T06:34:01Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -212,6 +212,51 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
                       Density.d₃ Density.trivial u g h k l)
 'Onsiteability.Density.Texture.exact_class' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Density.Texture.cancel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 1.52
-user 0.58
-sys 0.84
+@Texture.unit_gradient : ∀ {T : Type} [inst : AddCommGroup T] [inst_1 : DecidableEq T] [inst_2 : Fintype T] {x y : T}
+  {f : T → Address},
+  Function.Injective f →
+    x ≠ 0 →
+      y ≠ 0 →
+        x ≠ y →
+          y ≠ -x →
+            ∀ (u : T → Density.Texture.F₂),
+              Texture.unit x y f (Texture.gradient x y u) = SignWord.sg (Texture.squarePhase x y u)
+@Texture.conjugation : ∀ {G B L I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {q : L → B} {n d r : ℕ} [NeZero n] {net : Site → Region}
+  {p : Readout L I net (d * n) d n r} {V : G →* U} {f : Texture.Square n → Address} {χ : B → B → Bit},
+  (∀ (g : B) (a : L), q (g • a) = g * q a) →
+    OddEndpoint.Closed χ →
+      0 < d →
+        2 ≤ n →
+          2 * (r + d * 2) + 1 ∣ d * n →
+            Onsite e ((torus (d * n)).sup net) V →
+              Texture.RegularModes s q p V f →
+                ∃ C,
+                  ValidCircuit net (↑(torus (d * n))) (d * n) (Texture.depth d r) C ∧
+                    (∀ (i : I), Commute (↑(value C)) (p.P i)) ∧
+                      ∀ (g : G) (i : I),
+                        SignWord.OnColumn (p.P i) ((value C)⁻¹ * V g * value C)
+                          (phase
+                              (Additive.toMul
+                                (Density.total n (p.label i) (Density.Texture.density s q χ (e.rightHom g)))) *
+                            V g)
+@Texture.image_sufficient : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [Fintype B] [inst_3 : MulAction B L]
+  {e : Extension G B} {s : Section e} {F : Family G} {q : L → B} {a : B → Density.Rule L Angle} {χ : B → B → Bit},
+  Central e →
+    Admissible e F →
+      Texture.ScalarModes s F q a →
+        (∀ (g : B) (u : L), q (g • u) = g * q u) →
+          OddEndpoint.Closed χ →
+            ∀ (o : L) {z : B → Angle} {a₁ a₂ : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle},
+              Density.Lifts (Density.recenter a z) a₁ a₂ c →
+                (∃ u,
+                    ∀ (g h k l : B),
+                      Density.strong o c g h k l - Additive.ofMul (OddEndpoint.correction s χ g h k l) =
+                        Density.d₃ Density.trivial u g h k l) →
+                  StablyOnsite e F
+'Onsiteability.Texture.unit_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.conjugation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.image_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.73
+user 0.61
+sys 0.96
