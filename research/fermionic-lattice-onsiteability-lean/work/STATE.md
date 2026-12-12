@@ -323,3 +323,7 @@
 ## 局域密度与奇阶循环商群
 
 16:13–16:18 UTC。七模块净增 409 行，累计 50,115 行。`InstalledTail.reset_local` 和 `InstalledTail.common_density` 对任意有限商群解决重置和实际局域密度，前提是同一顶点次数修正。一般问题剩两次[强类与盘匹配](../output/Onsiteability/TwoLifts.lean)。[奇阶循环商群](../output/Onsiteability/OddCyclicResult.lean)的原谓词双向等价、初始盘指标等价、方形表等价均已验收。[专项 18 项](check/odd-cyclic-audit.log)和[根审计 331 项](check/result.log)限标准三项公理的子集。复用原有 `Admissible.patch`、`Transports.covariant`、`site_product_on`、`necessity` 与两次下降。锁定题库仍无可执行 Comparator 目标，未写入共享仓。
+
+## 原盘的次数比较
+
+16:19–16:30 UTC。九模块净增 502 行，累计 50,617 行。单列掩码直接证明 (3)、(5) 的格点计算，另从实际区间与盘酉逐列次数推到整体关联子和 `Vanishing.measured_grade`。见[范围](../output/Matching.md)和[专项 37 项](check/measured-grade-audit.log)。公理为标准三项的子集。仍缺实际物理盘和逐列证书的构造。

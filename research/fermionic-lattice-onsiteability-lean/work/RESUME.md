@@ -60,3 +60,5 @@
 16:12 UTC。由 `2683c15` 的逐层比较得到[四层完整的求商和支撑](../output/Onsiteability/ControlVariation.lean)，正式 49,706 行。对来源足够大的基准环面，取中心 0，目标取 `L.W (Reset.center d o)`。`Reset.cells` 给出保留门的配对。还需在半径 `(2*n*d)*(a+d+25)` 的物理框上建立输入的 `Interlaces`。物理部分用 `Admissible.patch` 和 `Transports.covariant`，载体按 `tile_cases` 及 `Paired.carrier`，正则槽按 `RegularCopy`。然后代入 `Patch.linked`、`ResetLocal` 和 `InstalledTail.sufficient`。盘匹配仍待证。
 
 16:18 UTC。由 `ee4e16e` 的四层比较取得真正的 `ResetLocal` 和 `InstalledTail.common_density`。正式 50,115 行，[根审计 331 项](check/result.log)。[奇阶循环商群双向等价](../output/Onsiteability/OddCyclicResult.lean)已核，见[专项 18 项](check/odd-cyclic-audit.log)。一般充分性从 [`Vanishing.labelled_grid`](../output/Onsiteability/InstalledTail.lean) 和 [`InstalledTail.two_lifts`](../output/Onsiteability/TwoLifts.lean) 续接。剩余为 [match.md](../input/supplement/match.md) 上端点次数与强三类、标量四相位与强四类模修正像的两次匹配。不要复查已验主干。比较须作用于完整盘级真表示与同一组区间数据，先处理圈上有向边和截断关联子的次数。
+
+16:30 UTC。由 `b481c82` 接到[数字圆盘和端点次数](../output/Matching.md)，正式 50,617 行，[专项 37 项](check/measured-grade-audit.log)。`IntervalChoice.GradedColumns` 只涉及盘和区间，现有证明给出结合子次数与强三类。物理上要把分次门表示 (2) 截到内缩盘，证明 (4) 的实际边带电路并选一条半平面弧，运回原盘。标量层应继续作 (6)–(7) 以及同一半区间作用的精确四相位。

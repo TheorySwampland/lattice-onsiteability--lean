@@ -1,0 +1,266 @@
+Checking AuditMeasuredGrade at 2026-12-12T16:29:29Z
+def Onsiteability.Plaquette.side : {A : Type} →
+  [AddCommGroup A] → Plaquette.Mask → Density.Point → (Density.Point → A) → Density.Point → A :=
+fun {A} [AddCommGroup A] F p a i =>
+  Plaquette.clip (Plaquette.edge F p) (Plaquette.diff p a) i - Plaquette.diff p (Plaquette.clip F a) i
+def Onsiteability.Plaquette.current : {A : Type} →
+  [AddCommGroup A] → Plaquette.Mask → Plaquette.Mask → (Density.Point → A) → Density.Point → A :=
+fun {A} [AddCommGroup A] F I a =>
+  Plaquette.boundary (Plaquette.clip I (Plaquette.side F Density.ey a)) fun i =>
+    -Plaquette.clip I (Plaquette.side F Density.ex a) i
+def Onsiteability.Plaquette.score : {G L A : Type} →
+  [inst : Group G] →
+    [inst_1 : AddCommGroup A] →
+      [MulAction G L] →
+        Plaquette.Mask → ℕ → Finset Density.Point → (G → G → Density.Rule L A) → G → G → Density.Config L → A :=
+fun {G L A} [Group G] [AddCommGroup A] [MulAction G L] F d S c g j x => Plaquette.cap F d S ((g * j)⁻¹ • x) (c g j)
+def Onsiteability.ColumnGrade : Region → Op → U → Density.Texture.F₂ → Prop :=
+fun R P u a => SignWord.OnColumn P (act (regionParity R) u) (SignWord.sg a * u)
+def Onsiteability.IntervalChoice.GradedColumns : {B L : Type} →
+  [inst : Group B] →
+    [MulAction B L] →
+      IntervalChoice B → Restriction B → Disk → ℕ → Arc → Cell → ℕ → (B → B → Density.Texture.Bits L) → Prop :=
+fun {B L} [Group B] [MulAction B L] t u D r I f d c =>
+  have R := u.cut.capRegion D r f I.start;
+  ∃ F l h S,
+    Plaquette.Column F l h ∧
+      l ≤ h ∧
+        Plaquette.lower l ∈ S ∧
+          Plaquette.upper h ∉ S ∧
+            ∃ T J x p x_1,
+              (∀ (g : B) (i : J),
+                  ∃ j z,
+                    x_1 j = g⁻¹ • x_1 i ∧ (conjugate (u.disk g)) (p.P j) = p.P i ∧ ColumnGrade R (p.P j) (u.disk g) z) ∧
+                ∀ (g k : B) (i : J),
+                  (conjugate (t.interval u D r I g k)) (p.P i) = p.P i ∧
+                    ColumnGrade R (p.P i) (t.interval u D r I g k) (Plaquette.score F d S c g k (x_1 i))
+Plaquette.round_column : ∀ (n : ℕ), Plaquette.Column (Plaquette.round n) (-↑n) ↑n
+@Plaquette.side_eq : ∀ {A : Type} [inst : AddCommGroup A] (F : Plaquette.Mask) (p : Density.Point)
+  (a : Density.Point → A) (i : Density.Point),
+  Plaquette.side F p a i = if F i = F (i + p) then 0 else if F i = true then -a (i + p) else a i
+@Plaquette.square_zero : ∀ {A : Type} [inst : AddCommGroup A] (a : Density.Point → A) (i : Density.Point),
+  Plaquette.boundary (Plaquette.diff Density.ey a) (fun j => -Plaquette.diff Density.ex a j) i = 0
+@Plaquette.truncate : ∀ {A : Type} [inst : AddCommGroup A] (F : Plaquette.Mask) (a : Density.Point → A)
+  (i : Density.Point),
+  Plaquette.boundary (Plaquette.clip (Plaquette.edge F Density.ey) (Plaquette.diff Density.ey a))
+      (fun j => -Plaquette.clip (Plaquette.edge F Density.ex) (Plaquette.diff Density.ex a) j) i =
+    Plaquette.current F (fun x => true) a i
+@Plaquette.side_const : ∀ {A : Type} [inst : AddCommGroup A] (F : Plaquette.Mask) (p : Density.Point) (z : A)
+  (i : Density.Point), Plaquette.side F p (fun x => z) i = Plaquette.keep (F (i + p)) z - Plaquette.keep (F i) z
+@Plaquette.seam : ∀ {A : Type} [inst : AddCommGroup A] (F : Plaquette.Mask) (z : A) (i : Density.Point),
+  Plaquette.current F Plaquette.east (fun x => z) i =
+    if i.1 = -1 then Plaquette.keep (F (i + Density.ex + Density.ey)) z - Plaquette.keep (F (i + Density.ex)) z else 0
+@Plaquette.Column.jump : ∀ {A : Type} [inst : AddCommGroup A] {F : Plaquette.Mask} {l h : ℤ},
+  Plaquette.Column F l h →
+    l ≤ h →
+      ∀ (z : A) (t : ℤ),
+        Plaquette.keep (F (0, t + 1)) z - Plaquette.keep (F (0, t)) z =
+          (if t = l - 1 then z else 0) - if t = h then z else 0
+@Plaquette.endpoints : ∀ {A : Type} [inst : AddCommGroup A] {F : Plaquette.Mask} {l h : ℤ},
+  Plaquette.Column F l h →
+    l ≤ h →
+      ∀ (z : A) (i : Density.Point),
+        Plaquette.current F Plaquette.east (fun x => z) i =
+          (if i = Plaquette.lower l then z else 0) - if i = Plaquette.upper h then z else 0
+@Plaquette.disk_endpoints : ∀ {A : Type} [inst : AddCommGroup A] (n : ℕ) (z : A) (i : Density.Point),
+  Plaquette.current (Plaquette.round n) Plaquette.east (fun x => z) i =
+    (if i = Plaquette.lower (-↑n) then z else 0) - if i = Plaquette.upper ↑n then z else 0
+@Plaquette.keep_add : ∀ {A : Type} [inst : AddCommGroup A] (b : Bool) (x y : A),
+  Plaquette.keep b (x + y) = Plaquette.keep b x + Plaquette.keep b y
+@Plaquette.sample_pull : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] (d : ℕ)
+  (x : Density.Config L) (f : Density.Rule L A) (g : G),
+  (Plaquette.sample d x) ((Density.pull g) f) = (Plaquette.sample d (g • x)) f
+@Plaquette.sample_const : ∀ {L A : Type} [inst : AddCommGroup A] (d : ℕ) (x : Density.Config L) (z : A),
+  (Plaquette.sample d x) ((Density.const L) z) = fun x => z
+@Plaquette.sample_move : ∀ {L A : Type} [inst : AddCommGroup A] (d : ℕ) (x : Density.Config L) (p : Density.Point)
+  (f : Density.Rule L A) (i : Density.Point),
+  (Plaquette.sample d x) ((Density.move p ^ d) f) i = (Plaquette.sample d x) f (i + p)
+@Plaquette.sample_diff : ∀ {L A : Type} [inst : AddCommGroup A] (d : ℕ) (x : Density.Config L) (p : Density.Point)
+  (f : Density.Rule L A),
+  (Plaquette.sample d x) ((Density.move p ^ d - 1) f) = -Plaquette.diff p ((Plaquette.sample d x) f)
+@Plaquette.arc_pull : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L]
+  (F I : Plaquette.Mask) (d : ℕ) (x : Density.Config L) (f : Density.Rule L A) (g : G),
+  (Plaquette.arcValue F I d x) ((Density.pull g) f) = (Plaquette.arcValue F I d (g • x)) f
+@Plaquette.sampled_curl : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] {d : ℕ}
+  {e a b : G → Density.Rule L A} {c : G → G → Density.Rule L A},
+  Density.Degree.BlockLift d e a b c →
+    ∀ (x : Density.Config L) (g k : G),
+      (Plaquette.sample d x) (Density.d₁ Density.pull a g k) =
+          Plaquette.diff Density.ey ((Plaquette.sample d x) (c g k)) ∧
+        (Plaquette.sample d x) (Density.d₁ Density.pull b g k) =
+          -Plaquette.diff Density.ex ((Plaquette.sample d x) (c g k))
+@Plaquette.defect_current : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] {d : ℕ}
+  {e a b : G → Density.Rule L A} {c : G → G → Density.Rule L A},
+  Density.Degree.BlockLift d e a b c →
+    ∀ (F : Plaquette.Mask) (x : Density.Config L) (g k : G),
+      Plaquette.diskValue F d a b k x - Plaquette.diskValue F d a b (g * k) x + Plaquette.diskValue F d a b g (k • x) =
+        (Plaquette.arcValue F (fun x => true) d x) (c g k)
+@Plaquette.arc_coboundary : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L]
+  {c : G → G → Density.Rule L A} (F I : Plaquette.Mask) (d : ℕ) (x : Density.Config L) (g j k : G),
+  (Plaquette.arcValue F I d x) (c j k) - (Plaquette.arcValue F I d x) (c (g * j) k) +
+        (Plaquette.arcValue F I d x) (c g (j * k)) -
+      (Plaquette.arcValue F I d (k • x)) (c g j) =
+    (Plaquette.arcValue F I d x) (Density.d₂ Density.pull c g j k)
+@Plaquette.arc_degree : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L]
+  {e : G → Density.Rule L A} {c : G → G → Density.Rule L A} {F : Plaquette.Mask} {l h : ℤ}
+  {a₀ b₀ : G → Density.Rule L A},
+  Density.Degree.Lifts e a₀ b₀ c →
+    ∀ (o : L),
+      Plaquette.Column F l h →
+        l ≤ h →
+          ∀ (d : ℕ) (x : Density.Config L) (g j k : G) (i : Density.Point),
+            (Plaquette.arcValue F Plaquette.east d x) (c j k) i -
+                    (Plaquette.arcValue F Plaquette.east d x) (c (g * j) k) i +
+                  (Plaquette.arcValue F Plaquette.east d x) (c g (j * k)) i -
+                (Plaquette.arcValue F Plaquette.east d (k • x)) (c g j) i =
+              (if i = Plaquette.lower l then Density.Degree.strong o c g j k else 0) -
+                if i = Plaquette.upper h then Density.Degree.strong o c g j k else 0
+@ColumnGrade.shift : ∀ {P Q : Op} {v : U}, (conjugate v) P = Q → Q * ↑v = ↑v * P
+@ColumnGrade.stay : ∀ {P : Op} {v : U}, (conjugate v) P = P → Commute (↑v) P
+@ColumnGrade.mul : ∀ {R : Region} {P Q : Op} {u v : U} {a b : Density.Texture.F₂},
+  ColumnGrade R Q u a → ColumnGrade R P v b → (conjugate v) P = Q → ColumnGrade R P (u * v) (a + b)
+@ColumnGrade.inv : ∀ {R : Region} {P Q : Op} {u : U} {a : Density.Texture.F₂},
+  ColumnGrade R P u a → (conjugate u) P = Q → ColumnGrade R Q u⁻¹ (-a)
+@ColumnGrade.conjugated : ∀ {R : Region} {P Q : Op} {u v : U} {a b : Density.Texture.F₂},
+  ColumnGrade R P u a → ColumnGrade R P v b → (conjugate u) P = Q → (conjugate v) P = P → ColumnGrade R Q (act u v) b
+@ColumnGrade.full : ∀ {R : Region} {u : U} {a : Density.Texture.F₂} {I : Type} [inst : Fintype I] {S : Region}
+  (q : Resolution S I), (∀ (i : I), ColumnGrade R (q.P i) u a) → EndDegree R u (Multiplicative.ofAdd a)
+@hold_mul : ∀ {P : Op} {u v : U}, (conjugate u) P = P → (conjugate v) P = P → (conjugate (u * v)) P = P
+@hold_conjugate : ∀ {P Q : Op} {u v : U}, (conjugate u) P = Q → (conjugate v) P = P → (conjugate (act u v)) Q = Q
+@hold_inv : ∀ {P : Op} {u : U}, (conjugate u) P = P → (conjugate u⁻¹) P = P
+@ColumnGrade.associator : ∀ {B : Type} [inst : Group B] {R : Region} {P Q : Op} {D : B → U} {C : B → B → U} {g h k : B}
+  {a b c d z : Density.Texture.F₂},
+  (conjugate (D g)) P = Q →
+    ColumnGrade R P (D g) z →
+      (conjugate (C (g * h) k)) Q = Q →
+        (conjugate (C h k)) P = P →
+          (conjugate (C g (h * k))) Q = Q →
+            ColumnGrade R Q (C g h) a →
+              ColumnGrade R Q (C (g * h) k) b →
+                ColumnGrade R P (C h k) c →
+                  ColumnGrade R Q (C g (h * k)) d → ColumnGrade R Q (gamma D C g h k) (a + b - (c + d))
+@ColumnGrade.measure : ∀ {B : Type} [inst : Group B] {R : Region} {D : B → U} {C : B → B → U} {I : Type}
+  [inst_1 : Fintype I] {T : Region} (p : Resolution T I),
+  (∀ (g : B) (i : I), ∃ j a, (conjugate (D g)) (p.P j) = p.P i ∧ ColumnGrade R (p.P j) (D g) a) →
+    ∀ (t : B → B → I → Density.Texture.F₂),
+      (∀ (g h : B) (i : I), (conjugate (C g h)) (p.P i) = p.P i ∧ ColumnGrade R (p.P i) (C g h) (t g h i)) →
+        ∀ (g h k : B) (z : Density.Texture.F₂),
+          (∀ (i j : I), (conjugate (D g)) (p.P j) = p.P i → t g h i + t (g * h) k i - (t h k j + t g (h * k) i) = z) →
+            EndDegree R (gamma D C g h k) (Multiplicative.ofAdd z)
+@Plaquette.cap_degree : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L]
+  {F : Plaquette.Mask} {l h : ℤ} {S : Finset Density.Point} {e a b : G → Density.Rule L A}
+  {c : G → G → Density.Rule L A},
+  Density.Degree.Lifts e a b c →
+    ∀ (o : L),
+      Plaquette.Column F l h →
+        l ≤ h →
+          Plaquette.lower l ∈ S →
+            Plaquette.upper h ∉ S →
+              ∀ (d : ℕ) (x : Density.Config L) (g j k : G),
+                Plaquette.cap F d S x (c j k) - Plaquette.cap F d S x (c (g * j) k) +
+                      Plaquette.cap F d S x (c g (j * k)) -
+                    Plaquette.cap F d S (k • x) (c g j) =
+                  Density.Degree.strong o c g j k
+@Plaquette.score_gamma : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L]
+  {F : Plaquette.Mask} {l h : ℤ} {S : Finset Density.Point} {e a b : G → Density.Rule L A}
+  {c : G → G → Density.Rule L A},
+  Density.Degree.Lifts e a b c →
+    ∀ (o : L),
+      Plaquette.Column F l h →
+        l ≤ h →
+          Plaquette.lower l ∈ S →
+            Plaquette.upper h ∉ S →
+              ∀ (d : ℕ) (x : Density.Config L) (g j k : G),
+                Plaquette.score F d S c g j x + Plaquette.score F d S c (g * j) k x -
+                    (Plaquette.score F d S c j k (g⁻¹ • x) + Plaquette.score F d S c g (j * k) x) =
+                  -Density.Degree.strong o c g j k
+@Plaquette.degree_of_columns : ∀ {B L I : Type} [inst : Group B] [inst_1 : MulAction B L] [inst_2 : Fintype I]
+  {F : Plaquette.Mask} {l h : ℤ} {S : Finset Density.Point} {R T : Region} {e a b : B → Density.Texture.Bits L}
+  {c : B → B → Density.Texture.Bits L} {D : B → U} {C : B → B → U} (p : Resolution T I) (x : I → Density.Config L),
+  Density.Degree.Lifts e a b c →
+    ∀ (o : L),
+      Plaquette.Column F l h →
+        l ≤ h →
+          Plaquette.lower l ∈ S →
+            Plaquette.upper h ∉ S →
+              ∀ (d : ℕ),
+                (∀ (g : B) (i : I),
+                    ∃ j z, x j = g⁻¹ • x i ∧ (conjugate (D g)) (p.P j) = p.P i ∧ ColumnGrade R (p.P j) (D g) z) →
+                  (∀ (g k : B) (i : I),
+                      (conjugate (C g k)) (p.P i) = p.P i ∧
+                        ColumnGrade R (p.P i) (C g k) (Plaquette.score F d S c g k (x i))) →
+                    ∀ (g j k : B),
+                      EndDegree R (gamma D C g j k) (Multiplicative.ofAdd (Density.Degree.strong o c g j k))
+@Plaquette.binary_additive : ∀ {B : Type} [inst : Group B] (ρ : B → B → Bit) (g j k : B),
+  Multiplicative.toAdd (binaryBoundary ρ g j k) =
+    Density.d₂ Density.trivial (fun i j => -Multiplicative.toAdd (ρ i j)) g j k
+@Plaquette.third_zero : ∀ {B L : Type} [inst : Group B] [inst_1 : MulAction B L] {R : Region}
+  {e a b : B → Density.Texture.Bits L} {c : B → B → Density.Texture.Bits L} {D : B → U} {C : B → B → U},
+  Density.Degree.Lifts e a b c →
+    ∀ (o : L),
+      (∃ ρ, ∀ (g j k : B), EndDegree R (gamma D C g j k) (binaryBoundary ρ g j k)) →
+        (∀ (g j k : B), EndDegree R (gamma D C g j k) (Multiplicative.ofAdd (Density.Degree.strong o c g j k))) →
+          Density.Degree.StrongZero c
+@IntervalChoice.GradedColumns.measure : ∀ {B L : Type} [inst : Group B] [inst_1 : MulAction B L]
+  {v a b : B → Density.Texture.Bits L} {c : B → B → Density.Texture.Bits L} {t : IntervalChoice B} {u : Restriction B}
+  {D : Disk} {r d : ℕ} {I : Arc} {m : Cell},
+  t.GradedColumns u D r I m d c →
+    Density.Degree.Lifts v a b c →
+      ∀ (o : L), t.HasDegree u D r I m fun g j k => Multiplicative.ofAdd (Density.Degree.strong o c g j k)
+@Vanishing.measured_grade : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  {e : Extension G B} {s : Section e} {f : Family G} {v a b : B → Density.Texture.Bits L}
+  {c : B → B → Density.Texture.Bits L} [Finite B],
+  Vanishing s f →
+    Central e →
+      Admissible e f →
+        Density.Degree.Lifts v a b c →
+          ∀ (o : L) (d : ℕ),
+            (∀ (r₀ : ℕ),
+                ∃ r ≥ r₀,
+                  ∀ N ≥ r,
+                    ∃ D u I t,
+                      D.Large N ∧
+                        u.Agrees D r f s ∧
+                          u.BoundaryValid D r f s ∧
+                            D.Long N I ∧ t.Factors u D r I f.cell ∧ t.GradedColumns u D r I f.cell d c) →
+              Density.Degree.StrongZero c
+'Onsiteability.Plaquette.round_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.side_eq' depends on axioms: [propext]
+'Onsiteability.Plaquette.square_zero' depends on axioms: [propext]
+'Onsiteability.Plaquette.truncate' depends on axioms: [propext]
+'Onsiteability.Plaquette.side_const' depends on axioms: [propext]
+'Onsiteability.Plaquette.seam' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Column.jump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.disk_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.keep_add' depends on axioms: [propext]
+'Onsiteability.Plaquette.sample_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.sample_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.sample_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.sample_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.arc_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.sampled_curl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.defect_current' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.arc_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.arc_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnGrade.shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnGrade.stay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnGrade.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnGrade.inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnGrade.conjugated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnGrade.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.hold_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.hold_conjugate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.hold_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnGrade.associator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ColumnGrade.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.cap_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.score_gamma' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.degree_of_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.binary_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.third_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.GradedColumns.measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.measured_grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.33
+user 0.51
+sys 0.80

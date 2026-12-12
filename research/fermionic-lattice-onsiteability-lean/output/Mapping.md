@@ -341,3 +341,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Odd cyclic quotient · 奇阶循环商群
 
 [The original equivalence](../input/atlas/source/entry.md) on this subclass is [`atlas96_odd_cyclic`](Onsiteability/OddCyclicResult.lean). See the [proof map](Descent.md#odd-cyclic-quotient--奇阶循环商群的完整等价), [physical density](Onsiteability/ResetLocal.lean), [remaining tests](Onsiteability/TwoLifts.lean) and [audit](../work/check/odd-cyclic-audit.log). 覆盖所有满足主候选定义的奇阶循环商群输入。保留完整盘级宇称和稳定化时点，未换用晚扩充读法。
+
+## Endpoint degree · 数字圆盘的左端次数
+
+[Match (1)–(5)](../input/supplement/match.md#次数的算符实现) maps to [the two-point identity and grade on every column](Matching.md), [conditional comparison](Onsiteability/MeasuredGrade.lean) and [audit](../work/check/measured-grade-audit.log). 尚须在足够大的物理圆盘上构造具备这些逐列性质的实际酉。

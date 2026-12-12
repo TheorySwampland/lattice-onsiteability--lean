@@ -220,3 +220,7 @@
 ## 读出与单设备
 
 15:10–15:31 UTC。继续使用本机已查分次代数和量子电路项目的适用性结论。实际需要本工程的指定生成元、完整宇称、偶不变参考射线和逐列等式。直接调用 `Pack.regular_projection`、`joint_readout`、`Majorana.exchange`、`exchange_boson`、`Reference.tensor`、`local_product_action`、`Readout.circuit`、`scalar_lift`，以及锁定 Mathlib 的 `List.Perm.prod_eq'`。仅增加这些接口之间的证明。未导入新依赖。
+
+## 数字圆盘的格点边界
+
+16:20 UTC。检索 Lean 的离散 Stokes、格点面边和分次 onsiteability 结果。[LeanStokes](https://github.com/d0d1/lean-stokes-theorem/blob/main/README.md) 的主对象是光滑奇异立方体与微分形式，文档列明 Lean 4.29.1 和 Mathlib v4.29.1，仓库标识 [GPL-3.0](https://github.com/d0d1/lean-stokes-theorem/blob/main/LICENSE)。没有采用该源码。这里需要任意加法群上保留边和单列掩码的差、物理列投影和同一关联子的端帽次数。复用本单元 `Density.Degree.BlockLift`、`Resolution.ext_right`、`Vanishing.measurements` 以及 Mathlib 有限和。此次定向检索没有发现可替代这一整段的现成声明。
