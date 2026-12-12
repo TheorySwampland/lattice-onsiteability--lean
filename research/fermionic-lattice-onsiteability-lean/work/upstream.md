@@ -120,3 +120,7 @@
 ## 路径与闭上链
 
 09:05–09:10 UTC。按公开源码索引核对 [GDM 2020 GridWalk](https://github.com/google-deepmind/formal-papers-2020/blob/fd59c33d2d81bbcb52241791c1cda550048191c8/arxiv/2007.08123/Papers/arxiv_2007_08123/GridWalk.lean)，其对象是网格极值点查询，引入 Cslib 亦不解决弧长取整和带内小门。公开检索未定位能直接代入本题奇端点公式的 Lean 实现。直接使用 [Mathlib Relation.ReflTransGen](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Logic/Relation.lean#L490) 的 `single`、`head` 和此前的 `Route.of_walk`、`Disk.Large.anchor`、`Cut.interior_small`。按补稿 comparison.md 接入既有 `OddEndpoint.regular_choice`。
+
+## 两端支撑与标量
+
+09:10–09:18 UTC。复用此前锁定实现中的 `DiskQCA.both`、`Spreads.patch`、`SeparatedProduct.mul`、`LocalEven.inf` 与 `scalar_unitary_of_empty`，结合原题非交换恒等式 `nu_total`。直接使用 Mathlib 的复范数、整数提升和有限集格。参照补稿 pentagon.md (2)、(9)，本轮未新增外部依赖。

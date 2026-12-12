@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T09:09:35Z
-real 3.70
-user 0.60
-sys 1.11
-Checking AuditResult at 2026-12-12T09:09:39Z
+Checking Onsiteability at 2026-12-12T09:17:20Z
+real 1.34
+user 0.49
+sys 0.80
+Checking AuditResult at 2026-12-12T09:17:21Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -852,6 +852,98 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.slot_path' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.OddEndpoint.uniform_adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.vanishing_iff_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 1.80
-user 0.77
-sys 0.91
+@IntervalChoice.delta_left : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B} {a : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            ∀ (g h k l : B),
+              LocalEven ((a.cut.capSites D (2 * bufferNat r) I.start).sup (a.cut.net D r F.cell))
+                (i.deltaL a D r I g h k l)
+@IntervalChoice.delta_right : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B} {a : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            ∀ (g h k l : B),
+              LocalEven ((a.cut.capSites D (2 * bufferNat r) (I.start + I.length)).sup (a.cut.net D r F.cell))
+                ((i.deltaL a D r I g h k l)⁻¹ * delta a.disk (i.interval a D r I) (i.interval a D r I) g h k l)
+@IntervalChoice.four_unique : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B} {a : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            i.EvenAssociators a D r I F.cell → ∃! z, ∀ (g h k l : B), i.four a D r I g h k l = phase (z g h k l)
+@IntervalChoice.automatic_support : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r R : ℕ} {i : IntervalChoice B} {a : Restriction B} {t : ℝ},
+  D.Large R →
+    beltBound r ≤ R →
+      D.Long R I →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            i.Factors a D r I F.cell →
+              buffer R ≤ t →
+                t + buffer R ≤ I.length →
+                  have a' := a.retained D r a.boundary;
+                  ∃ j,
+                    j.split = t ∧
+                      j.Factors a' D R I F.cell ∧
+                        OddEndpoint.Room j R ∧
+                          j.EndpointSupport a' D R I F.cell ∧
+                            (i.EvenAssociators a D r I F.cell → j.EvenAssociators a' D R I F.cell) ∧
+                              j.cochain = i.cochain ∧
+                                j.interval a' D R I = i.interval a D r I ∧
+                                  j.deltaL a' D R I = i.deltaL a D r I ∧ j.four a' D R I = i.four a D r I
+@vanishing_iff_computed : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G},
+  Vanishing s F ↔
+    ∃ r,
+      0 < r ∧
+        ∀ (D : Disk),
+          D.Large r →
+            ∃ a,
+              a.Agrees D r F s ∧
+                (∀ (g h : B),
+                    ValidCircuit (a.cut.net D r F.cell) (↑(a.cut.belt D r)) 0 r (a.boundary g h) ∧
+                      value (a.boundary g h) = a.omegaBoundary D r F s g h) ∧
+                  ∀ (I : Arc),
+                    D.Long r I → ∃ i, i.Factors a D r I F.cell ∧ i.EvenAssociators a D r I F.cell ∧ i.Coboundary a D r I
+@vanishing_iff_computed_correction : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} [Finite B],
+  Central e →
+    (Vanishing s F ↔
+      ∃ r,
+        0 < r ∧
+          ∀ (D : Disk),
+            D.Large r →
+              ∃ a,
+                a.Agrees D r F s ∧
+                  (∀ (g h : B),
+                      ValidCircuit (a.cut.net D r F.cell) (↑(a.cut.belt D r)) 0 r (a.boundary g h) ∧
+                        value (a.boundary g h) = a.omegaBoundary D r F s g h) ∧
+                    ∀ (I : Arc),
+                      D.Long r I →
+                        ∃ i,
+                          i.Factors a D r I F.cell ∧
+                            i.EvenAssociators a D r I F.cell ∧
+                              ∃ χ,
+                                OddEndpoint.Closed χ ∧
+                                  ∃ w,
+                                    ∀ (g h k l : B),
+                                      i.four a D r I g h k l * phase (OddEndpoint.correction s χ g h k l) =
+                                        phase (d3 w g h k l))
+'Onsiteability.IntervalChoice.delta_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.delta_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.four_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.automatic_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.vanishing_iff_computed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.vanishing_iff_computed_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.60
+user 0.74
+sys 0.78

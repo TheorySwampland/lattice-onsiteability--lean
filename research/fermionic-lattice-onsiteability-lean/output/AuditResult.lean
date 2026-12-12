@@ -211,3 +211,16 @@ open Onsiteability
 #print axioms slot_path
 #print axioms OddEndpoint.uniform_adjust
 #print axioms vanishing_iff_correction
+
+#check @IntervalChoice.delta_left
+#check @IntervalChoice.delta_right
+#check @IntervalChoice.four_unique
+#check @IntervalChoice.automatic_support
+#check @vanishing_iff_computed
+#check @vanishing_iff_computed_correction
+#print axioms IntervalChoice.delta_left
+#print axioms IntervalChoice.delta_right
+#print axioms IntervalChoice.four_unique
+#print axioms IntervalChoice.automatic_support
+#print axioms vanishing_iff_computed
+#print axioms vanishing_iff_computed_correction

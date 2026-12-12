@@ -1,0 +1,156 @@
+Checking AuditEndpointGeometry at 2026-12-12T09:17:18Z
+def Onsiteability.Cut.endpoint : Cut → Disk → ℕ → Cell → ℝ → Region :=
+fun d D r c t => (d.capSites D (2 * bufferNat r) t).sup (d.net D r c)
+def Onsiteability.IntervalChoice.EndpointSupport : {B : Type} →
+  [Group B] → IntervalChoice B → Restriction B → Disk → ℕ → Arc → Cell → Prop :=
+fun {B} [Group B] i a D r I c =>
+  ∀ (g h k l : B),
+    LocalEven (a.cut.endRegion D r c I.start) (i.deltaL a D r I g h k l) ∧
+      LocalEven (a.cut.endRegion D r c (I.start + I.length))
+        ((i.deltaL a D r I g h k l)⁻¹ * delta a.disk (i.interval a D r I) (i.interval a D r I) g h k l)
+def Onsiteability.IntervalChoice.four : {B : Type} →
+  [Group B] → IntervalChoice B → Restriction B → Disk → ℕ → Arc → B → B → B → B → U :=
+fun {B} [Group B] i a D r I => nu a.disk (i.interval a D r I) i.leftPart i.gammaL
+@Disk.cap_close : ∀ {D : Disk} {r j R : ℕ} {x y : Site} {a : ℝ},
+  x ∈ D.cap r a → close j x y → r + 8 * j ≤ R → 2 * ↑R ≤ D.radius → y ∈ D.cap R a
+@Bidirectional.at_cap : ∀ {D : Disk} {r j R : ℕ} {d : Cut} {a : ℝ} {n : Site → Region} {u v : U},
+  Bidirectional n d.inside j u →
+    Geometric n →
+      LocalEven ((d.capSites D r a).sup n) v →
+        r + 8 * j ≤ R → 2 * ↑R ≤ D.radius → LocalEven ((d.capSites D R a).sup n) (act u v)
+@IntervalChoice.Factors.interval_range : ∀ {B : Type} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B}
+  {a : Restriction B} {c : Cell},
+  i.Factors a D r I c → ∀ (g k : B), Bidirectional (a.cut.net D r c) a.cut.inside (2 * (r * r)) (i.interval a D r I g k)
+@IntervalChoice.Factors.split_caps : ∀ {B : Type} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B}
+  {a : Restriction B} {c : Cell} {t : ℝ},
+  i.Factors a D r I c →
+    ∀ (hd : D.Large r),
+      buffer r / 2 ≤ t →
+        t + buffer r ≤ I.length →
+          ∀ (g k : B),
+            have n := a.cut.net D r c;
+            ∃ u v,
+              i.interval a D r I g k = u * v ∧
+                LocalEven ((a.cut.leftArena c hd I).sup n) u ∧
+                  LocalEven ((a.cut.rightArena c hd I).sup n) v ∧
+                    Bidirectional n a.cut.inside (4 * (r * r)) u ∧
+                      (t = buffer r / 2 → LocalEven ((a.cut.capSites D (bufferNat r) I.start).sup n) u) ∧
+                        (t = I.length - buffer r →
+                          LocalEven ((a.cut.capSites D (bufferNat r) (I.start + I.length)).sup n) v)
+@difference_tail : ∀ {A : Type} [inst : Group A] (F H u v : A),
+  (act F u * (act H u)⁻¹)⁻¹ * (act F (u * v) * (act H (u * v))⁻¹) = act (act H u * F) v * (act (act H u * H) v)⁻¹
+@IntervalChoice.delta_left : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B} {a : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            ∀ (g h k l : B),
+              LocalEven ((a.cut.capSites D (2 * bufferNat r) I.start).sup (a.cut.net D r F.cell))
+                (i.deltaL a D r I g h k l)
+@IntervalChoice.delta_right : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B} {a : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            ∀ (g h k l : B),
+              LocalEven ((a.cut.capSites D (2 * bufferNat r) (I.start + I.length)).sup (a.cut.net D r F.cell))
+                ((i.deltaL a D r I g h k l)⁻¹ * delta a.disk (i.interval a D r I) (i.interval a D r I) g h k l)
+@Disk.Long.caps : ∀ {D : Disk} {r : ℕ} {I : Arc},
+  D.Long r I → Disjoint (D.cap (2 * bufferNat r) I.start) (D.cap (2 * bufferNat r) (I.start + I.length))
+@Cut.separate_endpoints : ∀ {D : Disk} {r : ℕ} {I : Arc} (d : Cut) (c : Cell),
+  D.Long r I → Disjoint (d.endpoint D r c I.start) (d.endpoint D r c (I.start + I.length))
+@IntervalChoice.four_scalar : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B} {a : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            i.EvenAssociators a D r I F.cell → ∀ (g h k l : B), ∃ z, i.four a D r I g h k l = phase z
+@IntervalChoice.four_unique : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B} {a : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            i.EvenAssociators a D r I F.cell → ∃! z, ∀ (g h k l : B), i.four a D r I g h k l = phase (z g h k l)
+@IntervalChoice.automatic_support : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r R : ℕ} {i : IntervalChoice B} {a : Restriction B} {t : ℝ},
+  D.Large R →
+    beltBound r ≤ R →
+      D.Long R I →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            i.Factors a D r I F.cell →
+              buffer R ≤ t →
+                t + buffer R ≤ I.length →
+                  have a' := a.retained D r a.boundary;
+                  ∃ j,
+                    j.split = t ∧
+                      j.Factors a' D R I F.cell ∧
+                        OddEndpoint.Room j R ∧
+                          j.EndpointSupport a' D R I F.cell ∧
+                            (i.EvenAssociators a D r I F.cell → j.EvenAssociators a' D R I F.cell) ∧
+                              j.cochain = i.cochain ∧
+                                j.interval a' D R I = i.interval a D r I ∧
+                                  j.deltaL a' D R I = i.deltaL a D r I ∧ j.four a' D R I = i.four a D r I
+@vanishing_iff_computed : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G},
+  Vanishing s F ↔
+    ∃ r,
+      0 < r ∧
+        ∀ (D : Disk),
+          D.Large r →
+            ∃ a,
+              a.Agrees D r F s ∧
+                (∀ (g h : B),
+                    ValidCircuit (a.cut.net D r F.cell) (↑(a.cut.belt D r)) 0 r (a.boundary g h) ∧
+                      value (a.boundary g h) = a.omegaBoundary D r F s g h) ∧
+                  ∀ (I : Arc),
+                    D.Long r I → ∃ i, i.Factors a D r I F.cell ∧ i.EvenAssociators a D r I F.cell ∧ i.Coboundary a D r I
+@vanishing_iff_computed_correction : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} [Finite B],
+  Central e →
+    (Vanishing s F ↔
+      ∃ r,
+        0 < r ∧
+          ∀ (D : Disk),
+            D.Large r →
+              ∃ a,
+                a.Agrees D r F s ∧
+                  (∀ (g h : B),
+                      ValidCircuit (a.cut.net D r F.cell) (↑(a.cut.belt D r)) 0 r (a.boundary g h) ∧
+                        value (a.boundary g h) = a.omegaBoundary D r F s g h) ∧
+                    ∀ (I : Arc),
+                      D.Long r I →
+                        ∃ i,
+                          i.Factors a D r I F.cell ∧
+                            i.EvenAssociators a D r I F.cell ∧
+                              ∃ χ,
+                                OddEndpoint.Closed χ ∧
+                                  ∃ w,
+                                    ∀ (g h k l : B),
+                                      i.four a D r I g h k l * phase (OddEndpoint.correction s χ g h k l) =
+                                        phase (d3 w g h k l))
+'Onsiteability.Disk.cap_close' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Bidirectional.at_cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.Factors.interval_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.Factors.split_caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.difference_tail' depends on axioms: [propext]
+'Onsiteability.IntervalChoice.delta_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.delta_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Disk.Long.caps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.separate_endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.four_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.four_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.automatic_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.vanishing_iff_computed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.vanishing_iff_computed_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.38
+user 0.50
+sys 0.85

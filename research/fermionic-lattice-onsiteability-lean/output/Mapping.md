@@ -175,3 +175,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Correction criterion · 奇端点判据
 
 [Comparison (4)–(6)](../input/supplement/comparison.md#奇端点和式-60) maps to [actual paths, one shared extension and the equivalence](Interval.md#odd-endpoints--兼容于非分裂扩张的奇端点). [Final types](../work/check/correction-criterion-audit.log). 从完整计算的四元酉乘指定符号等于三上链余边界，构造原题的相容消失见证。主读法下不再需要额外假定补位通路或原电路深度留有余量。
+
+## Endpoint scalar · 左右差异算子与实际标量
+
+[Pentagon (2), (3), (9)](../input/supplement/pentagon.md) map to [two support estimates](Onsiteability/DeltaSupport.lean), [scalarity and uniqueness](Onsiteability/EndpointScalar.lean) and [removal of derived tests in both equivalent criteria](Onsiteability/ComputedCriterion.lean). [Support bounds](Interval.md#endpoint-support--自动端点支撑与标量性) and [audit](../work/check/endpoint-geometry.log). 原区间算子不动，左右差异估计分别用两次重分。未假设分解自动给出偶关联子，未假设标量自动平凡。

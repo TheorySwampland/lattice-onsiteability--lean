@@ -155,3 +155,7 @@
 ## 真实通路与奇端点判据
 
 09:05–09:10 UTC。四模块增编 242 行，累计 24,341 行。已证任意合规分点的内侧正则通路，统一扩大原盘并吸收任意二元闭上链修正，得 `vanishing_iff_correction`。[专项八项](check/correction-criterion-audit.log)和[根九十三项](check/result.log)只有标准三项公理。见[作用域](../output/Interval.md#odd-endpoints--兼容于非分裂扩张的奇端点)。接下来处理既有区间条件下的端点支撑和相位标量性。
+
+## 式 (60) 的端点界与式 (57) 的标量性
+
+09:10–09:19 UTC。八模块增编 528 行，累计 24,869 行。`IntervalChoice.four_unique` 不预设任何相位，给出完整偶关联子条件下的唯一四元标量。`automatic_support` 证明可增界实现原端点支撑，`vanishing_iff_computed` 及其带奇端点修正版消去可导出的两项检验。[十四项专项审计](check/endpoint-geometry.log)和[九十九项根审计](check/result.log)均只见标准三项公理。下一步核验五对象的四上闭链恒等式。

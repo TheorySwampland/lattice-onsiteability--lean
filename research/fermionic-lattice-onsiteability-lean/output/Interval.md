@@ -35,3 +35,19 @@ Here the exponents denote binary values. Both signs are present in [OddEndpoint.
 [vanishing_iff_correction](Onsiteability/CorrectionCriterion.lean) shows that in the disk-level convention the corrected coboundary test gives exactly `Vanishing`. The forward implication uses $\chi=0$. The reverse constructs a new simultaneous witness with the supplied correction. The comparison still requires the actual interval, even associators and endpoint discrepancies in the statement. [Audit](../work/check/correction-criterion-audit.log).
 
 [补稿 (4)–(6)](../input/supplement/comparison.md#奇端点和式-60)中的路径与两层余量现在均可构造。该等价没有更换题面，亦没有把相位检验改为任意标量。双盘之间比较出二上闭链及相对相位仍是另一步。
+
+## Endpoint support · 自动端点支撑与标量性
+
+[CapSpread](Onsiteability/CapSpread.lean) follows a finite propagation of range $j$ on the entire disk. A cap of radius $k$ grows to radius $k+8j$ while the new radius is at most half the disk radius. [IntervalRange](Onsiteability/IntervalRange.lean) bounds each disk lift by $r^2$ and each interval by $2r^2$, using the two half circuits separately. Put $B_r=100(r+1)^2$ and retain the net of the original disk. The two endpoint regions of radius $2B_r$ are disjoint because the arc and the omitted arc have length at least $4B_r$ each.
+
+[CapSplit](Onsiteability/CapSplit.lean) and [DeltaSupport](Onsiteability/DeltaSupport.lean) estimate the **same** discrepancy at two divisions. With $F=O_{g,h}D_{gh}$, $H=D_gD_h$, write $d(X)=[F](X)[H](X)^{-1}$. At the first division $X=uv$ the operator $u$ lies in the left cap of radius $B_r$. At the other division the right half $v$ lies in the right cap of radius $B_r$. The left discrepancy is exactly $d(u)$ at either division. Its quotient in $d(X)$ is
+$$
+d(u)^{-1}d(uv)=\big[[H](u)F\big](v)\,\big[[H](u)H\big](v)^{-1}.
+$$
+The auxiliary left circuit has depth and gate diameter at most $2r$. The larger conjugator in this expression has propagation at most $11r^2$, and $8\cdot11r^2\le B_r$. Thus both discrepancies are supported in their respective enlarged caps. The original endpoint adjustments may individually be odd.
+
+[EndpointScalar](Onsiteability/EndpointScalar.lean) splits the numerator and denominator of the whole-interval identity into products at these two disjoint ends. The left factor of the ratio equals (57). Since the total ratio is one and the local intersection is scalar, there exists a **unique** function of four group elements taking values in the circle. This requires the actual factors and an even endpoint decomposition of the associator. The phase test and the explicit endpoint support test are not premises.
+
+[AutomaticSupport](Onsiteability/AutomaticSupport.lean) converts the enlarged caps to the exact support predicate by increasing the common bound and retaining the original disk. [ComputedCriterion](Onsiteability/ComputedCriterion.lean) gives equivalent forms of `Vanishing` where the exact circuit equations imply the index test and the other clauses imply the support test after increasing the bound. Both versions keep the same interval cochain in the even-associator and phase conditions. [Audit](../work/check/endpoint-geometry.log).
+
+端点半径的放大是证明的一步。原固定半径下得到的是半径 $2B_r$ 的支撑界；扩大统一常数后，才满足定义中的 `EndpointSupport`。即使不预设该检验，(57) 也已逐点为唯一标量。标量性本身不蕴含余边界性。
