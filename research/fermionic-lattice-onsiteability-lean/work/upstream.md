@@ -104,3 +104,7 @@
 ## 块路径和偶门调度
 
 08:12–08:22 UTC。接用已核 PaperLib 分块结果和 Mathlib 的 `List.IsChain`、`List.Pairwise`、`Finset.sup_union`。本单元早先的 `Route.pair_layers` 以相邻边反序取伴随；这里用同样的排层方式处理任意翻转模式，每步保留块上的宇称符号。TNLean 的普通自旋链路径未涉及奇块实现子的分次符号。
+
+## 弧长传播
+
+08:23–08:31 UTC。查锁定 Mathlib 的 [Complex.norm_sub_sq_eq_norm_sub_norm_sq_add](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/SpecialFunctions/Complex/Arg.lean#L92)、[Real.mul_abs_le_abs_sin](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/SpecialFunctions/Trigonometric/Bounds.lean#L95)、`Real.sin_sub_int_mul_pi` 和 `existsUnique_sub_zsmul_mem_Ioc`，均直接使用。带内传播和截断用自身必要性证明中的 `circuit_lightCone`，同时比较前后两套有限窗口。

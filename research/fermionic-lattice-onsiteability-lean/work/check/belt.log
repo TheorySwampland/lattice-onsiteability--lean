@@ -1,0 +1,91 @@
+Checking AuditBelt at 2026-12-12T08:30:02Z
+def Onsiteability.Cut.IndexOne : Cut → Disk → ℕ → Cell → U → Prop :=
+fun d D r c u =>
+  ∀ (t : ℝ),
+    IndexOneAt ((d.belt D r).sup (d.net D r c)) ((d.strip D r (t - buffer r) (buffer r)).sup (d.net D r c))
+      ((d.strip D r t (buffer r)).sup (d.net D r c)) u
+def Onsiteability.Restriction.BoundaryValid : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] → Restriction B → Disk → ℕ → Family G → {e : Extension G B} → Section e → Prop :=
+fun {G B} [Group G] [Group B] a D r F {e} s =>
+  ∀ (g h : B),
+    a.cut.IndexOne D r F.cell (a.omegaBoundary D r F s g h) ∧
+      ValidCircuit (a.cut.net D r F.cell) (↑(a.cut.belt D r)) 0 r (a.boundary g h) ∧
+        value (a.boundary g h) = a.omegaBoundary D r F s g h
+@CircleNet.Range.segment : ∀ {s : CircleNet} {u : U} {w a b : ℝ},
+  s.Range u w →
+    0 ≤ w →
+      a + 2 * w ≤ b →
+        b + 6 * w ≤ a + s.period →
+          Cut.Segment u (s.arc a b) (s.arc (a + w) (b - w)) (s.left w a) (s.right w a) (s.band w a) (s.outsideL w a)
+            (s.outsideR w a) (s.right w b) (s.left w b) (s.band w b) (s.outsideR w b) (s.outsideL w b)
+@CircleNet.Range.constant : ∀ {s : CircleNet} {u : U} {w a b : ℝ},
+  s.Range u w →
+    0 ≤ w →
+      a + 2 * w ≤ b →
+        b + 6 * w ≤ a + s.period →
+          Cut.ratio u (s.left w a) (s.band w a) (s.outsideL w a) (s.halfL w a) =
+            Cut.ratio u (s.left w b) (s.band w b) (s.outsideL w b) (s.halfL w b)
+@CircleNet.Range.window_left : ∀ {s : CircleNet} {u : U} {w a t b : ℝ},
+  s.Range u w →
+    0 ≤ w →
+      a + 2 * w ≤ t →
+        t + 2 * w ≤ b →
+          b + 6 * w ≤ a + s.period →
+            Cut.Window u s.whole (s.arc a t) (s.arc t b) (s.band w t) (s.halfR w t) (s.left w t) (s.right w t)
+              (s.outsideL w t) (s.outsideR w t)
+@CircleNet.Range.test : ∀ {s : CircleNet} {u : U} {w a t b : ℝ},
+  s.Range u w →
+    ↑u ∈ localAlg s.whole →
+      0 ≤ w →
+        a + 2 * w ≤ t →
+          t + 2 * w ≤ b →
+            b + 6 * w ≤ a + s.period →
+              (IndexOneAt s.whole (s.arc a t) (s.arc t b) u ↔
+                Cut.ratio u (s.left w t) (s.band w t) (s.outsideL w t) (s.halfL w t) = 1)
+@CircleNet.Step.localize : ∀ {s : CircleNet} {L r : ℕ} {e w : ℝ} {C : Circuit},
+  s.Step L r e →
+    ∀ (a b : ℝ),
+      0 ≤ e →
+        ↑r * e ≤ w →
+          ValidCircuit s.n (↑s.active) L r C →
+            ∀ {X : Op},
+              X ∈ localAlg (s.arc a b) →
+                (conjugate (value C)) X ∈ localAlg (s.arc (a - w) (b + w)) ∧
+                  (conjugate (value C)) X = (conjugate (value (cutoff (s.slice (a - w) (b + w)) C))) X
+@CircleNet.Step.index_one : ∀ {s : CircleNet} {L r : ℕ} {w e a b t : ℝ} {C : Circuit},
+  s.Step L r e →
+    0 ≤ e →
+      ↑r * e ≤ w →
+        ValidCircuit s.n (↑s.active) L r C →
+          a + 3 * w ≤ t →
+            t + 2 * w ≤ b → b + 6 * w ≤ a + s.period → IndexOneAt s.whole (s.arc a t) (s.arc t b) (value C)
+wrapped_angle : ∀ (x : ℝ), ∃ k, |x - ↑k * (2 * Real.pi)| ≤ 4 * |Real.sin (x / 2)|
+chord : ∀ (x y : ℂ) {ρ : ℝ}, 0 ≤ ρ → ρ ≤ 2 * ‖x‖ → ρ ≤ 2 * ‖y‖ → ρ * |Real.sin ((x.arg - y.arg) / 2)| ≤ ‖x - y‖
+angular_near : ∀ (x y : ℂ) {ρ : ℝ},
+  0 ≤ ρ → ρ ≤ 2 * ‖x‖ → ρ ≤ 2 * ‖y‖ → ∃ k, |ρ * (x.arg - y.arg - ↑k * (2 * Real.pi))| ≤ 4 * ‖x - y‖
+@Cut.circle_step : ∀ {D : Disk} {r : ℕ} (d : Cut) (c : Cell) (h : D.Large r) (m : ℕ), (d.circle c h).Step 0 m (8 * ↑m)
+@Cut.belt_index : ∀ {D : Disk} {r : ℕ} {d : Cut} {c : Cell} {C : Circuit},
+  D.Large r → ValidCircuit (d.net D r c) (↑(d.belt D r)) 0 r C → d.IndexOne D r c (value C)
+@Restriction.boundary_iff : ∀ {D : Disk} {r : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {a : Restriction B},
+  D.Large r →
+    (a.BoundaryValid D r F s ↔
+      ∀ (g h : B),
+        ValidCircuit (a.cut.net D r F.cell) (↑(a.cut.belt D r)) 0 r (a.boundary g h) ∧
+          value (a.boundary g h) = a.omegaBoundary D r F s g h)
+'Onsiteability.CircleNet.Range.segment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Range.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Range.window_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Range.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Step.localize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Step.index_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.wrapped_angle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.angular_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.circle_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.belt_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.boundary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.06
+user 0.53
+sys 0.96

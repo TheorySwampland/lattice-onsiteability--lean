@@ -49,6 +49,7 @@ lake env lean AuditClassification.lean
 lake env lean AuditAlignment.lean
 lake env lean AuditBlock.lean
 lake env lean AuditFourLayers.lean
+lake env lean AuditBelt.lean
 lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```

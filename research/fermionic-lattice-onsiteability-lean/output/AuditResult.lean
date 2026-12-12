@@ -167,3 +167,12 @@ open Onsiteability
 #print axioms Cut.align_all
 #print axioms Cut.four_open
 #print axioms Cut.four_ring
+
+#check @CircleNet.Range.test
+#check @CircleNet.Step.index_one
+#check @Cut.belt_index
+#check @Restriction.boundary_iff
+#print axioms CircleNet.Range.test
+#print axioms CircleNet.Step.index_one
+#print axioms Cut.belt_index
+#print axioms Restriction.boundary_iff

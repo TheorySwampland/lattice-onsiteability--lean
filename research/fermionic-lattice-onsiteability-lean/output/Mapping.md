@@ -159,3 +159,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Uniform circuit · 有限边正规形
 
 [Cut from (10) to the four-layer construction](../input/supplement/cut.md) maps to [BlockSign](Onsiteability/BlockSign.lean), [PairCorrection](Onsiteability/PairCorrection.lean), [ParitySweep](Onsiteability/ParitySweep.lean), [ThreeLayers](Onsiteability/ThreeLayers.lean) and [FourLayers](Onsiteability/FourLayers.lean). [Between](Onsiteability/Between.lean) derives block preservation using the same layer at all boundaries. [Hypotheses and implementation](Cut.md#four-layers--有限开边和整圈) and [audit](../work/check/four-layers.log). 已构造四层偶电路。开边忽略首个缓冲块，整圈保留酉的整体相位。直径界和实际布局仍是几何条件。
+
+## Collar circuit · 既有边带电路的指标
+
+[Cut, finite circuit paragraph](../input/supplement/cut.md) and [BoundaryValid](Onsiteability/Restriction.lean) map to [belt_index](Onsiteability/BeltIndex.lean) and [the geometric derivation](Cut.md#actual-collar--题面圆盘与弧长). [Audit](../work/check/belt.log). 仅在同一酉、同一活动代数和同一电路见证下导出指标测试。

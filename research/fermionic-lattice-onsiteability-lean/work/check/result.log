@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T08:22:10Z
-real 1.67
+Checking Onsiteability at 2026-12-12T08:30:05Z
+real 1.60
 user 0.53
-sys 0.94
-Checking AuditResult at 2026-12-12T08:22:12Z
+sys 0.89
+Checking AuditResult at 2026-12-12T08:30:06Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -561,6 +561,35 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.Cut.align_all' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Cut.four_open' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Cut.four_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 1.69
+@CircleNet.Range.test : ∀ {s : CircleNet} {u : U} {w a t b : ℝ},
+  s.Range u w →
+    ↑u ∈ localAlg s.whole →
+      0 ≤ w →
+        a + 2 * w ≤ t →
+          t + 2 * w ≤ b →
+            b + 6 * w ≤ a + s.period →
+              (IndexOneAt s.whole (s.arc a t) (s.arc t b) u ↔
+                Cut.ratio u (s.left w t) (s.band w t) (s.outsideL w t) (s.halfL w t) = 1)
+@CircleNet.Step.index_one : ∀ {s : CircleNet} {L r : ℕ} {w e a b t : ℝ} {C : Circuit},
+  s.Step L r e →
+    0 ≤ e →
+      ↑r * e ≤ w →
+        ValidCircuit s.n (↑s.active) L r C →
+          a + 3 * w ≤ t →
+            t + 2 * w ≤ b → b + 6 * w ≤ a + s.period → IndexOneAt s.whole (s.arc a t) (s.arc t b) (value C)
+@Cut.belt_index : ∀ {D : Disk} {r : ℕ} {d : Cut} {c : Cell} {C : Circuit},
+  D.Large r → ValidCircuit (d.net D r c) (↑(d.belt D r)) 0 r C → d.IndexOne D r c (value C)
+@Restriction.boundary_iff : ∀ {D : Disk} {r : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {a : Restriction B},
+  D.Large r →
+    (a.BoundaryValid D r F s ↔
+      ∀ (g h : B),
+        ValidCircuit (a.cut.net D r F.cell) (↑(a.cut.belt D r)) 0 r (a.boundary g h) ∧
+          value (a.boundary g h) = a.omegaBoundary D r F s g h)
+'Onsiteability.CircleNet.Range.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Step.index_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.belt_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.boundary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.68
 user 0.71
-sys 0.87
+sys 0.84

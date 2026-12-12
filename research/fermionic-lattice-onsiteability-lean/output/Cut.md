@@ -113,3 +113,13 @@ The proof of the last three layers implements the parity correction in (10) with
 * On a ring, global parity forces the last sign. [CloseParity](Onsiteability/CloseParity.lean) and [ThreeLayers](Onsiteability/ThreeLayers.lean) absorb the remaining scalar in the final layer. The circuit equals $u$ as an operator, with identity on the added factors.
 
 [末三层审计](../work/check/block.log)列出端点处理。层数不依赖切口数。这里以实际物理门径为输入，并未假定相邻列的物理直径自动有界。尚需从题面的圆环和有限边逐项提供几何条件、可用辅助模式及许可的真表示。
+
+## Actual collar · 题面圆盘与弧长
+
+[CircleNet](Onsiteability/CircleNet.lean) treats a finite active set with arbitrary real coordinates modulo a positive period. Using half-open arcs, [CircleBand](Onsiteability/CircleBand.lean), [CircleSegment](Onsiteability/CircleSegment.lean) and [CircleWindow](Onsiteability/CircleWindow.lean) instantiate the geometric premises of (1), (3), (5). If the propagation bound in either direction is $w$, a segment of length at least $2w$ with complementary length at least $6w$ has constant support ratio across its two endpoints. Two adjacent measured windows each of length at least $2w$ with at least $6w$ remaining realize the original test. Empty physical windows are allowed.
+
+[ArcCone](Onsiteability/ArcCone.lean) and [CircleCircuit](Onsiteability/CircleCircuit.lean) prove the index of an even circuit is one by retaining just the light cone of one input near the cut. At the other cut the truncated circuit acts trivially. This uses locality along the belt. A circuit allowed to traverse the disk interior need not satisfy this hypothesis.
+
+[ArcDistance](Onsiteability/ArcDistance.lean) uses the cosine rule and Jordan's inequality on the representative of the angle difference in $(-\pi,\pi]$. On the collar the radius is at least half the nominal radius. A physical step of max-norm $m$ changes the lifted arclength by at most $8m$. [BeltNet](Onsiteability/BeltNet.lean) checks the lift against the actual interval convention, including integer period shifts. For a valid depth- and range-$r$ circuit one can take $w=\operatorname{buffer}(r)/10$.
+
+[Cut.belt_index and Restriction.boundary_iff](Onsiteability/BeltIndex.lean) prove that the **same** chosen circuit and equality to the **same** defect already imply every index test in `Restriction.BoundaryValid` for large disks. The original declaration retains the explicit tests. This argument uses the active algebra on which the circuit is given. It does not justify moving the test across a change of stabilization timing. 题面中的实际圆环、截断、边带、辅助因子和统一半径均按原定义代入，见[审计](../work/check/belt.log)。
