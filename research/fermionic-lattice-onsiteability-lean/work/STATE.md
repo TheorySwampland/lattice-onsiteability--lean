@@ -311,3 +311,7 @@
 ## 重置比较
 
 15:44–15:51 UTC。七模块净增 422 行，累计 48,238 行。`Vanishing.labelled_grid` 直接构造带可读分次正则槽的同一网格。`Setup.Uses.recover_density` 由一个原型上的重置比较取得跨体积密度。`InstalledTail.sufficient` 逐项给出尚需证明的三个比较，奇阶循环商群只余重置比较。[专项 27 项](check/reset-density-audit.log)均标准三项公理，根报告保留 300 项。调用 `Interaction.Increment.total`、`weakPrimitive_spec`、`Density.Cyclic.primitive₄`。无新依赖。
+
+## 局部双边乘积
+
+15:52–16:00 UTC。八模块净增 523 行，累计 48,761 行。[专项 34 项](check/reset-window-audit.log)均标准三项。`PairAt.parallel` 和 `PairAt.signed` 在跨体积比较中保留显式交叉符号，见[说明](../output/Descent.md#local-product-comparison--局部双边乘积)。沿用已有 `SignWord.Relations`、`Texture.form_atom`、`window_shift` 和 `Interaction.rep_unique`。根报告停在 300 项。

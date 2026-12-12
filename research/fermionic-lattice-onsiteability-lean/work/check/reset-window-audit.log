@@ -1,0 +1,270 @@
+Checking AuditResetWindow at 2026-12-12T16:00:07Z
+def Onsiteability.SignWord.front : {ι : Type} →
+  [DecidableEq ι] → SignWord.Form ι → (ι → U) → (ι → Density.Texture.F₂) → ι → U :=
+fun {ι} [DecidableEq ι] K u a i =>
+  SignWord.sg ((K (Pi.single i (a i))) (Function.update a i 0)) * parityPower (u i) (Multiplicative.ofAdd (a i))
+def Onsiteability.SignWord.scan : {ι : Type} →
+  [DecidableEq ι] → SignWord.Form ι → (ι → U) → List ι → (ι → Density.Texture.F₂) → U :=
+fun {ι} [DecidableEq ι] K u x x_1 =>
+  List.brecOn (motive := fun x => (ι → Density.Texture.F₂) → U) x (SignWord.scan._f K u) x_1
+def Onsiteability.SignWord.RowLink : {ι κ : Type} →
+  [DecidableEq ι] →
+    [DecidableEq κ] → (ι → κ → Prop) → SignWord.Form ι → SignWord.Form κ → (ι → U) → (κ → U) → U → ι → κ → Prop :=
+fun {ι κ} [DecidableEq ι] [DecidableEq κ] E K H u v w i j =>
+  E i j ∧
+    (∀ (x : ι) (y : κ), E x y → (x = i ↔ y = j)) ∧
+      act w (u i) = v j ∧
+        ∀ (a : ι → Density.Texture.F₂) (b : κ → Density.Texture.F₂),
+          (∀ (x : ι) (y : κ), E x y → a x = b y) → (K (SignWord.atom i)) a = (H (SignWord.atom j)) b
+def Onsiteability.Face.Reset.PairAt : {M N : ℕ} →
+  (Site → Region) → ℕ → ℕ → Texture.Square M → Texture.Square N → U → U → U → Prop :=
+fun {M N} net s r i j w A B =>
+  LocalEven (Face.Reset.region net s r i) A ∧ LocalEven (Face.Reset.region net s r j) B ∧ act w A = B
+def Onsiteability.Face.Reset.Translated : {M N : ℕ} →
+  {α I J : Type} →
+    Texture.Square M × α ≃ I →
+      Texture.Square N × α ≃ J → Texture.Square M → Texture.Square N → ℕ → U → (I → U) → (J → U) → Prop :=
+fun {M N} {α I J} e f i j r w u v =>
+  ∀ z ∈ box r, ∀ (k : α), act w (u (e (i + (Texture.reduce M) z, k))) = v (f (j + (Texture.reduce N) z, k))
+def Onsiteability.Face.Reset.BoundedLayer : {N : ℕ} →
+  {α J : Type} → (Site → Region) → ℕ → Texture.Square N × α ≃ J → (J → U) → Prop :=
+fun {N} {α J} net s e u =>
+  (∀ (k : J), LocalEven (Face.Reset.region net s 3 (e.symm k).1) (u k)) ∧ ∀ (k l : J), Commute (u k) (u l)
+def Onsiteability.Face.Reset.EdgeSame : {N : ℕ} →
+  Texture.Square N → ℕ → Texture.Edges (Texture.Square N) → Texture.Edges (Texture.Square N) → Prop :=
+fun {N} j r g g' => ∀ (k : Texture.Edge (Texture.Square N)), k.2 ∉ Interaction.near N r j → g k = g' k
+@SignWord.front_local : ∀ {ι : Type} [inst : DecidableEq ι] {K : SignWord.Form ι} {u : ι → U} {R : Region} {i : ι},
+  LocalEven R (u i) → ∀ (a : ι → Density.Texture.F₂), LocalEven R (SignWord.front K u a i)
+@SignWord.scan_local : ∀ {ι : Type} [inst : DecidableEq ι] {K : SignWord.Form ι} {u : ι → U} {R : Region} {l : List ι},
+  (∀ i ∈ l, LocalEven R (u i)) → ∀ (a : ι → Density.Texture.F₂), LocalEven R (SignWord.scan K u l a)
+@SignWord.ordered_comm : ∀ {ι : Type} [inst : DecidableEq ι] {K : SignWord.Form ι} {u : ι → U} {v : U}
+  {a : ι → Density.Texture.F₂} (l : List ι),
+  (∀ (i : ι), a i ≠ 0 → Commute (u i) v) → Commute (SignWord.ordered K u l a).op v
+@SignWord.Relations.front_step : ∀ {ι : Type} [inst : DecidableEq ι] {K : SignWord.Form ι} {u : ι → U}
+  [inst_1 : Fintype ι],
+  SignWord.Relations K u →
+    ∀ (a : ι → Density.Texture.F₂) (i : ι),
+      SignWord.product K u a = SignWord.front K u a i * SignWord.product K u (Function.update a i 0)
+@SignWord.Relations.trim : ∀ {ι : Type} [inst : DecidableEq ι] {K : SignWord.Form ι} {u : ι → U} [inst_1 : Fintype ι],
+  SignWord.Relations K u →
+    ∀ {v : U} (l : List ι) (a b : ι → Density.Texture.F₂),
+      (∀ i ∉ l, a i = b i ∧ (a i ≠ 0 → Commute (u i) v)) →
+        SignWord.product K u a * v * (SignWord.product K u b)⁻¹ = SignWord.scan K u l a * v * (SignWord.scan K u l b)⁻¹
+@SignWord.RowLink.update : ∀ {ι κ : Type} [inst : DecidableEq ι] [inst_1 : DecidableEq κ] {K : SignWord.Form ι}
+  {H : SignWord.Form κ} {u : ι → U} {v : κ → U} {w : U} {a : ι → Density.Texture.F₂} {b : κ → Density.Texture.F₂}
+  {E : ι → κ → Prop} {i : ι} {j : κ},
+  SignWord.RowLink E K H u v w i j →
+    (∀ (x : ι) (y : κ), E x y → a x = b y) →
+      ∀ (x : ι) (y : κ), E x y → Function.update a i 0 x = Function.update b j 0 y
+@SignWord.RowLink.front_eq : ∀ {ι κ : Type} [inst : DecidableEq ι] [inst_1 : DecidableEq κ] {K : SignWord.Form ι}
+  {H : SignWord.Form κ} {u : ι → U} {v : κ → U} {w : U} {a : ι → Density.Texture.F₂} {b : κ → Density.Texture.F₂}
+  {E : ι → κ → Prop} {i : ι} {j : κ},
+  SignWord.RowLink E K H u v w i j →
+    (∀ (x : ι) (y : κ), E x y → a x = b y) → act w (SignWord.front K u a i) = SignWord.front H v b j
+@SignWord.scan_eq : ∀ {ι κ τ : Type} [inst : DecidableEq ι] [inst_1 : DecidableEq κ] {K : SignWord.Form ι}
+  {H : SignWord.Form κ} {u : ι → U} {v : κ → U} {s : τ → ι} {t : τ → κ} {w : U} {l : List τ}
+  {a : ι → Density.Texture.F₂} {b : κ → Density.Texture.F₂} {E : ι → κ → Prop},
+  (∀ i ∈ l, SignWord.RowLink E K H u v w (s i) (t i)) →
+    (∀ (x : ι) (y : κ), E x y → a x = b y) →
+      act w (SignWord.scan K u (List.map s l) a) = SignWord.scan H v (List.map t l) b
+@SignWord.trim_eq : ∀ {ι κ τ : Type} [inst : DecidableEq ι] [inst_1 : DecidableEq κ] {K : SignWord.Form ι}
+  {H : SignWord.Form κ} {u : ι → U} {v : κ → U} {s : τ → ι} {t : τ → κ} {w : U} {l : List τ}
+  {a : ι → Density.Texture.F₂} {b : κ → Density.Texture.F₂} {E : ι → κ → Prop} [inst_2 : Fintype ι] [inst_3 : Fintype κ]
+  {A B : U} {a' : ι → Density.Texture.F₂} {b' : κ → Density.Texture.F₂},
+  SignWord.Relations K u →
+    SignWord.Relations H v →
+      (∀ i ∈ l, SignWord.RowLink E K H u v w (s i) (t i)) →
+        (∀ (x : ι) (y : κ), E x y → a x = b y) →
+          (∀ (x : ι) (y : κ), E x y → a' x = b' y) →
+            (∀ x ∉ List.map s l, a x = a' x ∧ (a x ≠ 0 → Commute (u x) A)) →
+              (∀ y ∉ List.map t l, b y = b' y ∧ (b y ≠ 0 → Commute (v y) B)) →
+                act w A = B →
+                  act w (SignWord.product K u a * A * (SignWord.product K u a')⁻¹) =
+                    SignWord.product H v b * B * (SignWord.product H v b')⁻¹
+@Parallel.take_first : ∀ {ι : Type} {C : Finset ι} {u : ι → U} {l : List ι},
+  l.Nodup →
+    (∀ i ∈ l, i ∈ C) →
+      (∀ i ∈ C, ∀ j ∈ C, Commute (u i) (u j)) →
+        Parallel.over C u = (List.map u l).prod * (List.map u (List.filter (fun i => decide (i ∉ l)) C.toList)).prod
+@Parallel.trim : ∀ {ι : Type} {C : Finset ι} {u x : ι → U} {l : List ι} {A : U},
+  l.Nodup →
+    (∀ i ∈ l, i ∈ C) →
+      (∀ i ∈ C, ∀ j ∈ C, Commute (u i) (u j)) →
+        (∀ i ∈ C, ∀ j ∈ C, Commute (x i) (x j)) →
+          (∀ i ∈ C, i ∉ l → u i = x i ∧ Commute (u i) A) →
+            Parallel.over C u * A * (Parallel.over C x)⁻¹ = (List.map u l).prod * A * (List.map x l).prod⁻¹
+@Parallel.move_list : ∀ {ι κ τ : Type} {u : ι → U} {v : κ → U} {w : U} {s : τ → ι} {t : τ → κ} {k : List τ},
+  (∀ i ∈ k, act w (u (s i)) = v (t i)) → act w (List.map u (List.map s k)).prod = (List.map v (List.map t k)).prod
+@Parallel.in_list : ∀ {ι : Type} {u : ι → U} {l : List ι} {R : Region},
+  (∀ i ∈ l, LocalEven R (u i)) → LocalEven R (List.map u l).prod
+@Face.Reset.mono : ∀ {N r t : ℕ} (s : ℕ) (i : Texture.Square N), r ≤ t → Face.Reset.view s r i ⊆ Face.Reset.view s t i
+@Face.Reset.near_mono : ∀ {N r t : ℕ} (i : Texture.Square N), r ≤ t → Interaction.near N r i ⊆ Interaction.near N t i
+@Face.Reset.inside : ∀ {N r t : ℕ} [NeZero N] {i j : Texture.Square N} (s : ℕ),
+  j ∈ Interaction.near N t i → Face.Reset.view s r j ⊆ Face.Reset.view s (t + r) i
+@Face.Reset.scale_bound : ∀ {s r t : ℕ} {z x y : Site},
+  0 < s → x ∈ box (s * r) → y ∈ box (s * t) → shift s z = x - y → z ∈ box (r + t)
+@Face.Reset.outside : ∀ {N s r t : ℕ} [NeZero N] {i j : Texture.Square N},
+  0 < s → j ∉ Interaction.near N (r + t) i → Disjoint (Face.Reset.view s r i) (Face.Reset.view s t j)
+@Face.Reset.away : ∀ {N s r t : ℕ} [NeZero N] {i j : Texture.Square N} {net : Site → Region},
+  Geometric net →
+    0 < s → j ∉ Interaction.near N (r + t) i → Disjoint (Face.Reset.region net s r i) (Face.Reset.region net s t j)
+@Face.Reset.index_inj : ∀ {N r : ℕ} {α J : Type} (e : Texture.Square N × α ≃ J) (j : Texture.Square N),
+  2 * r < N → Function.Injective (Face.Reset.index e j)
+@Face.Reset.entries_nodup : ∀ {N r : ℕ} {α J : Type} [inst : Fintype α] (e : Texture.Square N × α ≃ J)
+  (j : Texture.Square N), 2 * r < N → (Face.Reset.entries e j r).Nodup
+@Face.Reset.entry_iff : ∀ {N r : ℕ} {j : Texture.Square N} {α J : Type} [inst : Fintype α]
+  {e : Texture.Square N × α ≃ J} {u : J}, u ∈ Face.Reset.entries e j r ↔ (e.symm u).1 ∈ Interaction.near N r j
+@Face.Reset.Unchanged.mono : ∀ {N r t : ℕ} {j : Texture.Square N} {α J : Type} {e : Texture.Square N × α ≃ J}
+  {u v : J → U}, Face.Reset.Unchanged e j r u v → r ≤ t → Face.Reset.Unchanged e j t u v
+@Face.Reset.BoundedLayer.inside_list : ∀ {N s : ℕ} [NeZero N] {α J : Type} [inst : Fintype α] {net : Site → Region}
+  {e : Texture.Square N × α ≃ J} {u : J → U},
+  Face.Reset.BoundedLayer net s e u →
+    ∀ (j : Texture.Square N) (r : ℕ),
+      LocalEven (Face.Reset.region net s (r + 6) j) (List.map u (Face.Reset.entries e j (r + 3))).prod
+@Face.Reset.Translated.move : ∀ {M N r : ℕ} {i : Texture.Square M} {j : Texture.Square N} {α I J : Type}
+  [inst : Fintype α] {e : Texture.Square N × α ≃ J} {f : Texture.Square M × α ≃ I} {w : U} {u : I → U} {v : J → U},
+  Face.Reset.Translated f e i j r w u v →
+    act w (List.map u (Face.Reset.entries f i r)).prod = (List.map v (Face.Reset.entries e j r)).prod
+@Face.Reset.BoundedLayer.trim : ∀ {N s r : ℕ} [NeZero N] {j : Texture.Square N} {α J : Type} [inst : Fintype α]
+  {net : Site → Region} {e : Texture.Square N × α ≃ J} {B : U} {v v' : J → U},
+  Geometric net →
+    0 < s →
+      2 * (r + 3) < N →
+        Face.Reset.BoundedLayer net s e v →
+          Face.Reset.BoundedLayer net s e v' →
+            Face.Reset.Unchanged e j (r + 3) v v' →
+              LocalEven (Face.Reset.region net s r j) B →
+                ∀ {S : Finset J},
+                  (∀ (j : J), j ∈ S) →
+                    Parallel.over S v * B * (Parallel.over S v')⁻¹ =
+                        (List.map v (Face.Reset.entries e j (r + 3))).prod * B *
+                          (List.map v' (Face.Reset.entries e j (r + 3))).prod⁻¹ ∧
+                      LocalEven (Face.Reset.region net s (r + 6) j) (Parallel.over S v * B * (Parallel.over S v')⁻¹)
+@Face.Reset.PairAt.parallel : ∀ {M N s r : ℕ} [NeZero M] [NeZero N] {i : Texture.Square M} {j : Texture.Square N}
+  {α I J : Type} [Fintype α] {net : Site → Region} {e : Texture.Square N × α ≃ J} {f : Texture.Square M × α ≃ I}
+  {w A B : U} {u u' : I → U} {v v' : J → U},
+  Face.Reset.PairAt net s r i j w A B →
+    Geometric net →
+      0 < s →
+        2 * (r + 3) < M →
+          2 * (r + 3) < N →
+            ∀ {S : Finset I} {T : Finset J},
+              (∀ (k : I), k ∈ S) →
+                (∀ (k : J), k ∈ T) →
+                  Face.Reset.BoundedLayer net s f u →
+                    Face.Reset.BoundedLayer net s f u' →
+                      Face.Reset.BoundedLayer net s e v →
+                        Face.Reset.BoundedLayer net s e v' →
+                          Face.Reset.Unchanged f i (r + 3) u u' →
+                            Face.Reset.Unchanged e j (r + 3) v v' →
+                              Face.Reset.Translated f e i j (r + 3) w u v →
+                                Face.Reset.Translated f e i j (r + 3) w u' v' →
+                                  Face.Reset.PairAt net s (r + 6) i j w (Parallel.over S u * A * (Parallel.over S u')⁻¹)
+                                    (Parallel.over T v * B * (Parallel.over T v')⁻¹)
+@Face.Reset.box_add : ∀ {r t : ℕ} {x y : Site}, x ∈ box r → y ∈ box t → x + y ∈ box (r + t)
+@Face.Reset.SameEdges.at_offset : ∀ {M N r : ℕ} {i : Texture.Square M} {j : Texture.Square N}
+  {f : Texture.Edges (Texture.Square M)} {g : Texture.Edges (Texture.Square N)},
+  Face.Reset.SameEdges i j (r + 1) f g →
+    ∀ {z : Site},
+      z ∈ box r →
+        ∀ (b : Bool) {x : Site},
+          x ∈ box 1 →
+            f (b, i + (Texture.reduce M) z + (Texture.reduce M) x) =
+              g (b, j + (Texture.reduce N) z + (Texture.reduce N) x)
+@Face.Reset.SameEdges.row : ∀ {M N r : ℕ} [inst : NeZero M] [inst_1 : NeZero N] {i : Texture.Square M}
+  {j : Texture.Square N} {f : Texture.Edges (Texture.Square M)} {g : Texture.Edges (Texture.Square N)},
+  Face.Reset.SameEdges i j (r + 1) f g →
+    ∀ {z : Site},
+      z ∈ box r →
+        ∀ (b : Bool),
+          ((Texture.form (Texture.X M) (Texture.Y M)) (SignWord.atom (b, i + (Texture.reduce M) z))) f =
+            ((Texture.form (Texture.X N) (Texture.Y N)) (SignWord.atom (b, j + (Texture.reduce N) z))) g
+@Face.Reset.edge_link : ∀ {M N r : ℕ} [inst : NeZero M] [inst_1 : NeZero N] {i : Texture.Square M}
+  {j : Texture.Square N} {w : U} {u : Texture.Edge (Texture.Square M) → U} {v : Texture.Edge (Texture.Square N) → U},
+  2 * (r + 1) < M →
+    2 * (r + 1) < N →
+      Face.Reset.Translated (Face.Reset.edgeIndex M) (Face.Reset.edgeIndex N) i j r w u v →
+        ∀ (k : Face.Reset.Offsets r Bool),
+          SignWord.RowLink (Face.Reset.edgePair i j (r + 1)) (Texture.form (Texture.X M) (Texture.Y M))
+            (Texture.form (Texture.X N) (Texture.Y N)) u v w (Face.Reset.index (Face.Reset.edgeIndex M) i k)
+            (Face.Reset.index (Face.Reset.edgeIndex N) j k)
+@Face.Reset.EdgeSupport.local_scan : ∀ {N s : ℕ} [inst : NeZero N] {net : Site → Region}
+  {v : Texture.Edge (Texture.Square N) → U},
+  Face.Reset.EdgeSupport net s v →
+    ∀ (j : Texture.Square N) (r : ℕ) (g : Texture.Edges (Texture.Square N)),
+      LocalEven (Face.Reset.region net s (r + 6) j)
+        (SignWord.scan (Texture.form (Texture.X N) (Texture.Y N)) v
+          (Face.Reset.entries (Face.Reset.edgeIndex N) j (r + 3)) g)
+@Face.Reset.EdgeSupport.trim : ∀ {N s r : ℕ} [inst : NeZero N] {j : Texture.Square N} {B : U} {net : Site → Region}
+  {v : Texture.Edge (Texture.Square N) → U} {g g' : Texture.Edges (Texture.Square N)},
+  Face.Reset.EdgeSupport net s v →
+    Geometric net →
+      0 < s →
+        SignWord.Relations (Texture.form (Texture.X N) (Texture.Y N)) v →
+          Face.Reset.EdgeSame j (r + 3) g g' →
+            LocalEven (Face.Reset.region net s r j) B →
+              have K := Texture.form (Texture.X N) (Texture.Y N);
+              have L := Face.Reset.entries (Face.Reset.edgeIndex N) j (r + 3);
+              SignWord.product K v g * B * (SignWord.product K v g')⁻¹ =
+                  SignWord.scan K v L g * B * (SignWord.scan K v L g')⁻¹ ∧
+                LocalEven (Face.Reset.region net s (r + 6) j) (SignWord.product K v g * B * (SignWord.product K v g')⁻¹)
+@Face.Reset.PairAt.signed : ∀ {M N s r : ℕ} [inst : NeZero M] [inst_1 : NeZero N] {i : Texture.Square M}
+  {j : Texture.Square N} {w A B : U} {net : Site → Region} {u : Texture.Edge (Texture.Square M) → U}
+  {v : Texture.Edge (Texture.Square N) → U} {f f' : Texture.Edges (Texture.Square M)}
+  {g g' : Texture.Edges (Texture.Square N)},
+  Face.Reset.PairAt net s r i j w A B →
+    Geometric net →
+      0 < s →
+        2 * (r + 4) < M →
+          2 * (r + 4) < N →
+            Face.Reset.EdgeSupport net s u →
+              Face.Reset.EdgeSupport net s v →
+                SignWord.Relations (Texture.form (Texture.X M) (Texture.Y M)) u →
+                  SignWord.Relations (Texture.form (Texture.X N) (Texture.Y N)) v →
+                    Face.Reset.EdgeSame i (r + 3) f f' →
+                      Face.Reset.EdgeSame j (r + 3) g g' →
+                        Face.Reset.Translated (Face.Reset.edgeIndex M) (Face.Reset.edgeIndex N) i j (r + 3) w u v →
+                          Face.Reset.SameEdges i j (r + 4) f g →
+                            Face.Reset.SameEdges i j (r + 4) f' g' →
+                              have K := Texture.form (Texture.X M) (Texture.Y M);
+                              have H := Texture.form (Texture.X N) (Texture.Y N);
+                              Face.Reset.PairAt net s (r + 6) i j w
+                                (SignWord.product K u f * A * (SignWord.product K u f')⁻¹)
+                                (SignWord.product H v g * B * (SignWord.product H v g')⁻¹)
+'Onsiteability.SignWord.front_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SignWord.scan_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SignWord.ordered_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SignWord.Relations.front_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SignWord.Relations.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SignWord.RowLink.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SignWord.RowLink.front_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SignWord.scan_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SignWord.trim_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Parallel.take_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Parallel.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Parallel.move_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Parallel.in_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.near_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.scale_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.outside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.index_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.entries_nodup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.entry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Unchanged.mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.BoundedLayer.inside_list' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Translated.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.BoundedLayer.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.PairAt.parallel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.box_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.SameEdges.at_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.SameEdges.row' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.edge_link' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.EdgeSupport.local_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.EdgeSupport.trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.PairAt.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.35
+user 0.52
+sys 0.81

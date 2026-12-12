@@ -329,3 +329,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Coarse reset · 粗格点重置
 
 [Local algebra fact and two descents](../input/supplement/descent.md) map to the [physical phase ratio and comparison](Descent.md#reset-comparison--单格点重置与原盘入口) and [audit](../work/check/reset-density-audit.log). [`InstalledTail.sufficient`](Onsiteability/ThreeTests.lean) 逐项列出剩余条件，奇阶循环商群的两项上同调检验见 [OddCyclic](Onsiteability/OddCyclic.lean)。
+
+## Local product comparison · 局部双边乘积
+
+[The diagonal operator argument](../input/supplement/descent.md#空间算子) and the ordered edge sign in [texture](../input/supplement/texture.md) map to [the retained physical gates](Descent.md#local-product-comparison--局部双边乘积) and [audit](../work/check/reset-window-audit.log). 这一步仅对满足局部配对和外部一致条件的各层成立。

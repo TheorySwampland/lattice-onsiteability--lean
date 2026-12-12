@@ -119,3 +119,11 @@ $$
 [ThreeTests](Onsiteability/ThreeTests.lean) displays the three outstanding comparisons in `InstalledTail.sufficient`. For odd order the norm calculation solves the degree test. For a cyclic quotient the previously verified fourth-degree primitive solves the image test. [OddCyclic](Onsiteability/OddCyclic.lean) therefore reduces this subclass to the reset comparison.
 
 [原稿局域代数事实与两次下降](../input/supplement/descent.md)以及[原盘匹配](../input/supplement/match.md)在此分开。一般情形仍要证明三类消失、单格点重置的跨体积局域比较和四类落像。奇阶循环商群也还保留重置比较。见[专项报告](../work/check/reset-density-audit.log)。
+
+## Local product comparison · 局部双边乘积
+
+[WordTrim](Onsiteability/WordTrim.lean) and [WordTransport](Onsiteability/WordTransport.lean) compare $U(a) X U(b)^{-1}$ for the signed edge representation. To remove one index $i$, the exact sign reads the row of the ordering form against the **current field with $i$ cleared**. After any finite list of such removals, the two exterior products cancel if the remaining bits coincide and each remaining active gate commutes with $X$. A common sign is never dropped before this cancellation.
+
+[ParallelTrim](Onsiteability/ParallelTrim.lean) gives the disjoint even version. [ResetWindow](Onsiteability/ResetWindow.lean) and [ResetList](Onsiteability/ResetList.lean) match windows across the seam. [Sandwich](Onsiteability/Sandwich.lean), [RowMatch](Onsiteability/RowMatch.lean) and [SignedSandwich](Onsiteability/SignedSandwich.lean) compare two volumes. If $X$ is supported within $r$ coarse pitches and every gate within three pitches of its center, centers within $r+3$ suffice under the stated exterior agreement. Signs read one further row of cells. The output is supported within $r+6$.
+
+[核验报告](../work/check/reset-window-audit.log)中 `PairAt.parallel` 和 `PairAt.signed` 共用一个坐标变换。应用到实际四段程序，还需逐层提供中心配对、门平移、未改变区域和输入作用的相容证明。
