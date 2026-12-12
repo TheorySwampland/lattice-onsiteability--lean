@@ -1,5 +1,7 @@
 # Lean 形式化
 
+**已按 Owner 指令收束，整题未证。** 先读[恢复点与验收边界](work/RESUME.md)、[末次根审计](work/check/result.log)和[未验收的独立稿](draft/DegreeExtension.lean)。
+
 ## 任务
 
 ### 形式化目标

@@ -167,3 +167,7 @@
 ## 三上闭链及同盘比较
 
 09:33–09:45 UTC。十二模块增编 830 行，累计 26,652 行。`gamma_factors`、`third_cocycle` 已由实际区间分解构造齐次关联子端点、唯一三次数和闭性。`difference_closed` 允许同盘不同电路表，直接得出偶关联子之间的相对二上链闭合。[十九项专项审计](check/third-layer.log)和[一百一十一项根审计](check/result.log)均在标准三项公理内。继续核验消除三次数及同盘相位比较。09:44 UTC 共享 codex1 周剩余 9%，不对单端计费分摊。
+
+## 按指令收束
+
+09:46 UTC。收到 Owner 资源集中到 Ising 的指令，未再启动 Lean 核验。已运行的单模块命令自然结束，60 行扩充次数稿原样移至 [draft](../draft/DegreeExtension.lean)，保留[单模块日志](check/degree-extension.log)。正式根审计停在 `b096f78` 的 111 项。见[恢复位置、版本、作用域和未证项](RESUME.md)。
