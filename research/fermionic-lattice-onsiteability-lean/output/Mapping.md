@@ -235,3 +235,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Rim shift · 方形面的两种有向位移
 
 [Face before (7)](../input/supplement/face.md#方形面) maps to the [rim index and signed implementation](Cut.md#rim-shift--真实玻色与-majorana-位移) and [audit](../work/check/rim-shift.log). 保留真实偶酉和一步双向传播。两种载体的正向指标平方为 $d^2$ 和 $2$。
+
+## Shift table · 合规器件与整表
+
+[Face before (7)](../input/supplement/face.md#方形面) maps to [one common device](Cut.md#shift-table--单个合规器件上的整表实现), [the stabilized table](Onsiteability/ShiftTable.lean) and its [audit](../work/check/shift-table-audit.log). 同一张表用一个复费米模式和一个固定维数的玻色器件，真表示与扩大后的参考表示都带偶不变射线。各 $S_g$ 只用作面提升的修正。

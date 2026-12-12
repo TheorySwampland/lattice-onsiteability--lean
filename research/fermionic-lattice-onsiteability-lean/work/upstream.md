@@ -168,3 +168,7 @@
 ## 有向位移
 
 12:00–12:12 UTC。沿用 05:34 的 TNLean 开链 Majorana 比较和 11:31 的 QCA 查重。本题要求完整混合代数、保留符号、实际闭合方格周界和确定的有向指标，原有自旋链表示不能直接提供这些结论。实际使用 [Mathlib 的 `Equiv.Perm.swap_induction_on`](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/GroupTheory/Perm/Sign.lean)、本单元 `exchange_boson`、`Cut.turn_odd`、`majorana_anticomm`、`CircleNet.Range.flow_act`，没有新增第三方依赖。
+
+## 单器件位移表
+
+12:16–12:21 UTC。沿用上文 GDM 的 CAR、有限矩阵块和 TNLean QCA 查重。直接复用本工程 `exchange_all`、`BosonChange.reference`、`CircleNet.Range.subnet`、`flow_act` 及 [Mathlib 的整除引理](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Algebra/BigOperators/Group/Finset/Piecewise.lean#L231) `Finset.dvd_prod_of_mem`。没有新移植源码或变更依赖。

@@ -219,3 +219,7 @@
 ## 周界位移
 
 12:01–12:12 UTC。十一模块净增 783 行，累计 35,091 行。已验 `Tangent.boson_shift`、`Tangent.majorana_shift` 单因子位移与指标。见[推导](../output/Cut.md#rim-shift--真实玻色与-majorana-位移)、[十九项专项审计](check/rim-shift.log)。使用标准公理，根报告暂在上阶段。下一步把所有载体置入一套共同现场系统，合成表值并计算面乘法缺陷。
+
+## 单器件整表
+
+12:16–12:21 UTC。六模块净增 403 行，累计 35,494 行。`Tangent.Carrier.stabilized_table` 已验，用同一个正式单器件和真实现场作用实现整张表。见[构造](../output/Cut.md#shift-table--单个合规器件上的整表实现)、[二十一项专项](check/shift-table-audit.log)和[一百七十一项根审计](check/result.log)，传递公理仅标准三项的子集。下一步按面补稿式 (7) 消去物理截断乘法缺陷的指标并保留同一见证。

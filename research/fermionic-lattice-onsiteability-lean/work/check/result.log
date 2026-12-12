@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T11:58:17Z
-real 2.10
-user 0.48
-sys 0.92
-Checking AuditResult at 2026-12-12T11:58:36Z
+Checking Onsiteability at 2026-12-12T12:21:14Z
+real 1.47
+user 0.51
+sys 0.87
+Checking AuditResult at 2026-12-12T12:21:39Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -2127,6 +2127,64 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.Tangent.all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.DiskTable.square_table' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Vanishing.square_table' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 12.50
-user 1.07
-sys 1.71
+@Tangent.boson_shift : ∀ {t : Site → Region} {n : ℕ} (h : Geometric t),
+  (∀ (i : Site), (t i).1 = ∅) →
+    ∀ {d : ℕ},
+      (∀ (i : Site), states (t i) = d) →
+        ∀ (pn : 0 < n),
+          Tangent.threshold 8 ≤ n →
+            ∃ u,
+              LocalEven ((Tangent.rim n).sup t) u ∧
+                Permutes (Tangent.rim n) t u (Tangent.step n) ∧
+                  Bidirectional t (Tangent.rim n) 1 u ∧
+                    (Tangent.belt n 1 h pn).Range u 8 ∧ ∀ (a : ℝ), (Tangent.belt n 1 h pn).flow u 8 a = ↑d ^ 2
+@Tangent.majorana_shift : ∀ {n : ℕ} {f : Site → Address} (hf : ∀ (i : Site), (f i).1 = i) (pn : 0 < n),
+  Tangent.threshold 8 ≤ n →
+    have s := Tangent.belt n 1 ⋯ pn;
+    ∃ u,
+      LocalEven ((Tangent.rim n).sup (Majorana.sites f)) u ∧
+        Majorana.Shifts (Tangent.rim n) f u (Tangent.step n) ∧
+          Bidirectional (Majorana.sites f) (Tangent.rim n) 1 u ∧ s.Range u 8 ∧ ∀ (a : ℝ), s.flow u 8 a = 2
+@CircleNet.Range.double_flow : ∀ {s : CircleNet} {w : ℝ} {u p : U},
+  s.Range u w →
+    s.Range p w →
+      s.Range (u * act p u) w → 0 ≤ w → 32 * w ≤ s.period → ∀ (a : ℝ), s.flow (u * act p u) w a = s.flow u w a ^ 2
+@Bidirectional.extend : ∀ {n t : Site → Region} {A B : Finset Site} {u : U} {j : ℕ},
+  Bidirectional n A j u → Geometric n → Geometric t → (∀ (i : Site), n i ≤ t i) → A ⊆ B → Bidirectional t B j u
+@Tangent.RimRealizes.recode : ∀ {n : ℕ} {t m : Site → Region} {pn : 0 < n} {h : Geometric t} {u w : U} {a : ℚ},
+  Tangent.RimRealizes h pn 1 u a →
+    Tangent.threshold 8 ≤ n →
+      ∀ (hm : Geometric m),
+        BosonChange w →
+          LocalEven ((Tangent.rim n).sup (t ⊔ m)) w →
+            (∀ i ∈ Tangent.rim n, Carries w (t i) (m i) ∧ Carries w (m i) (t i)) →
+              Tangent.RimRealizes hm pn 1 (act w u) a
+@Tangent.Carrier.divisor_shift : ∀ {d n D : ℕ},
+  0 < d → 0 < D → d ∣ D → ∀ (pn : 0 < n), Tangent.threshold 8 ≤ n → ∃ u, Tangent.RimRealizes ⋯ pn 1 u (↑d ^ 2)
+@Tangent.Carrier.stabilized_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {ρ : B → ℚ},
+  Central e →
+    ∀ (c : Cell),
+      ρ 1 = 1 →
+        (∀ (g : B), IndexSquare (ρ g)) →
+          ∃ D,
+            0 < D ∧
+              Nat.card B ∣ D ∧
+                ∃ v R,
+                  (∀ (x : Site),
+                      Onsite e (Tangent.Carrier.net D x) (v x) ∧ Reference e (Tangent.Carrier.net D x) (v x)) ∧
+                    (∀ (x : Site),
+                        Onsite e (c.net x ⊔ Tangent.Carrier.net D x) (R x) ∧
+                          Reference e (c.net x ⊔ Tangent.Carrier.net D x) (R x)) ∧
+                      ∀ n ≥ Tangent.threshold 8,
+                        ∀ (pn : 0 < n), ∃ S, S 1 = 1 ∧ ∀ (g : B), Tangent.RimRealizes ⋯ pn 3 (S g) (ρ g)
+'Onsiteability.Tangent.boson_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.majorana_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Range.double_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Bidirectional.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.RimRealizes.recode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.Carrier.divisor_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.Carrier.stabilized_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.03
+user 1.00
+sys 0.87

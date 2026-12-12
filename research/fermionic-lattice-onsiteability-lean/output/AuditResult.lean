@@ -363,3 +363,18 @@ open Onsiteability
 #print axioms Tangent.all_cuts
 #print axioms DiskTable.square_table
 #print axioms Vanishing.square_table
+
+#check @Tangent.boson_shift
+#check @Tangent.majorana_shift
+#check @CircleNet.Range.double_flow
+#check @Bidirectional.extend
+#check @Tangent.RimRealizes.recode
+#check @Tangent.Carrier.divisor_shift
+#check @Tangent.Carrier.stabilized_table
+#print axioms Tangent.boson_shift
+#print axioms Tangent.majorana_shift
+#print axioms CircleNet.Range.double_flow
+#print axioms Bidirectional.extend
+#print axioms Tangent.RimRealizes.recode
+#print axioms Tangent.Carrier.divisor_shift
+#print axioms Tangent.Carrier.stabilized_table

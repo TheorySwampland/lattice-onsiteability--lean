@@ -41,6 +41,7 @@ import Onsiteability.ArcCorrection
 import Onsiteability.IndependentArc
 import Onsiteability.UniversalMeasurement
 import Onsiteability.SquareTable
+import Onsiteability.ShiftTable
 
 /-!
 # Atlas 96, periodic fermionic onsiteability

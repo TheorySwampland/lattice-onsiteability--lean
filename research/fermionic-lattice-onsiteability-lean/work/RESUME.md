@@ -22,3 +22,5 @@
 ## 现有续接点
 
 11:59 UTC。不同切口的[物理补齐](../output/Cut.md#common-disk--不同盘切口的物理补齐)、第三层、带符号四相位、[逐弧相容见证合成](../output/Interval.md#arbitrary-cut--不同切口的合成与测量)、[纯物理盘指标](../output/Cut.md#physical-table--纯物理盘的有限指标表)和[方格统一指标表](../output/Cut.md#square-table--从一个真圆盘到所有足够大的方形)均已核验。根报告 164 项，正式模块 34,308 行。下一步按补稿 face.md 式 (7) 构造方形周界的定向位移。仍需处理开边和角点的统一控制、空间下降与原盘读数的相容匹配，最后接到一般稳定现场化。
+
+12:21 UTC。[有向位移](../output/Cut.md#rim-shift--真实玻色与-majorana-位移)和[单器件整表](../output/Cut.md#shift-table--单个合规器件上的整表实现)已验。`Tangent.Carrier.stabilized_table` 在面尺度前固定单个器件、辅助真表示和扩大后的参考表示。根报告 171 项，正式模块 35,494 行。接下来按式 (7) 与物理门截断相乘，保留完整宇称并核算实际乘法缺陷。

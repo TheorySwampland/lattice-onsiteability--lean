@@ -208,3 +208,13 @@ The [rim permutation](Onsiteability/Rim.lean) moves by one physical site and fol
 * [ModeTurns](Onsiteability/ModeTurns.lean) rotates both real axes locally. The product of the shift and its rotated copy moves the whole complex mode. [MajoranaShift](Onsiteability/MajoranaShift.lean) thus obtains the square of the flow as $4$ and the positive flow as $2$.
 
 对应[方形面式 (7) 前的载体说明](../input/supplement/face.md#方形面)。位移为有限偶酉，证明的是一步双向传播。没有宣称非平凡指标可由沿边的有界深度电路实现。这里允许按逐次有向交换产生分布在各处的符号，各第二分量保持固定。[专项核验](../work/check/rim-shift.log)。
+
+## Shift table · 单个合规器件上的整表实现
+
+[Tangent.Carrier.stabilized_table](Onsiteability/ShiftTable.lean) fixes the device and both onsite actions before the square size. Write the squared positive flow as $\rho(g)=2^{c_g}a_g^2/b_g^2$. The proof takes
+$$D=|B|\prod_{g\in B}a_g b_g.$$
+One complex fermion and a $D$-dimensional boson make up the auxiliary device at each site. For every $d\mid D$, [ShiftDevice](Onsiteability/ShiftDevice.lean) temporarily factors the boson as $d$ times $D/d$ and moves the first factor only. [RimRecode](Onsiteability/RimRecode.lean) proves preservation of the flow by measuring both presentations in their union. The two presentations have disjoint boson addresses, even when $d=1$. [CarrierExtension](Onsiteability/CarrierExtension.lean) also handles added graded factors at already occupied sites.
+
+[ShiftReference](Onsiteability/ShiftReference.lean) uses the factorization with $d=|B|$ to produce a genuine auxiliary action with an even invariant ray. It independently constructs a reference on the full enlarged site. Both parity operators cover all modes in their respective regions.
+
+[移位乘积](Onsiteability/RimProduct.lean)用同一周界代数上的指标乘法和逆元公式。不同群元或分子、分母的换码可以各自选择，不用假定交换性。把真表示和参考表示固定之后，每个足够大的面上可同时选择 $S_1=1$ 和全部 $S_g$。双向物理传播半径上界为 $3$，周界读数宽度为 $24$。这里得到的是辅助偶酉表，尚未将其与物理门截断相乘。[专项审计](../work/check/shift-table-audit.log)。

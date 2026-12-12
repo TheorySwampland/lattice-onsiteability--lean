@@ -1,0 +1,134 @@
+Checking AuditShiftTable at 2026-12-12T12:21:05Z
+def Onsiteability.Tangent.Carrier.device : ℕ → Device :=
+fun D => { modes := 1, levels := D - 1 }
+def Onsiteability.Tangent.Carrier.net : ℕ → Site → Region :=
+fun D x => (Tangent.Carrier.device D).region x 1
+def Onsiteability.Tangent.RimRealizes : {n : ℕ} → {t : Site → Region} → Geometric t → 0 < n → ℕ → U → ℚ → Prop :=
+fun {n} {t} h pn j u a =>
+  Bidirectional t (Tangent.rim n) j u ∧
+    (Tangent.belt n 1 h pn).Range u (8 * ↑j) ∧ ∀ (x : ℝ), (Tangent.belt n 1 h pn).flow u (8 * ↑j) x = a
+@Spreads.extend : ∀ {n t : Site → Region} {A B : Finset Site} {u : U} {j : ℕ},
+  Spreads n A j u → LocalEven (A.sup n) u → Geometric n → Geometric t → (∀ (i : Site), n i ≤ t i) → Spreads t B j u
+@Bidirectional.extend : ∀ {n t : Site → Region} {A B : Finset Site} {u : U} {j : ℕ},
+  Bidirectional n A j u → Geometric n → Geometric t → (∀ (i : Site), n i ≤ t i) → A ⊆ B → Bidirectional t B j u
+@Tangent.frame_mono : ∀ {n r R : ℕ}, r ≤ R → Tangent.frame n r ⊆ Tangent.frame n R
+@Tangent.on_belt : ∀ {n r j : ℕ} {t : Site → Region} {u : U} {w : ℝ} (ht : Geometric t) (p : 0 < n),
+  2 * r ≤ n →
+    LocalEven ((Tangent.frame n r).sup t) u →
+      Bidirectional t (Tangent.square n) j u → 8 * ↑j ≤ w → (Tangent.belt n r ht p).Range u w
+@Tangent.RimRealizes.extend : ∀ {n j : ℕ} {t m : Site → Region} {pn : 0 < n} {h : Geometric t} {u : U} {a : ℚ},
+  Tangent.RimRealizes h pn j u a →
+    Tangent.threshold 8 ≤ n → j ≤ 3 → ∀ (hm : Geometric m), (∀ (i : Site), t i ≤ m i) → Tangent.RimRealizes hm pn j u a
+@Tangent.RimRealizes.inverse : ∀ {n : ℕ} {t : Site → Region} {pn : 0 < n} {h : Geometric t} {u : U} {a : ℚ},
+  Tangent.RimRealizes h pn 1 u a → Tangent.threshold 8 ≤ n → Tangent.RimRealizes h pn 1 u⁻¹ a⁻¹
+@Tangent.RimRealizes.mul : ∀ {n j k : ℕ} {t : Site → Region} {pn : 0 < n} {h : Geometric t} {u v : U} {a b : ℚ},
+  Tangent.RimRealizes h pn j u a →
+    Tangent.RimRealizes h pn k v b →
+      Tangent.threshold 8 ≤ n → j + k ≤ 3 → Tangent.RimRealizes h pn (j + k) (u * v) (a * b)
+@Tangent.RimRealizes.widen : ∀ {n j : ℕ} {t : Site → Region} {pn : 0 < n} {h : Geometric t} {u : U} {a : ℚ},
+  Tangent.RimRealizes h pn j u a → Tangent.threshold 8 ≤ n → j ≤ 3 → Tangent.RimRealizes h pn 3 u a
+@Tangent.RimRealizes.one : ∀ {n : ℕ} {t : Site → Region} (h : Geometric t) (pn : 0 < n),
+  Tangent.threshold 8 ≤ n → Tangent.RimRealizes h pn 3 1 1
+@BosonChange.motion : ∀ {A : Finset Site} {t m : Site → Region} {w u : U} {j : ℕ},
+  BosonChange w →
+    Geometric t →
+      Geometric m →
+        (∀ i ∈ A, Carries w (t i) (m i) ∧ Carries w (m i) (t i)) → Bidirectional t A j u → Bidirectional m A j (act w u)
+@Tangent.RimRealizes.recode : ∀ {n : ℕ} {t m : Site → Region} {pn : 0 < n} {h : Geometric t} {u w : U} {a : ℚ},
+  Tangent.RimRealizes h pn 1 u a →
+    Tangent.threshold 8 ≤ n →
+      ∀ (hm : Geometric m),
+        BosonChange w →
+          LocalEven ((Tangent.rim n).sup (t ⊔ m)) w →
+            (∀ i ∈ Tangent.rim n, Carries w (t i) (m i) ∧ Carries w (m i) (t i)) →
+              Tangent.RimRealizes hm pn 1 (act w u) a
+Tangent.Carrier.sep : ∀ (D : ℕ) (c : Cell) (A B : Finset Site), Disjoint (A.sup c.net) (B.sup (Tangent.Carrier.net D))
+@Tangent.Carrier.swap : ∀ {d c : ℕ},
+  0 < d →
+    0 < c →
+      ∀ (x : Site),
+        ∃ w,
+          LocalEven (Tangent.Carrier.pair d c x ⊔ Tangent.Carrier.pure (d * c) 1 x) w ∧
+            w * w = 1 ∧
+              Carries w (Tangent.Carrier.pair d c x) (Tangent.Carrier.pure (d * c) 1 x) ∧
+                Carries w (Tangent.Carrier.pure (d * c) 1 x) (Tangent.Carrier.pair d c x)
+@Tangent.Carrier.packed_shift : ∀ {d c n : ℕ},
+  0 < d → 0 < c → ∀ (pn : 0 < n), Tangent.threshold 8 ≤ n → ∃ u, Tangent.RimRealizes ⋯ pn 1 u (↑d ^ 2)
+@Tangent.Carrier.divisor_shift : ∀ {d n D : ℕ},
+  0 < d → 0 < D → d ∣ D → ∀ (pn : 0 < n), Tangent.threshold 8 ≤ n → ∃ u, Tangent.RimRealizes ⋯ pn 1 u (↑d ^ 2)
+@Tangent.Carrier.half_shift : ∀ {n : ℕ} (D : ℕ) (pn : 0 < n),
+  Tangent.threshold 8 ≤ n → ∃ u, Tangent.RimRealizes ⋯ pn 1 u 2
+@Tangent.Carrier.reference_at : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {D : ℕ},
+  Central e →
+    0 < D →
+      Nat.card B ∣ D →
+        ∀ (x : Site) {R : Region},
+          (∀ a ∈ R.2, a.2.1 = 0) →
+            ∃ v, Onsite e (R ⊔ Tangent.Carrier.net D x) v ∧ Reference e (R ⊔ Tangent.Carrier.net D x) v
+@Tangent.Carrier.actions : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B} {D : ℕ},
+  Central e →
+    0 < D →
+      Nat.card B ∣ D →
+        ∀ (c : Cell),
+          ∃ v R,
+            (∀ (x : Site), Onsite e (Tangent.Carrier.net D x) (v x) ∧ Reference e (Tangent.Carrier.net D x) (v x)) ∧
+              ∀ (x : Site),
+                Onsite e (c.net x ⊔ Tangent.Carrier.net D x) (R x) ∧
+                  Reference e (c.net x ⊔ Tangent.Carrier.net D x) (R x)
+@Tangent.Carrier.realize_value : ∀ {D n a b : ℕ} {x : ℚ},
+  0 < D →
+    0 < a →
+      0 < b →
+        a ∣ D →
+          b ∣ D →
+            x = ↑a ^ 2 / ↑b ^ 2 ∨ x = 2 * ↑a ^ 2 / ↑b ^ 2 →
+              ∀ (pn : 0 < n), Tangent.threshold 8 ≤ n → ∃ u, Tangent.RimRealizes ⋯ pn 3 u x
+@Tangent.Carrier.realize_table : ∀ {B : Type} [inst : Group B] [Finite B] {ρ : B → ℚ},
+  ρ 1 = 1 →
+    (∀ (g : B), IndexSquare (ρ g)) →
+      ∃ D,
+        0 < D ∧
+          Nat.card B ∣ D ∧
+            ∀ n ≥ Tangent.threshold 8, ∀ (pn : 0 < n), ∃ S, S 1 = 1 ∧ ∀ (g : B), Tangent.RimRealizes ⋯ pn 3 (S g) (ρ g)
+@Tangent.Carrier.stabilized_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {ρ : B → ℚ},
+  Central e →
+    ∀ (c : Cell),
+      ρ 1 = 1 →
+        (∀ (g : B), IndexSquare (ρ g)) →
+          ∃ D,
+            0 < D ∧
+              Nat.card B ∣ D ∧
+                ∃ v R,
+                  (∀ (x : Site),
+                      Onsite e (Tangent.Carrier.net D x) (v x) ∧ Reference e (Tangent.Carrier.net D x) (v x)) ∧
+                    (∀ (x : Site),
+                        Onsite e (c.net x ⊔ Tangent.Carrier.net D x) (R x) ∧
+                          Reference e (c.net x ⊔ Tangent.Carrier.net D x) (R x)) ∧
+                      ∀ n ≥ Tangent.threshold 8,
+                        ∀ (pn : 0 < n), ∃ S, S 1 = 1 ∧ ∀ (g : B), Tangent.RimRealizes ⋯ pn 3 (S g) (ρ g)
+'Onsiteability.Spreads.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Bidirectional.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.frame_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.on_belt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.RimRealizes.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.RimRealizes.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.RimRealizes.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.RimRealizes.widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.RimRealizes.one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.BosonChange.motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.RimRealizes.recode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.Carrier.sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.Carrier.swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.Carrier.packed_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.Carrier.divisor_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.Carrier.half_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.Carrier.reference_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.Carrier.actions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.Carrier.realize_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.Carrier.realize_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.Carrier.stabilized_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.42
+user 0.52
+sys 0.84
