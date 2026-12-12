@@ -1,0 +1,221 @@
+Checking AuditThirdLayer at 2026-12-12T09:44:40Z
+def Onsiteability.EndDegree : Region → U → Bit → Prop :=
+fun R u b => act (regionParity R) u = phase (bitSign b) * u
+def Onsiteability.Cut.capRegion : Cut → Disk → ℕ → Cell → ℝ → Region :=
+fun d D r c x => (d.capSites D (bufferNat r) x).sup (d.net D r c)
+def Onsiteability.binaryBoundary : {B : Type} → [Group B] → (B → B → Bit) → B → B → B → Bit :=
+fun {B} [Group B] χ g h k => χ g h * χ (g * h) k * (χ h k * χ g (h * k))⁻¹
+def Onsiteability.EndpointPair : Region → Region → U → U → Prop :=
+fun R S a b => ↑a ∈ localAlg R ∧ ↑b ∈ localAlg S ∧ (IsEven ↑a ∧ IsEven ↑b ∨ IsOdd ↑a ∧ IsOdd ↑b)
+@gamma_defect : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e},
+  Central e →
+    ∀ {d : B → U} {R : Region},
+      (∀ (g : B), LocalEven R (d g)) → ∀ (g h k : B), gamma d (defect s (regionParity R) d) g h k = 1
+@Restriction.Agrees.full_associator : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e},
+  Central e →
+    ∀ {D : Disk} {r : ℕ} {a : Restriction B} {F : Family G},
+      a.Agrees D r F s → ∀ (g h k : B), gamma a.disk (a.omegaBoundary D r F s) g h k = 1
+@Cut.Normalizes.split_homogeneous : ∀ {A B : Region} {u : U},
+  Cut.Normalizes u A → Disjoint A B → LocalEven (A ⊔ B) u → ∃ x y, EndpointPair A B x y ∧ u = x * y
+@Cut.factor_ends : ∀ {d : Cut} {D : Disk} {I : Arc} {r m : ℕ} {u : U} {c : Cell},
+  D.Large r →
+    D.Long r I →
+      Bidirectional (d.net D r c) d.inside m u →
+        m ≤ 11 * (r * r) →
+          LocalEven ((d.ends D (bufferNat r) I).sup (d.net D r c)) u →
+            ∃ x y, EndpointPair (d.capRegion D r c I.start) (d.capRegion D r c (I.start + I.length)) x y ∧ u = x * y
+@Cut.away_cone : ∀ {D : Disk} {r : ℕ} (d : Cut) (c : Cell),
+  D.Large r →
+    ∀ (I : Arc),
+      have E := patch d.inside (d.away D r I) (4 * (r * r));
+      (∀ x ∈ E, x ∈ d.belt D r → x ∈ d.strip D r I.start I.length) ∧ Disjoint (d.ends D r I) E
+@IntervalChoice.inverse_away : ∀ {j : ℕ} {X : Op} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B} {a : Restriction B},
+  D.Large r →
+    a.BoundaryValid D r F s →
+      i.Factors a D r I F.cell →
+        ∀ (g h : B),
+          j + r * r ≤ 4 * (r * r) →
+            X ∈ localAlg ((patch a.cut.inside (a.cut.away D r I) j).sup (a.cut.net D r F.cell)) →
+              (conjugate (i.interval a D r I g h)⁻¹) X = (conjugate (a.omegaBoundary D r F s g h)⁻¹) X
+@IntervalChoice.gamma_range : ∀ {D : Disk} {I : Arc} {r : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {s : Section e} {F : Family G} {i : IntervalChoice B} {a : Restriction B},
+  a.Agrees D r F s →
+    i.Factors a D r I F.cell →
+      ∀ (g h k : B),
+        Bidirectional (a.cut.net D r F.cell) a.cut.inside (10 * (r * r)) (gamma a.disk (i.interval a D r I) g h k)
+@IntervalChoice.gamma_support : ∀ {D : Disk} {I : Arc} {r : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {s : Section e} {F : Family G} {i : IntervalChoice B} {a : Restriction B},
+  Central e →
+    D.Large r →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            ∀ (g h k : B),
+              LocalEven ((a.cut.ends D (bufferNat r) I).sup (a.cut.net D r F.cell))
+                (gamma a.disk (i.interval a D r I) g h k)
+@IntervalChoice.gamma_factors : ∀ {D : Disk} {I : Arc} {r : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {s : Section e} {F : Family G} {i : IntervalChoice B} {a : Restriction B},
+  Central e →
+    D.Large r →
+      D.Long r I →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            i.Factors a D r I F.cell →
+              ∀ (g h k : B),
+                ∃ x y,
+                  EndpointPair (a.cut.capRegion D r F.cell I.start) (a.cut.capRegion D r F.cell (I.start + I.length)) x
+                      y ∧
+                    gamma a.disk (i.interval a D r I) g h k = x * y
+@EndpointPair.degree : ∀ {R S : Region} {u v : U}, Disjoint R S → EndpointPair R S u v → ∃! b, EndDegree R (u * v) b
+@EndDegree.wider : ∀ {D : Disk} {I : Arc} {d : Cut} {c : Cell} {r j : ℕ} {u v : U} {b : Bit},
+  EndDegree (d.capRegion D r c I.start) u b →
+    D.Large r →
+      D.Long r I →
+        (∃ x y, EndpointPair (d.capRegion D r c I.start) (d.capRegion D r c (I.start + I.length)) x y ∧ u = x * y) →
+          Bidirectional (d.net D r c) d.inside j v → j ≤ 11 * (r * r) → EndDegree (d.endpoint D r c I.start) (act v u) b
+@IntervalChoice.total_delta_even : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B} {a : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.Agrees D r F s →
+        a.BoundaryValid D r F s →
+          i.Factors a D r I F.cell →
+            ∀ (g h k l : B),
+              EndDegree (a.cut.endpoint D r F.cell I.start)
+                (delta a.disk (i.interval a D r I) (i.interval a D r I) g h k l) 1
+@IntervalChoice.third_cocycle : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B} {a : Restriction B},
+  Central e →
+    D.Large r →
+      D.Long r I →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            i.Factors a D r I F.cell →
+              ∃! b,
+                (∀ (g h k : B),
+                    EndDegree (a.cut.capRegion D r F.cell I.start) (gamma a.disk (i.interval a D r I) g h k)
+                      (b g h k)) ∧
+                  ∀ (g h k l : B), d3 b g h k l = 1
+@IntervalChoice.difference_factors : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i j : IntervalChoice B} {a b : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.BoundaryValid D r F s →
+        b.BoundaryValid D r F s →
+          b.cut = a.cut →
+            b.disk = a.disk →
+              i.Factors a D r I F.cell →
+                j.Factors b D r I F.cell →
+                  ∀ (g h : B),
+                    ∃ x y,
+                      EndpointPair (a.cut.capRegion D r F.cell I.start)
+                          (a.cut.capRegion D r F.cell (I.start + I.length)) x y ∧
+                        j.interval b D r I g h * (i.interval a D r I g h)⁻¹ = x * y
+@IntervalChoice.difference_degree : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i j : IntervalChoice B} {a b : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.BoundaryValid D r F s →
+        b.BoundaryValid D r F s →
+          b.cut = a.cut →
+            b.disk = a.disk →
+              i.Factors a D r I F.cell →
+                j.Factors b D r I F.cell →
+                  ∃! χ,
+                    ∀ (g h : B),
+                      EndDegree (a.cut.capRegion D r F.cell I.start)
+                        (j.interval b D r I g h * (i.interval a D r I g h)⁻¹) (χ g h)
+@IntervalChoice.degree_change : ∀ {B : Type} [inst : Group B] {G : Type} [inst_1 : Group G] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a : Restriction B} {i : IntervalChoice B}
+  {χ : B → B → Bit} {d : B → B → B → Bit},
+  Central e →
+    D.Large r →
+      D.Long r I →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            i.Factors a D r I F.cell →
+              ∀ {P : B → B → U},
+                (∀ (g h : B),
+                    ∃ x y,
+                      EndpointPair (a.cut.capRegion D r F.cell I.start)
+                          (a.cut.capRegion D r F.cell (I.start + I.length)) x y ∧
+                        P g h = x * y) →
+                  (∀ (g h : B), EndDegree (a.cut.capRegion D r F.cell I.start) (P g h) (χ g h)) →
+                    (∀ (g h k : B),
+                        EndDegree (a.cut.capRegion D r F.cell I.start) (gamma a.disk (i.interval a D r I) g h k)
+                          (d g h k)) →
+                      ∀ (g h k : B),
+                        EndDegree (a.cut.endpoint D r F.cell I.start)
+                          (gamma a.disk (fun x y => P x y * i.interval a D r I x y) g h k)
+                          (d g h k * binaryBoundary χ g h k)
+@IntervalChoice.compare_degree : ∀ {B : Type} [inst : Group B] {G : Type} [inst_1 : Group G] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a b : Restriction B} {i j : IntervalChoice B}
+  {χ : B → B → Bit} {d : B → B → B → Bit},
+  Central e →
+    D.Large r →
+      D.Long r I →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            b.Agrees D r F s →
+              b.BoundaryValid D r F s →
+                b.cut = a.cut →
+                  b.disk = a.disk →
+                    i.Factors a D r I F.cell →
+                      j.Factors b D r I F.cell →
+                        (∀ (g h : B),
+                            EndDegree (a.cut.capRegion D r F.cell I.start)
+                              (j.interval b D r I g h * (i.interval a D r I g h)⁻¹) (χ g h)) →
+                          (∀ (g h k : B),
+                              EndDegree (a.cut.capRegion D r F.cell I.start) (gamma a.disk (i.interval a D r I) g h k)
+                                (d g h k)) →
+                            ∀ {d' : B → B → B → Bit},
+                              (∀ (g h k : B),
+                                  EndDegree (b.cut.capRegion D r F.cell I.start)
+                                    (gamma b.disk (j.interval b D r I) g h k) (d' g h k)) →
+                                ∀ (g h k : B), d' g h k = d g h k * binaryBoundary χ g h k
+@EndpointPair.even_iff : ∀ {R S : Region} {x y : U},
+  EndpointPair R S x y → Disjoint R S → (EndDegree R (x * y) 1 ↔ LocalEven R x ∧ LocalEven S y)
+@IntervalChoice.difference_closed : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a b : Restriction B} {i j : IntervalChoice B},
+  Central e →
+    D.Large r →
+      D.Long r I →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            b.Agrees D r F s →
+              b.BoundaryValid D r F s →
+                b.cut = a.cut →
+                  b.disk = a.disk →
+                    i.Factors a D r I F.cell →
+                      j.Factors b D r I F.cell →
+                        i.EvenAssociators a D r I F.cell →
+                          j.EvenAssociators b D r I F.cell →
+                            ∃! χ,
+                              OddEndpoint.Closed χ ∧
+                                ∀ (g h : B),
+                                  EndDegree (a.cut.capRegion D r F.cell I.start)
+                                    (j.interval b D r I g h * (i.interval a D r I g h)⁻¹) (χ g h)
+'Onsiteability.gamma_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.Agrees.full_associator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Normalizes.split_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.factor_ends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.away_cone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.inverse_away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.gamma_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.gamma_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.gamma_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.EndpointPair.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.EndDegree.wider' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.total_delta_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.third_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.difference_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.difference_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.degree_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.compare_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.EndpointPair.even_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.difference_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 3.60
+user 0.57
+sys 1.15

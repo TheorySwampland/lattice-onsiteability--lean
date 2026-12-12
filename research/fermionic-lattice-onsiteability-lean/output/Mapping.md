@@ -183,3 +183,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Five labels · 四上闭链及同一区间的相位自由度
 
 [Pentagon (3)–(10) and the nine paths](../input/supplement/pentagon.md#五个对象) correspond to [the path identities and their geometric realization](Interval.md#pentagon--五对象闭性). [Actual theorem](Onsiteability/FourCocycle.lean) and [audit](../work/check/pentagon.log). 唯一四相位满足 `d4 = 1`。固定同一总区间时，左右偶关联子的全部自由度由唯一三上链给出，式 (57) 随之乘以三上链的余边界，见 [PhaseAmbiguity](Onsiteability/PhaseAmbiguity.lean)。
+
+## Third layer · 端点次数与相对二上链
+
+[Comparison (2)–(3)](../input/supplement/comparison.md#指标和端点次数) on a common disk with possibly different boundary circuit tables maps to [the third cocycle](Onsiteability/ThirdCocycle.lean), [its comparison](Onsiteability/DegreeChange.lean) and [closed relative degrees](Onsiteability/EvenDegree.lean). [Proof and scope](Interval.md#third-obstruction--第三层奇偶度) and [audit](../work/check/third-layer.log). 未预设偶端点，先从题面构造齐次乘积分解，再由相应区域的宇称共轭读出唯一二元三上闭链。

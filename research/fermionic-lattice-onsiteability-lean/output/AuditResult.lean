@@ -237,3 +237,16 @@ open Onsiteability
 #print axioms IntervalChoice.four_cocycle
 #print axioms IntervalChoice.associator_phase
 #print axioms IntervalChoice.four_change
+
+#check @Cut.Normalizes.split_homogeneous
+#check @IntervalChoice.gamma_factors
+#check @IntervalChoice.third_cocycle
+#check @IntervalChoice.difference_factors
+#check @IntervalChoice.compare_degree
+#check @IntervalChoice.difference_closed
+#print axioms Cut.Normalizes.split_homogeneous
+#print axioms IntervalChoice.gamma_factors
+#print axioms IntervalChoice.third_cocycle
+#print axioms IntervalChoice.difference_factors
+#print axioms IntervalChoice.compare_degree
+#print axioms IntervalChoice.difference_closed

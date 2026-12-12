@@ -66,3 +66,20 @@ where $\gamma$ is the left endpoint associator. Equation (45) gives a right expr
 * [PhaseAmbiguity](Onsiteability/PhaseAmbiguity.lean) proves that different endpoint decompositions of the same associator are related by a unique phase three-cochain. With the total interval cochain fixed, arbitrary admissible split points, half circuits and even endpoint decompositions give four-operators differing by the corresponding coboundary.
 
 五对象推导在同一原盘、同一区间的实际算子上闭合。`four_change` 覆盖总区间算子相等的全部重分和端点相位自由度。两套不同区间代表或不同盘提升之间的比较需要额外证明。
+
+## Third obstruction · 第三层奇偶度
+
+[DefectIdentity](Onsiteability/DefectIdentity.lean) proves that the full-disk associator is exactly one, including the two kernel factors from the arbitrary section. [ArcAway](Onsiteability/ArcAway.lean) and [InverseInterval](Onsiteability/InverseInterval.lean) compare adjoint actions on the full algebra away from caps of radius $B_r$. Use the inverse of each side of the complete associator relation. This allows each successive interval operator to be replaced by the inverse of the full defect, including on odd inputs. The physical radius required along the longer route is $4r^2$. A neighborhood of width $r^2$ around the thickened interval accounts for the radial excursion of the conjugated interval. The comparison only projects back to the belt when testing a retained gate.
+
+[AssociatorSupport](Onsiteability/AssociatorSupport.lean) consequently contains the actual associator (45) in the union of the two caps. The radius of its two-sided propagation is at most $10r^2$. [CapFactor](Onsiteability/CapFactor.lean) shows that an even operator in the union with that propagation preserves the full left matrix algebra. [HomogeneousEnds](Onsiteability/HomogeneousEnds.lean) separates it into two factors of equal parity. In the negative branch the flip of the regional parity forces a mode at **both** ends. Removing the bilinear of these two modes reduces to a parity-preserving matrix automorphism and an even remainder on the other end. No fermion-density assumption enters.
+
+[EndpointDegree](Onsiteability/EndpointDegree.lean) reads the bit from conjugation of the *whole* operator by the left regional parity. [DegreeTransport](Onsiteability/DegreeTransport.lean) keeps this bit under the local conjugations in the full pentagon. Both endpoints of the total discrepancy are even by the previous support theorem. Therefore [IntervalChoice.third_cocycle](Onsiteability/ThirdCocycle.lean) extracts a unique three-cocycle with binary coefficients from `Factors`, disk agreement and boundary validity, for a central extension. This theorem does not assume the endpoints of the associator are even.
+
+[IntervalDifference](Onsiteability/IntervalDifference.lean), [DegreeChange](Onsiteability/DegreeChange.lean) and [EvenDegree](Onsiteability/EvenDegree.lean) compare two potentially different circuit tables and different interval operators on the same chosen cut, disk lifts and geometric arc. The quotient $O'_{g,h}O_{g,h}^{-1}$ has a unique endpoint degree $\chi(g,h)$. The two three-cocycles obey
+$$
+b'(g,h,k)=b(g,h,k)\,\chi(g,h)\chi(gh,k)
+\big(\chi(h,k)\chi(g,hk)\big)^{-1}.
+$$
+In particular, when both associators have even endpoint factors, $\chi$ is a binary two-cocycle. [Independent audit](../work/check/third-layer.log).
+
+[补稿比较 (2)、(3)](../input/supplement/comparison.md#指标和端点次数)在同一盘提升下成立，边界电路表及区间代表允许不同。此处没有将两个不同的盘提升视为相同，完整比较还须另作盘提升传送。

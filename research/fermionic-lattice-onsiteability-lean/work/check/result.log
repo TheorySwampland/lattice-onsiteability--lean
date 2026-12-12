@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T09:34:16Z
-real 1.58
-user 0.53
-sys 0.90
-Checking AuditResult at 2026-12-12T09:34:17Z
+Checking Onsiteability at 2026-12-12T09:44:44Z
+real 1.51
+user 0.51
+sys 0.89
+Checking AuditResult at 2026-12-12T09:44:46Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -1026,6 +1026,100 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.IntervalChoice.four_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.IntervalChoice.associator_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.IntervalChoice.four_change' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 1.68
-user 0.78
-sys 0.81
+@Cut.Normalizes.split_homogeneous : ∀ {A B : Region} {u : U},
+  Cut.Normalizes u A → Disjoint A B → LocalEven (A ⊔ B) u → ∃ x y, EndpointPair A B x y ∧ u = x * y
+@IntervalChoice.gamma_factors : ∀ {D : Disk} {I : Arc} {r : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {s : Section e} {F : Family G} {i : IntervalChoice B} {a : Restriction B},
+  Central e →
+    D.Large r →
+      D.Long r I →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            i.Factors a D r I F.cell →
+              ∀ (g h k : B),
+                ∃ x y,
+                  EndpointPair (a.cut.capRegion D r F.cell I.start) (a.cut.capRegion D r F.cell (I.start + I.length)) x
+                      y ∧
+                    gamma a.disk (i.interval a D r I) g h k = x * y
+@IntervalChoice.third_cocycle : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i : IntervalChoice B} {a : Restriction B},
+  Central e →
+    D.Large r →
+      D.Long r I →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            i.Factors a D r I F.cell →
+              ∃! b,
+                (∀ (g h k : B),
+                    EndDegree (a.cut.capRegion D r F.cell I.start) (gamma a.disk (i.interval a D r I) g h k)
+                      (b g h k)) ∧
+                  ∀ (g h k l : B), d3 b g h k l = 1
+@IntervalChoice.difference_factors : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {i j : IntervalChoice B} {a b : Restriction B},
+  D.Large r →
+    D.Long r I →
+      a.BoundaryValid D r F s →
+        b.BoundaryValid D r F s →
+          b.cut = a.cut →
+            b.disk = a.disk →
+              i.Factors a D r I F.cell →
+                j.Factors b D r I F.cell →
+                  ∀ (g h : B),
+                    ∃ x y,
+                      EndpointPair (a.cut.capRegion D r F.cell I.start)
+                          (a.cut.capRegion D r F.cell (I.start + I.length)) x y ∧
+                        j.interval b D r I g h * (i.interval a D r I g h)⁻¹ = x * y
+@IntervalChoice.compare_degree : ∀ {B : Type} [inst : Group B] {G : Type} [inst_1 : Group G] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a b : Restriction B} {i j : IntervalChoice B}
+  {χ : B → B → Bit} {d : B → B → B → Bit},
+  Central e →
+    D.Large r →
+      D.Long r I →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            b.Agrees D r F s →
+              b.BoundaryValid D r F s →
+                b.cut = a.cut →
+                  b.disk = a.disk →
+                    i.Factors a D r I F.cell →
+                      j.Factors b D r I F.cell →
+                        (∀ (g h : B),
+                            EndDegree (a.cut.capRegion D r F.cell I.start)
+                              (j.interval b D r I g h * (i.interval a D r I g h)⁻¹) (χ g h)) →
+                          (∀ (g h k : B),
+                              EndDegree (a.cut.capRegion D r F.cell I.start) (gamma a.disk (i.interval a D r I) g h k)
+                                (d g h k)) →
+                            ∀ {d' : B → B → B → Bit},
+                              (∀ (g h k : B),
+                                  EndDegree (b.cut.capRegion D r F.cell I.start)
+                                    (gamma b.disk (j.interval b D r I) g h k) (d' g h k)) →
+                                ∀ (g h k : B), d' g h k = d g h k * binaryBoundary χ g h k
+@IntervalChoice.difference_closed : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {I : Arc} {r : ℕ} {a b : Restriction B} {i j : IntervalChoice B},
+  Central e →
+    D.Large r →
+      D.Long r I →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            b.Agrees D r F s →
+              b.BoundaryValid D r F s →
+                b.cut = a.cut →
+                  b.disk = a.disk →
+                    i.Factors a D r I F.cell →
+                      j.Factors b D r I F.cell →
+                        i.EvenAssociators a D r I F.cell →
+                          j.EvenAssociators b D r I F.cell →
+                            ∃! χ,
+                              OddEndpoint.Closed χ ∧
+                                ∀ (g h : B),
+                                  EndDegree (a.cut.capRegion D r F.cell I.start)
+                                    (j.interval b D r I g h * (i.interval a D r I g h)⁻¹) (χ g h)
+'Onsiteability.Cut.Normalizes.split_homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.gamma_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.third_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.difference_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.compare_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.difference_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.28
+user 0.89
+sys 0.97
