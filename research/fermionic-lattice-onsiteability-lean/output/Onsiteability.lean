@@ -38,6 +38,8 @@ import Onsiteability.PhaseTransfer
 import Onsiteability.CommonComparison
 import Onsiteability.CommonCutCriterion
 import Onsiteability.ArcCorrection
+import Onsiteability.IndependentArc
+import Onsiteability.UniversalMeasurement
 
 /-!
 # Atlas 96, periodic fermionic onsiteability

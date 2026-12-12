@@ -152,3 +152,7 @@
 ## 真实盘和端点
 
 10:35–10:53 UTC。沿用已查过的补稿 comparison.md (1)–(7)、pentagon.md (11)–(16) 和同一物理端点问题的上游检索。实际用到 `Cut.patch_factor`、`EndDegree.pair_transport`、`OddEndpoint.adjust`、`RegularNet.action`、`Admissible.common_comparison` 及本单元的五边形恒等式。无新增第三方源码。专项审计展开了相对商及带扩张符号的修正函数。
+
+## 盘内设备的补齐与换码
+
+11:12–11:30 UTC。查本地 GDM、OpenAI、TNLean 源码路径索引中的局域块、MatrixUnit、Swap、Reindex 和 QCA。网上命中 [TNLean #5790](https://github.com/LionSR/TNLean/issues/5790) 的有限自旋链代数与直系嵌入议题，未将议题描述当成可直接调用的分次盘定理。原先移植的 GDM CAR 与有限块基础继续经本工程的满矩阵单位使用。实际复用 `Chart.swap`、`exchange_all`、`Pack.modes`、`Pack.disjoint_add`、`BosonChange` 和 `has_regular_padding`。单设备格式只许一个玻色因子，故把旧标签、余因子、群标签三者一次换入同维新标签。依赖锁中 [Mathlib 的阶乘整除和正性](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Data/Nat/Factorial/Basic.lean)直接引用。未新引入外部源码或改变许可。

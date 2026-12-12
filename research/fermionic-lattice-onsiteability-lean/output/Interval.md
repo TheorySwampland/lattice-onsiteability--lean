@@ -174,3 +174,14 @@ All bounds are uniform in the disk, the two choices and the arc. [Transfer](Onsi
 [vanishing_iff_arcwise](Onsiteability/Arcwise.lean) proves that for an admissible family one may start with different lifts and boundary tables for different arcs, provided the cut is fixed and **each individual arc has a compatible witness**. The reverse direction chooses a target table from one long arc of length $4B_r$ and completes it for all long arcs with one uniform extension. [vanishing_iff_arc_correction](Onsiteability/ArcCorrection.lean) also allows a per-arc corrected phase test. All these statements use the disk-level full parity convention. [Types, operators and axioms](../work/check/complete-cut-audit.log).
 
 同一切口上，先固定两圈逐点正则表示。对每个给定的合格目标表，第三层及四相位的调整都在这套扩充盘内实现。区间可以各有来源，但每条弧上仍须用同一组数据算出所有量。`vanishing_iff_arcwise` 的逆向由实际构造给出。完整判据 `Vanishing` 的量词顺序保持不变。不同盘切口的比较还需补齐缺失因子。
+
+## Arbitrary cut · 不同切口的合成与测量
+
+[Canonical completion](Cut.md#common-disk--不同盘切口的物理补齐) removes the common-cut restriction in the preceding comparison. [IndependentArc](Onsiteability/IndependentArc.lean) proves both directions of the following two reformulations. Each has one uniform bound before all disks and arcs.
+
+* `vanishing_iff_independent_arc` allows the inside set, device table, lifts and representative circuits to be chosen after the arc. Each arc still needs one valid choice relative to its own actual data.
+* `vanishing_iff_independent_correction` needs a representative table implementing those defects, actual interval factors, even associators and a corrected coboundary on those same factors. Both index and endpoint support are derived in the reconstruction.
+
+[Vanishing.measurements](Onsiteability/UniversalMeasurement.lean) gives the converse diagnostic at any sufficiently large working bound, with a further uniform test size. For every supplied factored interval on every qualifying disk restriction, the third measurement is a coboundary. If that interval already has even associators, its fourth measurement admits the correction in comparison (7). The two conclusions quantify their cochains separately. [Audit](../work/check/disk-comparison-audit.log).
+
+原题 `Vanishing` 一直要求先固定盘见证再选弧。逐弧形式是已证等价定理。逆向构造始终按同一张目标电路表截断。允许改变的是来源数据，未把不同表上单独成立的条件拼成一次通过的区间。

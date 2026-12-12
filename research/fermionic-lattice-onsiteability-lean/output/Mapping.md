@@ -219,3 +219,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Completion · 从单弧比较到同一套盘见证
 
 [Comparison (3)–(7)](../input/supplement/comparison.md) and the original requirement of [one compatible witness](Statement.md) map to the [two successive adjustments](Interval.md#completion--同切口逐弧数据的统一实现), [disk completion](Onsiteability/CompleteCut.lean), [arcwise criterion](Onsiteability/Arcwise.lean) and [audit](../work/check/complete-cut-audit.log). 明确构造两套共同的真表示和各自的乘积。逐弧相容数据在同一切口上可统一。该推论的证明依赖第三层和四相位两次实际比较。
+
+## Common disk · 任意切口的测量及相容构造
+
+[Face (3)](../input/supplement/face.md#共同边带) maps to [packing into one actual device](Cut.md#common-disk--不同盘切口的物理补齐). [Comparison (2)–(7)](../input/supplement/comparison.md) maps to [arbitrary-cut phase and degree comparison](Onsiteability/DiskComparison.lean), [completion](Onsiteability/CompleteDisk.lean), [two proved equivalences and the universal measurement test](Interval.md#arbitrary-cut--不同切口的合成与测量), and [audit](../work/check/disk-comparison-audit.log). 同一圆盘两种原始切口不必有相同格点和设备表。分次等价由实际玻色换码实现，含物理格点缺失情形。

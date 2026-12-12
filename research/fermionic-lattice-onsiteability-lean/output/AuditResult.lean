@@ -323,3 +323,22 @@ open Onsiteability
 #print axioms Admissible.complete_cut
 #print axioms vanishing_iff_arcwise
 #print axioms vanishing_iff_arc_correction
+
+#check @CommonDevice.Packing.exists_packing
+#check @CommonDevice.Packing.omega
+#check @Restriction.outer_choice
+#check @Admissible.disk_degree
+#check @Admissible.disk_phase
+#check @Admissible.complete_disk
+#check @vanishing_iff_independent_arc
+#check @vanishing_iff_independent_correction
+#check @Vanishing.measurements
+#print axioms CommonDevice.Packing.exists_packing
+#print axioms CommonDevice.Packing.omega
+#print axioms Restriction.outer_choice
+#print axioms Admissible.disk_degree
+#print axioms Admissible.disk_phase
+#print axioms Admissible.complete_disk
+#print axioms vanishing_iff_independent_arc
+#print axioms vanishing_iff_independent_correction
+#print axioms Vanishing.measurements

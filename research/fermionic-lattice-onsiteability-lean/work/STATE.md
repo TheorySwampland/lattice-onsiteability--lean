@@ -203,3 +203,7 @@
 ## 任意同切口边界表的相容实现
 
 11:03–11:11 UTC。新增七模块，补强 `RegularNet.product_action` 保留逐点参照与乘积公式，净增 446 行，累计 31,428 行。复用 `cut_factors`、`realize_degree`、`even_from_zero` 和 `adjust`。已证 `Admissible.complete_cut`、`vanishing_iff_arcwise`、`vanishing_iff_arc_correction`。见[构造](../output/Interval.md#completion--同切口逐弧数据的统一实现)、[十三项专项](check/complete-cut-audit.log)及[一百四十五项根审计](check/result.log)，传递公理均为三项的子集。仍需处理两侧的格点差异和同处设备的重编码。
+
+## 不同切口的相容实现
+
+11:12–11:30 UTC。十九模块新增 1,236 行，累计 32,664 行。`Restriction.outer_choice`、`Admissible.disk_degree`、`Admissible.disk_phase`、`Admissible.complete_disk`、`vanishing_iff_independent_arc`、`vanishing_iff_independent_correction` 和 `Vanishing.measurements` 已核。见[共同设备及完整盘宇称](../output/Cut.md#common-disk--不同盘切口的物理补齐)、[逐弧等价与读数](../output/Interval.md#arbitrary-cut--不同切口的合成与测量)、[二十七项专项](check/disk-comparison-audit.log)、[一百五十四项根审计](check/result.log)。仅标准公理。下一步从原盘限制和真实物理门截断读出面补稿式 (6) 的有限指标表，处理切窗及方格转移。
