@@ -144,3 +144,7 @@
 ## 盘提升之商
 
 10:11–10:21 UTC。复用本单元 `Cut.Segment.composite_ratio`、`CircleNet.Range.constant`、`finite_positive_character`、`Admissible.patch` 及 `cutoff_on_disk`。锁定 Mathlib 的 `orderOf_pos`、`pow_orderOf_eq_one` 和 `pow_left_strictMonoOn₀` 经正实特征标引理使用。按补稿 face.md (4) 比较同一实际切口。对该应用可直接局部化原周期电路，未另引入文献中双份系统的环境分次交换构造。
+
+## 辅助提升
+
+10:23–10:35 UTC。复用本工程的 `Pentagon.Base.fourth`、`shift_third`、`edge_interior`、`CircleNet.Step.split`、`IntervalChoice.interior_action`。上游索引中 4-cocycle 与 crossed-module 相关条目未见物理截断传送的直接实现。实际公式按补稿 pentagon.md (11)–(12)，没有新增外部包。

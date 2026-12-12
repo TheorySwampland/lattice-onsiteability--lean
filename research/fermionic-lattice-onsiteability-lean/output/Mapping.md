@@ -199,3 +199,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Lift comparison · 盘提升之商的指标与实现
 
 [Face (3)–(4)](../input/supplement/face.md), on a fixed common cut, maps to [the localized conjugator and actual quotient circuits](Cut.md#relative-lifts--不同盘提升的商), [uniform enlargement](Onsiteability/CommonComparison.lean) and [audit](../work/check/lift-index.log). 两套盘酉可不同。真实周期电路提供共同物理截断，未要求任意给定盘提升本身有电路。
+
+## Auxiliary lifts · 截断提升的四相位
+
+[Pentagon (11)–(12)](../input/supplement/pentagon.md#传送盘提升) maps to the [physical division and lifted calculation](Interval.md#lift-transport--盘提升传送的辅助区间). [Independent types and axioms](../work/check/cutoff-four.log). 传送后的左半因子来自重新分段的实际截断，辅助盘共轭须与第二套真实盘另行核对。

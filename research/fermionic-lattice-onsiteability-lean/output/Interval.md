@@ -110,3 +110,15 @@ The Lean equality uses the scalar embedding into the unitary group. The relative
 * In the odd case, one enlarged disk and one honest reference representation serve both tables. [EvenAfterAttachment](Onsiteability/EvenAfterAttachment.lean) cancels the relative degree. [PhaseAfterAttachment](Onsiteability/PhaseAfterAttachment.lean) applies the even comparison to the resulting operators. The enlargement and the change of split are eliminated from the resulting phase equation.
 
 [Independent audit](../work/check/common-disk.log). 同盘两组代表的精确相位比较已核验。此处比较的是任意总区间算子，仍要求切口及盘提升相同。若两套盘提升不同，须先证明传送及其截断相容性。
+
+## Lift transport · 盘提升传送的辅助区间
+
+[Passage.Reading.cutoff_four](Onsiteability/LiftFour.lean) takes the actual midpoint interval data, with even endpoint associators, and a table of even boundary circuits $B_g$. The cutoff $b_g$ extends ten buffers past either end of the arc, with the original net kept fixed. [Passage](Onsiteability/Passage.lean) takes the disk and arc large for $1000B_r$ with $B_r=100(r+1)^2$. [Reading](Onsiteability/PassageReading.lean) lists the disk and interval predicates from the statement. The midpoint division is available by the preceding redivision theorem.
+
+The auxiliary disk lift and interval operator are
+$$
+D^b_g=b_gD_g,\qquad O^b_{g,h}=b_g[D_g](b_h)O_{g,h}b_{gh}^{-1}.
+$$
+[LiftPath](Onsiteability/LiftPath.lean) proves the transformed total associator and (12). [LiftPentagon](Onsiteability/LiftPentagon.lean) combines (10) for the third and fourth transformed objects. [PassageSplit](Onsiteability/PassageSplit.lean) splits each actual cutoff into two half circuits and each half into an endpoint part followed by an interior part. [PassageEdge](Onsiteability/PassageEdge.lean) removes the interior part using agreement on even inputs. [PassageLift](Onsiteability/PassageLift.lean) proves the two transported associator factors and the equality of the path ratios. [LiftHalves](Onsiteability/LiftHalves.lean) localizes the complementary half of $O^b$. The result for (57) uses the transformed left half, preserving the original four-operator exactly. [Audit](../work/check/cutoff-four.log).
+
+这是[补稿式 (11)–(12)](../input/supplement/pentagon.md#传送盘提升)的截断传送。此处只计算辅助提升的酉表达式。其区间代表尚未作为题面中第二套实际电路的直接截断使用。

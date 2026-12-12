@@ -1,0 +1,142 @@
+Checking AuditCutoffFour at 2026-12-12T10:34:22Z
+structure Onsiteability.Passage.Reading {G B : Type} [Group G] [Group B] {e : Extension G B} (p : Passage)
+  (s : Section e) (f : Family G) (a : Restriction B) (i : IntervalChoice B) : Prop
+number of parameters: 10
+fields:
+  Onsiteability.Passage.Reading.cut : a.cut = p.d
+  Onsiteability.Passage.Reading.cell : f.cell = p.c
+  Onsiteability.Passage.Reading.agrees : a.Agrees p.D p.r f s
+  Onsiteability.Passage.Reading.boundary : a.BoundaryValid p.D p.r f s
+  Onsiteability.Passage.Reading.factors : i.Factors a p.D p.r p.I f.cell
+  Onsiteability.Passage.Reading.even : i.EvenAssociators a p.D p.r p.I f.cell
+  Onsiteability.Passage.Reading.split : i.split = p.I.length / 2
+constructor:
+  Onsiteability.Passage.Reading.mk {G B : Type} [Group G] [Group B] {e : Extension G B} {p : Passage} {s : Section e}
+    {f : Family G} {a : Restriction B} {i : IntervalChoice B} (cut : a.cut = p.d) (cell : f.cell = p.c)
+    (agrees : a.Agrees p.D p.r f s) (boundary : a.BoundaryValid p.D p.r f s) (factors : i.Factors a p.D p.r p.I f.cell)
+    (even : i.EvenAssociators a p.D p.r p.I f.cell) (split : i.split = p.I.length / 2) : p.Reading s f a i
+structure Onsiteability.Passage.Division (p : Passage) (u l v : U) : Prop
+number of parameters: 4
+fields:
+  Onsiteability.Passage.Division.eq : u = l * v
+  Onsiteability.Passage.Division.left : p.Local 11 p.a p.mid l
+  Onsiteability.Passage.Division.right : p.Local 11 p.mid p.b v
+  Onsiteability.Passage.Division.whole : p.Local 11 p.a p.b u
+  Onsiteability.Passage.Division.lm : p.Motion 1 l
+  Onsiteability.Passage.Division.rm : p.Motion 1 v
+  Onsiteability.Passage.Division.motion : p.Motion 1 u
+  Onsiteability.Passage.Division.first : p.Interior p.a l
+  Onsiteability.Passage.Division.last : p.Interior p.b v
+constructor:
+  Onsiteability.Passage.Division.mk {p : Passage} {u l v : U} (eq : u = l * v) (left : p.Local 11 p.a p.mid l)
+    (right : p.Local 11 p.mid p.b v) (whole : p.Local 11 p.a p.b u) (lm : p.Motion 1 l) (rm : p.Motion 1 v)
+    (motion : p.Motion 1 u) (first : p.Interior p.a l) (last : p.Interior p.b v) : p.Division u l v
+def Onsiteability.Passage.truncated : Passage → Circuit → U :=
+fun p C => value (cutoff (p.original.slice (p.a - 10 * p.w) (p.b + 10 * p.w)) C)
+def Onsiteability.Pentagon.lifted : {A B : Type} →
+  [Group A] → [Group B] → (B → A) → (B → B → A) → (B → A) → B → B → A :=
+fun {A B} [Group A] [Group B] D O b g h => Pentagon.prefixOp D b g h * O g h * (b (g * h))⁻¹
+def Onsiteability.Pentagon.liftedLeft : {A B : Type} →
+  [Group A] → [Group B] → (B → A) → (B → B → A) → (B → B → B → A) → (B → A) → (B → A) → B → B → B → A :=
+fun {A B} [Group A] [Group B] D O γ b u g h k => act (Pentagon.prefixOp D b g h) (Pentagon.edge D O γ g h k (u k))
+@Pentagon.lifted_gamma : ∀ {A B : Type} [inst : Group A] [inst_1 : Group B] (D : B → A) (O : B → B → A) (b : B → A)
+  (g h k : B),
+  gamma (Pentagon.lifts D b) (Pentagon.lifted D O b) g h k =
+    act (Pentagon.prefixOp D b g h) (Pentagon.edge D O (gamma D O) g h k (b k))
+@Pentagon.lifted_edge : ∀ {A B : Type} [inst : Group A] [inst_1 : Group B] (D : B → A) (O : B → B → A)
+  (γ : B → B → B → A) (b u : B → A) (g h k : B) (z : A),
+  Pentagon.edge (Pentagon.lifts D b) (Pentagon.lifted D O b) (Pentagon.liftedLeft D O γ b u) g h k z =
+    act (Pentagon.prefixOp D b g h) (Pentagon.edge D O γ g h k (z * u k))
+@Pentagon.Base.lifts_at : ∀ {A B C : Type} [inst : Group A] [inst_1 : Group B] [inst_2 : CommGroup C] {D : B → A}
+  {O L : B → B → A} {γ : B → B → B → A} {b u : B → A} {ι : C →* A} {z : B → B → B → B → C},
+  Pentagon.Base ι z D O L γ →
+    ScalarMap ι →
+      ∀ (g h k l : B) {v β : A},
+        b k = u k * v →
+          γ g h k * β = gamma D O g h k →
+            Commute β (act (Pentagon.right D O g h k) (act (D (g * (h * k))) (u l))) →
+              Commute (act (Pentagon.H D g h) v) (act (act (D g) (O h k)) (Pentagon.edge D O γ g (h * k) l (u l))) →
+                Commute (act (Pentagon.H D g h) v) (act (D g) (Pentagon.edge D O γ h k l (u l))) →
+                  Commute (act (Pentagon.F D O g h) v) (act (O g h) (Pentagon.edge D O γ (g * h) k l (u l))) →
+                    Pentagon.ratio (Pentagon.lifts D b) (Pentagon.lifted D O b) (Pentagon.lifted D L u)
+                        (Pentagon.liftedLeft D O γ b u) g h k l =
+                      ι (z g h k l)
+@Passage.grow_sites : ∀ {k : ℕ} (p : Passage) (j : ℕ),
+  j + 1 ≤ 1000 → k ≤ 12 → ∀ (x y : ℝ), patch p.d.inside (p.sites j x y) (k * (p.r * p.r)) ⊆ p.sites (j + 1) x y
+@Passage.Local.both : ∀ {p : Passage} {i j : ℕ} {u : U},
+  p.Local i p.a p.mid u → p.Local j p.mid p.b u → i ≤ 100 → j ≤ 100 → p.Local 100 p.mid p.mid u
+Passage.division : ∀ (p : Passage) {C : Circuit},
+  ValidCircuit p.n (↑(p.d.belt p.D p.r)) 0 p.r C → ∃ l v, p.Division (p.truncated C) l v
+@Passage.Reading.local_edge : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {p : Passage}
+  {s : Section e} {f : Family G} {a : Restriction B} {i : IntervalChoice B},
+  p.Reading s f a i →
+    ∀ {t : ℝ} {u : U} {α : B → B → B → U} (g h k : B),
+      p.Interior t u →
+        LocalEven ((a.cut.ends p.D p.r p.I).sup (a.cut.net p.D p.r f.cell)) (α g h k) →
+          p.Local 1 t t (α g h k) → p.Local 13 t t (Pentagon.edge a.disk (p.op a i) α g h k u)
+@Passage.Reading.lifted_even : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {p : Passage}
+  {s : Section e} {f : Family G} {a : Restriction B} {i : IntervalChoice B},
+  p.Reading s f a i →
+    ∀ {b u v : B → U},
+      (∀ (g : B), p.Division (b g) (u g) (v g)) →
+        ∀ (g h k : B),
+          have O := p.op a i;
+          SeparatedProduct (p.region 14 p.a p.a) (p.region 14 p.b p.b)
+            (gamma (Pentagon.lifts a.disk b) (Pentagon.lifted a.disk O b) g h k)
+            (Pentagon.liftedLeft a.disk O i.gammaL b u g h k) (Pentagon.liftedLeft a.disk O i.gammaR b v g h k)
+@Passage.Reading.lifted_ratio : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {p : Passage}
+  {s : Section e} {f : Family G} {a : Restriction B} {i : IntervalChoice B},
+  p.Reading s f a i →
+    ∀ {b u v : B → U},
+      (∀ (g : B), p.Division (b g) (u g) (v g)) →
+        ∀ (g h k l : B),
+          have O := p.op a i;
+          Pentagon.ratio (Pentagon.lifts a.disk b) (Pentagon.lifted a.disk O b) (Pentagon.lifted a.disk i.leftPart u)
+              (Pentagon.liftedLeft a.disk O i.gammaL b u) g h k l =
+            i.four a p.D p.r p.I g h k l
+@Passage.Reading.new_right : ∀ {p : Passage} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {A : Restriction B} {i : IntervalChoice B},
+  p.Reading s f A i →
+    ∀ {w u v : B → U},
+      (∀ (g : B), p.Division (w g) (u g) (v g)) →
+        ∀ (g h : B),
+          p.Local 15 p.mid p.b ((Pentagon.lifted A.disk i.leftPart u g h)⁻¹ * Pentagon.lifted A.disk (p.op A i) w g h)
+@Passage.Reading.lifted_four : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {p : Passage}
+  {s : Section e} {f : Family G} {a : Restriction B} {i : IntervalChoice B},
+  p.Reading s f a i →
+    ∀ {b u v : B → U},
+      (∀ (g : B), p.Division (b g) (u g) (v g)) →
+        nu (Pentagon.lifts a.disk b) (Pentagon.lifted a.disk (p.op a i) b) (Pentagon.lifted a.disk i.leftPart u)
+            (Pentagon.liftedLeft a.disk (p.op a i) i.gammaL b u) =
+          i.four a p.D p.r p.I
+@Passage.Reading.cutoff_four : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {p : Passage}
+  {s : Section e} {f : Family G} {a : Restriction B} {i : IntervalChoice B},
+  p.Reading s f a i →
+    ∀ {C : B → Circuit},
+      (∀ (g : B), ValidCircuit p.n (↑(p.d.belt p.D p.r)) 0 p.r (C g)) →
+        have b := fun g => p.truncated (C g);
+        ∃ u v,
+          (∀ (g : B), p.Division (b g) (u g) (v g)) ∧
+            (∀ (g h k : B),
+                SeparatedProduct (p.region 14 p.a p.a) (p.region 14 p.b p.b)
+                  (gamma (Pentagon.lifts a.disk b) (Pentagon.lifted a.disk (p.op a i) b) g h k)
+                  (Pentagon.liftedLeft a.disk (p.op a i) i.gammaL b u g h k)
+                  (Pentagon.liftedLeft a.disk (p.op a i) i.gammaR b v g h k)) ∧
+              nu (Pentagon.lifts a.disk b) (Pentagon.lifted a.disk (p.op a i) b) (Pentagon.lifted a.disk i.leftPart u)
+                  (Pentagon.liftedLeft a.disk (p.op a i) i.gammaL b u) =
+                i.four a p.D p.r p.I
+'Onsiteability.Pentagon.lifted_gamma' depends on axioms: [propext]
+'Onsiteability.Pentagon.lifted_edge' depends on axioms: [propext]
+'Onsiteability.Pentagon.Base.lifts_at' depends on axioms: [propext]
+'Onsiteability.Passage.grow_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Local.both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.division' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Reading.local_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Reading.lifted_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Reading.lifted_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Reading.new_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Reading.lifted_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Reading.cutoff_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.56
+user 0.50
+sys 0.94
