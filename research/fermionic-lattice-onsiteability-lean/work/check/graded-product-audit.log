@@ -1,0 +1,812 @@
+Checking AuditGradedProduct at 2026-12-12T18:13:36Z
+def Onsiteability.Face.Letters.array : {G B I : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [inst_2 : Fintype B] →
+        [inst_3 : Fintype I] →
+          {e : Extension G B} →
+            {L : ℕ} →
+              {P : Resolution ((torus L).sup (Face.register B)) (↥(torus L) → B)} →
+                (p : Face.Letters e L I) →
+                  Plaquette.IsPattern p.single P →
+                    Section e → (c : Cell) → (D : ℕ) → LabelArray (Face.recorded c D B) (Face.register B) (torus L) P :=
+fun {G B I} [Group G] [Group B] [Fintype B] [Fintype I] {e} {L} {P} p pat s c D =>
+  { geo := ⋯, le := ⋯, single := p.single, pattern := pat, key := fun i b => (p.site ↑i) (lift s b), placed := ⋯,
+    moves := ⋯ }
+def Onsiteability.Face.initialCost : ℕ → ℕ :=
+fun n => Face.cost n 0 1 + Face.cost n 0 1
+def Onsiteability.Face.Setup.firstPair : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {s : Section e} →
+          {f : Family G} →
+            {M N D j r k m n b : ℕ} →
+              {pn : 0 < n} →
+                {v R : Site → G →* U} →
+                  {X : G → U} →
+                    {S : Face.Mesh s f D j r k m pn v R X M} →
+                      {q : Site → G →* U} → {C : Face.EdgeRule B} → Face.Setup S q b C N → (Grid N → B) → U :=
+fun {G B} [Group G] [Group B] {e} {s} {f} {M N D j r k m n b} {pn} {v R} {X} {S} {q} {C} L z =>
+  Face.combined s L.mesh.Y L.mesh.P L.gates z
+def Onsiteability.Face.Setup.target : {G B I : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [inst_2 : Fintype B] →
+        [inst_3 : Fintype I] →
+          {e : Extension G B} →
+            {s : Section e} →
+              {f : Family G} →
+                {M N D j r k m n b : ℕ} →
+                  {pn : 0 < n} →
+                    {v R : Site → G →* U} →
+                      {X : G → U} →
+                        {S : Face.Mesh s f D j r k m pn v R X M} →
+                          {q : Site → G →* U} →
+                            {C : Face.EdgeRule B} → Face.Setup S q b C N → Face.Letters e (2 * n * N) I → G → U :=
+fun {G B I} [Group G] [Group B] [Fintype B] [Fintype I] {e} {s} {f} {M N D j r k m n b} {pn} {v R} {X} {S} {q} {C} L p
+    g =>
+  L.T g * p.action g
+def Onsiteability.Face.Setup.extended : {G B I : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [inst_2 : Fintype B] →
+        [inst_3 : Fintype I] →
+          {e : Extension G B} →
+            {s : Section e} →
+              {f : Family G} →
+                {M N D j r k m n b : ℕ} →
+                  {pn : 0 < n} →
+                    {v R : Site → G →* U} →
+                      {X : G → U} →
+                        {S : Face.Mesh s f D j r k m pn v R X M} →
+                          {q : Site → G →* U} →
+                            {C : Face.EdgeRule B} → Face.Setup S q b C N → Face.Letters e (2 * n * N) I → G → U :=
+fun {G B I} [Group G] [Group B] [Fintype B] [Fintype I] {e} {s} {f} {M N D j r k m n b} {pn} {v R} {X} {S} {q} {C} L p
+    g =>
+  L.A g * p.action g
+def Onsiteability.Face.Setup.relative : {G B I : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [inst_2 : Fintype B] →
+        [inst_3 : Fintype I] →
+          {e : Extension G B} →
+            {s : Section e} →
+              {f : Family G} →
+                {M N D j r k m n b : ℕ} →
+                  {pn : 0 < n} →
+                    {v R : Site → G →* U} →
+                      {X : G → U} →
+                        {S : Face.Mesh s f D j r k m pn v R X M} →
+                          {q : Site → G →* U} →
+                            {C : Face.EdgeRule B} →
+                              Face.Setup S q b C N → Face.Letters e (2 * n * N) I → Circuit → B → U :=
+fun {G B I} [Group G] [Group B] [Fintype B] [Fintype I] {e} {s} {f} {M N D j r k m n b} {pn} {v R} {X} {S} {q} {C} L p W
+    g =>
+  (value W)⁻¹ * L.extended p (lift s g) * value W * (L.target p (lift s g))⁻¹
+def Onsiteability.Face.fullBits : {B : Type} →
+  [Group B] →
+    (n d N : ℕ) →
+      [NeZero N] →
+        0 < 2 * n * (d * N) →
+          (B → Density.Texture.Bits B) →
+            (B → Density.Texture.Bits B) →
+              B → (↥(torus (2 * n * (d * N))) → B) → Texture.Square N → Density.Texture.F₂ :=
+fun {B} [Group B] n d N [NeZero N] pos u t g x =>
+  Texture.incidence (Texture.X N) (Texture.Y N) (Face.edgeValues d (g⁻¹ • Face.torusField pos (2 * n) x) (u g) (t g))
+def Onsiteability.SignWord.physical : {ι : Type} → (ι → U) → (ι → Density.Texture.F₂) → ι → U :=
+fun {ι} u a i => parityPower (u i) (Multiplicative.ofAdd (a i))
+def Onsiteability.Resolution.binary : {I : Type} →
+  [inst : Fintype I] →
+    {R : Region} → {p : Resolution R I} → {u : U} → (∀ (i : I), Commute (↑u) (p.P i)) → (I → Density.Texture.F₂) → U :=
+fun {I} [Fintype I] {R} {p} {u} c f => Resolution.select ⋯
+structure Onsiteability.PairPanel {I T : Type} [Fintype I] [AddCommGroup T] [DecidableEq T] [Fintype T] {R : Region}
+  (p : Resolution R I) (K : T → Region) (n : Site → Region) (L r : ℕ) (x y : T) (f : T → Address) : Type
+number of parameters: 15
+fields:
+  Onsiteability.PairPanel.split : Disjoint (Finset.univ.sup K) R
+  Onsiteability.PairPanel.disjoint : ∀ (i j : T), i ≠ j → Disjoint (K i) (K j)
+  Onsiteability.PairPanel.mode : ∀ (i : T), f i ∈ (K i).1
+  Onsiteability.PairPanel.separate : Function.Injective f
+  Onsiteability.PairPanel.px : x ≠ 0
+  Onsiteability.PairPanel.py : y ≠ 0
+  Onsiteability.PairPanel.center : T → Site
+  Onsiteability.PairPanel.inj : Function.Injective fun i => wrap L (self.center i)
+  Onsiteability.PairPanel.pos : 0 < L
+  Onsiteability.PairPanel.colors : 2 * r + 1 ∣ L
+  Onsiteability.PairPanel.placed : ∀ (i : Texture.Edge T),
+      LocalEven ((window L r (self.center i.2)).sup n) (Texture.gate x y f i)
+constructor:
+  Onsiteability.PairPanel.mk {I T : Type} [Fintype I] [AddCommGroup T] [DecidableEq T] [Fintype T] {R : Region}
+    {p : Resolution R I} {K : T → Region} {n : Site → Region} {L r : ℕ} {x y : T} {f : T → Address}
+    (split : Disjoint (Finset.univ.sup K) R) (disjoint : ∀ (i j : T), i ≠ j → Disjoint (K i) (K j))
+    (mode : ∀ (i : T), f i ∈ (K i).1) (separate : Function.Injective f) (px : x ≠ 0) (py : y ≠ 0) (center : T → Site)
+    (inj : Function.Injective fun i => wrap L (center i)) (pos : 0 < L) (colors : 2 * r + 1 ∣ L)
+    (placed : ∀ (i : Texture.Edge T), LocalEven ((window L r (center i.2)).sup n) (Texture.gate x y f i)) :
+    PairPanel p K n L r x y f
+def Onsiteability.PairPanel.supp : {I T : Type} →
+  [inst : Fintype I] →
+    [inst_1 : AddCommGroup T] →
+      [inst_2 : DecidableEq T] →
+        [inst_3 : Fintype T] →
+          {R : Region} →
+            {P : Resolution R I} →
+              {K : T → Region} →
+                {n : Site → Region} →
+                  {L r : ℕ} →
+                    {x y : T} → {f : T → Address} → PairPanel P K n L r x y f → Texture.Edge T → Finset Site :=
+fun {I T} [Fintype I] [AddCommGroup T] [DecidableEq T] [Fintype T] {R} {P} {K} {n} {L r} {x y} {f} b i =>
+  window L r (b.center i.2)
+def Onsiteability.PairPanel.index : {I T : Type} →
+  [inst : Fintype I] →
+    [inst_1 : AddCommGroup T] →
+      [inst_2 : DecidableEq T] →
+        [inst_3 : Fintype T] →
+          {R : Region} →
+            {P : Resolution R I} →
+              {K : T → Region} →
+                {n : Site → Region} →
+                  {L r : ℕ} →
+                    {x y : T} → {f : T → Address} → PairPanel P K n L r x y f → Texture.Edge T → Bool × Site :=
+fun {I T} [Fintype I] [AddCommGroup T] [DecidableEq T] [Fintype T] {R} {P} {K} {n} {L r} {x y} {f} b i =>
+  Face.key r i.1 (b.center i.2)
+def Onsiteability.PairPanel.gate : {I T : Type} →
+  [inst : Fintype I] →
+    [inst_1 : AddCommGroup T] →
+      [inst_2 : DecidableEq T] →
+        [inst_3 : Fintype T] →
+          {R : Region} →
+            {P : Resolution R I} →
+              {K : T → Region} →
+                {n : Site → Region} →
+                  {L r : ℕ} →
+                    {x y : T} →
+                      {f : T → Address} → PairPanel P K n L r x y f → (I → Texture.Edges T) → Texture.Edge T → Gate :=
+fun {I T} [Fintype I] [AddCommGroup T] [DecidableEq T] [Fintype T] {R} {P} {K} {n} {L r} {x y} {f} b a i =>
+  { support := b.supp i, op := Resolution.binary ⋯ fun j => a j i }
+def Onsiteability.PairPanel.program : {I T : Type} →
+  [inst : Fintype I] →
+    [inst_1 : AddCommGroup T] →
+      [inst_2 : DecidableEq T] →
+        [inst_3 : Fintype T] →
+          {R : Region} →
+            {P : Resolution R I} →
+              {K : T → Region} →
+                {n : Site → Region} →
+                  {L r : ℕ} →
+                    {x y : T} → {f : T → Address} → PairPanel P K n L r x y f → (I → Texture.Edges T) → Circuit :=
+fun {I T} [Fintype I] [AddCommGroup T] [DecidableEq T] [Fintype T] {R} {P} {K} {n} {L r} {x y} {f} b a =>
+  schedule (Face.colors r) b.index (b.gate a)
+def Onsiteability.PairPanel.Reads : {I T : Type} →
+  [inst : Fintype I] →
+    [inst_1 : AddCommGroup T] →
+      [inst_2 : DecidableEq T] →
+        [inst_3 : Fintype T] →
+          {R : Region} →
+            {P : Resolution R I} →
+              {K : T → Region} →
+                {n : Site → Region} →
+                  {L r : ℕ} →
+                    {x y : T} → {f : T → Address} → PairPanel P K n L r x y f → (I → Texture.Edges T) → Prop :=
+fun {I T} [Fintype I] [AddCommGroup T] [DecidableEq T] [Fintype T] {R} {P} {K} {n} {L r} {x y} {f} b a =>
+  ∀ (i : Texture.Edge T) (j l : I),
+    a j i ≠ a l i → ∃ Z ∈ localAlg ((b.supp i).sup n), IsEven Z ∧ P.P j * Z = P.P j ∧ Z * P.P l = 0
+def Onsiteability.PairPanel.Fits : {I T : Type} →
+  [inst : Fintype I] →
+    [inst_1 : AddCommGroup T] →
+      [inst_2 : DecidableEq T] →
+        [inst_3 : Fintype T] →
+          {R : Region} →
+            {P : Resolution R I} →
+              {K : T → Region} →
+                {n : Site → Region} →
+                  {L r : ℕ} →
+                    {x y : T} →
+                      {f : T → Address} → PairPanel P K n L r x y f → Finset Site → (I → Texture.Edges T) → Prop :=
+fun {I T} [Fintype I] [AddCommGroup T] [DecidableEq T] [Fintype T] {R} {P} {K} {n} {L r} {x y} {f} b A a =>
+  ∀ (i : Texture.Edge T), ¬b.supp i ⊆ A → ∀ (j : I), a j i = 0
+@[reducible] def Onsiteability.Face.PhysicalPanel : {B : Type} →
+  [inst : Fintype B] →
+    {N n d : ℕ} →
+      [NeZero N] →
+        {aux : Site → Region} →
+          Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B) →
+            (Texture.Square N → Region) → (Site → Region) → ℕ → (Texture.Square N → Address) → Type :=
+fun {B} [Fintype B] {N n d} [NeZero N] {aux} P K net a f =>
+  PairPanel P K net (2 * n * (d * N)) (0 + 2 * n * Face.reach a d) (Texture.X N) (Texture.Y N) f
+def Onsiteability.Face.actualPairs : {B : Type} →
+  [inst : Fintype B] →
+    {N n d b r j m a : ℕ} →
+      [inst_1 : NeZero N] →
+        [NeZero d] →
+          (P₀ : Resolution ((torus (2 * n * (d * N))).sup (Face.register B)) (↥(torus (2 * n * (d * N))) → B)) →
+            (c : Cell) →
+              (D : ℕ) →
+                0 < n →
+                  Face.vertexSize b r j m ≤ n →
+                    2 ≤ N →
+                      Face.colorsPeriod n 0 (Face.reach a d) ∣ 2 * n * (d * N) →
+                        Face.PhysicalPanel P₀ (Face.zones c D n b r j m d B) (Face.recorded c D B) a
+                          (Face.blockMode n d) :=
+fun {B} [Fintype B] {N n d b r j m a} [NeZero N] [NeZero d] P₀ c D pn size large col =>
+  { split := ⋯, disjoint := ⋯, mode := ⋯, separate := ⋯, px := ⋯, py := ⋯,
+    center := fun i => shift (2 * n) (Face.cellCenter d i), inj := ⋯, pos := ⋯, colors := col, placed := ⋯ }
+def Onsiteability.Plaquette.coord : {N : ℕ} → Texture.Square N → Site :=
+fun {N} i => wrap N (Texture.rep i)
+def Onsiteability.Plaquette.meshEdges : (N : ℕ) →
+  (Site → Density.Texture.F₂) → (Site → Density.Texture.F₂) → Texture.Edge (Texture.Square N) → Density.Texture.F₂ :=
+fun N f g e => if e.1 = true then f (Plaquette.coord e.2) else g (Plaquette.coord e.2)
+def Onsiteability.Plaquette.diskEdges : {B : Type} →
+  (N : ℕ) →
+    ℕ →
+      ℕ →
+        Density.Config B →
+          Density.Texture.Bits B → Density.Texture.Bits B → Texture.Edge (Texture.Square N) → Density.Texture.F₂ :=
+fun {B} N l d w u t =>
+  Plaquette.meshEdges N (Plaquette.clip (Plaquette.edge (Plaquette.round l) Density.ey) ((Plaquette.sample d w) u))
+    (Plaquette.clip (Plaquette.edge (Plaquette.round l) Density.ex) ((Plaquette.sample d w) t))
+def Onsiteability.Plaquette.rimEdges : {B : Type} →
+  (N : ℕ) →
+    ℕ →
+      ℕ →
+        Plaquette.Mask →
+          Density.Config B → Density.Texture.Bits B → Texture.Edge (Texture.Square N) → Density.Texture.F₂ :=
+fun {B} N l d M w a =>
+  Plaquette.meshEdges N (Plaquette.clip M (Plaquette.side (Plaquette.round l) Density.ey ((Plaquette.sample d w) a)))
+    fun z => -Plaquette.clip M (Plaquette.side (Plaquette.round l) Density.ex ((Plaquette.sample d w) a)) z
+def Onsiteability.Face.gradeWidth : ℕ → ℕ → ℕ → ℕ :=
+fun n a d => 0 + 2 * n * Face.reach a d
+def Onsiteability.Face.Wired : {B : Type} →
+  [Group B] →
+    [inst : Fintype B] →
+      {N n d a : ℕ} →
+        [inst_1 : NeZero N] →
+          {net aux : Site → Region} →
+            {K : Texture.Square N → Region} →
+              {f : Texture.Square N → Address} →
+                {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)} →
+                  Face.PhysicalPanel P K net a f → Prop :=
+fun {B} [Group B] [Fintype B] {N n d a} [NeZero N] {net aux} {K} {f} {P} p =>
+  (∀ (i : Texture.Square N), p.center i = shift (2 * n) (Face.cellCenter d i)) ∧
+    Nonempty (LabelArray net aux (torus (2 * n * (d * N))) P)
+def Onsiteability.Face.fill : {B : Type} →
+  [Group B] →
+    {N n d : ℕ} →
+      0 < 2 * n * (d * N) →
+        (B → Density.Texture.Bits B) →
+          (B → Density.Texture.Bits B) → B → (↥(torus (2 * n * (d * N))) → B) → Texture.Edges (Texture.Square N) :=
+fun {B} [Group B] {N n d} v u t g x => Face.edgeValues d (g⁻¹ • Face.torusField v (2 * n) x) (u g) (t g)
+def Onsiteability.Face.partialFill : {B : Type} →
+  [Group B] →
+    {N n d : ℕ} →
+      0 < 2 * n * (d * N) →
+        ℕ →
+          (B → Density.Texture.Bits B) →
+            (B → Density.Texture.Bits B) →
+              B → (↥(torus (2 * n * (d * N))) → B) → Texture.Edge (Texture.Square N) → Density.Texture.F₂ :=
+fun {B} [Group B] {N n d} v l u t g x => Plaquette.diskEdges N l d (g⁻¹ • Face.torusField v (2 * n) x) (u g) (t g)
+def Onsiteability.Face.currentEdges : {B : Type} →
+  [Group B] →
+    {N n d : ℕ} →
+      0 < 2 * n * (d * N) →
+        ℕ →
+          Plaquette.Mask →
+            (B → B → Density.Texture.Bits B) →
+              B → B → (↥(torus (2 * n * (d * N))) → B) → Texture.Edge (Texture.Square N) → Density.Texture.F₂ :=
+fun {B} [Group B] {N n d} v l M c g h x => Plaquette.rimEdges N l d M ((g * h)⁻¹ • Face.torusField v (2 * n) x) (c g h)
+def Onsiteability.Face.GradeRange : {B : Type} →
+  ℕ → (B → Density.Texture.Bits B) → (B → Density.Texture.Bits B) → (B → B → Density.Texture.Bits B) → Prop :=
+fun {B} a u t c => (∀ (g : B), Face.Bounds a (u g) (t g)) ∧ ∀ (g h : B), Interaction.Depends a (c g h)
+def Onsiteability.Plaquette.bottom : Site → Bool :=
+fun z => Plaquette.east z && decide (z.2 ≤ 0)
+def Onsiteability.Plaquette.top : Site → Bool :=
+fun z => Plaquette.east z && decide (0 < z.2)
+def Onsiteability.Plaquette.backHalf : Site → Bool :=
+fun z => !Plaquette.east z
+def Onsiteability.Face.zoneBits : {B : Type} →
+  [Group B] →
+    {N n d : ℕ} →
+      0 < 2 * n * (d * N) →
+        ℕ →
+          (B → Density.Texture.Bits B) →
+            (B → Density.Texture.Bits B) →
+              B → (↥(torus (2 * n * (d * N))) → B) → Texture.Square N → Density.Texture.F₂ :=
+fun {B} [Group B] {N n d} v l u t g x i =>
+  Plaquette.diskValue (Plaquette.round l) d u t g (g⁻¹ • Face.torusField v (2 * n) x) (Plaquette.coord i)
+def Onsiteability.Face.arcBits : {B : Type} →
+  [Group B] →
+    {N n d : ℕ} →
+      0 < 2 * n * (d * N) →
+        ℕ →
+          Plaquette.Mask →
+            (B → B → Density.Texture.Bits B) →
+              B → B → (↥(torus (2 * n * (d * N))) → B) → Texture.Square N → Density.Texture.F₂ :=
+fun {B} [Group B] {N n d} v l M c g h x i =>
+  (Plaquette.arcValue (Plaquette.round l) M d ((g * h)⁻¹ • Face.torusField v (2 * n) x)) (c g h) (Plaquette.coord i)
+def Onsiteability.Face.residueDefect : {B : Type} → [Group B] → (B → U) → (B → U) → B → B → U :=
+fun {B} [Group B] Z U₀ g h => U₀ g * act (Z g) (U₀ h) * (U₀ (g * h))⁻¹
+def Onsiteability.Face.rimWord : {B : Type} →
+  [Group B] →
+    [inst : Fintype B] →
+      {N n d a : ℕ} →
+        [inst_1 : NeZero N] →
+          {net aux : Site → Region} →
+            {K : Texture.Square N → Region} →
+              {f : Texture.Square N → Address} →
+                {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)} →
+                  Face.PhysicalPanel P K net a f →
+                    0 < 2 * n * (d * N) → ℕ → Plaquette.Mask → (B → B → Density.Texture.Bits B) → B → B → U :=
+fun {B} [Group B] [Fintype B] {N n d a} [NeZero N] {net aux} {K} {f} {P} p v l M c g h =>
+  value (PairPanel.program p (Face.currentEdges v l M c g h))
+def Onsiteability.Face.completeRim : {B : Type} →
+  [Group B] →
+    [inst : Fintype B] →
+      {N n d a : ℕ} →
+        [inst_1 : NeZero N] →
+          {net aux : Site → Region} →
+            {K : Texture.Square N → Region} →
+              {f : Texture.Square N → Address} →
+                {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)} →
+                  Face.PhysicalPanel P K net a f →
+                    0 < 2 * n * (d * N) → ℕ → (B → B → Density.Texture.Bits B) → B → B → U :=
+fun {B} [Group B] [Fintype B] {N n d a} [NeZero N] {net aux} {K} {f} {P} p v l c g h =>
+  Face.rimWord p v l Plaquette.backHalf c g h *
+    (Face.rimWord p v l Plaquette.bottom c g h * Face.rimWord p v l Plaquette.top c g h)
+@Face.Letters.target : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  {e : Extension G B} {L D : ℕ} {c : Cell} {p : Face.Letters e L I}
+  {P : Resolution ((torus L).sup (Face.register B)) (↥(torus L) → B)},
+  Plaquette.IsPattern p.single P →
+    ∀ {T : G → U},
+      (∀ (g : G), LocalEven ((torus L).sup (Face.balanced c D B)) (T g)) →
+        ∀ (s : Section e) (g : B) (x : ↥(torus L) → B),
+          (conjugate (T (lift s g) * p.action (lift s g))) (P.P (g⁻¹ • x)) = P.P x
+@Face.Letters.exact_field : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  [inst_3 : Fintype I] {e : Extension G B} {n N : ℕ} {p : Face.Letters e (2 * n * N) I}
+  {P : Resolution ((torus (2 * n * N)).sup (Face.register B)) (↥(torus (2 * n * N)) → B)},
+  Plaquette.IsPattern p.single P →
+    ∀ (pos : 0 < 2 * n * N) (x : ↥(torus (2 * n * N)) → B),
+      ∃ i, p.field i = Face.torusField pos (2 * n) x ∧ p.joint.P i * P.P x = P.P x
+@Face.relative_column : ∀ {X Y : Op} {W A T q u v : U} {R S : Region},
+  Disjoint R S →
+    X ∈ localAlg S →
+      LocalEven R A →
+        LocalEven R T →
+          LocalEven S q →
+            LocalEven R u →
+              LocalEven R v →
+                SignWord.OnColumn X W u →
+                  SignWord.OnColumn Y W v →
+                    (conjugate (T * q)) Y = X → SignWord.OnColumn X (W⁻¹ * (A * q) * W * (T * q)⁻¹) (u⁻¹ * A * v * T⁻¹)
+@Face.Setup.firstPair_local : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (L : Face.Setup S q b C N),
+  Face.vertexSize b r j m ≤ n →
+    ∀ (z : Grid N → B), LocalEven ((torus (2 * n * N)).sup (Face.balanced f.cell D B)) (L.firstPair z)
+@Face.Setup.firstPair_schedule : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n}
+  {v R : Site → G →* U} {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  (L : Face.Setup S q b C N) (p : Face.Letters e (2 * n * N) I)
+  {P : Resolution ((torus (2 * n * N)).sup (Face.register B)) (↥(torus (2 * n * N)) → B)},
+  Face.vertexSize b r j m ≤ n →
+    Face.colorsPeriod n 0 1 ∣ 2 * n * N →
+      Plaquette.IsPattern p.single P →
+        ∀ (pos : 0 < 2 * n * N),
+          ∃ W,
+            ValidCircuit (Face.recorded f.cell D B) (↑(torus (2 * n * N))) (2 * n * N) (Face.initialCost n) W ∧
+              ∀ (x : ↥(torus (2 * n * N)) → B),
+                SignWord.OnColumn (P.P x) (value W) (L.firstPair (Face.onGrid N (Face.torusField pos (2 * n) x)))
+@Face.Setup.relative_read : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n}
+  {v R : Site → G →* U} {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  (L : Face.Setup S q b C N) (p : Face.Letters e (2 * n * N) I)
+  {P : Resolution ((torus (2 * n * N)).sup (Face.register B)) (↥(torus (2 * n * N)) → B)},
+  Face.vertexSize b r j m ≤ n →
+    Plaquette.IsPattern p.single P →
+      ∀ (pos : 0 < 2 * n * N) {W : Circuit},
+        (∀ (x : ↥(torus (2 * n * N)) → B),
+            SignWord.OnColumn (P.P x) (value W) (L.firstPair (Face.onGrid N (Face.torusField pos (2 * n) x)))) →
+          ∀ (g : B) (x : ↥(torus (2 * n * N)) → B),
+            SignWord.OnColumn (P.P x) (L.relative p W g) (L.residue g (Face.onGrid N (Face.torusField pos (2 * n) x)))
+@Face.zone_chart : ∀ {N j r m n b d : ℕ} [inst : NeZero N] [NeZero d] (f₀ : Cell) (D : ℕ) (B : Type),
+  0 < n →
+    Face.vertexSize b r j m ≤ n →
+      BlockChart (Face.zones f₀ D n b r j m d B) (Face.recorded f₀ D B) (2 * n * (d * N)) (2 * n * d) fun i =>
+        shift (2 * n * d) (Texture.rep i)
+@Face.zone_register : ∀ {N n d : ℕ} [inst : NeZero N] [NeZero d] (c : Cell) (D b r j m : ℕ) (B : Type),
+  0 < n → Disjoint (Finset.univ.sup (Face.zones c D n b r j m d B)) ((torus (2 * n * (d * N))).sup (Face.register B))
+@Face.Setup.Uses.relative_profile : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {f : Family G} {M N D j r k m n b d : ℕ} {pn : 0 < n}
+  {v R : Site → G →* U} {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} {u t : B → Density.Texture.Bits B}
+  {c : B → B → Density.Texture.Bits B} [inst_4 : NeZero N] [NeZero d] {L : Face.Setup S q b C (d * N)}
+  {p : Face.Letters e (2 * n * (d * N)) I}
+  {P : Resolution ((torus (2 * n * (d * N))).sup (Face.register B)) (↥(torus (2 * n * (d * N))) → B)},
+  L.Uses V α →
+    Face.vertexSize b r j m ≤ n →
+      Density.Degree.BlockLift d (Face.inputBits V) u t c →
+        Plaquette.IsPattern p.single P →
+          ∀ (pos : 0 < 2 * n * (d * N)) {W : Circuit},
+            (∀ (x : ↥(torus (2 * n * (d * N))) → B),
+                SignWord.OnColumn (P.P x) (value W)
+                  (L.firstPair (Face.onGrid (d * N) (Face.torusField pos (2 * n) x)))) →
+              ∀ (g : B),
+                Profile P (Face.zones f.cell D n b r j m d B) (L.relative p W g) (Face.fullBits n d N pos u t g)
+@Face.Setup.target_zones : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {f : Family G} {M N D j r k m n b d : ℕ} {pn : 0 < n}
+  {v R : Site → G →* U} {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  [inst_4 : NeZero N] [NeZero d] (L : Face.Setup S q b C (d * N)) (p : Face.Letters e (2 * n * (d * N)) I) (g : G)
+  (i : Texture.Square N), Cut.Normalizes (L.target p g) (Face.zones f.cell D n b r j m d B i)
+@Face.Setup.target_even : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  {e : Extension G B} {s : Section e} {f : Family G} {M N D j r k m n b d : ℕ} {pn : 0 < n} {v R : Site → G →* U}
+  {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  (L : Face.Setup S q b C (d * N)) (p : Face.Letters e (2 * n * (d * N)) I) (g : G),
+  LocalEven ((torus (2 * n * (d * N))).sup (Face.recorded f.cell D B)) (L.target p g)
+@SignWord.physical_zero : ∀ {ι : Type} (u : ι → U) (a : ι → Density.Texture.F₂) (i : ι),
+  a i = 0 → SignWord.physical u a i = 1
+@SignWord.physical_sign : ∀ {ι : Type} [inst : DecidableEq ι] (K : SignWord.Form ι) (u : ι → U)
+  (a : ι → Density.Texture.F₂) (l : List ι),
+  ∃ z, (List.map (SignWord.physical u a) l).prod = SignWord.sg z * (SignWord.ordered K u l a).op
+@BlockAction.physical_word : ∀ {T : Type} [inst : AddCommGroup T] [DecidableEq T] [inst_2 : Fintype T] {K : T → Region}
+  {f : T → Address},
+  (∀ (i j : T), i ≠ j → Disjoint (K i) (K j)) →
+    (∀ (i : T), f i ∈ (K i).1) →
+      Function.Injective f →
+        ∀ {x y : T},
+          x ≠ 0 →
+            y ≠ 0 →
+              ∀ (a : Texture.Edges T) {l : List (Texture.Edge T)},
+                l.Perm Finset.univ.toList →
+                  BlockAction K (List.map (SignWord.physical (Texture.gate x y f) a) l).prod (Texture.incidence x y a)
+@Resolution.powered : ∀ {I ι : Type} [inst : Fintype I] {R : Region} {p : Resolution R I} {f : ι → U} {i : ι},
+  (∀ (j : I), Commute (↑(f i)) (p.P j)) →
+    ∀ (a : I → ι → Density.Texture.F₂), p.preserves fun j => SignWord.physical f (a j) i
+@Resolution.power_distinguish : ∀ {I ι : Type} [inst : Fintype I] {R S : Region} {p : Resolution R I} {f : ι → U}
+  {a : I → ι → Density.Texture.F₂} {i : ι},
+  (∀ (j k : I), a j i ≠ a k i → ∃ Z ∈ localAlg S, IsEven Z ∧ p.P j * Z = p.P j ∧ Z * p.P k = 0) →
+    p.distinguishes (fun j => SignWord.physical f (a j) i) S
+@Resolution.binary_right : ∀ {I : Type} [inst : Fintype I] {R : Region} {p : Resolution R I} {u : U}
+  (c : ∀ (i : I), Commute (↑u) (p.P i)) (f : I → Density.Texture.F₂) (i : I),
+  SignWord.OnColumn (p.P i) (Resolution.binary c f) (parityPower u (Multiplicative.ofAdd (f i)))
+@Resolution.binary_off : ∀ {I : Type} [inst : Fintype I] {R : Region} {p : Resolution R I} {u : U}
+  (c : ∀ (i : I), Commute (↑u) (p.P i)) {f : I → Density.Texture.F₂}, (∀ (i : I), f i = 0) → Resolution.binary c f = 1
+@Resolution.binary_local : ∀ {I : Type} [inst : Fintype I] {R S : Region} {p : Resolution R I} {u : U}
+  (c : ∀ (i : I), Commute (↑u) (p.P i)) (f : I → Density.Texture.F₂),
+  LocalEven S u →
+    (∀ (i j : I), f i ≠ f j → ∃ Z ∈ localAlg S, IsEven Z ∧ p.P i * Z = p.P i ∧ Z * p.P j = 0) →
+      LocalEven S (Resolution.binary c f)
+@PairPanel.physical_local : ∀ {I T : Type} [inst : Fintype I] [inst_1 : AddCommGroup T] [inst_2 : DecidableEq T]
+  [inst_3 : Fintype T] {R : Region} {P : Resolution R I} {K : T → Region} {n : Site → Region} {L r : ℕ} {x y : T}
+  {f : T → Address} (b : PairPanel P K n L r x y f) (i : Texture.Edge T),
+  LocalEven (Finset.univ.sup K) (Texture.gate x y f i)
+@PairPanel.commutes : ∀ {I T : Type} [inst : Fintype I] [inst_1 : AddCommGroup T] [inst_2 : DecidableEq T]
+  [inst_3 : Fintype T] {R : Region} {P : Resolution R I} {K : T → Region} {n : Site → Region} {L r : ℕ} {x y : T}
+  {f : T → Address} (b : PairPanel P K n L r x y f) (i : Texture.Edge T) (j : I),
+  Commute (↑(Texture.gate x y f i)) (P.P j)
+@PairPanel.valid : ∀ {I T : Type} [inst : Fintype I] [inst_1 : AddCommGroup T] [inst_2 : DecidableEq T]
+  [inst_3 : Fintype T] {R : Region} {P : Resolution R I} {K : T → Region} {n : Site → Region} {L r : ℕ} {x y : T}
+  {f : T → Address} (b : PairPanel P K n L r x y f) {a : I → Texture.Edges T},
+  b.Reads a → ValidCircuit n (↑(torus L)) L (Face.layers r) (b.program a)
+@PairPanel.gate_eq : ∀ {I T : Type} [inst : Fintype I] [inst_1 : AddCommGroup T] [inst_2 : DecidableEq T]
+  [inst_3 : Fintype T] {R : Region} {P : Resolution R I} {K : T → Region} {n : Site → Region} {L r : ℕ} {x y : T}
+  {f : T → Address} (b : PairPanel P K n L r x y f) {a c : I → Texture.Edges T} (i : Texture.Edge T),
+  (∀ (j : I), a j i = c j i) → b.gate a i = b.gate c i
+@PairPanel.supported : ∀ {I T : Type} [inst : Fintype I] [inst_1 : AddCommGroup T] [inst_2 : DecidableEq T]
+  [inst_3 : Fintype T] {R : Region} {P : Resolution R I} {K : T → Region} {n : Site → Region} {L r : ℕ} {x y : T}
+  {f : T → Address} (b : PairPanel P K n L r x y f) {a : I → Texture.Edges T} {A : Finset Site},
+  b.Fits A a → value (cutoff A (b.program a)) = value (b.program a)
+@PairPanel.implement : ∀ {I T : Type} [inst : Fintype I] [inst_1 : AddCommGroup T] [inst_2 : DecidableEq T]
+  [inst_3 : Fintype T] {R : Region} {P : Resolution R I} {K : T → Region} {n : Site → Region} {L r : ℕ} {x y : T}
+  {f : T → Address} (b : PairPanel P K n L r x y f) {a : I → Texture.Edges T} {A : Finset Site},
+  b.Reads a → b.Fits A a → Implemented n (↑A) L (Face.layers r) (value (b.program a))
+@PairPanel.profile : ∀ {I T : Type} [inst : Fintype I] [inst_1 : AddCommGroup T] [inst_2 : DecidableEq T]
+  [inst_3 : Fintype T] {R : Region} {P : Resolution R I} {K : T → Region} {n : Site → Region} {L r : ℕ} {x y : T}
+  {f : T → Address} (b : PairPanel P K n L r x y f) (a : I → Texture.Edges T),
+  Profile P K (value (b.program a)) fun i => Texture.incidence x y (a i)
+@PairPanel.list_cut : ∀ {I T : Type} [inst : Fintype I] [inst_1 : AddCommGroup T] [inst_2 : DecidableEq T]
+  [inst_3 : Fintype T] {R : Region} {P : Resolution R I} {K : T → Region} {n : Site → Region} {L r : ℕ} {x y : T}
+  {f : T → Address} (b : PairPanel P K n L r x y f) {a c : I → Texture.Edges T} {A : Finset Site}
+  (l : List (Texture.Edge T)),
+  (∀ (i : Texture.Edge T), b.supp i ⊆ A → ∀ (j : I), a j i = c j i) →
+    List.filter (fun g => decide (g.support ⊆ A)) (List.map (b.gate a) l) =
+      List.filter (fun g => decide (g.support ⊆ A)) (List.map (b.gate c) l)
+@PairPanel.cut_eq : ∀ {I T : Type} [inst : Fintype I] [inst_1 : AddCommGroup T] [inst_2 : DecidableEq T]
+  [inst_3 : Fintype T] {R : Region} {P : Resolution R I} {K : T → Region} {n : Site → Region} {L r : ℕ} {x y : T}
+  {f : T → Address} (b : PairPanel P K n L r x y f) {a c : I → Texture.Edges T} {A : Finset Site},
+  (∀ (i : Texture.Edge T), b.supp i ⊆ A → ∀ (j : I), a j i = c j i) → cutoff A (b.program a) = cutoff A (b.program c)
+@PairPanel.agrees : ∀ {I T : Type} [inst : Fintype I] [inst_1 : AddCommGroup T] [inst_2 : DecidableEq T]
+  [inst_3 : Fintype T] {R : Region} {P : Resolution R I} {K : T → Region} {n : Site → Region} {L r : ℕ} {x y : T}
+  {f : T → Address} (b : PairPanel P K n L r x y f) {a c : I → Texture.Edges T} {A : Finset Site},
+  b.Reads a →
+    b.Reads c →
+      Separated n →
+        ∀ {D : ℕ → Finset Site},
+          (∀ k ≤ Face.layers r, D k ⊆ A) →
+            (∀ k < Face.layers r, D k ⊆ D (k + 1) ∧ Surrounds L (Face.layers r) (↑(torus L)) (D k) (D (k + 1))) →
+              (∀ (i : Texture.Edge T), b.supp i ⊆ A → ∀ (j : I), a j i = c j i) →
+                Cut.AgreesOn (value (b.program a)) (value (b.program c)) ((D 0).sup n)
+@Face.pair_read : ∀ {B : Type} [inst : Fintype B] {N n d a : ℕ} [inst_1 : NeZero N] {net aux : Site → Region}
+  {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {p : Face.PhysicalPanel P K net a f},
+  (∀ (i : Texture.Square N), p.center i = shift (2 * n) (Face.cellCenter d i)) →
+    ∀ (pos : 0 < 2 * n * (d * N)) {W : (↥(torus (2 * n * (d * N))) → B) → Texture.Edges (Texture.Square N)}
+      {l : (i : Site) → Resolution (aux i) B},
+      Plaquette.IsPattern l P →
+        (∀ i ∈ torus (2 * n * (d * N)), aux i ≤ net i) →
+          (∀ (e : Texture.Edge (Texture.Square N)) (x y : ↥(torus (2 * n * (d * N))) → B),
+              Face.SameAt (Face.reach a d) (Face.cellCenter d e.2) (Face.torusField pos (2 * n) x)
+                  (Face.torusField pos (2 * n) y) →
+                W x e = W y e) →
+            PairPanel.Reads p W
+@Plaquette.coord_mem : ∀ {N : ℕ} [NeZero N] (i : Texture.Square N), Plaquette.coord i ∈ torus N
+@Plaquette.coord_reduce : ∀ {N : ℕ} [NeZero N] (z : Site), Plaquette.coord ((Texture.reduce N) z) = wrap N z
+@Plaquette.coord_id : ∀ {N : ℕ} [NeZero N] {z : Site}, z ∈ torus N → Plaquette.coord ((Texture.reduce N) z) = z
+@Plaquette.reduce_coord : ∀ {N : ℕ} [NeZero N] (i : Texture.Square N), (Texture.reduce N) (Plaquette.coord i) = i
+@Plaquette.coord_plus : ∀ {N : ℕ} [NeZero N] (i : Texture.Square N) (x : Site),
+  Plaquette.coord (i + (Texture.reduce N) x) = wrap N (Plaquette.coord i + x)
+@Plaquette.centered_window : ∀ {N p L : ℕ} [NeZero N],
+  L = p * N →
+    ∀ (i : Texture.Square N) (r : ℕ), window L r (shift p (Texture.rep i)) = window L r (shift p (Plaquette.coord i))
+@Plaquette.coord_at : ∀ {N k p L : ℕ} [NeZero N] {z : Site} {v : Texture.Square N},
+  L = p * N → z ∈ window L k (shift p (Texture.rep v)) → ∃ y, Plaquette.coord v = wrap N y ∧ z ∈ window 0 k (shift p y)
+@Plaquette.plane_window : ∀ {k L : ℕ} {x : Site}, window 0 k x ⊆ torus L → window L k x = window 0 k x
+@Plaquette.coord_step : ∀ {N k : ℕ} [NeZero N] {x : Site},
+  2 * (k + 1) < N →
+    x ∈ box 1 →
+      ∀ (i : Texture.Square N),
+        Plaquette.coord i ∈ box k ∨ Plaquette.coord (i + (Texture.reduce N) x) ∈ box k →
+          Plaquette.coord (i + (Texture.reduce N) x) = Plaquette.coord i + x
+@Plaquette.sample_coord : ∀ {N d : ℕ} {B : Type} {x : Density.Config B},
+  Density.Periodic (d * N) x →
+    ∀ {A : Type} [inst : AddCommGroup A] (f : Density.Rule B A) (i : Texture.Square N),
+      (Plaquette.sample d x) f (Texture.rep i) = (Plaquette.sample d x) f (Plaquette.coord i)
+@Plaquette.field_period : ∀ {N p L : ℕ} {B : Type} (vol : 0 < L),
+  L = p * N → ∀ (x : ↥(torus L) → B), Density.Periodic N (Face.torusField vol p x)
+@Plaquette.field_step : ∀ {N k : ℕ} [NeZero N] {x : Site} {C : Type} [inst : Zero C],
+  2 * (k + 1) < N →
+    ∀ {f : Site → C},
+      (∀ (z : Site), f z ≠ 0 → z ∈ box k) →
+        x ∈ box 1 → ∀ (i : Texture.Square N), f (Plaquette.coord (i + (Texture.reduce N) x)) = f (Plaquette.coord i + x)
+@Plaquette.mesh_incidence : ∀ {N k : ℕ} [NeZero N] {f g : Site → Density.Texture.F₂},
+  2 * (k + 1) < N →
+    (∀ (z : Site), f z ≠ 0 → z ∈ box k) →
+      (∀ (z : Site), g z ≠ 0 → z ∈ box k) →
+        ∀ (v : Texture.Square N),
+          Texture.incidence (Texture.X N) (Texture.Y N) (Plaquette.meshEdges N f g) v =
+            Plaquette.boundary f g (Plaquette.coord v)
+@Plaquette.round_box : ∀ {l : ℕ} {z : Site}, Plaquette.round l z = true → z ∈ box l
+@Plaquette.cells_iff : ∀ {l : ℕ} {z : Site}, z ∈ Plaquette.cells l ↔ Plaquette.round l z = true
+@Plaquette.hits_edge : ∀ {l : ℕ} {z i : Site},
+  Plaquette.edge (Plaquette.round l) i z = true → z ∈ Plaquette.cells l ∨ z + i ∈ Plaquette.cells l
+@Plaquette.edge_box : ∀ {l : ℕ} {z i : Site},
+  i ∈ box 1 → Plaquette.edge (Plaquette.round l) i z = true → z ∈ box (l + 1)
+@Plaquette.edge_clip : ∀ {l : ℕ} {i : Site} {f : Site → Density.Texture.F₂},
+  i ∈ box 1 → ∀ (z : Site), Plaquette.clip (Plaquette.edge (Plaquette.round l) i) f z ≠ 0 → z ∈ box (l + 1)
+@Plaquette.side_hits : ∀ {l : ℕ} {z i : Site} {M : Plaquette.Mask} {f : Site → Density.Texture.F₂},
+  Plaquette.clip M (Plaquette.side (Plaquette.round l) i f) z ≠ 0 →
+    M z = true ∧ Plaquette.round l z ≠ Plaquette.round l (z + i)
+@Plaquette.side_box : ∀ {l : ℕ} {i : Site} {M : Plaquette.Mask} {f : Site → Density.Texture.F₂},
+  i ∈ box 1 → ∀ (z : Site), Plaquette.clip M (Plaquette.side (Plaquette.round l) i f) z ≠ 0 → z ∈ box (l + 1)
+@Plaquette.disk_active : ∀ {N d l : ℕ} {B : Type} {w : Density.Config B} {e : Texture.Edge (Texture.Square N)}
+  {u t : Density.Texture.Bits B},
+  Plaquette.diskEdges N l d w u t e ≠ 0 →
+    ∃ i ∈ [Density.ex, Density.ey], Plaquette.edge (Plaquette.round l) i (Plaquette.coord e.2) = true
+@Plaquette.rim_active : ∀ {N d l : ℕ} {M : Plaquette.Mask} {B : Type} {w : Density.Config B}
+  {a : Density.Texture.Bits B} {e : Texture.Edge (Texture.Square N)},
+  Plaquette.rimEdges N l d M w a e ≠ 0 →
+    M (Plaquette.coord e.2) = true ∧
+      ∃ i ∈ [Density.ex, Density.ey],
+        Plaquette.round l (Plaquette.coord e.2) ≠ Plaquette.round l (Plaquette.coord e.2 + i)
+@Plaquette.disk_incidence : ∀ {N d l : ℕ} [NeZero N] {B : Type} {w : Density.Config B},
+  2 * (l + 1 + 1) < N →
+    ∀ (u t : Density.Texture.Bits B) (v : Texture.Square N),
+      Texture.incidence (Texture.X N) (Texture.Y N) (Plaquette.diskEdges N l d w u t) v =
+        (Plaquette.cutFlow (Plaquette.round l)) ((Plaquette.sample d w) u, (Plaquette.sample d w) t) (Plaquette.coord v)
+@Plaquette.rim_incidence : ∀ {N d l : ℕ} [NeZero N] {M : Plaquette.Mask} {B : Type} {w : Density.Config B}
+  {a : Density.Texture.Bits B},
+  2 * (l + 1 + 1) < N →
+    ∀ (v : Texture.Square N),
+      Texture.incidence (Texture.X N) (Texture.Y N) (Plaquette.rimEdges N l d M w a) v =
+        (Plaquette.arcValue (Plaquette.round l) M d w) a (Plaquette.coord v)
+@Plaquette.disk_full : ∀ {N d l : ℕ} {B : Type} (w : Density.Config B),
+  Density.Periodic (d * N) w →
+    ∀ (u v : Density.Texture.Bits B) (e : Texture.Edge (Texture.Square N)),
+      Plaquette.coord e.2 ∈ Plaquette.cells l → Plaquette.diskEdges N l d w u v e = Face.edgeValues d w u v e
+@Plaquette.step_sample : ∀ {N d : ℕ} {B : Type} {w : Density.Config B},
+  Density.Periodic (d * N) w →
+    ∀ (z : Site) (a : Density.Texture.Bits B) (i : Texture.Square N),
+      (Plaquette.sample d w) a (Plaquette.coord i + z) = (Plaquette.sample d w) a (Texture.rep i + z)
+@Plaquette.local_sample : ∀ {N d k : ℕ} {z : Site} {B : Type} {w : Density.Config B} {a : Density.Texture.Bits B}
+  {y : Density.Config B} {v : Texture.Square N},
+  Interaction.Depends k a →
+    Density.Periodic (d * N) w →
+      Density.Periodic (d * N) y →
+        Face.SameAt (Face.reach k d) (Face.cellCenter d v) w y →
+          z ∈ box 1 →
+            (Plaquette.sample d w) a (Plaquette.coord v + z) = (Plaquette.sample d y) a (Plaquette.coord v + z)
+@Plaquette.disk_test : ∀ {N d k l : ℕ} {B : Type} {w y : Density.Config B} {u t : Density.Texture.Bits B},
+  Face.Bounds k u t →
+    Density.Periodic (d * N) w →
+      Density.Periodic (d * N) y →
+        ∀ (i : Texture.Edge (Texture.Square N)),
+          Face.SameAt (Face.reach k d) (Face.cellCenter d i.2) w y →
+            Plaquette.diskEdges N l d w u t i = Plaquette.diskEdges N l d y u t i
+@Plaquette.rim_test : ∀ {N d k l : ℕ} {M : Plaquette.Mask} {B : Type} {w : Density.Config B}
+  {a : Density.Texture.Bits B} {y : Density.Config B},
+  Interaction.Depends k a →
+    Density.Periodic (d * N) w →
+      Density.Periodic (d * N) y →
+        ∀ (i : Texture.Edge (Texture.Square N)),
+          Face.SameAt (Face.reach k d) (Face.cellCenter d i.2) w y →
+            Plaquette.rimEdges N l d M w a i = Plaquette.rimEdges N l d M y a i
+@Face.grade_range : ∀ {B : Type} [Fintype B] (u t : B → Density.Texture.Bits B) (c : B → B → Density.Texture.Bits B),
+  ∃ a, Face.GradeRange a u t c
+@Face.Wired.whole_read : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {p : Face.PhysicalPanel P K net a f} {u t : B → Density.Texture.Bits B} {c₀ : B → B → Density.Texture.Bits B}
+  {v : 0 < 2 * n * (d * N)}, Face.Wired p → Face.GradeRange a u t c₀ → ∀ (g : B), PairPanel.Reads p (Face.fill v u t g)
+@Face.Wired.disk_read : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {p : Face.PhysicalPanel P K net a f} {u t : B → Density.Texture.Bits B} {c₀ : B → B → Density.Texture.Bits B}
+  {v : 0 < 2 * n * (d * N)} {l : ℕ},
+  Face.Wired p → Face.GradeRange a u t c₀ → ∀ (g : B), PairPanel.Reads p (Face.partialFill v l u t g)
+@Face.Wired.arc_read : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {p : Face.PhysicalPanel P K net a f} {u t : B → Density.Texture.Bits B} {c₀ : B → B → Density.Texture.Bits B}
+  {v : 0 < 2 * n * (d * N)} {l : ℕ} {M : Plaquette.Mask},
+  Face.Wired p → Face.GradeRange a u t c₀ → ∀ (g k : B), PairPanel.Reads p (Face.currentEdges v l M c₀ g k)
+@Plaquette.arc_split : ∀ {M : Plaquette.Mask} {B : Type} {J H : Plaquette.Mask},
+  (∀ (i : Density.Point), M i = (J i || H i)) →
+    (∀ (i : Density.Point), J i = true → H i = false) →
+      ∀ (F : Plaquette.Mask) (d : ℕ) (w : Density.Config B) (u : Density.Texture.Bits B),
+        (Plaquette.arcValue F M d w) u = (Plaquette.arcValue F J d w) u + (Plaquette.arcValue F H d w) u
+@Plaquette.two_arcs : ∀ {B : Type} (F : Plaquette.Mask) (d : ℕ) (w : Density.Config B) (u : Density.Texture.Bits B),
+  (Plaquette.arcValue F Plaquette.east d w) u =
+    (Plaquette.arcValue F Plaquette.bottom d w) u + (Plaquette.arcValue F Plaquette.top d w) u
+@Plaquette.whole_arc : ∀ {B : Type} (F : Plaquette.Mask) (d : ℕ) (w : Density.Config B) (u : Density.Texture.Bits B),
+  (Plaquette.arcValue F (fun x => true) d w) u =
+    (Plaquette.arcValue F Plaquette.backHalf d w) u + (Plaquette.arcValue F Plaquette.east d w) u
+@Plaquette.disk_coboundary : ∀ {d : ℕ} {B : Type} [inst : Group B] {u t : B → Density.Texture.Bits B}
+  {c : B → B → Density.Texture.Bits B} {e : B → Density.Texture.Bits B},
+  Density.Degree.BlockLift d e u t c →
+    ∀ (F : Plaquette.Mask) (x : Density.Config B) (g k : B),
+      Plaquette.diskValue F d u t g (g⁻¹ • x) + Plaquette.diskValue F d u t k (k⁻¹ • g⁻¹ • x) +
+          Plaquette.diskValue F d u t (g * k) ((g * k)⁻¹ • x) =
+        (Plaquette.arcValue F (fun x => true) d ((g * k)⁻¹ • x)) (c g k)
+@Face.disk_profile : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {u t : B → Density.Texture.Bits B} {v : 0 < 2 * n * (d * N)} {l : ℕ} (p : Face.PhysicalPanel P K net a f),
+  2 * (l + 1 + 1) < N →
+    ∀ (g : B), Profile P K (value (PairPanel.program p (Face.partialFill v l u t g))) (Face.zoneBits v l u t g)
+@Face.edge_profile : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {c₀ : B → B → Density.Texture.Bits B} {v : 0 < 2 * n * (d * N)} {l : ℕ} (p : Face.PhysicalPanel P K net a f),
+  2 * (l + 1 + 1) < N →
+    ∀ (M : Plaquette.Mask) (g h : B),
+      Profile P K (value (PairPanel.program p (Face.currentEdges v l M c₀ g h))) (Face.arcBits v l M c₀ g h)
+@Face.defect_profile : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d : ℕ} [inst_2 : NeZero N]
+  {aux : Site → Region} {K : Texture.Square N → Region}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {u t : B → Density.Texture.Bits B} {c₀ : B → B → Density.Texture.Bits B} {v : 0 < 2 * n * (d * N)} {l : ℕ}
+  {Z U₀ : B → U} {e₀ : B → Density.Texture.Bits B},
+  Density.Degree.BlockLift d e₀ u t c₀ →
+    (∀ (g : B) (x : ↥(torus (2 * n * (d * N))) → B), (conjugate (Z g)) (P.P (g⁻¹ • x)) = P.P x) →
+      (∀ (g : B), IsEven ↑(Z g)) →
+        (∀ (g : B) (i : Texture.Square N), Cut.Normalizes (Z g) (K i)) →
+          (∀ (g : B), Profile P K (U₀ g) (Face.zoneBits v l u t g)) →
+            ∀ (g k : B), Profile P K (Face.residueDefect Z U₀ g k) (Face.arcBits v l (fun x => true) c₀ g k)
+@Face.east_bits : ∀ {B : Type} [inst : Group B] {N n d : ℕ} {c₀ : B → B → Density.Texture.Bits B}
+  {v : 0 < 2 * n * (d * N)} {l : ℕ} (g h : B),
+  Face.arcBits v l Plaquette.bottom c₀ g h + Face.arcBits v l Plaquette.top c₀ g h =
+    Face.arcBits v l Plaquette.east c₀ g h
+@Face.whole_bits : ∀ {B : Type} [inst : Group B] {N n d : ℕ} {c₀ : B → B → Density.Texture.Bits B}
+  {v : 0 < 2 * n * (d * N)} {l : ℕ} (g h : B),
+  Face.arcBits v l Plaquette.backHalf c₀ g h + Face.arcBits v l Plaquette.east c₀ g h =
+    Face.arcBits v l (fun x => true) c₀ g h
+@Face.rim_profile : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)} {l : ℕ}
+  (p : Face.PhysicalPanel P K net a f),
+  2 * (l + 1 + 1) < N →
+    ∀ (v : 0 < 2 * n * (d * N)) (c₀ : B → B → Density.Texture.Bits B) (g h : B),
+      Profile P K (Face.completeRim p v l c₀ g h) (Face.arcBits v l (fun x => true) c₀ g h)
+@Face.rim_remainder : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {u t : B → Density.Texture.Bits B} {c₀ : B → B → Density.Texture.Bits B} {v : 0 < 2 * n * (d * N)} {l : ℕ}
+  {Z U₀ : B → U} {e₀ : B → Density.Texture.Bits B} (p : Face.PhysicalPanel P K net a f),
+  2 * (l + 1 + 1) < N →
+    Density.Degree.BlockLift d e₀ u t c₀ →
+      (∀ (g : B) (x : ↥(torus (2 * n * (d * N))) → B), (conjugate (Z g)) (P.P (g⁻¹ • x)) = P.P x) →
+        (∀ (g : B), IsEven ↑(Z g)) →
+          (∀ (g : B) (i : Texture.Square N), Cut.Normalizes (Z g) (K i)) →
+            (∀ (g : B), Profile P K (U₀ g) (Face.zoneBits v l u t g)) →
+              ∀ (g k : B), Profile P K (Face.residueDefect Z U₀ g k * (Face.completeRim p v l c₀ g k)⁻¹) 0
+@Face.full_remainder : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {u t : B → Density.Texture.Bits B} {v : 0 < 2 * n * (d * N)} (p : Face.PhysicalPanel P K net a f) {U : U} (g : B),
+  Profile P K U (Face.fullBits n d N v u t g) → Profile P K (U * (value (PairPanel.program p (Face.fill v u t g)))⁻¹) 0
+'Onsiteability.Face.Letters.target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Letters.exact_field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.relative_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.firstPair_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.firstPair_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.relative_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.zone_chart' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.zone_register' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.Uses.relative_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.target_zones' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.target_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SignWord.physical_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SignWord.physical_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.BlockAction.physical_word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Resolution.powered' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Resolution.power_distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Resolution.binary_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Resolution.binary_off' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Resolution.binary_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.PairPanel.physical_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.PairPanel.commutes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.PairPanel.valid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.PairPanel.gate_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.PairPanel.supported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.PairPanel.implement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.PairPanel.profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.PairPanel.list_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.PairPanel.cut_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.PairPanel.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.pair_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.coord_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.coord_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.coord_id' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.reduce_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.coord_plus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.centered_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.coord_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.plane_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.coord_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.sample_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.field_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.field_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.mesh_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.round_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.cells_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.hits_edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.edge_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.edge_clip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.side_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.side_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.disk_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.rim_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.disk_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.rim_incidence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.disk_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.step_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.local_sample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.disk_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.rim_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.grade_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Wired.whole_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Wired.disk_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Wired.arc_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.arc_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.two_arcs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.whole_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.disk_coboundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.disk_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.edge_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.defect_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.east_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.whole_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.rim_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.rim_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.full_remainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.56
+user 0.69
+sys 0.81

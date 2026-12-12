@@ -1,5 +1,9 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 18:14 UTC 分次门词
+
+从 `15fc182` 至 [GradedProduct](../output/Onsiteability/GradedProduct.lean)。`Uses.relative_profile` 给出真实两段控制和次数。`PairPanel.program` 统一排整表、`partialFill` 与 `currentEdges`，`Wired.*_read`、`disk_profile`、`rim_remainder` 已编。接续 [分次方案](GRADE.md)，先从真实两段控制及 `Products` 证明 `Setup.relative` 的统一 `Mobile`；由 `full_remainder` + `Profile.entire` 截零次数部分，另用 `PairPanel.agrees` 截边词，得内区比较。`residueDefect` 的支撑需由全域律推出，再 `rim_remainder` + `Profile.neutral`、三段弧、帽内总和和设备回填。
+
 ## 2026-12-12 17:59 UTC 分次重置电路
 
 [分次计划](GRADE.md)第 1–2 项的通用重置已编至 `Profile.neutral`，列为三号纯玻色标签在全环面的分配。下步把 `Letters.single` 交给 `pattern_readout` 得 `LabelArray`，由 `Setup.first_schedule` 与 `second_schedule` 的相对作用取得 `L.residue`，再 `Uses.edge_action` 得 `Profile`。同时用 `Face.zones_window` 构造 `BlockChart`。式 (2)、(4) 共用的关键是带掩码的实际双线性门词和 `Profile.paired`。

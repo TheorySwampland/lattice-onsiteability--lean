@@ -1,0 +1,8 @@
+Checking Onsiteability/FirstControls at 2026-12-12T18:00:52Z
+libc++abi: terminating due to uncaught exception of type lean::memory_exception: excessive memory consumption detected at 'interpreter' (potential solution: increase memory consumption threshold)
+Onsiteability/FirstControls.lean:22:3: error: unexpected token 'prefix'; expected identifier
+time: command terminated abnormally
+real 7.84
+user 0.67
+sys 1.22
+../draft/serial: line 20: 13842 Abort trap: 6           /usr/bin/time -p lean -j1 -M 2048 -DmaxSynthPendingDepth=3 -DautoImplicit=false -DrelaxedAutoImplicit=false -o "$target" "$stem.lean"

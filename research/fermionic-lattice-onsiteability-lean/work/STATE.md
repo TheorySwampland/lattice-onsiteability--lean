@@ -373,3 +373,7 @@
 ## 2026-12-12 17:59 UTC 分次重置电路
 
 17:44–17:59 UTC。十三模块净增 830 行，累计 55,350 行。`ColumnAction`、`LabelArray`、逐点交换子和全背景块构成 `Profile.neutral`，复用 `Resolution.select_local`、`order_perm`、`BlockAction.even_blocks`、`Parallel.on_one` 和 `scalar_of_equal_ad`。独立导入[70 项](check/neutral-schedule-audit.log)逐个核对类型、传递公理和零公理，均只用标准三项子集。初稿中标签下标推断、插入重置引理已修正并通过，初诊记录只在本地草稿缓存。
+
+## 2026-12-12 18:14 UTC 分次门词
+
+17:59–18:14 UTC。十七模块净增 1,097 行，累计 56,447 行。`FirstControls` 首稿用保留字 `prefix` 导致语法错误并触发[内存上限退出](check/first-controls.log)。确认该项停止、锁释放、无目标缓存，改名 `firstPair` 并分拆 `RelativeRead` 后均通过。复用 `Setup.first_schedule/second_schedule`、`BlockAction.word`、`Uses.edge_action`、`Resolution.select`、`defect_current` 和 `circuit_lightCone`。实物门序差异的符号由 `physical_sign` 核对，标量留在精确酉商中。盘和边带两项余量的零次数已证，尚缺物理支撑与电路装配。[独立 75 项](check/graded-product-audit.log)均只用标准三公理子集。
