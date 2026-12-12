@@ -627,3 +627,24 @@ open Onsiteability
 #print axioms Face.Setup.QuantumAt.finish
 #print axioms Face.Setup.QuantumAt.potential
 #print axioms Face.Potential.stable
+
+#check @Face.regular_columns
+#check @Face.HasColumns.readout
+#check @Face.SlotReadout.rotation
+#check @Face.coarse_full
+#check @Face.DensityTail.laws
+#check @Texture.Stage.correct
+#check @Face.Setup.QuantumAt.stage
+#check @Face.DensityTail.final_rule
+#check @InImage.lift_iff
+#check @Face.DensityTail.single
+#print axioms Face.regular_columns
+#print axioms Face.HasColumns.readout
+#print axioms Face.SlotReadout.rotation
+#print axioms Face.coarse_full
+#print axioms Face.DensityTail.laws
+#print axioms Texture.Stage.correct
+#print axioms Face.Setup.QuantumAt.stage
+#print axioms Face.DensityTail.final_rule
+#print axioms InImage.lift_iff
+#print axioms Face.DensityTail.single

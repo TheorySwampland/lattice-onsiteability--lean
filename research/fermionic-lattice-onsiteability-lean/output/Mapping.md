@@ -321,3 +321,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Device and potential · 单设备与相位原像
 
 [Allowed stabilization and final scalar correction](../input/supplement/descent.md#标量的提升与消去) map to [the exact product and single-device return](Descent.md#returning-to-one-device--合并为题面设备), [`Potential.stable`](Onsiteability/ProgramTail.lean) and [audit](../work/check/program-tail-audit.log). 保留 `Erases` 和同一物理标量上给定的跨体积原像。结论为题面的精确稳定现场化。
+
+## Scalar image · 第四层的像条件
+
+[Criterion, step 3](../input/supplement/criterion.md#有限判据) maps to [the two readouts, signed circuit and final correction](Descent.md#scalar-image--第四层的像条件), [`DensityTail.single`](Onsiteability/ImageLift.lean) and [audit](../work/check/scalar-image-audit.log). 改选同一密度的提升和常数规范不改变像检验。仍以同一顶点表的次数消去、标量密度和四类像条件为前提。

@@ -90,3 +90,15 @@ $$
 Here $c_{g,N}$ may depend on the size. `Potential.stable` takes this equation and `Erases` with the original mesh, its rule and the two edge functions. It constructs the diagonal circuit, returns all gates to the single-device format, chooses one period and uniform bound, and invokes `scalar_lift` to absorb the final character.
 
 [专项报告](../work/check/program-tail-audit.log)列出了完整前提和传递公理。对应[补稿的末次标量消去](../input/supplement/descent.md#标量的提升与消去)。这里处理已有同一有限原像的情形。原盘没有提供这个原像。一般情形还要完成有限增量的提取、盘上三类和四类比较，以及可能的二上链修正。
+
+## Scalar image · 第四层的像条件
+
+[RegularColumns](Onsiteability/RegularColumns.lean) and [SlotReadout](Onsiteability/SlotReadout.lean) construct the projection and Majorana rotation sign together with the translated true representation on tag two. `HasColumns` is an explicit property of this particular representation. A bare `RegularCopy` only asserts the site action, reference and covariance.
+
+[TwoLabels](Onsiteability/TwoLabels.lean) and [SlotAction](Onsiteability/SlotAction.lean) refine the output of the four controls. The first label reads tag three as before. The second now reads the label part of tag two, which the earlier controls could entangle. Right multiplication by the new projection restricts the **proved operator equality** on the old column. No commutation with the earlier controller is asserted. The target factors into its translated reference, the tag-three action and the tag-two action, so its joint transition and single-mode sign are computed separately on these same projections.
+
+[CoarseField](Onsiteability/CoarseField.lean) and [CoarseReadout](Onsiteability/CoarseReadout.lean) retain all $d^2$ original labels per coarse cell, together with one auxiliary letter. Every periodic configuration of the first alphabet comes from a fine field. [ProgramDensity](Onsiteability/ProgramDensity.lean) uses the exact input law to give `Density.Laws` for a common scalar density on these fields. This step uses all sufficiently large sizes before imposing divisibility for the final schedules.
+
+[ScalarStage](Onsiteability/ScalarStage.lean) and [QuantumStage](Onsiteability/QuantumStage.lean) invoke the signed texture circuit on the intermediate action. [ImageCorrection](Onsiteability/ImageCorrection.lean) pulls the scalar density back on the first coordinate and uses the second for $T_\omega$. [ImageTail](Onsiteability/ImageTail.lean) chooses a single allowed period for the six parts of the conjugator. [ImageLift](Onsiteability/ImageLift.lean) proves invariance of the image test under new lifts and constant conventions for the same density.
+
+[对应判据第 3 步](../input/supplement/criterion.md#有限判据)和[补稿末段](../input/supplement/match.md#标量的圆盘计算)。[核验报告](../work/check/scalar-image-audit.log)中 `DensityTail.single` 只需一份与实际相位相符的密度及其一次提升，允许强四类为非零的像元素。修正使用既有第二槽在最后标量化后的分次正则表示，控制字母与原面字母不同。辅助维数仍为 $4D|B|^2$。尚需证明同一顶点表允许 `Erases`，实际标量在所有大体积有统一密度，以及原盘检验给出这份密度的像条件。

@@ -50,3 +50,5 @@
 15:19 UTC。正式 46,475 行，[根报告 280 项](check/result.log)。由 `a8c2163` 的条件标量化接到[四段共轭](../output/Descent.md#quantum-reduction--量子标签与实际共轭)。原顶点表、强三类条件、全周期非零读出、统一开销和精确逐列公式已接在一起。下一步将 `Mesh.ref_all` 化为格点乘积，把三种辅助槽的真表示及参考态装到题面的设备，再处理标量比的平移局域性与盘比较。强三类消失及第四层消去仍未证。
 
 15:31 UTC。`cdc2c44` 的四段控制已接到 [`Potential.stable`](../output/Onsiteability/ProgramTail.lean)。正式 47,072 行，[根报告 290 项](check/result.log)。已解决带原系统的逐格点装配和单设备回填。下一步用标签二的既有分次正则表示实现 `Texture.Modes`，把第四层像条件接到 `Setup.QuantumAt.finish`。固定相位的局域增量、盘三类和四类比较仍待证明。`Potential` 是带跨体积同一原像的充分条件，不代替一般下降。
+
+15:43 UTC。由 `a08ac71` 继续完成[第四层像条件](../output/Descent.md#scalar-image--第四层的像条件)，正式 47,816 行，[根报告 300 项](check/result.log)。`DensityTail.single` 在给定同一强四类提升的像检验下结到原题。要在 `UniformEdge` 后选 `regular_columns` 取得带实际投影的 `q`，再对这个 `q` 构造 `Setup` 与 `Erases`，不能从任意 `RegularCopy` 推出 `HasColumns`。下一步以粗场单点比值导出 `DensityTail`，另须证明原盘比较给出对应强三类消失和四类落像。盘见证尚未直接推出这些条件。

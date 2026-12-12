@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T15:31:14Z
+Checking Onsiteability at 2026-12-12T15:42:50Z
 real 1.33
 user 0.44
 sys 0.82
-Checking AuditResult at 2026-12-12T15:31:18Z
+Checking AuditResult at 2026-12-12T15:43:00Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -3174,6 +3174,107 @@ Face.schedulable : ∀ (n a d M : ℕ) [NeZero d],
 'Onsiteability.Face.Setup.QuantumAt.finish' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Face.Setup.QuantumAt.potential' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Face.Potential.stable' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 2.27
-user 1.29
+@Face.regular_columns : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] {e : Extension G B}
+  (s : Section e), Central e → ∃ q, Face.RegularCopy e q ∧ Face.HasColumns s q
+@Face.HasColumns.readout : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] {e : Extension G B}
+  {s : Section e} {L : ℕ} {Q : G →* U} {q : Site → G →* U},
+  Face.HasColumns s q →
+    Face.RegularCopy e q →
+      (∀ (g : G), Q g = onsiteProduct (torus L).toList q g) → ∃ J x, Nonempty (Face.SlotReadout s L Q J)
+@Face.SlotReadout.rotation : ∀ {G B I J : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  [inst_3 : Fintype I] [inst_4 : Fintype J] {e : Extension G B} {s : Section e} {L D : ℕ} {c : Cell} {Q : G →* U}
+  (p : Face.Letters e L I) (y : Face.SlotReadout s L Q J) {V T : G →* U},
+  Onsite e ((torus L).sup (RegularNet.slot B 2)) Q →
+    (∀ (g : G), LocalEven ((torus L).sup (Face.enlarged c D)) (V g)) →
+      (∀ (g : G), T g = V g * Q g) →
+        ∀ (g : B) (i : I × J),
+          ∀ x ∈ torus L,
+            SignWord.Rotates ((Face.dualRead p y c D).P i) (T (lift s g) * p.action (lift s g))
+              (majorana (RegularNet.mode 2 x)) (Density.Texture.coeff (omega s) g (y.read i.2 x))
+@Face.coarse_full : ∀ {B : Type} {d N : ℕ} [NeZero N] {x : Density.Config (Grid d → B)},
+  Density.Periodic N x → ∀ [NeZero d], ∃ y, Density.Periodic (d * N) y ∧ Face.coarse d y = x
+@Face.DensityTail.laws : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e} {d : ℕ}
+  [inst_2 : NeZero d] {a : B → Density.Rule (Grid d → B) Angle} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n}
+  {v R : Site → G →* U} {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} {u t : Density.Texture.Bits B},
+  Face.DensityTail s S q b C V α u t d a → Density.Laws a
+@Texture.Stage.correct : ∀ {G B X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B X]
+  {e : Extension G B} {s : Section e} {q : X → B} {L l N n r k : ℕ} {net : Site → Region} {A T : G → U}
+  {a : B → Density.Rule X Angle} {χ : B → B → Bit},
+  Texture.Stage s q net L l (N * n) r A T a →
+    L = l * (N * n) →
+      (∀ (g : B) (x : X), q (g • x) = g * q x) →
+        OddEndpoint.Closed χ →
+          ∀ {F : Density.Rule X Angle} {z : B → Angle},
+            (∀ (x y : Density.Config X), (∀ t ∈ box k, x t = y t) → (Density.evaluate x) F = (Density.evaluate y) F) →
+              (∀ (x : Density.Config X),
+                  Density.Periodic (N * n) x →
+                    ∀ (g : B),
+                      Density.total (N * n) x (Density.recenter (fun g => a g + Density.Texture.density s q χ g) z g) =
+                        Density.blocked N n (g • x) F - Density.blocked N n x F) →
+                0 < l →
+                  0 < N →
+                    2 ≤ N * n →
+                      2 * (r + l * 2) + 1 ∣ L →
+                        2 * (r + l * k) + 1 ∣ L →
+                          ∃ C,
+                            ValidCircuit net (↑(torus L)) L (Texture.finalCost l r k) C ∧
+                              ∀ (g : G), ∃ y, (value C)⁻¹ * A g * (value C)⁻¹⁻¹ = phase (Additive.toMul y) * T g
+@Face.Setup.QuantumAt.stage : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  {V : Face.VertexRule B} {L : Face.Setup S q b C (d * N)} [inst_3 : NeZero d] {u t : Density.Texture.Bits B} {I : Type}
+  [inst_4 : Fintype I] [inst_5 : Fintype B] {p : Face.Letters e (2 * n * (d * N)) I} {W : Circuit}
+  {δ : B → (Grid (d * N) → B) → Phase} {F : B → Density.Rule (Grid d → B) Angle},
+  L.QuantumAt V u t a p W δ →
+    Face.RegularCopy e q →
+      Face.HasColumns s q →
+        Face.DensityAt d N δ F →
+          Texture.Stage s Prod.snd (Face.recorded f.cell D B) (2 * n * (d * N)) (2 * n * d) N (2 * n * d)
+            (fun g => (value W)⁻¹ * (L.A g * p.action g) * value W) (fun g => L.T g * p.action g) (Face.paired d F)
+@Face.DensityTail.final_rule : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} [inst_2 : Fintype B] {d : ℕ}
+  [inst_3 : NeZero d] {V : Face.VertexRule B} {α : Face.VertexPhase B} {u t : Density.Texture.Bits B}
+  {F : B → Density.Rule (Grid d → B) Angle},
+  Face.DensityTail s S q b C V α u t d F →
+    Central e →
+      ∀ (o : Grid d → B),
+        (∀ (z : B → Angle) (a b : B → B → Density.Rule (Grid d → B) Angle)
+            (c : B → B → B → Density.Rule (Grid d → B) Angle),
+            Density.Lifts (Density.recenter F z) a b c → InImage s (Density.strong o c)) →
+          ∃ χ z f, OddEndpoint.Closed χ ∧ Face.FinalRule s d F χ z f
+@InImage.lift_iff : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L] {e : Extension G B}
+  {s : Section e} {F : B → Density.Rule L Angle} {z z' : B → Angle} {a b a' b' : B → B → Density.Rule L Angle}
+  {c c' : B → B → B → Density.Rule L Angle} (o : L),
+  Density.Lifts (Density.recenter F z) a b c →
+    Density.Lifts (Density.recenter F z') a' b' c' → (InImage s (Density.strong o c) ↔ InImage s (Density.strong o c'))
+@Face.DensityTail.single : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} [inst_2 : Fintype B] {d : ℕ}
+  [inst_3 : NeZero d] {V : Face.VertexRule B} {α : Face.VertexPhase B} {u t : Density.Texture.Bits B}
+  {F₀ : B → Density.Rule (Grid d → B) Angle},
+  Face.DensityTail s S q b C V α u t d F₀ →
+    Admissible e f →
+      Central e →
+        Face.RegularCopy e q →
+          Face.HasColumns s q →
+            0 < D →
+              Face.vertexSize b r j m ≤ n →
+                Face.Erases V d u t →
+                  ∀ (o : Grid d → B) {z : B → Angle} {a₁ a₂ : B → B → Density.Rule (Grid d → B) Angle}
+                    {c₀ : B → B → B → Density.Rule (Grid d → B) Angle},
+                    Density.Lifts (Density.recenter F₀ z) a₁ a₂ c₀ → InImage s (Density.strong o c₀) → StablyOnsite e f
+'Onsiteability.Face.regular_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.HasColumns.readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.SlotReadout.rotation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.coarse_full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.DensityTail.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.Stage.correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.QuantumAt.stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.DensityTail.final_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.InImage.lift_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.DensityTail.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.32
+user 1.32
 sys 0.83

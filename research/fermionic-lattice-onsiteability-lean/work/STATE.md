@@ -303,3 +303,7 @@
 ## 设备与原像
 
 15:20–15:31 UTC。十模块净增 597 行，累计 47,072 行。`Setup.products`、`Bundle.global` 和 `Products.return_ad` 把原算符、三类辅助槽及全部门装入每格点一个设备，`Potential.stable` 在 `Erases` 和同一标量原像条件下得到原题精确结论。见[前提和映射](../output/Descent.md#returning-to-one-device--合并为题面设备)、[专项 31 项](check/program-tail-audit.log)和[根报告 290 项](check/result.log)。公理限标准三项的子集。调用同一批已有物理代数接口，无新依赖。
+
+## 第四层像条件
+
+15:32–15:43 UTC。十二模块净增 744 行，累计 47,816 行。`DensityTail.single` 允许强四类落在修正像内，给出精确 `StablyOnsite`。两种标签和一个物理模式的兼容性见[说明](../output/Descent.md#scalar-image--第四层的像条件)。[专项 34 项](check/scalar-image-audit.log)中两项无需公理，其余同[根报告 300 项](check/result.log)限标准三项的子集。复用 `Pack.LocalColumn`、`Pack.multiply_mode`、`Texture.transfer`、`Texture.cancel_iff` 和 `Density.periodic_primitive`，无新依赖。
