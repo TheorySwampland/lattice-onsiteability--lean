@@ -1,0 +1,69 @@
+Checking Onsiteability/PackWitness at 2026-12-12T06:45:33Z
+real 2.89
+user 1.21
+sys 0.96
+Checking AuditPack at 2026-12-12T06:45:36Z
+@disjoint_mul_ne : ∀ {R S : Region},
+  Disjoint R S → ∀ {X Y : Op}, X ∈ localAlg R → Y ∈ localAlg S → X ≠ 0 → Y ≠ 0 → X * Y ≠ 0
+@EvenRay.tensor : ∀ {R S : Region} {P Q : Op}, EvenRay R P → EvenRay S Q → Disjoint R S → EvenRay (R ⊔ S) (P * Q)
+@Reference.tensor : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {R S : Region}
+  {v w : G →* U},
+  Onsite e R v →
+    Onsite e S w →
+      Disjoint R S →
+        Reference e R v →
+          Reference e S w → ∀ (hc : ∀ (g k : G), Commute (v g) (w k)), Reference e (R ⊔ S) (pairRep v w hc)
+FullUnits.entry_mul : ∀ (R : Region) (o i j k l : Label R),
+  FullUnits.entry R o i j * FullUnits.entry R o k l = if j = k then FullUnits.entry R o i l else 0
+FullUnits.entry_expand : ∀ (R : Region) (o : Label R) {X : Op},
+  X ∈ localAlg R → ∃ z, X = ∑ i, ∑ j, z i j • FullUnits.entry R o i j
+@Chart.swap_into : ∀ {I : Type} [inst : Fintype I] {R S : Region} (p : Chart R I) (q : Chart S I) (hr : R.1 = ∅)
+  (hd : Disjoint R S) [inst_1 : DecidableEq I] {X : Op}, X ∈ localAlg R → (conjugate (p.swap q hr hd)) X ∈ localAlg S
+@exchange_all : ∀ {A : Finset Site} {n t : Site → Region},
+  Separated (n ⊔ t) →
+    (∀ i ∈ A, ∃ w, LocalEven (n i ⊔ t i) w ∧ w * w = 1 ∧ Carries w (n i) (t i) ∧ Carries w (t i) (n i)) →
+      ∃ w, LocalEven (A.sup (n ⊔ t)) w ∧ w * w = 1 ∧ ∀ i ∈ A, Carries w (n i) (t i) ∧ Carries w (t i) (n i)
+@BosonChange.reference : ∀ {w : U} {R S : Region},
+  BosonChange w →
+    ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {V : G →* U},
+      Carries w R S →
+        Carries w S R → R.1 = S.1 → Reference e R V → Reference e S ((MulEquiv.toMonoidHom (MulAut.conj w)).comp V)
+@Pack.size : ∀ {d : ℕ} (a : Device) (m : ℕ), 0 < d → (Pack.bigger a m d).dim = a.dim * 2 ^ m * d
+@Pack.global : ∀ {N : ℕ} (b : Blocking N) (m d : ℕ) (c : Cell),
+  1 < d →
+    ∃ w,
+      BosonChange w ∧
+        (∀ (T : Finset Site), ∀ X ∈ localAlg (T.sup c.net), (conjugate w) X = X) ∧
+          (∀ x ∈ b.anchor,
+              Carries w (Pack.rawAux b m d x) ((Pack.packed b m d).auxiliary x) ∧
+                Carries w ((Pack.packed b m d).auxiliary x) (Pack.rawAux b m d x)) ∧
+            (∀ x ∈ b.anchor, Carries w (Pack.rawBlock b m d c x) ((Pack.packed b m d).enlarged c x)) ∧
+              ∀ (x : Site), Carries w (Pack.rawNet b m d c x) ((Pack.packed b m d).net c x)
+@Pack.return_to_device : ∀ {G B L I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {F : Family G} {q : L → B} {a : B → Density.Rule L Angle}
+  {d m r n t : ℕ} {b : Blocking (d * n)},
+  1 < t →
+    b.Bounded r →
+      (∀ (g : G), LocalEven ((torus (d * n)).sup F.cell.net) (F.op (d * n) g)) →
+        ∀ {v u : Site → G →* U},
+          (∀ i ∈ b.anchor,
+              Onsite e (Pack.rawAux b m t i) (v i) ∧
+                Reference e (Pack.rawAux b m t i) (v i) ∧ Onsite e (Pack.rawBlock b m t F.cell i) (u i)) →
+            ∀ {p : Readout L I (Pack.rawNet b m t F.cell) (d * n) d n r} {f : Texture.Square n → Address},
+              Texture.Modes s q p (b.product u) f →
+                Texture.Monomial e p (fun g => F.op (d * n) g * b.product v g) (b.product u) a →
+                  Texture.ScalarModesAt s F q a d n (max r (r * 2 ^ m * t))
+'Onsiteability.disjoint_mul_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.EvenRay.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Reference.tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.FullUnits.entry_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.FullUnits.entry_expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Chart.swap_into' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.exchange_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.BosonChange.reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Pack.size' depends on axioms: [propext, Classical.choice]
+'Onsiteability.Pack.global' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Pack.return_to_device' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.60
+user 0.53
+sys 0.93
