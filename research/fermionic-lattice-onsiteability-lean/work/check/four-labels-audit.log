@@ -1,0 +1,128 @@
+Checking AuditFourLabels at 2026-12-12T14:02:11Z
+def Onsiteability.Face.around : {N : ℕ} → {B : Type} → Grid N → (Grid N → B) → B × B × B × B :=
+fun {N} {B} i z =>
+  (z i, z (Face.Side.next i Face.Side.top), z (Face.Side.next i Face.Side.right),
+    z (Face.Side.next (Face.Side.next i Face.Side.right) Face.Side.top))
+def Onsiteability.Face.readFour : {N : ℕ} →
+  {B : Type} → (Grid N → Region) → (B → (Grid N → B) → U) → Grid N → B → Face.Quad B → U × Bit :=
+fun {N} {B} K X i g v => Piece.read (K i) (X g (Face.paint i v))
+def Onsiteability.Face.FourLaw : {N : ℕ} →
+  {B : Type} →
+    [inst : Group B] →
+      {G : Type} →
+        [inst_1 : Group G] →
+          {e : Extension G B} → Section e → (Grid N → Region) → (G →* U) → (B → (Grid N → B) → U) → Prop :=
+fun {N} {B} [Group B] {G} [Group G] {e} s K T' X =>
+  have F := Face.readFour K X;
+  (∀ (i : Grid N) (g : B) (z : Grid N → B), Piece.read (K i) (X g z) = F i g (Face.around i z)) ∧
+    (∀ (i : Grid N) (g : B) (v : Face.Quad B), LocalDegree (K i) (F i g v).1 (F i g v).2) ∧
+      (∀ (i : Grid N) (g h : B) (v : Face.Quad B),
+          (F i (g * h) v).2 = (F i g v).2 * (F i h (Face.rotate g⁻¹ v)).2 ∧
+            ∃! a, (F i (g * h) v).1 = phase a * ((F i g v).1 * act (T' (lift s g)) (F i h (Face.rotate g⁻¹ v)).1)) ∧
+        ∀ (g : B) (z : Grid N → B),
+          ∏ i, (F i g (Face.around i z)).2 = 1 ∧
+            ∃! a, X g z = phase a * Face.across fun i => (F i g (Face.around i z)).1
+@Face.corner_touches : ∀ {N n a : ℕ} {x : Site} {i j : Grid N},
+  0 < n → a ≤ n → x ∈ Face.corner n a i → x ∈ Face.tile n j → Face.touches i j
+@Face.Side.near_tiles : ∀ {N n a b : ℕ} {x : Site} {i : Grid N},
+  0 < n →
+    ∀ {d : Face.Side},
+      x ∈ Face.Side.middle n b a i d →
+        (∃ y ∈ Face.tile n i, Near (2 * n * N) b x y) ∧ ∃ y ∈ Face.tile n (Face.Side.next i d), Near (2 * n * N) b x y
+@Face.select_nearby : ∀ {N n a b : ℕ} {x : Site} {B : Type} {z z' : Grid N → B},
+  0 < n →
+    ∀ (E : Face.Side → Grid N → B → B → Circuit),
+      Face.Nearby n b x z z' → ∀ (l : Face.Bond N), x ∈ Face.arena n b a l → Face.select E z l = Face.select E z' l
+@Parallel.site_both : ∀ {ι : Type} {I : Finset ι} {u v : ι → U} {A : ι → Finset Site} {t : Site → Region} {x : Site},
+  Separated t →
+    (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (A i) (A j)) →
+      (∀ i ∈ I, LocalEven ((A i).sup t) (u i)) →
+        (∀ i ∈ I, LocalEven ((A i).sup t) (v i)) →
+          (∀ i ∈ I, x ∈ A i → u i = v i) →
+            Cut.AgreesOn (Parallel.over I u) (Parallel.over I v) (t x) ∧
+              Cut.AgreesOn (Parallel.over I u)⁻¹ (Parallel.over I v)⁻¹ (t x)
+@Face.OpenGates.corner_read : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N n D b : ℕ} {A T : G →* U} {Y : Grid N → G → U} {P : Grid N → G →* U} {E : Face.Side → Grid N → B → B → Circuit}
+  {c : Cell} {J a : ℕ} {z z' : Grid N → B} {i : Grid N},
+  Face.OpenGates s c D n b J A T Y P E →
+    0 < n →
+      Face.edgeMargin b J ≤ n →
+        0 < N →
+          a + b ≤ n →
+            Face.around i z = Face.around i z' →
+              Cut.AgreesOn (Face.second E z) (Face.second E z') (Face.atVertex (Face.balanced c D B) n a i) ∧
+                Cut.AgreesOn (Face.second E z)⁻¹ (Face.second E z')⁻¹ (Face.atVertex (Face.balanced c D B) n a i)
+@Face.TileData.initial_vertex : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N n D j k r m : ℕ} {f : Family G} {v R : Site → G →* U} {A T : G →* U} {Y : Grid N → G → U} {P : Grid N → G →* U}
+  {a : ℕ} {pn : 0 < n} {i : Grid N} {z z' : Grid N → B},
+  Face.TileData e f D j r k pn v R Y →
+    Face.GridEquations s f n D j r k m Y v R A T P →
+      0 < N →
+        a + (m + j) ≤ n →
+          Face.around i z = Face.around i z' →
+            ∀ (g : B),
+              Cut.AgreesOn (Face.initial s A T Y P g z) (Face.initial s A T Y P g z')
+                (Face.atVertex (Face.balanced f.cell D B) n a i)
+@Face.TileData.reduced_vertex : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N n D j k r m b : ℕ} {f : Family G} {v R q : Site → G →* U} {A T Q A' T' : G →* U} {Y : Grid N → G → U}
+  {P : Grid N → G →* U} {E : Face.Side → Grid N → B → B → Circuit} {pn : 0 < n} {i : Grid N} {z z' : Grid N → B},
+  Face.TileData e f D j r k pn v R Y →
+    Face.GridEquations s f n D j r k m Y v R A T P →
+      Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T' →
+        Face.OpenGates s f.cell D n b (Face.radius r j m) A T Y P E →
+          0 < N →
+            Face.vertexSize b r j m ≤ n →
+              Face.around i z = Face.around i z' →
+                ∀ (g : B),
+                  Cut.AgreesOn (Face.reduced s A' T' Y P E g z) (Face.reduced s A' T' Y P E g z')
+                    (Face.atVertex (Face.balanced f.cell D B) n (Face.edgeLoss b (Face.radius r j m)) i)
+@Face.TileData.read_vertex : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {N n D j k r m b : ℕ} {f : Family G} {v R q : Site → G →* U} {A T Q A' T' : G →* U} {Y : Grid N → G → U}
+  {P : Grid N → G →* U} {E : Face.Side → Grid N → B → B → Circuit} {pn : 0 < n} {i : Grid N} {z z' : Grid N → B},
+  Face.TileData e f D j r k pn v R Y →
+    Face.GridEquations s f n D j r k m Y v R A T P →
+      Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T' →
+        Face.OpenGates s f.cell D n b (Face.radius r j m) A T Y P E →
+          0 < N →
+            Face.vertexSize b r j m ≤ n →
+              Face.around i z = Face.around i z' →
+                ∀ (g : B),
+                  have K := Face.atVertex (Face.balanced f.cell D B) n (Face.edgeLoss b (Face.radius r j m)) i;
+                  Piece.read K (Face.reduced s A' T' Y P E g z) = Piece.read K (Face.reduced s A' T' Y P E g z')
+@Face.around_paint : ∀ {N : ℕ} {B : Type}, 2 ≤ N → ∀ (i : Grid N) (v : Face.Quad B), Face.around i (Face.paint i v) = v
+@Face.paint_smul : ∀ {N : ℕ} {B : Type} [inst : Group B] (g : B) (i : Grid N) (v : Face.Quad B),
+  g • Face.paint i v = Face.paint i (Face.rotate g v)
+@Face.VertexLaw.four : ∀ {N : ℕ} {B : Type} [inst : Group B] {G : Type} [inst_1 : Group G] {e : Extension G B}
+  {s : Section e} {K : Grid N → Region} {X : B → (Grid N → B) → U} {T' : G →* U},
+  Face.VertexLaw s K T' X →
+    2 ≤ N →
+      (∀ (i : Grid N) (g : B) (z z' : Grid N → B),
+          Face.around i z = Face.around i z' → Piece.read (K i) (X g z) = Piece.read (K i) (X g z')) →
+        Face.FourLaw s K T' X
+@Face.TileData.four_law : ∀ {N : ℕ} {B : Type} [inst : Group B] {G : Type} [inst_1 : Group G] {e : Extension G B}
+  {s : Section e} {T' : G →* U} {n D j k r m b : ℕ} {f : Family G} {v R q : Site → G →* U} {A T Q A' : G →* U}
+  {Y : Grid N → G → U} {P : Grid N → G →* U} {E : Face.Side → Grid N → B → B → Circuit} {pn : 0 < n},
+  Face.TileData e f D j r k pn v R Y →
+    Face.GridEquations s f n D j r k m Y v R A T P →
+      Face.CommonPad e f.cell D (2 * n * N) m q A T Q A' T' →
+        Face.OpenGates s f.cell D n b (Face.radius r j m) A T Y P E →
+          2 ≤ N →
+            Face.gridWidth r k j ≤ b →
+              Face.vertexSize b r j m ≤ n →
+                Face.FourLaw s (Face.atVertex (Face.balanced f.cell D B) n (Face.edgeLoss b (Face.radius r j m))) T'
+                  (Face.reduced s A' T' Y P E)
+'Onsiteability.Face.corner_touches' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Side.near_tiles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.select_nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Parallel.site_both' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.OpenGates.corner_read' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.initial_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.reduced_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.read_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.around_paint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.paint_smul' depends on axioms: [Quot.sound]
+'Onsiteability.Face.VertexLaw.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.four_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.33
+user 0.48
+sys 0.80

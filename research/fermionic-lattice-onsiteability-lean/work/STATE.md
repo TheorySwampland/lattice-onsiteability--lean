@@ -263,3 +263,7 @@
 ## 顶点乘法律
 
 13:55–13:57 UTC。三模块净增 162 行，累计 41,599 行。[式 (12)](../output/Grid.md#vertex-law--同组顶点因子的乘法律)已接到 `Admissible.graded_table` 和 `Vanishing.graded_table`，使用 `5fa2bc3` 的同组选择。[专项 8 项](check/graded-table-audit.log)与[根审计 232 项](check/result.log)通过，公理限于标准三项的子集。当前结论按各有限环面陈述。
+
+## 顶点四标签
+
+13:58–14:02 UTC。四模块净增 366 行，累计 41,965 行。`TileData.four_law` 在同一实际顶点因子上给出[四元读数](../output/Grid.md#four-labels--四个相邻面标签)。[专项 12 项](check/four-labels-audit.log)均标准三项公理。调用 `Parallel.on_one`、`Mobile.inv_patch` 和 `Piece.read_eq`，没有新依赖。下一步对照不同环面，固定开边原型。

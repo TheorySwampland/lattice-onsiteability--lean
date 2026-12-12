@@ -281,3 +281,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Vertex law · 精确次数与投影乘法
 
 [Face (12)](../input/supplement/face.md#分次顶点分解) maps to [the same factor choice in both equations](Grid.md#vertex-law--同组顶点因子的乘法律), [`Vanishing.graded_table`](Onsiteability/GradedTable.lean) and [audit](../work/check/graded-table-audit.log). 已有各有限环面的总次数约束与逐点一次上闭链条件，跨体积的周期局域性待证。
+
+## Four labels · 顶点标签读取
+
+[Face (11)–(12)](../input/supplement/face.md#分次顶点分解) maps to [`TileData.four_law`](Grid.md#four-labels--四个相邻面标签) and its [audit](../work/check/four-labels-audit.log). 已给出每个顶点具体读取的四个面，未假设环面间的统一性。

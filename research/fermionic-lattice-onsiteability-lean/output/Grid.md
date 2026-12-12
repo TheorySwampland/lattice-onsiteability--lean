@@ -81,3 +81,11 @@ The conjugation by the added action cancels on the old operators. It remains on 
 The [twisted product](Onsiteability/PieceLaw.lean) carries the second factor by the same stationary reference used in the global equation. The product is a component of the composite, so [comparison on the local algebra](Onsiteability/PieceChoice.lean) gives the exact multiplicative bit and the unique phase in [equation (12)](Onsiteability/VertexLaw.lean). The total unitary still obeys its exact twisted law. [GradedTable](Onsiteability/GradedTable.lean) retains both equations and the input witnesses.
 
 见[专项核验](../work/check/graded-table-audit.log)。从原题的兼容第一层盘见证或完整 `Vanishing` 均能推出 `GradedTable`。这里仍允许开边电路随位置和环面选取。度数与因子由实际顶点代数上的作用决定，尚未在所有体积上统一为同一平移规则。强类与盘上见证的匹配另需证明。
+
+## Four labels · 四个相邻面标签
+
+[VertexNeighbor](Onsiteability/VertexNeighbor.lean) orders the incident faces as base, top, right and diagonal. Both tiles determining an edge gate lie within the transverse half-width of any site of its arena. Thus [both edge controls](Onsiteability/EdgeReadout.lean), forward and inverse, have a concrete label dependence. [VertexReadout](Onsiteability/VertexReadout.lean) tracks the two different light cones on either side of the initial residue and obtains agreement on the entire vertex box from those four labels. The bound `vertexSize` already includes this loss.
+
+[FourLabels](Onsiteability/FourLabels.lean) evaluates this rule by an explicit extension of every quadruple. On each finite torus the resulting table satisfies (11) and (12) at the same entries. It may still depend on the vertex and the volume. See the [printed types](../work/check/four-labels-audit.log).
+
+原文 [面补稿分次顶点分解](../input/supplement/face.md#分次顶点分解)中的有限标签元组在本构造可取四元组。对固定顶点及环面，远处标签的延拓与结果无关。仍需证明对于平移及改变环面大小可选取同一原型。
