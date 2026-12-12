@@ -1,0 +1,10 @@
+Checking Onsiteability/ExternalPhase at 2026-12-12T17:28:05Z
+Onsiteability/ExternalPhase.lean:66:2: error: Type mismatch: After simplification, term
+  y
+ has type
+  ↑Z * P.P x = scalar z * P.P x
+but is expected to have type
+  Eigen Z (P.P x) z
+real 1.54
+user 0.71
+sys 0.81

@@ -1,0 +1,18 @@
+Checking Onsiteability/AnchorCover at 2026-12-12T17:30:36Z
+Onsiteability/AnchorCover.lean:26:30: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  NeZero N
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+Onsiteability/AnchorCover.lean:26:2: error: unsolved goals
+L N p a : ℕ
+eq : L = p * N
+v : Square N
+i : Site
+hi : i ∈ box a
+h : wrap L (shift p (rep v) + i) ∈ window L a (shift p (rep v))
+u : Site
+e : shift p (rep v) + i = wrap L (shift p (rep v) + i) + shift L u
+⊢ NeZero N
+real 1.39
+user 0.57
+sys 0.81

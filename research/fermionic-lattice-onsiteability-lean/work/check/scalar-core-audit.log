@@ -1,0 +1,281 @@
+Checking AuditScalarCore at 2026-12-12T17:33:15Z
+@[reducible] def Onsiteability.Face.bundled : (L : ℕ) → ℕ → Type → Blocking L :=
+fun L D B => Face.Bundle.single L D (Nat.card B)
+structure Onsiteability.Face.Packing (c : Cell) (D : ℕ) (B : Type) (L : ℕ) (w : U) : Prop
+number of parameters: 5
+fields:
+  Onsiteability.Face.Packing.even : IsEven ↑w
+  Onsiteability.Face.Packing.fixes : ∀ X ∈ localAlg ((torus L).sup c.net), (conjugate w) X = X
+  Onsiteability.Face.Packing.aux : ∀ x ∈ torus L, Reindexes w (Face.spare D B x) ((Face.bundled L D B).auxiliary x)
+  Onsiteability.Face.Packing.full : ∀ x ∈ torus L, Reindexes w (Face.recorded c D B x) ((Face.bundled L D B).net c x)
+constructor:
+  Onsiteability.Face.Packing.mk {c : Cell} {D : ℕ} {B : Type} {L : ℕ} {w : U} (even : IsEven ↑w)
+    (fixes : ∀ X ∈ localAlg ((torus L).sup c.net), (conjugate w) X = X)
+    (aux : ∀ x ∈ torus L, Reindexes w (Face.spare D B x) ((Face.bundled L D B).auxiliary x))
+    (full : ∀ x ∈ torus L, Reindexes w (Face.recorded c D B x) ((Face.bundled L D B).net c x)) : Face.Packing c D B L w
+def Onsiteability.Face.Copies : {G B I : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [inst_2 : Fintype B] →
+        [inst_3 : Fintype I] →
+          {e : Extension G B} →
+            {L : ℕ} → Face.Letters e L I → U → {n : Site → Region} → ((x : Site) → Resolution (n x) B) → Prop :=
+fun {G B I} [Group G] [Group B] [Fintype B] [Fintype I] {e} {L} p w {n} r =>
+  ∀ x ∈ torus L, ∀ (y : B), (r x).P y = (conjugate w) ((p.single x).P y)
+def Onsiteability.Face.torusField : {B : Type} → {L : ℕ} → 0 < L → ℕ → (↥(torus L) → B) → Density.Config B :=
+fun {B} {L} h q x z => x ⟨wrap L (shift q z), ⋯⟩
+def Onsiteability.Plaquette.InputPhase : {I : Type} →
+  [inst : Fintype I] → {R : Region} → Resolution R I → U → U → (I → Angle) → Prop :=
+fun {I} [Fintype I] {R} P X Y f => ∀ (i : I), ↑X * P.P i = scalar (f i) * (↑Y * P.P i)
+def Onsiteability.Plaquette.Outer : {B : Type} →
+  {T : Finset Site} → Finset Site → ((↥T → B) → Angle) → ((↥T → B) → Angle) → Prop :=
+fun {B} {T} S F H => ∀ (x y : ↥T → B), (∀ (i : ↥T), ↑i ∉ S → x i = y i) → F x - H x = F y - H y
+def Onsiteability.Plaquette.restrict : {B : Type} → {T A : Finset Site} → A ⊆ T → (↥T → B) → ↥A → B :=
+fun {B} {T A} a x i => x ⟨↑i, ⋯⟩
+def Onsiteability.Plaquette.Covers : Finset Site → Finset Site → ℕ → ℕ → Prop :=
+fun S M p a => ∀ (z y : Site), y ∈ window 0 a (shift p z) → y ∈ S → z ∈ M
+def Onsiteability.Plaquette.offset : ℕ → (d : ℕ) → Site → Grid d → Site :=
+fun n d i j => shift (2 * n) (gridPoint j) + shift (2 * n * d) i
+def Onsiteability.Plaquette.coarseTorus : {L : ℕ} →
+  {B : Type} → 0 < L → ℕ → (d : ℕ) → (↥(torus L) → B) → Density.Config (Grid d → B) :=
+fun {L} {B} v n d x => Face.coarse d (Face.torusField v (2 * n) x)
+@Resolution.evenChange : {R S : Region} →
+  {I : Type} → [inst : Fintype I] → {w : U} → Resolution R I → IsEven ↑w → Carries w R S → Resolution S I
+@Face.bundled_net : ∀ {L : ℕ} (c : Cell) (D : ℕ) (B : Type) {x : Site},
+  x ∈ torus L → (Face.bundled L D B).enlarged c x = (Face.bundled L D B).net c x
+@Face.packing : ∀ {D : ℕ} (c : Cell) (L : ℕ) (B : Type) [Finite B] [Nonempty B], 0 < D → ∃ w, Face.Packing c D B L w
+@Face.Packing.copies : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  {e : Extension G B} {L D : ℕ} {c : Cell} {w : U},
+  Face.Packing c D B L w → ∀ (p : Face.Letters e L I), ∃ r, Face.Copies p w r
+@Face.Letters.target_move : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  [inst_3 : Fintype I] {e : Extension G B} {L D : ℕ} {c : Cell} {T : G → U} (p : Face.Letters e L I),
+  (∀ (g : G), LocalEven ((torus L).sup (Face.balanced c D B)) (T g)) →
+    ∀ (g : G),
+      ∀ i ∈ torus L, ∀ (b : B), (conjugate (T g * p.action g)) ((p.single i).P b) = (p.single i).P (e.rightHom g * b)
+@Face.Copies.move : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  {e : Extension G B} {L D : ℕ} {c : Cell} {w : U} {p : Face.Letters e L I} {T : G → U} {n : Site → Region}
+  {l : (i : Site) → Resolution (n i) B},
+  Face.Copies p w l →
+    (∀ (g : G), LocalEven ((torus L).sup (Face.balanced c D B)) (T g)) →
+      ∀ (g : G),
+        ∀ i ∈ torus L, ∀ (x : B), (conjugate (act w (T g * p.action g))) ((l i).P x) = (l i).P (e.rightHom g * x)
+@Face.Packing.products : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  {e : Extension G B} {L D : ℕ} {f : Family G} {w : U} {p : Face.Letters e L I} {T A : G → U},
+  Face.Packing f.cell D B L w →
+    (Face.Products e f D L (fun g => A g * p.action g) fun g => T g * p.action g) →
+      (∀ (g : G), LocalEven ((torus L).sup f.cell.net) (f.op L g)) →
+        (∀ (g : G), LocalEven ((torus L).sup (Face.balanced f.cell D B)) (T g)) →
+          have b := Face.bundled L D B;
+          ∃ v u l,
+            Based e b.anchor b.auxiliary v ∧
+              Face.Copies p w l ∧
+                (Registers e (b.net f.cell) (torus L) l u fun g => act w (T g * p.action g)) ∧
+                  ∀ (g : G), f.op L g * b.product v g = act w (A g * p.action g)
+@Face.Packing.change : ∀ {B : Type} {L D : ℕ} {c : Cell} {w : U},
+  Face.Packing c D B L w →
+    ∀ {j : ℕ} {C : Circuit},
+      ValidCircuit (Face.recorded c D B) (↑(torus L)) L j C →
+        ValidCircuit ((Face.bundled L D B).net c) (↑(torus L)) L j (recodeCircuit w C)
+Face.packed_input : ∀ (w : U) {C : Circuit} {u a : U},
+  a = act w u → act (value (recodeCircuit w (adjCircuit C))) a = act w ((value C)⁻¹ * u * value C)
+@Face.Copies.select : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  {e : Extension G B} {L : ℕ} {w : U} {net : Site → Region} {l : (i : Site) → Resolution (net i) B}
+  {p : Face.Letters e L I} {P : Resolution ((torus L).sup net) (↥(torus L) → B)},
+  Face.Copies p w l →
+    Plaquette.IsPattern l P →
+      ∀ (x : ↥(torus L) → B), ∃ i, (∀ (y : ↥(torus L)), p.read i ↑y = x y) ∧ (conjugate w) (p.joint.P i) * P.P x = P.P x
+@Face.Copies.field : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  {e : Extension G B} {n N : ℕ} {w : U} {net : Site → Region} {l : (i : Site) → Resolution (net i) B}
+  {p : Face.Letters e (2 * n * N) I} {P : Resolution ((torus (2 * n * N)).sup net) (↥(torus (2 * n * N)) → B)},
+  Face.Copies p w l →
+    Plaquette.IsPattern l P →
+      ∀ (v : 0 < 2 * n * N) (x : ↥(torus (2 * n * N)) → B),
+        ∃ i, p.field i = Face.torusField v (2 * n) x ∧ (conjugate w) (p.joint.P i) * P.P x = P.P x
+@Face.turn_column : ∀ {w : U} {P Q : Op} {u v : U} {z : Angle},
+  ↑u * P = scalar z * (↑v * P) → (conjugate w) P * Q = Q → ↑(act w u) * Q = scalar z * (↑(act w v) * Q)
+@Face.column_phase : ∀ {Q : Op} {u a : U} {z : Phase} {t : Angle},
+  SignWord.OnColumn Q u (phase z * a) → Additive.ofMul z = t → ↑u * Q = scalar t * (↑a * Q)
+@Face.DensityAt.shifted : ∀ {B : Type} [inst : Group B] {N d : ℕ} {δ : B → (Grid (d * N) → B) → Phase}
+  {v : B → Density.Rule (Grid d → B) Angle},
+  Face.DensityAt d N δ v →
+    ∀ (z : B → Angle),
+      ∃ t,
+        ∀ (x : Density.Config B),
+          Density.Periodic (d * N) x →
+            ∀ (g : B),
+              Additive.ofMul (Face.inputPhase δ g (Face.onGrid (d * N) x)) =
+                t g + Density.total N (Face.coarse d x) (Density.recenter v z g)
+@Face.Copies.density : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : Fintype I]
+  {e : Extension G B} {n N d : ℕ} {w : U} {net : Site → Region} {l : (i : Site) → Resolution (net i) B}
+  {δ : B → (Grid (d * N) → B) → Phase} {v : B → Density.Rule (Grid d → B) Angle} {X Y : G → U}
+  {p : Face.Letters e (2 * n * (d * N)) I}
+  {P : Resolution ((torus (2 * n * (d * N))).sup net) (↥(torus (2 * n * (d * N))) → B)},
+  Face.Copies p w l →
+    Plaquette.IsPattern l P →
+      ∀ (vol : 0 < 2 * n * (d * N)),
+        Face.DensityAt d N δ v →
+          (∀ (g : G) (i : I),
+              SignWord.OnColumn (p.joint.P i) (X g)
+                (phase (Face.inputPhase δ (e.rightHom g) (Face.onGrid (d * N) (p.field i))) * Y g)) →
+            ∀ (s : Section e) (z : B → Angle),
+              ∃ t,
+                ∀ (g : B),
+                  Plaquette.InputPhase P (act w (X (lift s g))) (act w (Y (lift s g))) fun x =>
+                    t g + Density.total N (Face.coarse d (Face.torusField vol (2 * n) x)) (Density.recenter v z g)
+@Plaquette.InputPhase.split : ∀ {I : Type} [inst : Fintype I] {R : Region} {X Y Z : U} {f h : I → Angle}
+  {P : Resolution R I},
+  Plaquette.InputPhase P X Y f → (∀ (i : I), Eigen Z (P.P i) (h i)) → X = Y * (Z * P.gate fun i => f i - h i)
+@Plaquette.IsPattern.outer : ∀ {B : Type} [inst : Fintype B] {T S : Finset Site} {net : Site → Region}
+  {p : (i : Site) → Resolution (net i) B} {P : Resolution (T.sup net) (↥T → B)} {F H : (↥T → B) → Angle},
+  Plaquette.IsPattern p P → Plaquette.Outer S F H → LocalEven ((T \ S).sup net) (P.gate fun i => F i - H i)
+@Plaquette.IsPattern.compare : ∀ {B : Type} [inst : Fintype B] {X Y Z W : U} {T A S : Finset Site} {net : Site → Region}
+  {p : (i : Site) → Resolution (net i) B} {P : Resolution (T.sup net) (↥T → B)} {F H : (↥T → B) → Angle},
+  Plaquette.IsPattern p P →
+    Separated net →
+      Plaquette.Outer S F H →
+        Plaquette.InputPhase P X Y F →
+          (∀ (i : ↥T → B), Eigen Z (P.P i) (H i)) →
+            LocalEven (A.sup net) Z → Cut.AgreesOn W Y (A.sup net) → S ⊆ A → Cut.AgreesOn (W * Z) X (S.sup net)
+@Plaquette.IsPattern.restricts : ∀ {B : Type} [inst : Fintype B] {T A : Finset Site} {net : Site → Region}
+  {p : (i : Site) → Resolution (net i) B} {P : Resolution (T.sup net) (↥T → B)} {Q : Resolution (A.sup net) (↥A → B)},
+  Plaquette.IsPattern p P →
+    Plaquette.IsPattern p Q → ∀ (a : A ⊆ T) (x : ↥T → B), Q.P (Plaquette.restrict a x) * P.P x = P.P x
+@Plaquette.IsPattern.eigen : ∀ {B : Type} [inst : Fintype B] {Z : U} {T A : Finset Site} {net : Site → Region}
+  {p : (i : Site) → Resolution (net i) B} {P : Resolution (T.sup net) (↥T → B)} {Q : Resolution (A.sup net) (↥A → B)},
+  Plaquette.IsPattern p P →
+    Plaquette.IsPattern p Q →
+      ∀ (a : A ⊆ T) {x : ↥T → B} {z : Angle}, Eigen Z (Q.P (Plaquette.restrict a x)) z → Eigen Z (P.P x) z
+Plaquette.anchor_center : ∀ (p a : ℕ) (z : Site), shift p z ∈ window 0 a (shift p z)
+Plaquette.reduce_period : ∀ (N : ℕ) (k : Site), (Texture.reduce N) (shift N k) = 0
+@Plaquette.anchor_lift : ∀ {L N : ℕ} [NeZero N] {p a : ℕ},
+  L = p * N →
+    ∀ {v : Texture.Square N} {y : Site},
+      y ∈ window L a (shift p (Texture.rep v)) → ∃ z, (Texture.reduce N) z = v ∧ y ∈ window 0 a (shift p z)
+@Plaquette.anchor_reduce : ∀ {N : ℕ} [NeZero N] (z : Site), ∃ k, Texture.rep ((Texture.reduce N) z) = z + shift N k
+@Plaquette.anchor_wrap : ∀ {L N : ℕ} [NeZero N] {p : ℕ},
+  L = p * N → ∀ (z i : Site), wrap L (shift p (Texture.rep ((Texture.reduce N) z)) + i) = wrap L (shift p z + i)
+@Plaquette.anchor_inj : ∀ {L N : ℕ} {M : Finset Site} [NeZero N] {p : ℕ},
+  L = p * N → 0 < p → (∀ z ∈ M, shift p z ∈ torus L) → Set.InjOn ⇑(Texture.reduce N) ↑M
+@Plaquette.Covers.away : ∀ {L N : ℕ} {S M : Finset Site} [NeZero N] {p a : ℕ},
+  Plaquette.Covers S M p a →
+    L = p * N →
+      ∀ {v : Texture.Square N},
+        v ∉ Finset.image (⇑(Texture.reduce N)) M → Disjoint (window L a (shift p (Texture.rep v))) S
+@Plaquette.offset_box : ∀ {d k : ℕ} (n : ℕ) {i : Site},
+  i ∈ box k → ∀ (j : Grid d), Plaquette.offset n d i j ∈ box (2 * n * d + 2 * n * d * k)
+Plaquette.offset_eq : ∀ (n d : ℕ) (z i : Site) (j : Grid d),
+  shift (2 * n) (shift d (shift d z + i) + gridPoint j) = shift (2 * n * d * d) z + Plaquette.offset n d i j
+@Plaquette.sample_agree : ∀ {L d k N : ℕ} {A : Finset Site} {B : Type} {n : ℕ} {u : Density.Rule (Grid d → B) Angle}
+  {vol : 0 < L} [NeZero N],
+  L = 2 * n * d * d * N →
+    ∀ (m : A ⊆ torus L) (o : ↥A),
+      Interaction.Depends k u →
+        ∀ {z : Site},
+          Plaquette.FitsAnchor A (2 * n * d) (2 * n * d) k (shift d z) →
+            ∀ (x : ↥(torus L) → B),
+              (Plaquette.sample d (Plaquette.coarseTorus vol n d x)) u (Texture.rep ((Texture.reduce N) z)) =
+                (Plaquette.sample d (Face.coarse d (Plaquette.fine o (2 * n) (Plaquette.restrict m x)))) u z
+@Plaquette.sample_out : ∀ {L d k N : ℕ} {S : Finset Site} {B : Type} {n : ℕ} {u : Density.Rule (Grid d → B) Angle}
+  {x y : ↥(torus L) → B} (vol : 0 < L),
+  Interaction.Depends k u →
+    ∀ (v : Texture.Square N),
+      Disjoint (window L (2 * n * d + 2 * n * d * k) (shift (2 * n * d * d) (Texture.rep v))) S →
+        (∀ (i : ↥(torus L)), ↑i ∉ S → x i = y i) →
+          (Plaquette.sample d (Plaquette.coarseTorus vol n d x)) u (Texture.rep v) =
+            (Plaquette.sample d (Plaquette.coarseTorus vol n d y)) u (Texture.rep v)
+@Plaquette.total_tiled : ∀ {N : ℕ} [inst : NeZero N] {C : Type} (x : Density.Config C) (u : Density.Rule C Angle)
+  (d : ℕ),
+  Density.total (d * N) x u =
+    ∑ i,
+      (Plaquette.sample d x) ((Density.square (Density.move Density.ex) (Density.move Density.ey) d) u) (Texture.rep i)
+@Plaquette.retained_sum : ∀ {L d k N : ℕ} {A M : Finset Site} {B : Type} {n : ℕ} {u : Density.Rule (Grid d → B) Angle}
+  {vol : 0 < L} [NeZero N],
+  L = 2 * n * d * d * N →
+    ∀ (m : A ⊆ torus L) (o : ↥A),
+      Interaction.Depends k u →
+        (∀ z ∈ M, Plaquette.FitsAnchor A (2 * n * d) (2 * n * d) k (shift d z)) →
+          ∀ (x : ↥(torus L) → B),
+            ∑ i ∈ Finset.image (⇑(Texture.reduce N)) M,
+                (Plaquette.sample d (Plaquette.coarseTorus vol n d x)) u (Texture.rep i) =
+              Plaquette.faceSum M d (Face.coarse d (Plaquette.fine o (2 * n) (Plaquette.restrict m x))) u
+@Plaquette.outer_total : ∀ {L d k N : ℕ} {A S M : Finset Site} {B : Type} {n : ℕ} [NeZero N] (vol : 0 < L),
+  L = 2 * n * d * d * N →
+    ∀ (m : A ⊆ torus L) (o : ↥A) (f : Density.Rule (Grid d → B) Angle),
+      Interaction.Depends k ((Density.square (Density.move Density.ex) (Density.move Density.ey) d) f) →
+        (∀ z ∈ M, Plaquette.FitsAnchor A (2 * n * d) (2 * n * d) k (shift d z)) →
+          Plaquette.Covers S M (2 * n * d * d) (2 * n * d + 2 * n * d * k) →
+            ∀ (t : Angle),
+              Plaquette.Outer S (fun x => t + Density.total (d * N) (Plaquette.coarseTorus vol n d x) f) fun x =>
+                Plaquette.faceSum M d (Face.coarse d (Plaquette.fine o (2 * n) (Plaquette.restrict m x)))
+                  ((Density.square (Density.move Density.ex) (Density.move Density.ey) d) f)
+@Plaquette.input_disk : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {V : G →* U} {C I : Type} [inst_2 : Fintype I] [inst_3 : MulAction B C] {R : Region} {u : Resolution R I}
+  {x : I → Density.Config C},
+  Plaquette.Shifts u x (⇑V ∘ lift s) →
+    ∀ (M : Finset Site) (d : ℕ) (f : B → Density.Rule C Angle) (g : B),
+      Plaquette.scalarDisk u x s V M d f g =
+        V (lift s g) * Plaquette.readGate u x fun y => Plaquette.faceSum M d y (Plaquette.bulkRule d f g)
+@Plaquette.scalar_core : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] {e : Extension G B}
+  {s : Section e} {L n N d k : ℕ} {net : Site → Region} {A S M : Finset Site} {p : (i : Site) → Resolution (net i) B}
+  {P : Resolution ((torus L).sup net) (↥(torus L) → B)} {Q : Resolution (A.sup net) (↥A → B)} {X Y : G → U} {V : G →* U}
+  {v : B → Density.Rule (Grid d → B) Angle} [NeZero N] (vol : 0 < L),
+  L = 2 * n * d * d * N →
+    A ⊆ torus L →
+      ∀ (o : ↥A),
+        S ⊆ A →
+          Separated net →
+            Plaquette.IsPattern p P →
+              Plaquette.IsPattern p Q →
+                Plaquette.Shifts Q (fun x => Face.coarse d (Plaquette.fine o (2 * n) x)) (⇑V ∘ lift s) →
+                  (∀ (g : G), Cut.AgreesOn (V g) (Y g) (A.sup net)) →
+                    (∀ (g : B), Interaction.Depends k (Plaquette.bulkRule d v g)) →
+                      (∀ z ∈ M, Plaquette.FitsAnchor A (2 * n * d) (2 * n * d) k (shift d z)) →
+                        Plaquette.Covers S M (2 * n * d * d) (2 * n * d + 2 * n * d * k) →
+                          ∀ {t : B → Angle},
+                            (∀ (g : B),
+                                Plaquette.InputPhase P (X (lift s g)) (Y (lift s g)) fun x =>
+                                  t g + Density.total (d * N) (Plaquette.coarseTorus vol n d x) (v g)) →
+                              ∀ (g : B),
+                                Cut.AgreesOn
+                                  (Plaquette.scalarDisk Q (fun x => Face.coarse d (Plaquette.fine o (2 * n) x)) s V M d
+                                    v g)
+                                  (X (lift s g)) (S.sup net)
+'Onsiteability.Resolution.evenChange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.bundled_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Packing.copies' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Letters.target_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Copies.move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Packing.products' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Packing.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.packed_input' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Copies.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Copies.field' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.turn_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.column_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.DensityAt.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Copies.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.InputPhase.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.IsPattern.outer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.IsPattern.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.IsPattern.restricts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.IsPattern.eigen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.anchor_center' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.reduce_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.anchor_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.anchor_reduce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.anchor_wrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.anchor_inj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.Covers.away' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.offset_box' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.offset_eq' depends on axioms: [propext, Quot.sound]
+'Onsiteability.Plaquette.sample_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.sample_out' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.total_tiled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.retained_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.outer_total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.input_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.scalar_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.43
+user 0.54
+sys 0.85

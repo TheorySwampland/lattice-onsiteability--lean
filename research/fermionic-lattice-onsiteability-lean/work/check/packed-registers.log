@@ -1,0 +1,43 @@
+Checking Onsiteability/PackedRegisters at 2026-12-12T17:26:45Z
+Onsiteability/PackedRegisters.lean:19:50: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a⁻¹ * ?a
+in the target expression
+  (conjugate (w * (T g * p.action g))) ((conjugate w⁻¹) ((conjugate w) ((p.single i).P x))) =
+    (conjugate w) ((p.single i).P (e.rightHom g * x))
+
+G B I : Type
+inst✝³ : Group G
+inst✝² : Group B
+inst✝¹ : Fintype B
+inst✝ : Fintype I
+e : Extension G B
+L D : ℕ
+c : Cell
+w : U
+p : Letters e L I
+T : G → U
+n : Site → Region
+l : (i : Site) → Resolution (n i) B
+h : Copies p w l
+ht : ∀ (g : G), LocalEven ((torus L).sup (balanced c D B)) (T g)
+g : G
+i : Site
+hi : i ∈ torus L
+x : B
+⊢ (conjugate (w * (T g * p.action g))) ((conjugate w⁻¹) ((conjugate w) ((p.single i).P x))) =
+    (conjugate w) ((p.single i).P (e.rightHom g * x))
+Onsiteability/PackedRegisters.lean:43:0: warning: automatically included section variable(s) unused in theorem `Onsiteability.Face.Packing.change`:
+  [Group B]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group B] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Onsiteability/PackedRegisters.lean:46:29: warning: Variable name `i` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _i
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+real 1.57
+user 0.77
+sys 0.81

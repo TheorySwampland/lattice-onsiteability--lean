@@ -1,5 +1,9 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 17:33 UTC 标量内区
+
+从 `4a805a3` 续到 [ScalarCore](../output/Onsiteability/ScalarCore.lean) 和 [36 项专项](check/scalar-core-audit.log)。`Packing.products/change`、`packed_input`、`Copies.density` 提供单设备物理计算。下步 `Registers.retained` + `pattern_readout` 选择盘和全体积，再 `scalar_core` + `TestFrame.scalar`。给定 `Admissible.choose_volume` 取 `2*n*(d*(d*N))`，要求控制着色整除；`Layout` 和 `Covers` 由数字圆盘对真圆盘的内缩估计给出。分次侧需另构造。
+
 ## 2026-12-12 17:24 UTC 有限读数
 
 接续 `6ce5ec7`。[单盘装配](../output/Onsiteability/ScalarTrial.lean)与[投影保留](../output/Onsiteability/PlaneRegisters.lean)已验。下一步 `Face.Bundle.global` 和 `Setup.products` 把 `Letters.single` 搬至 `Bundle.single` 的 `net`，取得 `Registers`。用 `Letters.select` 把 `QuantumAt` 的列公式限制在实际分配上。将环面总和分出 `cells n` 相位，余项在内区平凡。另需原盘几何及分次侧受控截断。

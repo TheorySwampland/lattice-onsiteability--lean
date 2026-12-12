@@ -357,3 +357,7 @@
 ## 2026-12-12 17:24 UTC 有限读数
 
 17:18–17:24 UTC。六模块净增 387 行，累计 53,229 行。`Blocking.TestFrame.scalar` 构造单盘，`ScalarTrial.cofinal` 恢复量词；`Resolution.fibers` 合并同标签，`IsPattern.transport` 给精确列等式，`Registers.retained` 从逐点参考表示得到同一盘上两种分辨率。复用 `joint_readout`、`assemble_finset`、`onsiteProduct_exact`、`single_site_layer`。独立导入[23 项专项](check/plane-registers-audit.log)只含标准三公理。两项仍需与实际装置和几何相接。
+
+## 2026-12-12 17:33 UTC 标量内区
+
+17:25–17:33 UTC。正式九模块净增 529 行，累计 53,758 行。`Bundle.global`、`Setup.products`、`Letters.select`、`tile_square`、`blocked_grid`、`Resolution.gate_on` 复用。`scalar_core` 证明只要内区锚点被保留，全环面公式就给出实际盘的局域比较。`PackedDensity` 使用同一 `recenter`；余量常数被保留。[独立 36 项](check/scalar-core-audit.log)只含标准三公理的子集。

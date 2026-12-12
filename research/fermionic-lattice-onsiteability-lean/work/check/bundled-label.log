@@ -1,0 +1,28 @@
+Checking Onsiteability/BundledLabel at 2026-12-12T17:25:39Z
+Onsiteability/BundledLabel.lean:30:62: error: unsolved goals
+L : ℕ
+c : Cell
+D : ℕ
+B : Type
+x : Site
+hx : x ∈ torus L
+⊢ c.net x ⊔
+      { anchor := torus L, block := fun x => {x}, covers := ⋯, separate := ⋯, rooted := ⋯,
+            extra := fun x => Bundle.device D (Nat.card B) }.auxiliary
+        x =
+    c.net x ⊔
+      if x ∈ torus L then
+        { anchor := torus L, block := fun x => {x}, covers := ⋯, separate := ⋯, rooted := ⋯,
+              extra := fun x => Bundle.device D (Nat.card B) }.auxiliary
+          x
+      else ⊥
+Onsiteability/BundledLabel.lean:31:87: warning: This simp argument is unused:
+  ite_eq_left hx
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [Blocking.enlarged, Blocking.net, bundled, Bundle.single, Finset.sup_singleton]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+real 2.15
+user 1.27
+sys 0.82

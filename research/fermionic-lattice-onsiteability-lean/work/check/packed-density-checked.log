@@ -1,0 +1,48 @@
+Checking Onsiteability/PackedDensity at 2026-12-12T17:29:41Z
+Onsiteability/PackedDensity.lean:50:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  torusField vol (2 * n) x
+in the target expression
+  ↑(act w (X (lift s g))) * P.P x =
+    scalar ((fun x => t g + total N (coarse d (torusField vol (2 * n) x)) (recenter v z g)) x) *
+      (↑(act w (Y (lift s g))) * P.P x)
+
+G B I : Type
+inst✝³ : Group G
+inst✝² : Group B
+inst✝¹ : Fintype B
+inst✝ : Fintype I
+e : Extension G B
+n N d : ℕ
+w : U
+net : Site → Region
+l : (i : Site) → Resolution (net i) B
+δ : B → (Grid (d * N) → B) → Phase
+v : B → Density.Rule (Grid d → B) Angle
+X Y : G → U
+p : Letters e (2 * n * (d * N)) I
+P : Resolution ((torus (2 * n * (d * N))).sup net) (↥(torus (2 * n * (d * N))) → B)
+m : Copies p w l
+b : IsPattern l P
+vol : 0 < 2 * n * (d * N)
+v₀ : DensityAt d N δ v
+col :
+  ∀ (g : G) (i : I),
+    OnColumn (p.joint.P i) (X g) (phase (inputPhase δ (e.rightHom g) (onGrid (d * N) (p.field i))) * Y g)
+s : Section e
+z t : B → Angle
+h :
+  ∀ (x : Config B),
+    Periodic (d * N) x →
+      ∀ (g : B), Additive.ofMul (inputPhase δ g (onGrid (d * N) x)) = t g + total N (coarse d x) (recenter v z g)
+g : B
+x : ↥(torus (2 * n * (d * N))) → B
+i : I
+u : p.field i = torusField vol (2 * n) x
+r : (conjugate w) (p.joint.P i) * P.P x = P.P x
+a : OnColumn (p.joint.P i) (X (lift s g)) (phase (inputPhase δ g (onGrid (d * N) (p.field i))) * Y (lift s g))
+⊢ ↑(act w (X (lift s g))) * P.P x =
+    scalar ((fun x => t g + total N (coarse d (torusField vol (2 * n) x)) (recenter v z g)) x) *
+      (↑(act w (Y (lift s g))) * P.P x)
+real 1.39
+user 0.58
+sys 0.79

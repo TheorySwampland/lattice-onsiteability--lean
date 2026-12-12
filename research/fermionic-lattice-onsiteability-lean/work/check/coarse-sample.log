@@ -1,0 +1,11 @@
+Checking Onsiteability/CoarseSample at 2026-12-12T17:31:13Z
+Onsiteability/CoarseSample.lean:10:5: error: unknown namespace `Density.Interaction`
+Onsiteability/CoarseSample.lean:34:11: error(lean.unknownIdentifier): Unknown identifier `Depends`
+
+Note: It is not possible to treat `Depends` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+Onsiteability/CoarseSample.lean:53:40: error(lean.unknownIdentifier): Unknown identifier `Depends`
+
+Note: It is not possible to treat `Depends` as an implicitly bound variable here because the `autoImplicit` option is set to `false`.
+real 1.37
+user 0.55
+sys 0.80
