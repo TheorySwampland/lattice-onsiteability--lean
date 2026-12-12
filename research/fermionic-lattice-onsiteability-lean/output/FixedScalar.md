@@ -59,3 +59,9 @@ Each gate is supported in a wrapped physical window of radius $a=r+qk$. Coloring
 * For the scalar density one can remove the constant two-cochain using the two consecutive volume scalars and the identity $(2m+3)m^2-(2m-1)(m+1)^2=1$. [Normalization](Onsiteability/Normalize.lean) retains a true volume scalar and changes the density only by a constant one-cochain. [Comparison of lifts](Onsiteability/Strong.lean) and [comparison of representatives](Onsiteability/SpatialChange.lean) give an invariant vanishing test. [Type and axiom audit](../work/check/spatial.log).
 
 完整标签假设只用于从精确作用提取所有配置上的群律。稀疏标签若已有提升和强类消失证据，仍适用前面的构造。空间正合性和周期总和检验适用于任意加法交换群。特别是 [Degree.Laws.lifts](Onsiteability/Degree.lean) 与 [Degree.primitive](Onsiteability/DegreePrimitive.lean) 也可用于模二顶点次数。后一条给出强三类消失时的两条边控制函数。它们的分块散度的群差等于分块次数。这个结论未将该强三类和原题的端点三次数认作同一类。[实际类型与公理](../work/check/degree.log)。
+
+## Cyclic quotient · 循环商群
+
+[cyclic_scalar_onsite](Onsiteability/CyclicScalar.lean) proves the exact conclusion for a finite cyclic quotient in the full product-label model with an equivariant free coordinate. No separate strong-class vanishing certificate is needed. The [cochain construction](Onsiteability/Cyclic.lean) finds a primitive for every four-cocycle with coefficients divisible by the order of the group, including unnormalized cocycles. Sum over the penultimate argument with the last argument at a generator. The result is a two-cocycle. Integrating around the cycle with one choice of an integer root gives its primitive. A second integration gives the required three-cochain. The residual four-cocycle is zero at the generator in the last argument and invariant under its right translation, hence zero everywhere. [Audit](../work/check/cyclic.log).
+
+该结论的输入仍须有固定周期标量形式，且所有乘积标签出现于非零扇区。即使商群为循环群，也没有从一般盘见证得到这一前提。它适用于新综合稿中标量化完成后的特例。

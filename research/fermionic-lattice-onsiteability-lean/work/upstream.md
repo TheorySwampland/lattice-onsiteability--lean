@@ -48,3 +48,9 @@
 ## 空间正合与低阶上同调
 
 04:47–05:08 UTC。补查 GDM 文件索引、OpenAI 清单、对应 Mathlib 和公开检索。PaperLib 的 Subshift 文件处理符号动力系统，Spectral/KoszulComplex 处理谱论。[Livšic 形式化](https://github.com/marcmorningstar/lean4-ergodic-theory/blob/main/README.md) 的相关结果是沿单个动力系统的周期轨及 Hölder 原像。当前需要任意交换群系数、精确有限支撑和二维空间散度，故用 Mathlib `Finset.sum_range_sub`、`Finset.sum_range_sub'`、`Int.induction_on` 直接构造。此处未复制外部工程文件。纸面补充材料 [bf6a0b10](../input/continuation/proof.md) 的术语与早期复核记录不同，详见[对照](../output/Mapping.md)。
+
+## 循环群与有限迹
+
+05:06–05:28 UTC。Mathlib 的 [FiniteCyclic](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/RepresentationTheory/Homological/GroupCohomology/FiniteCyclic.lean) 提供以范数映射计算偶数次群上同调的范畴同构。这里使用具体非齐次上链，直接调用 `IsCyclic.exists_monoid_generator`、`pow_inj_mod`、`pow_mod_orderOf`、`Complex.norm_eq_one_iff`、`Complex.exp_natCast_mul` 和 `CStarRing.norm_coe_unitary` 构造原像。没有引入额外范畴依赖。
+
+有限矩阵基沿用本单元已移植 PaperLib 的 `fermionicCreation_conj_repr_apply` 和 `registerAmplify_apply`。与原版 PaperLib [FermionicFock](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/CStarAlgebra/FermionicFock.lean) 一致，前者在占据数基中给出产生算符每一行的系数。后续证明使用 Mathlib `Module.Basis.mk` 和 `basisOfLinearIndependentOfCardEqFinrank'`。没有假定旁观表示不可约。原始双重求和、[FPPV](https://arxiv.org/pdf/1703.07360#page=6) 的归一化比值及本机 [cut.md](../input/continuation/cut.md) 的切口支撑代数分开记录。

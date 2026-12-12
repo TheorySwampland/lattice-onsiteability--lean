@@ -1,0 +1,48 @@
+Checking Onsiteability/NormalizedTrace at 2026-12-12T05:23:41Z
+real 2.80
+user 1.60
+sys 0.89
+Checking Onsiteability/Overlap at 2026-12-12T05:23:44Z
+real 2.96
+user 1.75
+sys 0.93
+Checking Onsiteability/TraceProduct at 2026-12-12T05:23:47Z
+real 2.69
+user 1.81
+sys 0.83
+Checking AuditIndex at 2026-12-12T05:23:50Z
+operatorUnit_minimal : ∀ (R : Region) (a : Label R), Ray (localAlg R) (operatorUnit R a a)
+operatorUnit_span : ∀ (R : Region) {X : Op}, X ∈ localAlg R → ∃ z, X = ∑ a, ∑ b, z a b • operatorUnit R a b
+operatorUnit_hs : ∀ (R : Region) (a b c d : Label R),
+  patchTrace R (star (operatorUnit R a b) * operatorUnit R c d) = if a = c ∧ b = d then 1 else 0
+localBasis : (R : Region) → Module.Basis (Label R × Label R) ℂ ↥(localAlg R)
+localBasis_apply : ∀ (R : Region) (a b : Label R), ↑((localBasis R) (a, b)) = operatorUnit R a b
+local_finrank : ∀ (R : Region), Module.finrank ℂ ↥(localAlg R) = states R ^ 2
+@patchTrace_mul_comm : ∀ {R : Region} {X Y : Op},
+  X ∈ localAlg R → Y ∈ localAlg R → patchTrace R (X * Y) = patchTrace R (Y * X)
+@normalizedTrace_restrict : ∀ {A R : Region},
+  A ≤ R → ∀ {X : Op}, X ∈ localAlg A → normalizedTrace R X = normalizedTrace A X
+@normalizedEntry_hs : ∀ {A R : Region},
+  A ≤ R →
+    ∀ (a b c d : Label A),
+      normalizedTrace R (star (normalizedEntry A a b) * normalizedEntry A c d) = if a = c ∧ b = d then 1 else 0
+normalizedOverlap_eq : ∀ (R A B : Region) (u v : U),
+  normalizedOverlapSq R A B u v = overlapScale R A B * overlapSq R A B u v
+overlapIndex_pos : ∀ (R A B : Region) (u : U), 0 < overlapIndex R A B u
+def Onsiteability.overlapIndex : Region → Region → Region → U → ℝ :=
+fun R A B u => √(normalizedOverlapSq R A B u 1 / normalizedOverlapSq R A B 1 u)
+indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapIndex R A B u = 1
+'Onsiteability.operatorUnit_minimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.operatorUnit_span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.operatorUnit_hs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.localBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.local_finrank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.patchTrace_mul_comm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.normalizedTrace_restrict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.normalizedEntry_hs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.normalizedOverlap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.overlapIndex_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.indexOneAt_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.35
+user 0.51
+sys 0.80

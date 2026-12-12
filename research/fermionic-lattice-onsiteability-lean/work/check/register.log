@@ -1,0 +1,24 @@
+Checking Onsiteability/Frame at 2026-12-12T05:14:51Z
+real 4.77
+user 1.64
+sys 1.08
+Checking Onsiteability/Register at 2026-12-12T05:16:28Z
+real 5.31
+user 2.58
+sys 1.10
+Checking Onsiteability/Minimal at 2026-12-12T05:16:33Z
+real 2.73
+user 1.61
+sys 1.04
+Checking Onsiteability/Occupation at 2026-12-12T05:19:14Z
+real 7.04
+user 1.70
+sys 1.33
+Checking Onsiteability/Trace at 2026-12-12T05:21:12Z
+real 6.21
+user 2.19
+sys 1.30
+Checking Onsiteability/LocalBasis at 2026-12-12T05:21:18Z
+real 4.96
+user 3.97
+sys 0.86

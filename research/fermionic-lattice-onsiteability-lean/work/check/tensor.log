@@ -1,0 +1,50 @@
+Checking Onsiteability/IndexTensor at 2026-12-12T05:28:00Z
+real 3.97
+user 1.07
+sys 1.11
+Checking AuditTensor at 2026-12-12T05:28:04Z
+@normalizedTrace_product : ∀ {A B R : Region},
+  A ≤ R →
+    B ≤ R →
+      Disjoint A B →
+        ∀ {X Y : Op},
+          X ∈ localAlg A → Y ∈ localAlg B → normalizedTrace R (X * Y) = normalizedTrace A X * normalizedTrace B Y
+@TraceBasis.sum_norm_sq : ∀ {R : Region} {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] (m : TraceBasis R I)
+  (n : TraceBasis R J) (f : Op →ₗ[ℂ] ℂ), ∑ i, ‖f (m.E i)‖ ^ 2 = ∑ j, ‖f (n.E j)‖ ^ 2
+@TraceBasis.overlap_eq : ∀ {A B : Region} {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] (p : TraceBasis A I)
+  (q : TraceBasis B J) (R : Region) (u v : U), p.overlap q R u v = normalizedOverlapSq R A B u v
+@TraceBasis.overlap_disjoint : ∀ {A B R : Region} {I J : Type} [inst : Fintype I] [inst_1 : Fintype J]
+  (p : TraceBasis A I) (q : TraceBasis B J), A ≤ R → B ≤ R → Disjoint A B → p.overlap q R 1 1 = 1
+@normalizedOverlap_tensor : ∀ {R T A B P Q : Region} {u v w z : U},
+  Disjoint R T →
+    A ≤ R →
+      B ≤ R →
+        P ≤ T →
+          Q ≤ T →
+            LocalEven R u →
+              LocalEven R v →
+                LocalEven T w →
+                  LocalEven T z →
+                    normalizedOverlapSq (R ⊔ T) (A ⊔ P) (B ⊔ Q) (u * w) (v * z) =
+                      normalizedOverlapSq R A B u v * normalizedOverlapSq T P Q w z
+@overlapIndex_tensor : ∀ {R T A B P Q : Region} {u w : U},
+  Disjoint R T →
+    A ≤ R →
+      B ≤ R →
+        P ≤ T →
+          Q ≤ T →
+            LocalEven R u →
+              LocalEven T w → overlapIndex (R ⊔ T) (A ⊔ P) (B ⊔ Q) (u * w) = overlapIndex R A B u * overlapIndex T P Q w
+@indexOneAt_padding : ∀ {R T A B P Q : Region} {u : U},
+  Disjoint R T →
+    A ≤ R → B ≤ R → P ≤ T → Q ≤ T → LocalEven R u → (IndexOneAt (R ⊔ T) (A ⊔ P) (B ⊔ Q) u ↔ IndexOneAt R A B u)
+'Onsiteability.normalizedTrace_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.TraceBasis.sum_norm_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.TraceBasis.overlap_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.TraceBasis.overlap_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.normalizedOverlap_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.overlapIndex_tensor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.indexOneAt_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.38
+user 0.52
+sys 0.82

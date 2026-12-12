@@ -1,0 +1,36 @@
+Checking Onsiteability/Cyclic at 2026-12-12T05:10:29Z
+real 1.38
+user 0.70
+sys 0.63
+Checking Onsiteability/CyclicScalar at 2026-12-12T05:10:30Z
+real 1.71
+user 0.60
+sys 0.86
+Checking AuditCyclic at 2026-12-12T05:10:32Z
+@Density.Cyclic.integrate : ∀ {G A : Type} [inst : Group G] [inst_1 : Fintype G] [inst_2 : AddCommGroup A] {x : G},
+  (∀ (g : G), ∃ n, x ^ n = g) → ∀ (f : G → A), ∑ g, f g = 0 → ∀ (a : A), ∃ u, u x = a ∧ ∀ (g : G), u (g * x) = u g + f g
+@Density.Cyclic.primitive₂ : ∀ {G A : Type} [inst : Group G] [inst_1 : Fintype G] [inst_2 : AddCommGroup A] {x : G},
+  (∀ (g : G), ∃ n, x ^ n = g) →
+    (∀ (a : A), ∃ b, Fintype.card G • b = a) →
+      ∀ (w : G → G → A),
+        (∀ (g h k : G), Density.d₂ Density.trivial w g h k = 0) →
+          ∃ b, ∀ (g h : G), Density.d₁ Density.trivial b g h = w g h
+@Density.Cyclic.primitive₄ : ∀ {G A : Type} [inst : Group G] [inst_1 : Fintype G] [inst_2 : AddCommGroup A]
+  [IsCyclic G],
+  (∀ (a : A), ∃ b, Fintype.card G • b = a) →
+    ∀ (f : G → G → G → G → A),
+      (∀ (g h k l m : G), Density.d₄ Density.trivial f g h k l m = 0) →
+        ∃ c, ∀ (g h k l : G), f g h k l = Density.d₃ Density.trivial c g h k l
+angle_divisible : ∀ (n : ℕ), 0 < n → ∀ (z : Angle), ∃ w, n • w = z
+@cyclic_scalar_onsite : ∀ {G B X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B X] [Finite B]
+  [IsCyclic B] {e : Extension G B} {F : Family G} {d : B → Density.Rule X Angle},
+  Admissible e F →
+    FullScalar e F d → ∀ (o : X) (base : X → B), (∀ (g : B) (x : X), base (g • x) = g * base x) → StablyOnsite e F
+'Onsiteability.Density.Cyclic.integrate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Cyclic.primitive₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Cyclic.primitive₄' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.angle_divisible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.cyclic_scalar_onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.45
+user 0.52
+sys 0.85

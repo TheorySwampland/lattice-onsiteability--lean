@@ -68,3 +68,8 @@ The source is [descent.md](../input/continuation/descent.md) in the follow-up ma
 | Scalar (1) and (2) | [FullScalar.laws, FullScalar.extract](Onsiteability/FullScalar.lean) | 每个周期配置出现于非零扇区时，精确群律给出校正量、两步提升和常值四余循环。[Audit](../work/check/phase-law.log) |
 | Independence | [Lifts.change](Onsiteability/Strong.lean), [strongTrivial_congr](Onsiteability/SpatialChange.lean) | 提升改变的显式边界，周期和相差常数时强类消失判据一致。[Audit](../work/check/spatial.log) |
 | Degree (1) to (3) | [Degree.Laws.lifts](Onsiteability/Degree.lean), [Degree.primitive](Onsiteability/DegreePrimitive.lean) | 由次数群律和全环面总和为零取提升。若强三类消失则按群阶分块构造两个有限支撑的边原像。[Audit](../work/check/degree.log) |
+
+## Cyclic quotient and overlap · 循环商群与重叠
+
+* [Cyclic scalar step](../input/continuation/descent.md#不用端点比较的推论) maps to [primitive₄](Onsiteability/Cyclic.lean) and [cyclic_scalar_onsite](Onsiteability/CyclicScalar.lean). The latter covers every finite cyclic quotient after a full scalar model has been obtained. [Audit](../work/check/cyclic.log)
+* [Finite-ring comparison](../input/continuation/cut.md#与有限圈重叠公式的核对) uses the [ordered full basis](Onsiteability/LocalBasis.lean), [normalized trace](Onsiteability/NormalizedTrace.lean), [indexOneAt_iff](Onsiteability/Overlap.lean) and [indexOneAt_padding](Onsiteability/IndexTensor.lean). This verifies the passage from the concrete predicate to the normalized overlap ratio and its invariance under identity factors. [Index audit](../work/check/index.log) and [tensor audit](../work/check/tensor.log). 将此比值与切口支撑代数公式比较仍待证明。
