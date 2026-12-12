@@ -1,5 +1,9 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 18:24 UTC 三段合成
+
+周余 1%。`NeutralOn.join_sectors` 已编，见 [数量界](GRADE.md)。接 `relative_belt`、`rim_remainder` 和 `Profile.neutral`，用 `Implemented.unroll`、`NeutralOn.unroll` 送入三段合成，再拼几何和设备。
+
 ## 2026-12-12 18:20 UTC 周余 1% 断点
 
 lean-96-next，默认 codex 实测周余 1%，无 Credits。已编到 `Wired.crop`，见 [分次接续及数量界](GRADE.md)。继续零次数边带余量的 `Profile.neutral` 和三段弧拆分。`GradeDisks` 尚缺物理扇区、几何、同盘搬移及装配。`ScalarDisks` 已证，奇阶全部双向。只用前述单锁串行增编手段，禁止整套重放。

@@ -381,3 +381,7 @@
 ## 2026-12-12 18:20 UTC 周余 1% 断点
 
 18:14–18:20 UTC。四模块净增 269 行，累计 56,716 行。`Setup.relative_group`、`relative_belt`、`Wired.crop` 的[独立 21 项](check/graded-crop-audit.log)均只依赖三标准公理的子集。复用 `output_mul`、`Mobile`、`LocalEven.trim`、`cutoff_on_disk`。18:20 UTC 本端默认账号实测周已用 99%，以下勤留断点。
+
+## 2026-12-12 18:24 UTC 三段合成
+
+18:21–18:24 UTC。四模块净增 270 行，累计 56,986 行。[专项 17 项](check/sector-join-audit.log)均为三标准公理子集。扩充 `ConeSplit` 追踪逐门来源，复用 `CircleNet.Step.cone`、`Implemented.restrict_change`、`Cut.patch_sector`、`Profile.by_action`。精确吸收一个已有边带实现的零次数余量，尚须给出余量实现。

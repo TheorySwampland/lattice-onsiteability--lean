@@ -1,0 +1,116 @@
+Checking AuditSectorJoin at 2026-12-12T18:23:59Z
+def Onsiteability.joinCost : ℕ → ℕ → ℕ :=
+fun r k => k + k + r + (k + k) + k
+@ValidLayer.split_keep : ∀ {n : Site → Region} {S T D : Finset Site} {L r : ℕ} {l : Layer},
+  ValidLayer n (↑S) L r l →
+    Separated n →
+      Surrounds L r (↑S) T D →
+        ∃ p q,
+          ValidLayer n (↑D) L r p ∧
+            ValidLayer n (↑(S \ T)) L r q ∧
+              layerValue l = layerValue p * layerValue q ∧ (∀ a ∈ p, a ∈ l) ∧ ∀ a ∈ q, a ∈ l
+@ValidCircuit.split_neutral : ∀ {n : Site → Region} {S D : Finset Site} {L r : ℕ} {C : Circuit} {A : ℕ → Finset Site}
+  {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p₀ : Resolution R I} {K : J → Region},
+  ValidCircuit n (↑S) L r C →
+    Separated n →
+      LightCone L r (↑S) D (List.length C) A →
+        Neutral p₀ K C →
+          ∃ P Q,
+            List.length P = List.length C ∧
+              List.length Q = List.length C ∧
+                ValidCircuit n (↑(A (List.length C))) L r P ∧
+                  ValidCircuit n (↑(S \ A 0)) L r Q ∧ value C = value P * value Q ∧ Neutral p₀ K P ∧ Neutral p₀ K Q
+CircleNet.slice_start : ∀ (s : CircleNet) (a : ℝ), s.slice a (a + s.period) = s.active
+@NeutralOn.split : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {s : CircleNet} {n : Site → Region} {L r : ℕ} {a b t e w : ℝ} {u : U},
+  NeutralOn p K n (s.slice a b) L r u →
+    Separated n →
+      s.Step L r e →
+        0 ≤ e →
+          ↑r * e ≤ w →
+            a ≤ t →
+              t ≤ b →
+                ∃ P Q, NeutralOn p K n (s.slice (a - w) (t + w)) L r P ∧ NeutralOn p K n (s.slice t b) L r Q ∧ u = P * Q
+@NeutralOn.sectors : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {D : Disk} {A : Arc} {d : Cut} {n : Site → Region} {r m : ℕ} {t : ℝ} {u : U},
+  NeutralOn p K n (d.belt D m) 0 r u →
+    Separated n →
+      ∀ (c : Cell),
+        D.Large m →
+          8 * r * r ≤ m →
+            0 ≤ t →
+              t ≤ A.length →
+                A.length ≤ D.circumference →
+                  ∃ Q P H,
+                    NeutralOn p K n (d.sector D m (A.outside D)) 0 r Q ∧
+                      NeutralOn p K n (d.sector D m (A.first t)) 0 r P ∧
+                        NeutralOn p K n (d.sector D m (A.last t)) 0 r H ∧ u = Q * (P * H)
+@Implemented.widen : ∀ {n : Site → Region} {L j k : ℕ} {u : U} {X : Set Site},
+  Implemented n X L j u → j ≤ k → Implemented n X L k u
+@Implemented.enlarge : ∀ {n : Site → Region} {L j : ℕ} {u : U} {X Y : Set Site},
+  Implemented n X L j u → X ⊆ Y → Implemented n Y L j u
+@Implemented.on_set : ∀ {n : Site → Region} {L j : ℕ} {u : U} {S T : Finset Site},
+  Implemented n (↑S) L j u → S ⊆ T → Implemented n (↑T) L j u
+@Implemented.mul : ∀ {n : Site → Region} {L j k : ℕ} {u v : U} {S : Finset Site},
+  Implemented n (↑S) L j u → Implemented n (↑S) L k v → Implemented n (↑S) L (j + k) (u * v)
+@Implemented.localEven : ∀ {n : Site → Region} {L j : ℕ} {u : U} {S : Finset Site},
+  Implemented n (↑S) L j u → LocalEven (S.sup n) u
+@Implemented.mobile : ∀ {n : Site → Region} {L j : ℕ} {u : U} {S T : Finset Site},
+  Implemented n (↑S) L j u → S ⊆ T → Separated n → Mobile n T L (j * j) u
+@Implemented.unroll : ∀ {D : Disk} {n : Site → Region} {L j k : ℕ} {u : U} {S : Finset Site},
+  Implemented n (↑S) L j u → S ⊆ D.sites 0 → FitsDisk D L k → j ≤ k → Implemented n (↑S) 0 j u
+@Implemented.recode : ∀ {n : Site → Region} {L j : ℕ} {u v : U} {S : Finset Site} {m : Site → Region},
+  Implemented n (↑S) L j u → IsEven ↑v → (∀ i ∈ S, Carries v (n i) (m i)) → Implemented m (↑S) L j (act v u)
+@Implemented.shift_sector : ∀ {D : Disk} {A : Arc} {d : Cut} {n : Site → Region} {r m j k : ℕ} {u v : U},
+  Implemented n (↑(d.sector D m A)) 0 j u →
+    Implemented n (↑d.inside) 0 k v →
+      ∀ (c : Cell),
+        Separated n → D.Large r → m + 8 * (k * k) ≤ r → Implemented n (↑(d.sector D r A)) 0 (k + j + k) (act v⁻¹ u)
+@NeutralOn.unroll : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {D : Disk} {n : Site → Region} {L j k : ℕ} {u : U} {S : Finset Site},
+  NeutralOn p K n S L j u → S ⊆ D.sites 0 → FitsDisk D L k → j ≤ k → NeutralOn p K n S 0 j u
+@Cut.sector_grow : ∀ {D : Disk} {A : Arc} {d : Cut} {r m : ℕ} (c : Cell),
+  D.Large r → m ≤ r → d.sector D m A ⊆ d.sector D r A
+@NeutralOn.join_sectors : ∀ {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] {R : Region} {p : Resolution R I}
+  {K : J → Region} {D : Disk} {A : Arc} {d : Cut} {n : Site → Region} {r m k : ℕ} {t : ℝ} {O Q P H : U}
+  {f g h : I → J → Density.Texture.F₂} {i : ℕ},
+  NeutralOn p K n (d.belt D m) 0 r (O * (Q * (P * H))⁻¹) →
+    ∀ (c : Cell),
+      Separated n →
+        D.Large i →
+          m + 8 * ((k + k) * (k + k)) ≤ i →
+            8 * r * r ≤ m →
+              0 ≤ t →
+                t ≤ A.length →
+                  A.length ≤ D.circumference →
+                    Implemented n (↑(d.sector D m (A.outside D))) 0 k Q →
+                      Implemented n (↑(d.sector D m (A.first t))) 0 k P →
+                        Implemented n (↑(d.sector D m (A.last t))) 0 k H →
+                          Profile p K Q f →
+                            Profile p K P g →
+                              Profile p K H h →
+                                ∃ q v w,
+                                  Implemented n (↑(d.sector D i (A.outside D))) 0 (joinCost r k) q ∧
+                                    Implemented n (↑(d.sector D i (A.first t))) 0 (joinCost r k) v ∧
+                                      Implemented n (↑(d.sector D i (A.last t))) 0 (joinCost r k) w ∧
+                                        O = q * (v * w) ∧ Profile p K (v * w) (g + h)
+'Onsiteability.ValidLayer.split_keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ValidCircuit.split_neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.slice_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.NeutralOn.split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.NeutralOn.sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Implemented.widen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Implemented.enlarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Implemented.on_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Implemented.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Implemented.localEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Implemented.mobile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Implemented.unroll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Implemented.recode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Implemented.shift_sector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.NeutralOn.unroll' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.sector_grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.NeutralOn.join_sectors' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.31
+user 0.48
+sys 0.80
