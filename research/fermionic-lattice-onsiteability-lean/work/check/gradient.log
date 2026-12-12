@@ -1,0 +1,82 @@
+Checking Onsiteability/GradientWord at 2026-12-12T06:20:27Z
+real 2.33
+user 0.79
+sys 0.95
+Checking AuditGradient at 2026-12-12T06:20:29Z
+@SignWord.Relations.perm : ∀ {ι : Type} [inst : DecidableEq ι] {K : SignWord.Form ι} {u : ι → U},
+  SignWord.Relations K u →
+    ∀ {l l' : List ι}, l.Perm l' → ∀ (a : ι → Density.Texture.F₂), SignWord.ordered K u l a = SignWord.ordered K u l' a
+@SignWord.Relations.product_mul : ∀ {ι : Type} [inst : DecidableEq ι] {K : SignWord.Form ι} {u : ι → U}
+  [inst_1 : Fintype ι],
+  SignWord.Relations K u →
+    ∀ (a b : ι → Density.Texture.F₂),
+      SignWord.product K u a * SignWord.product K u b = SignWord.sg ((K a) b) * SignWord.product K u (a + b)
+@SignWord.pair_cross : ∀ {T : Type} [inst : DecidableEq T] {f : T → Address},
+  Function.Injective f →
+    ∀ (a b c d : T),
+      SignWord.Swap (pairGate (f a) (f b)) (pairGate (f c) (f d))
+        (SignWord.hit a c + SignWord.hit a d + (SignWord.hit b c + SignWord.hit b d))
+@Texture.gate_relations : ∀ {T : Type} [inst : AddCommGroup T] [inst_1 : DecidableEq T] {x y : T} {f : T → Address},
+  Function.Injective f →
+    x ≠ 0 → y ≠ 0 → ∀ [inst_2 : Fintype T], SignWord.Relations (Texture.form x y) (Texture.gate x y f)
+@Texture.unit_mul : ∀ {T : Type} [inst : AddCommGroup T] [inst_1 : DecidableEq T] {x y : T} {f : T → Address},
+  Function.Injective f →
+    x ≠ 0 →
+      y ≠ 0 →
+        ∀ [inst_2 : Fintype T] (a b : Texture.Edges T),
+          Texture.unit x y f a * Texture.unit x y f b =
+            SignWord.sg (((Texture.form x y) a) b) * Texture.unit x y f (a + b)
+@Texture.form_gradient : ∀ {T : Type} [inst : AddCommGroup T] (x y : T) [inst_1 : Fintype T] (a : Texture.Edges T)
+  (u : T → Density.Texture.F₂),
+  ((Texture.form x y) a) (Texture.gradient x y u) =
+    ∑ v, (a (Texture.E v) + a (Texture.N v)) * Texture.step x (Texture.step y u) v
+@Texture.square_polarization : ∀ {T : Type} [inst : AddCommGroup T] (x y : T) [inst_1 : Fintype T]
+  (u w : T → Density.Texture.F₂),
+  ((Texture.form x y) (Texture.gradient x y u)) (Texture.gradient x y w) =
+    Texture.squarePhase x y (u + w) - Texture.squarePhase x y u - Texture.squarePhase x y w
+@Texture.plaquette_sign : ∀ {a b c d : Address},
+  a ≠ b → c ≠ d → c ≠ a → d ≠ a → d ≠ b → pairGate a b * pairGate c d * (pairGate a c * pairGate b d) = -1
+@Texture.unit_gradient_atom : ∀ {T : Type} [inst : AddCommGroup T] [inst_1 : DecidableEq T] {x y : T}
+  [inst_2 : Fintype T],
+  x ≠ 0 →
+    y ≠ 0 →
+      x ≠ y →
+        y ≠ -x →
+          ∀ {f : T → Address},
+            Function.Injective f → ∀ (v : T), Texture.unit x y f (Texture.gradient x y (SignWord.atom v)) = -1
+@Texture.unit_gradient : ∀ {T : Type} [inst : AddCommGroup T] [inst_1 : DecidableEq T] [inst_2 : Fintype T] {x y : T}
+  {f : T → Address},
+  Function.Injective f →
+    x ≠ 0 →
+      y ≠ 0 →
+        x ≠ y →
+          y ≠ -x →
+            ∀ (u : T → Density.Texture.F₂),
+              Texture.unit x y f (Texture.gradient x y u) = SignWord.sg (Texture.squarePhase x y u)
+@Texture.unit_step : ∀ {T : Type} [inst : AddCommGroup T] [inst_1 : DecidableEq T] [inst_2 : Fintype T] {x y : T}
+  {f : T → Address},
+  Function.Injective f →
+    x ≠ 0 →
+      y ≠ 0 →
+        x ≠ y →
+          y ≠ -x →
+            ∀ (a : Texture.Edges T) (u : T → Density.Texture.F₂),
+              Texture.unit x y f (a + Texture.gradient x y u) =
+                SignWord.sg
+                    (∑ v, (a (Texture.E v) + a (Texture.N v)) * Texture.step x (Texture.step y u) v +
+                      Texture.squarePhase x y u) *
+                  Texture.unit x y f a
+'Onsiteability.SignWord.Relations.perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SignWord.Relations.product_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.SignWord.pair_cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.gate_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.unit_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.form_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.square_polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.plaquette_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.unit_gradient_atom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.unit_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Texture.unit_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.45
+user 0.52
+sys 0.87
