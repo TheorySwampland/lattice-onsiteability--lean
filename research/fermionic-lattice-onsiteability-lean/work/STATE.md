@@ -255,3 +255,7 @@
 ## 顶点支撑
 
 13:37–13:47 UTC。九模块净增 793 行，累计 41,008 行。[`Vanishing.vertex_table`](../output/Onsiteability/VertexTable.lean) 已给出同一环面上所有边的四层并放、共用完整宇称的真实表示、中段代数消去和顶点正规化。[专项 26 项](check/vertex-table-audit.log)与[根审计 219 项](check/result.log)通过，公理限于标准三项的子集。仍须取得顶点齐次因子，处理固定边原型、寄存器控制、下降与盘匹配。
+
+## 分次顶点因子
+
+13:48–13:54 UTC。五模块净增 429 行，累计 41,437 行。[式 (11)](../output/Grid.md#graded-factorization--齐次顶点分解)经[专项 21 项](check/vertex-factor-audit.log)验收，标准三项公理。根审计沿用上阶段。下一步在同一 `Piece.read` 选择上取式 (12)。

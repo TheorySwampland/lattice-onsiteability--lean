@@ -65,3 +65,13 @@ $$
 The conjugation by the added action cancels on the old operators. It remains on the actual edge gates. [MiddleCancellation](Onsiteability/MiddleCancellation.lean) uses (10) on the old algebra and identity on all new modes, then compares both actual implementers on the enlarged algebra. The proof uses the stationary inverse reference and includes odd inputs.
 
 [顶点盒](Onsiteability/VertexBox.lean)是面内区整体平移得到的半开正方形。令 $a=b+J+6J^2$，$p=(4+2b+16J^2)^2$。由[覆盖](Onsiteability/VertexCover.lean)和[传播](Onsiteability/VertexSupport.lean)，只要 $n$ 达到开边门槛且 $a+2p+2j+m\le n$，余量就支撑在半边长 $a$ 的顶点盒并集，且保持各盒的整个矩阵代数。这里 $2n$ 是面边长。所有界先于 $n$ 选定。仍需分次顶点分解、跨环面固定原型、量子控制、局域下降和原盘匹配。
+
+## Graded factorization · 齐次顶点分解
+
+[Equation (11)](../input/supplement/face.md#分次顶点分解) is [`Face.VertexEquations.product`](Onsiteability/VertexFactor.lean) for every fixed label configuration. [LocalDegree](Onsiteability/LocalDegree.lean) measures the actual conjugation by regional parity. [Piece](Onsiteability/GradedPiece.lean) requires $x^{-1}u$ to belong to the complementary algebra. Splitting one vertex from the rest gives such an $x$, possibly odd, and the parity degree of the complement agrees with that of $x$ for even $u$.
+
+[PieceChoice](Onsiteability/PieceChoice.lean) selects $V_i$ using only the named algebra and the restricted automorphism. In particular this choice has no dependence on an ambient phase or the region used as a complement. With the manuscript's convention $J_i=V_iP_i^{\epsilon_i}$ implements the induced automorphism. The equality holds on the odd inputs as well.
+
+[PieceProduct](Onsiteability/PieceProduct.lean) takes the product in the chosen finite-set order. It checks the degree of each component by local parity and uses the parity of the whole union to prove $\prod_i\epsilon_i=1$ in multiplicative notation. The ordered product then has the prescribed action on every factor and agrees with the whole unitary up to one unique phase.
+
+[专项报告](../work/check/vertex-factor-audit.log)保留分次张量积的符号与局部实现酉的宇称修正。选择只依赖于已命名的本地点代数和该点的共轭。整体相位尚无局域性结论，跨环面搬移后的选择也需要另行处理。

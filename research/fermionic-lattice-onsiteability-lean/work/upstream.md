@@ -204,3 +204,7 @@
 ## 顶点支撑
 
 13:37–13:47 UTC。沿用上文 CAR、分次 QCA 与有限电路查重，复用本工程 `Parallel.circuit`、`Parallel.on_one`、`onsite_pair`、`output_mul`、`LocalEven.trim` 和 `Cut.local_relative`，通过 [Mathlib 的有限自映射定理](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Data/Fintype/Card.lean) 取得各方向逆邻接。新增槽表示与全宇称仍由本单元 `RegularNet` 构造。无新依赖。
+
+## 分次顶点因子
+
+13:48–13:54 UTC。按本机索引读取锁定源码。OpenAI 的 [FermionTensor](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/Fermion/FermionTensor.lean) 处理整系数通道分解，[FermionProduct](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/lean/OAI/LinearAlgebra/SpectralBooks/Fermion/FermionProduct.lean) 提取给定能量下的场模系数。GDM 的 [MatrixGrading](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/RingTheory/GradedAlgebra/MatrixGrading.lean) 构造矩阵及张量积的诱导分次。以上接口未提供当前混合局域代数上逐顶点的共轭、奇分量修正与相位选择结论。实际复用的是已固定的 PaperLib Fock 基础和本工程 `EndDegree`、`Cut.Normalizes.split_homogeneous`、`Cut.local_pair`、`scalar_unitary_of_empty`。无新移植。

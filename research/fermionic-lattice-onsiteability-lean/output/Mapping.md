@@ -273,3 +273,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Vertex support · 顶点支撑
 
 [Face after (10) and before (11)](../input/supplement/face.md#消去边的作用) maps to the [simultaneous four layers, full enlarged parity, cancellation and vertex support](Grid.md#vertex-support--顶点支撑与精确群律). [VertexTable](Onsiteability/VertexTable.lean) and the [audit](../work/check/vertex-table-audit.log) retain the same gates, reference and exact twisted multiplication. 已证明固定标签下的并行实现，跨体积固定边原型及对量子寄存器的控制仍待处理。
+
+## Graded factorization · 顶点分解
+
+[Face (11)](../input/supplement/face.md#分次顶点分解) maps to [`Piece.factor`](Onsiteability/PieceProduct.lean), [`Face.VertexEquations.product`](Onsiteability/VertexFactor.lean) and the [audit](../work/check/vertex-factor-audit.log). 对任意给定顶点代数分割取得齐次酉，总次数为偶，复原总酉至唯一整体相位。

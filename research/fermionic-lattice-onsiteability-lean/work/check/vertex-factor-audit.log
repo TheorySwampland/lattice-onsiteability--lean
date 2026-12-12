@@ -1,0 +1,117 @@
+Checking AuditVertexFactor at 2026-12-12T13:54:26Z
+def Onsiteability.LocalDegree : Region → U → Bit → Prop :=
+fun R u b => ↑u ∈ localAlg R ∧ EndDegree R u b
+def Onsiteability.Piece : Region → Region → U → U → Bit → Prop :=
+fun R S u x b => LocalDegree R x b ∧ ↑(x⁻¹ * u) ∈ localAlg S
+def Onsiteability.Piece.key : (R : Region) → U → ↥(localAlg R) → Op :=
+fun R u X => (conjugate u) ↑X
+def Onsiteability.Piece.read : Region → U → U × Bit :=
+fun R u => Piece.choose R (Piece.key R u)
+def Onsiteability.Piece.Factors : {ι : Type} → (ι → Region) → Finset ι → U → Prop :=
+fun {ι} t I u =>
+  have x := fun i => Piece.unitary (t i) u;
+  have b := fun i => Piece.degreeAt (t i) u;
+  (∀ i ∈ I,
+      Piece (t i) (Piece.outside t I i) u (x i) (b i) ∧
+        EndDegree (t i) u (b i) ∧ Cut.AgreesOn u (x i * parityPower (regionParity (t i)) (b i)) (t i)) ∧
+    ∏ i ∈ I, b i = 1 ∧ ∃! z, u = phase z * Parallel.over I x
+def Onsiteability.Face.atVertex : (Site → Region) → ℕ → ℕ → {N : ℕ} → Grid N → Region :=
+fun t n a {N} i => (Face.corner n a i).sup t
+@EndDegree.join : ∀ {R S : Region} {u : U} {b c : Bit},
+  EndDegree R u b → EndDegree S u c → Disjoint R S → EndDegree (R ⊔ S) u (b * c)
+@EndDegree.union : ∀ {u : U} {ι : Type} {I : Finset ι} {t : ι → Region} {a : ι → Bit},
+  (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (t i) (t j)) →
+    (∀ i ∈ I, EndDegree (t i) u (a i)) → EndDegree (I.sup t) u (∏ i ∈ I, a i)
+@EndDegree.parity_action : ∀ {R : Region} {u : U} {b : Bit},
+  EndDegree R u b → act u (regionParity R) = (phase (bitSign b))⁻¹ * regionParity R
+@EndDegree.congr : ∀ {R : Region} {u v : U} {b c : Bit}, EndDegree R u b → EndDegree R v c → Cut.AgreesOn u v R → b = c
+@LocalDegree.transport : ∀ {R S : Region} {u w : U} {b : Bit},
+  LocalDegree R u b → Cut.Preserves w → Carries w R S → LocalDegree S (act w u) b
+@LocalDegree.external : ∀ {R S : Region} {u : U} {b : Bit},
+  LocalDegree R u b → Disjoint R S → Cut.AgreesOn u (parityPower (regionParity S) b) S
+@LocalDegree.cross : ∀ {R S : Region} {u v : U} {b c : Bit},
+  LocalDegree R u b → LocalDegree S v c → Disjoint R S → act u v = phase (crossingSign b c) * v
+@Cut.Normalizes.piece : ∀ {R S : Region} {u : U},
+  Cut.Normalizes u R → Disjoint R S → LocalEven (R ⊔ S) u → ∃ x b, Piece R S u x b
+@Piece.mul : ∀ {R S : Region} {u v x y : U} {b c : Bit},
+  Piece R S u x b → Piece R S v y c → Disjoint R S → Piece R S (u * v) (x * y) (b * c)
+@Piece.transport : ∀ {R S : Region} {u w x : U} {b : Bit} {A B : Region},
+  Piece R S u x b → Cut.Preserves w → Carries w R A → Carries w S B → Piece A B (act w u) (act w x) b
+@Piece.tail : ∀ {R S : Region} {u x : U} {b : Bit}, Piece R S u x b → LocalEven (R ⊔ S) u → LocalDegree S (x⁻¹ * u) b
+@Piece.corrected : ∀ {R S : Region} {u x : U} {b : Bit},
+  Piece R S u x b → Disjoint R S → LocalEven (R ⊔ S) u → Cut.AgreesOn u (x * parityPower (regionParity R) b) R
+@Piece.compare : ∀ {R S T : Region} {u v x y : U} {b c : Bit},
+  Piece R S u x b →
+    Piece R T v y c →
+      Disjoint R S →
+        Disjoint R T → LocalEven (R ⊔ S) u → LocalEven (R ⊔ T) v → Cut.AgreesOn u v R → b = c ∧ ∃! z, x = phase z * y
+@Piece.read_eq : ∀ {R : Region} {u v : U}, Cut.AgreesOn u v R → Piece.read R u = Piece.read R v
+@Piece.selected : ∀ {R S : Region} {u : U},
+  Cut.Normalizes u R → Disjoint R S → LocalEven (R ⊔ S) u → Piece R S u (Piece.read R u).1 (Piece.read R u).2
+@Piece.prod_at : ∀ {ι : Type} {x : ι → U} {t : ι → Region} {I : Finset ι} {a : ι → Bit},
+  (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (t i) (t j)) →
+    (∀ i ∈ I, LocalDegree (t i) (x i) (a i)) →
+      ∀ {i : ι}, i ∈ I → Piece (t i) (Piece.outside t I i) (Parallel.over I x) (x i) (a i)
+@Piece.product : ∀ {ι : Type} {u : U} {x : ι → U} {t : ι → Region} {I : Finset ι} {a : ι → Bit},
+  (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (t i) (t j)) →
+    LocalEven (I.sup t) u →
+      (∀ i ∈ I, Piece (t i) (Piece.outside t I i) u (x i) (a i)) →
+        ∏ i ∈ I, a i = 1 ∧ ∃! z, u = phase z * Parallel.over I x
+@Piece.factor : ∀ {ι : Type} {u : U} {t : ι → Region} {I : Finset ι},
+  (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (t i) (t j)) →
+    LocalEven (I.sup t) u → (∀ i ∈ I, Cut.Normalizes u (t i)) → Piece.Factors t I u
+@Face.vertex_factor : ∀ {a N n : ℕ} {t : Site → Region} {u : U},
+  Separated t →
+    0 < n →
+      0 < N →
+        LocalEven ((Face.vertices n N a).sup t) u →
+          (∀ (i : Grid N), Cut.Normalizes u ((Face.corner n a i).sup t)) →
+            Piece.Factors (Face.atVertex t n a) Finset.univ u
+@Face.VertexEquations.factors : ∀ {N n : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {D j r m b : ℕ} {A T A' T' : G →* U} {Y : Grid N → G → U} {P : Grid N → G →* U}
+  {E : Face.Side → Grid N → B → B → Circuit} {c : Cell},
+  Face.VertexEquations s c D n b r j m A T A' T' Y P E →
+    0 < n →
+      0 < N →
+        ∀ (g : B) (z : Grid N → B),
+          Piece.Factors (Face.atVertex (Face.balanced c D B) n (Face.edgeLoss b (Face.radius r j m))) Finset.univ
+            (Face.reduced s A' T' Y P E g z)
+@Face.VertexEquations.product : ∀ {N n : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {D j r m b : ℕ} {A T A' T' : G →* U} {Y : Grid N → G → U} {P : Grid N → G →* U}
+  {E : Face.Side → Grid N → B → B → Circuit} {c : Cell},
+  Face.VertexEquations s c D n b r j m A T A' T' Y P E →
+    0 < n →
+      0 < N →
+        ∀ (g : B) (z : Grid N → B),
+          have X := Face.reduced s A' T' Y P E g z;
+          have K := Face.atVertex (Face.balanced c D B) n (Face.edgeLoss b (Face.radius r j m));
+          have V := fun i => Piece.unitary (K i) X;
+          have ε := fun i => Piece.degreeAt (K i) X;
+          (∀ (i : Grid N),
+              LocalDegree (K i) (V i) (ε i) ∧
+                EndDegree (K i) X (ε i) ∧ Cut.AgreesOn X (V i * parityPower (regionParity (K i)) (ε i)) (K i)) ∧
+            ∏ i, ε i = 1 ∧ ∃! a, X = phase a * Face.across V
+'Onsiteability.EndDegree.join' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.EndDegree.union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.EndDegree.parity_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.EndDegree.congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LocalDegree.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LocalDegree.external' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.LocalDegree.cross' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Normalizes.piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.read_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.prod_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.vertex_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.VertexEquations.factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.VertexEquations.product' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.34
+user 0.48
+sys 0.80
