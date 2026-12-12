@@ -353,3 +353,7 @@
 ## 2026-12-12 17:17 UTC 扇区排程
 
 17:12–17:17 UTC。接续 `0d26194`，三个上批模块经[14 项专项](check/scalar-sectors-audit.log)核验。正式新增六模块 342 行，累计 52,842 行。草稿转正前共 163 行，扣除草稿后本批 Lean 净增 179 行，均不计审计和移植。`PlaquetteSchedule` 保留原 `WindowSchedule`，`WindowSample` 分开差异、测试和门的局域性。`RimCircuit` 初稿的局部名遮蔽及 `ScalarLayout` 的隐参数推断已修正，见[22 项专项](check/scalar-layout-audit.log)。两次独立导入只用标准三公理。根报告仍为 364 项。每一项经 `draft/serial` 导入预检，单锁、单线程、2048 MiB 上限。
+
+## 2026-12-12 17:24 UTC 有限读数
+
+17:18–17:24 UTC。六模块净增 387 行，累计 53,229 行。`Blocking.TestFrame.scalar` 构造单盘，`ScalarTrial.cofinal` 恢复量词；`Resolution.fibers` 合并同标签，`IsPattern.transport` 给精确列等式，`Registers.retained` 从逐点参考表示得到同一盘上两种分辨率。复用 `joint_readout`、`assemble_finset`、`onsiteProduct_exact`、`single_site_layer`。独立导入[23 项专项](check/plane-registers-audit.log)只含标准三公理。两项仍需与实际装置和几何相接。

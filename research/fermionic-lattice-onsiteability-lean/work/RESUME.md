@@ -1,5 +1,9 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 17:24 UTC 有限读数
+
+接续 `6ce5ec7`。[单盘装配](../output/Onsiteability/ScalarTrial.lean)与[投影保留](../output/Onsiteability/PlaneRegisters.lean)已验。下一步 `Face.Bundle.global` 和 `Setup.products` 把 `Letters.single` 搬至 `Bundle.single` 的 `net`，取得 `Registers`。用 `Letters.select` 把 `QuantumAt` 的列公式限制在实际分配上。将环面总和分出 `cells n` 相位，余项在内区平凡。另需原盘几何及分次侧受控截断。
+
 ## 2026-12-12 17:17 UTC 扇区排程
 
 lean-96-next，Owner 指定主端单独接续，周余实测 2%。[ScalarLayout](../output/Onsiteability/ScalarLayout.lean) 已编并独立验收。不要复跑历史命令。下步由 `Layout.sectors/ends/disk`、`scalar_sectors`、`scalar_read` 和 `Blocking.sector_reading` 拼出一次物理盘。再用实际现场投影及 `joint_readout` 取得 `ReadsInside` 和精确 `Shifts`，证明圆盘 `Layout` 与内区共轭。分次侧仍缺 (2)、(4) 与符号重排。`GradeDisks`、`ScalarDisks` 均未整体取得。

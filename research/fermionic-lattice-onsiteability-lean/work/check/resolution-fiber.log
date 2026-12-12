@@ -1,0 +1,22 @@
+Checking Onsiteability/ResolutionFiber at 2026-12-12T17:20:23Z
+Onsiteability/ResolutionFiber.lean:15:0: warning: automatically included section variable(s) unused in theorem `Onsiteability.Resolution.fiber_right`:
+  [Fintype J]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype J] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+Onsiteability/ResolutionFiber.lean:37:24: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+Onsiteability/ResolutionFiber.lean:44:24: warning: `if_neg` has been deprecated: Use `ite_eq_right` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵n̵e̵g̵i̲t̲e̲_̲e̲q̲_̲r̲i̲g̲h̲t̲
+Onsiteability/ResolutionFiber.lean:53:20: warning: `if_pos` has been deprecated: Use `ite_eq_left` instead
+
+Hint: Replace the deprecated name:
+  i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
+real 1.75
+user 0.88
+sys 0.81

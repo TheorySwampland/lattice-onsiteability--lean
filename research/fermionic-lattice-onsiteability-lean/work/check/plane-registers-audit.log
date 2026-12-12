@@ -1,0 +1,235 @@
+Checking AuditPlaneRegisters at 2026-12-12T17:24:39Z
+structure Onsiteability.Blocking.TestFrame {G B : Type} [Group G] [Group B] {N : ℕ} (e : Extension G B) (f : Family G)
+  (b : Blocking N) (U₀ : Site → G →* U) (D : Disk) (W : Circuit) (r j k : ℕ) : Prop
+number of parameters: 14
+fields:
+  Onsiteability.Blocking.TestFrame.large : D.Large (margin r)
+  Onsiteability.Blocking.TestFrame.fit : FitsDisk D N r
+  Onsiteability.Blocking.TestFrame.bounded : b.Bounded r
+  Onsiteability.Blocking.TestFrame.aux : ∀ x ∈ b.anchor, Onsite e (b.auxiliary x) (U₀ x)
+  Onsiteability.Blocking.TestFrame.phys : ∀ (g : G), ValidCircuit f.cell.net (↑(torus N)) N k (f.volume N g)
+  Onsiteability.Blocking.TestFrame.plane : ∀ (g : G),
+      ∀ X ∈ localAlg ((D.core (margin r)).sup f.cell.net), PlaneValue f g X ((conjugate (f.op N g)) X)
+  Onsiteability.Blocking.TestFrame.basis : ValidCircuit (b.net f.cell) (↑(torus N)) N j W
+  Onsiteability.Blocking.TestFrame.room : j + (k + 1) ≤ r
+constructor:
+  Onsiteability.Blocking.TestFrame.mk {G B : Type} [Group G] [Group B] {N : ℕ} {e : Extension G B} {f : Family G}
+    {b : Blocking N} {U₀ : Site → G →* U} {D : Disk} {W : Circuit} {r j k : ℕ} (large : D.Large (margin r))
+    (fit : FitsDisk D N r) (bounded : b.Bounded r) (aux : ∀ x ∈ b.anchor, Onsite e (b.auxiliary x) (U₀ x))
+    (phys : ∀ (g : G), ValidCircuit f.cell.net (↑(torus N)) N k (f.volume N g))
+    (plane :
+      ∀ (g : G), ∀ X ∈ localAlg ((D.core (margin r)).sup f.cell.net), PlaneValue f g X ((conjugate (f.op N g)) X))
+    (basis : ValidCircuit (b.net f.cell) (↑(torus N)) N j W) (room : j + (k + 1) ≤ r) :
+    Blocking.TestFrame e f b U₀ D W r j k
+def Onsiteability.Blocking.CoreAction : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {N : ℕ} → Section e → Family G → Blocking N → (Site → G →* U) → Disk → Circuit → ℕ → ℕ → (B → U) → Prop :=
+fun {G B} [Group G] [Group B] {e} {N} s f b U₀ D W r j Y =>
+  ∀ (g : B),
+    ∀ X ∈ localAlg ((patch (b.inside D) (D.core (margin r)) (j * j)).sup (b.net f.cell)),
+      (conjugate (Y g)) X = (conjugate (act (value W) (f.op N (lift s g) * b.product U₀ (lift s g)))) X
+def Onsiteability.ScalarTrial : {G B L : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [MulAction B L] →
+        {e : Extension G B} →
+          Section e →
+            Family G →
+              ℕ →
+                (B → B → Density.Rule L Angle) →
+                  (B → B → Density.Rule L Angle) → (B → B → B → Density.Rule L Angle) → Disk → ℕ → Arc → Prop :=
+fun {G B L} [Group G] [Group B] [MulAction B L] {e} s f d a y c D r A =>
+  ∃ u i,
+    u.Agrees D r f s ∧
+      u.BoundaryValid D r f s ∧
+        i.Factors u D r A f.cell ∧
+          ∃ T Z w,
+            Disjoint (u.cut.inside.sup (u.cut.net D r f.cell)) T ∧
+              Onsite e T Z ∧
+                (∀ (g h k : B),
+                    LocalEven (u.cut.endRegion D r f.cell A.start) (i.gammaL g h k) ∧
+                      LocalEven (u.cut.endRegion D r f.cell (A.start + A.length)) (i.gammaR g h k)) ∧
+                  Plaquette.ScalarRead (raisedLift s w u.disk Z) (pairIn w (i.interval u D r A)) (pairIn w i.leftPart)
+                    (tripleIn w i.gammaL) (tripleIn w i.gammaR) d a y c
+def Onsiteability.Resolution.fiberP : {R : Region} →
+  {I J : Type} → [inst : Fintype I] → Resolution R I → (I → J) → J → Op :=
+fun {R} {I J} [Fintype I] p f j => ∑ i with f i = j, p.P i
+def Onsiteability.Plaquette.IsPattern : {B : Type} →
+  [inst : Fintype B] →
+    {n : Site → Region} →
+      {A : Finset Site} → ((i : Site) → Resolution (n i) B) → Resolution (A.sup n) (↥A → B) → Prop :=
+fun {B} [Fintype B] {n} {A} s p => ∀ (y : ↥A → B) (X : Op), p.P y * X = X ↔ ∀ (i : ↥A), (s ↑i).P (y i) * X = X
+def Onsiteability.Plaquette.pin : {A : Finset Site} → ↥A → Site → ↥A :=
+fun {A} a z => if h : z ∈ A then ⟨z, h⟩ else a
+def Onsiteability.Plaquette.fine : {B : Type} → {A : Finset Site} → ↥A → ℕ → (↥A → B) → Density.Config B :=
+fun {B} {A} a q x z => x (Plaquette.pin a (shift q z))
+structure Onsiteability.Registers {G B : Type} [Group G] [Group B] [Fintype B] (e : Extension G B) (net : Site → Region)
+  (T : Finset Site) (p : (i : Site) → Resolution (net i) B) (u : Site → G →* U) (Y : G → U) : Prop
+number of parameters: 11
+fields:
+  Onsiteability.Registers.sep : Separated net
+  Onsiteability.Registers.sites : ∀ i ∈ T, Onsite e (net i) (u i)
+  Onsiteability.Registers.product : ∀ (g : G), Y g = onsiteProduct T.toList u g
+  Onsiteability.Registers.move : ∀ (g : G),
+      ∀ i ∈ T, ∀ (x : B), (conjugate (Y g)) ((p i).P x) = (p i).P (e.rightHom g * x)
+constructor:
+  Onsiteability.Registers.mk {G B : Type} [Group G] [Group B] [Fintype B] {e : Extension G B} {net : Site → Region}
+    {T : Finset Site} {p : (i : Site) → Resolution (net i) B} {u : Site → G →* U} {Y : G → U} (sep : Separated net)
+    (sites : ∀ i ∈ T, Onsite e (net i) (u i)) (product : ∀ (g : G), Y g = onsiteProduct T.toList u g)
+    (move : ∀ (g : G), ∀ i ∈ T, ∀ (x : B), (conjugate (Y g)) ((p i).P x) = (p i).P (e.rightHom g * x)) :
+    Registers e net T p u Y
+@Blocking.TestFrame.cut : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {N j k r : ℕ} {b : Blocking N} {D : Disk} {U₀ : Site → G →* U} {W : Circuit},
+  Blocking.TestFrame e f b U₀ D W r j k → ValidCircuit (b.net f.cell) (↑(b.inside D)) 0 j (cutoff (b.inside D) W)
+@Blocking.TestFrame.cap : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {N j k r m : ℕ} {b : Blocking N} {D : Disk} {t : ℝ} {U₀ : Site → G →* U} {W : Circuit},
+  Blocking.TestFrame e f b U₀ D W r j k →
+    ∀ {u : U},
+      m + 8 * (j * j) ≤ margin r →
+        LocalEven (((b.cut D).capSites D m t).sup (b.net f.cell)) u →
+          LocalEven ((b.cut D).endRegion D (margin r) f.cell t) (act (value (cutoff (b.inside D) W))⁻¹ u)
+@triple_back : ∀ {B : Type} (w : U) (F : B → B → B → U), tripleIn w (tripleIn w⁻¹ F) = F
+@ScalarTrial.cofinal : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L] {e : Extension G B}
+  {s : Section e} {f : Family G} {d : ℕ} {a y : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle},
+  (∀ (r₀ : ℕ), ∃ r ≥ r₀, ∀ n ≥ r, ∃ D A, D.Large n ∧ D.Long n A ∧ ScalarTrial s f d a y c D r A) →
+    ScalarDisks s f d a y c
+@Blocking.TestFrame.scalar : ∀ {G B L I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {f : Family G} {V : G →* U} {N j k r m q d a₀ h₀ z₀ : ℕ}
+  {b : Blocking N} {D : Disk} {A : Arc} {t : ℝ} {U₀ : Site → G →* U} {W : Circuit} {R : Region} {p : Resolution R I}
+  {x : I → Density.Config L} {M : Finset Density.Point} {l : ℤ} {n : ℕ} {v : B → Density.Rule L Angle}
+  {a y : B → B → Density.Rule L Angle} {c : B → B → B → Density.Rule L Angle},
+  Blocking.TestFrame e f b U₀ D W r j k →
+    Density.BlockLift d v a y c →
+      Plaquette.ScalarRange d h₀ v a y c →
+        0 < q →
+          0 < d →
+            Plaquette.Layout D (b.cut D) A t M l n q d a₀ h₀ m →
+              Plaquette.ReadsInside p x (b.net f.cell) (b.inside D) q a₀ →
+                Onsite e ((b.inside D).sup (b.net f.cell)) V →
+                  R ≤ (b.inside D).sup (b.net f.cell) →
+                    Plaquette.Shifts p x (⇑V ∘ lift s) →
+                      (∀ (g : G), Implemented (b.net f.cell) (↑(b.inside D)) 0 z₀ (V g)) →
+                        Blocking.CoreAction s f b U₀ D W r j (Plaquette.scalarDisk p x s V M d v) →
+                          D.Long (margin r) A →
+                            buffer (margin r) ≤ t →
+                              t + buffer (margin r) ≤ A.length →
+                                coloringBound (a₀ + q * h₀) + z₀ ≤ r →
+                                  m + 8 * (j * j) ≤ margin r →
+                                    8 * Blocking.sectorCost j (Plaquette.arcCost q a₀ h₀) *
+                                          Blocking.sectorCost j (Plaquette.arcCost q a₀ h₀) ≤
+                                        margin r →
+                                      ScalarTrial s f d a y c D (margin r) A
+@Resolution.fiber_right : ∀ {R : Region} {I J : Type} [inst : Fintype I] (p : Resolution R I) (f : I → J) (j : J)
+  (i : I), p.fiberP f j * p.P i = if f i = j then p.P i else 0
+@Resolution.fiber_fix : ∀ {R : Region} {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] (p : Resolution R I)
+  (f : I → J) (i : I), (p.fibers f).P (f i) * p.P i = p.P i
+@Resolution.fiber_absorb : ∀ {R : Region} {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] (p : Resolution R I)
+  (f : I → J) {j : J} {X : Op}, (∀ (i : I), f i = j → X * p.P i = p.P i) → X * (p.fibers f).P j = (p.fibers f).P j
+@Resolution.fiber_select : ∀ {R : Region} {I J : Type} [inst : Fintype I] [inst_1 : Fintype J] (p : Resolution R I)
+  (f : I → J) {j : J} {X : Op} (i : I), f i = j → p.P i * X = X → (p.fibers f).P j * X = X
+@Plaquette.pattern_readout : ∀ {B : Type} [inst : Fintype B] {n : Site → Region} [Nonempty B]
+  (s : (i : Site) → Resolution (n i) B) (A : Finset Site), Separated n → ∃ p, Plaquette.IsPattern s p
+@Plaquette.IsPattern.single : ∀ {B : Type} [inst : Fintype B] {n : Site → Region} {A : Finset Site}
+  {s : (i : Site) → Resolution (n i) B} {p : Resolution (A.sup n) (↥A → B)},
+  Plaquette.IsPattern s p → ∀ (x : ↥A → B) (i : ↥A), (s ↑i).P (x i) * p.P x = p.P x
+@Plaquette.IsPattern.distinguish : ∀ {B : Type} [inst : Fintype B] {n : Site → Region} {A : Finset Site}
+  {s : (i : Site) → Resolution (n i) B} {p : Resolution (A.sup n) (↥A → B)},
+  Plaquette.IsPattern s p →
+    ∀ (x y : ↥A → B) (i : ↥A), x i ≠ y i → ∃ Z ∈ localAlg (n ↑i), IsEven Z ∧ p.P x * Z = p.P x ∧ Z * p.P y = 0
+@Plaquette.IsPattern.transport : ∀ {B : Type} [inst : Fintype B] {n : Site → Region} {A : Finset Site}
+  {s : (i : Site) → Resolution (n i) B} {p : Resolution (A.sup n) (↥A → B)},
+  Plaquette.IsPattern s p →
+    ∀ (x y : ↥A → B) (u : U),
+      (∀ (i : ↥A), (conjugate u) ((s ↑i).P (x i)) = (s ↑i).P (y i)) → (conjugate u) (p.P x) = p.P y
+@Plaquette.pin_mem : ∀ {A : Finset Site} (a : ↥A) {z : Site} (h : z ∈ A), Plaquette.pin a z = ⟨z, h⟩
+Plaquette.origin_plane : ∀ (n d : ℕ) (z : Density.Point) (l : Grid d),
+  shift (2 * n) (shift d z + gridPoint l) ∈ window 0 (2 * n * d) (shift (2 * n * d) z)
+@Plaquette.IsPattern.fine_test : ∀ {B : Type} [inst : Fintype B] {n : Site → Region} {A : Finset Site}
+  {s : (i : Site) → Resolution (n i) B} {p : Resolution (A.sup n) (↥A → B)} {net : Site → Region},
+  Plaquette.IsPattern s p →
+    ∀ (a : ↥A), (∀ i ∈ A, n i ≤ net i) → ∀ (q : ℕ), Plaquette.ReadsInside p (Plaquette.fine a q) net A q 0
+@Plaquette.IsPattern.coarse_test : ∀ {B : Type} [inst : Fintype B] {n : Site → Region} {A : Finset Site}
+  {s : (i : Site) → Resolution (n i) B} {p : Resolution (A.sup n) (↥A → B)} {net : Site → Region},
+  Plaquette.IsPattern s p →
+    ∀ (a : ↥A),
+      (∀ i ∈ A, n i ≤ net i) →
+        ∀ (b d : ℕ),
+          Plaquette.ReadsInside p (fun x => Face.coarse d (Plaquette.fine a (2 * b) x)) net A (2 * b * d) (2 * b * d)
+@Plaquette.IsPattern.permute : ∀ {B : Type} [inst : Fintype B] {n : Site → Region} {A : Finset Site}
+  {s : (i : Site) → Resolution (n i) B} {p : Resolution (A.sup n) (↥A → B)},
+  Plaquette.IsPattern s p →
+    ∀ [inst_1 : Group B] {D : B → U},
+      (∀ (g : B) (i : ↥A) (b : B), (conjugate (D g)) ((s ↑i).P b) = (s ↑i).P (g * b)) →
+        ∀ (g : B) (x : ↥A → B), (conjugate (D g)) (p.P (g⁻¹ • x)) = p.P x
+@Plaquette.IsPattern.fine_shifts : ∀ {B : Type} [inst : Fintype B] {n : Site → Region} {A : Finset Site}
+  {s : (i : Site) → Resolution (n i) B} {p : Resolution (A.sup n) (↥A → B)},
+  Plaquette.IsPattern s p →
+    ∀ (a : ↥A) [inst_1 : Group B] {D : B → U},
+      (∀ (g : B) (i : ↥A) (b : B), (conjugate (D g)) ((s ↑i).P b) = (s ↑i).P (g * b)) →
+        ∀ (q : ℕ), Plaquette.Shifts p (Plaquette.fine a q) D
+@Plaquette.IsPattern.coarse_shifts : ∀ {B : Type} [inst : Fintype B] {n : Site → Region} {A : Finset Site}
+  {s : (i : Site) → Resolution (n i) B} {p : Resolution (A.sup n) (↥A → B)},
+  Plaquette.IsPattern s p →
+    ∀ (a : ↥A) [inst_1 : Group B] {D : B → U},
+      (∀ (g : B) (i : ↥A) (b : B), (conjugate (D g)) ((s ↑i).P b) = (s ↑i).P (g * b)) →
+        ∀ (q d : ℕ), Plaquette.Shifts p (fun x => Face.coarse d (Plaquette.fine a q x)) D
+@Registers.select : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] {e : Extension G B}
+  {T A : Finset Site} {net : Site → Region} {u : Site → G →* U} {Y : G → U} {p : (i : Site) → Resolution (net i) B},
+  Registers e net T p u Y →
+    A ⊆ T →
+      ∃ V,
+        Onsite e (A.sup net) V ∧
+          (∀ (g : G), Implemented net (↑A) 0 1 (V g)) ∧
+            (∀ (g : G), Cut.AgreesOn (V g) (Y g) (A.sup net)) ∧ ∀ (g : G), V g = onsiteProduct A.toList u g
+@Registers.cut_moves : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] {e : Extension G B}
+  {T A : Finset Site} {net : Site → Region} {u : Site → G →* U} {Y : G → U} {p : (i : Site) → Resolution (net i) B}
+  {V : G →* U},
+  Registers e net T p u Y →
+    ∀ (s : Section e),
+      A ⊆ T →
+        (∀ (g : G), Cut.AgreesOn (V g) (Y g) (A.sup net)) →
+          ∀ (g : B) (i : ↥A) (x : B), (conjugate ((⇑V ∘ lift s) g)) ((p ↑i).P x) = (p ↑i).P (g * x)
+@Registers.retained : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] {e : Extension G B}
+  {T A : Finset Site} {net : Site → Region} {u : Site → G →* U} {Y : G → U} {p : (i : Site) → Resolution (net i) B},
+  Registers e net T p u Y →
+    ∀ (s : Section e),
+      A ⊆ T →
+        ∀ (o : ↥A) (n d : ℕ),
+          ∃ V P,
+            Onsite e (A.sup net) V ∧
+              (∀ (g : G), Implemented net (↑A) 0 1 (V g)) ∧
+                (∀ (g : G), Cut.AgreesOn (V g) (Y g) (A.sup net)) ∧
+                  Plaquette.IsPattern p P ∧
+                    Plaquette.ReadsInside P (Plaquette.fine o (2 * n)) net A (2 * n) 0 ∧
+                      Plaquette.Shifts P (Plaquette.fine o (2 * n)) (⇑V ∘ lift s) ∧
+                        Plaquette.ReadsInside P (fun x => Face.coarse d (Plaquette.fine o (2 * n) x)) net A (2 * n * d)
+                            (2 * n * d) ∧
+                          Plaquette.Shifts P (fun x => Face.coarse d (Plaquette.fine o (2 * n) x)) (⇑V ∘ lift s)
+'Onsiteability.Blocking.TestFrame.cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.TestFrame.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.triple_back' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ScalarTrial.cofinal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.TestFrame.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Resolution.fiber_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Resolution.fiber_fix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Resolution.fiber_absorb' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Resolution.fiber_select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.pattern_readout' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.IsPattern.single' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.IsPattern.distinguish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.IsPattern.transport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.pin_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.origin_plane' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.IsPattern.fine_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.IsPattern.coarse_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.IsPattern.permute' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.IsPattern.fine_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Plaquette.IsPattern.coarse_shifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Registers.select' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Registers.cut_moves' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Registers.retained' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.34
+user 0.51
+sys 0.81
