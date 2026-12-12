@@ -66,3 +66,7 @@
 ## 截面和时点
 
 05:54–06:04 UTC。对照本机 paper-96 的 timing 及 [1144556c](../input/supplement/order.md)、Mathlib [GroupExtension](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/GroupTheory/GroupExtension/Defs.lean) 与 GDM 的 GroupExtension 清单。重新按 fermionic QCA、GNVW、Majorana、central extension 查询公开 Lean 项目，未见本题截面改变时保持实际区间证书的定理。沿用 Mathlib 的截面与精确列。这里需要的是任意归一化截面之差，不能假设每个截面都是 Splitting。
+
+## Majorana 周期标量
+
+06:04–06:12 UTC。对照公开清单及固定提交的源码。PaperLib [PauliString](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/InformationTheory/Quantum/PauliString.lean) 处理多量子位 Pauli 字和辛内积。[2022 开放论文分仓](https://github.com/google-deepmind/formal-papers-2022/blob/a21e82040a1aeee5094971a08c6eac4fb58fe3d4/arxiv/2204.03601/Papers/arxiv_2204_03601/PauliAndMajorana.lean) 的 `IsMajoranaFamily` 及[2025 分仓](https://github.com/google-deepmind/formal-papers-2025/blob/c35046c6f54f42487dcdc813a46d326f771723eb/arxiv/2501.16415/Papers/arxiv_2501_16415/MajoranaMapping.lean) 的 XX 链在有限自旋矩阵上工作。已有移植的 PaperLib Fock 表示更直接地提供本题算符。未见现成的二维有向边符号表和空间下降。继续用 Mathlib 的 ZMod、Additive、有限和、ring 与本工程已有的非齐次上链。未新增第三方源码。

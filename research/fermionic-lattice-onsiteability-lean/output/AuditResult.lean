@@ -59,3 +59,8 @@ open Onsiteability
 #print axioms Restriction.Agrees.quotient
 #print axioms section_independent
 #print axioms After.section_independent
+
+#check @Density.Texture.exact_class
+#check @Density.Texture.cancel_iff
+#print axioms Density.Texture.exact_class
+#print axioms Density.Texture.cancel_iff

@@ -1,0 +1,103 @@
+Checking Onsiteability/TextureCancel at 2026-12-12T06:11:15Z
+real 3.54
+user 0.75
+sys 1.05
+Checking AuditTexture at 2026-12-12T06:11:18Z
+def Onsiteability.Density.Texture.sigma : {B L : Type} →
+  [inst : Group B] → [MulAction B L] → (L → B) → (B → B → Bit) → (B → B → Bit) → B → Texture.Bits L :=
+fun {B L} [Group B] [MulAction B L] q χ ω g => Texture.word q χ g + Texture.rotation q χ ω g
+def Onsiteability.Density.Texture.word : {B L : Type} →
+  [inst : Group B] → [MulAction B L] → (L → B) → (B → B → Bit) → B → Texture.Bits L :=
+fun {B L} [Group B] [MulAction B L] q χ g =>
+  Texture.prod ((pull g) (Texture.edge q χ ex) + (pull g) (Texture.edge q χ ey))
+      ((Texture.diff ex) ((Texture.diff ey) (Texture.point q χ g))) +
+    Texture.prod ((Texture.diff ex) (Texture.point q χ g)) ((Texture.diff ey) (Texture.point q χ g))
+def Onsiteability.Density.Texture.density : {B G L : Type} →
+  [inst : Group B] →
+    [inst_1 : Group G] →
+      [MulAction B L] → {e : Extension G B} → Section e → (L → B) → (B → B → Bit) → B → Density.Rule L Angle :=
+fun {B G L} [Group B] [Group G] [MulAction B L] {e} s q χ g => Texture.liftSign (Texture.sigma q χ (omega s) g)
+@Texture.point_law : ∀ {B L : Type} [inst : Group B] [inst_1 : MulAction B L] (q : L → B),
+  (∀ (g : B) (a : L), q (g • a) = g * q a) →
+    ∀ {χ : B → B → Bit},
+      OddEndpoint.Closed χ → ∀ (g h : B), d₁ pull (Texture.point q χ) g h = (const L) (Texture.coeff χ g h)
+@Texture.edge_pull : ∀ {B L : Type} [inst : Group B] [inst_1 : MulAction B L] (q : L → B),
+  (∀ (g : B) (a : L), q (g • a) = g * q a) →
+    ∀ {χ : B → B → Bit},
+      OddEndpoint.Closed χ →
+        ∀ (g : B) (p : Point),
+          (pull g) (Texture.edge q χ p) = Texture.edge q χ p + (Texture.diff p) (Texture.point q χ g)
+@Texture.curl_invariant : ∀ {B L : Type} [inst : Group B] [inst_1 : MulAction B L] (q : L → B),
+  (∀ (g : B) (a : L), q (g • a) = g * q a) →
+    ∀ {χ : B → B → Bit}, OddEndpoint.Closed χ → ∀ (g : B), (pull g) (Texture.curl q χ) = Texture.curl q χ
+@Texture.polarization : ∀ {L : Type} (u w : Texture.Bits L),
+  Texture.prod ((Texture.diff ex) u + (Texture.diff ey) u) ((Texture.diff ex) ((Texture.diff ey) w)) +
+      (Texture.prod ((Texture.diff ex) u) ((Texture.diff ey) w) +
+        Texture.prod ((Texture.diff ey) u) ((Texture.diff ex) w)) =
+    (Texture.diff ex) (Texture.prod u ((Texture.diff ey) w)) + (Texture.diff ey) (Texture.prod u ((Texture.diff ex) w))
+@Texture.sigma_law : ∀ {B L : Type} [inst : Group B] [inst_1 : MulAction B L] (q : L → B),
+  (∀ (g : B) (a : L), q (g • a) = g * q a) →
+    ∀ {χ ω : B → B → Bit},
+      OddEndpoint.Closed χ →
+        OddEndpoint.Closed ω →
+          ∀ (g h : B),
+            d₁ pull (Texture.sigma q χ ω) g h =
+              (Texture.diff ex) (Texture.flux q χ ω ey g h) + (Texture.diff ey) (Texture.flux q χ ω ex g h)
+@Texture.flux_law : ∀ {B L : Type} [inst : Group B] [inst_1 : MulAction B L] (q : L → B),
+  (∀ (g : B) (a : L), q (g • a) = g * q a) →
+    ∀ {χ ω : B → B → Bit},
+      OddEndpoint.Closed χ →
+        OddEndpoint.Closed ω →
+          ∀ (p : Point) (g h k : B),
+            d₂ pull (Texture.flux q χ ω p) g h k = (Texture.diff p) (Texture.second q χ ω g h k)
+@Texture.second_law : ∀ {B L : Type} [inst : Group B] [inst_1 : MulAction B L] (q : L → B),
+  (∀ (g : B) (a : L), q (g • a) = g * q a) →
+    ∀ {χ ω : B → B → Bit},
+      OddEndpoint.Closed χ →
+        OddEndpoint.Closed ω →
+          ∀ (g h k l : B),
+            d₃ pull (Texture.second q χ ω) g h k l =
+              (const L) ((Texture.coeff χ g h + Texture.coeff ω g h) * Texture.coeff χ k l)
+@Texture.lifts : ∀ {B G L : Type} [inst : Group B] [inst_1 : Group G] [inst_2 : MulAction B L] {e : Extension G B}
+  (s : Section e) (q : L → B),
+  (∀ (g : B) (a : L), q (g • a) = g * q a) →
+    ∀ {χ : B → B → Bit},
+      Central e →
+        OddEndpoint.Closed χ →
+          Lifts (Texture.density s q χ) (Texture.firstLift s q χ ey) (Texture.firstLift s q χ ex)
+            (Texture.lastLift s q χ)
+@Texture.exact_class : ∀ {B G L : Type} [inst : Group B] [inst_1 : Group G] [inst_2 : MulAction B L] {e : Extension G B}
+  (s : Section e) (q : L → B),
+  (∀ (g : B) (a : L), q (g • a) = g * q a) →
+    ∀ {χ : B → B → Bit},
+      Central e →
+        OddEndpoint.Closed χ →
+          ∀ (o : L) (g h k l : B),
+            strong o (Texture.lastLift s q χ) g h k l = Additive.ofMul (OddEndpoint.correction s χ g h k l)
+@Texture.cancel_iff : ∀ {G L : Type} [inst : Group G] {B : Type} [inst_1 : Group B] [inst_2 : MulAction B L]
+  {e : Extension G B} (s : Section e) (q : L → B),
+  (∀ (g : B) (a : L), q (g • a) = g * q a) →
+    ∀ {χ : B → B → Bit} {d : B → Density.Rule L Angle} {z : B → Angle} {a b : B → B → Density.Rule L Angle}
+      {c : B → B → B → Density.Rule L Angle},
+      Central e →
+        OddEndpoint.Closed χ →
+          ∀ (o : L),
+            Lifts (recenter d z) a b c →
+              ((StrongTrivial fun g => d g + Texture.density s q χ g) ↔
+                ∃ u,
+                  ∀ (g h k l : B),
+                    strong o c g h k l - Additive.ofMul (OddEndpoint.correction s χ g h k l) =
+                      d₃ Density.trivial u g h k l)
+'Onsiteability.Density.Texture.point_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Texture.edge_pull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Texture.curl_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Texture.polarization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Texture.sigma_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Texture.flux_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Texture.second_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Texture.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Texture.exact_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Texture.cancel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.63
+user 0.59
+sys 0.91
