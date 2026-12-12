@@ -116,3 +116,7 @@
 ## 区间支撑与重分
 
 08:50–09:04 UTC。查公开源码索引中涉及 light cone、fermionic circuit、quantum cellular automaton 的条目。已有 VOA 时空光锥同此处的电路层支撑无关。直接用锁定 Lean [List.filter_append_perm](https://github.com/leanprover/lean4/blob/v4.37.0-rc1/src/Init/Data/List/Perm.lean#L240) 与本单元 `ValidLayer.value_perm` 拆层；复用必要性中的 `LightCone`、切口支撑代数中的 `LocalEven.inf` 及真实圆周弧带引理。按 1144556c 补稿 pentagon.md 检查式 (2)，在老带以外保留盘共轭传播，确保没有丢掉进出边带的算符。
+
+## 路径与闭上链
+
+09:05–09:10 UTC。按公开源码索引核对 [GDM 2020 GridWalk](https://github.com/google-deepmind/formal-papers-2020/blob/fd59c33d2d81bbcb52241791c1cda550048191c8/arxiv/2007.08123/Papers/arxiv_2007_08123/GridWalk.lean)，其对象是网格极值点查询，引入 Cslib 亦不解决弧长取整和带内小门。公开检索未定位能直接代入本题奇端点公式的 Lean 实现。直接使用 [Mathlib Relation.ReflTransGen](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Logic/Relation.lean#L490) 的 `single`、`head` 和此前的 `Route.of_walk`、`Disk.Large.anchor`、`Cut.interior_small`。按补稿 comparison.md 接入既有 `OddEndpoint.regular_choice`。

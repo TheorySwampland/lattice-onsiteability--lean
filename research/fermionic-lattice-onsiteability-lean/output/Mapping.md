@@ -171,3 +171,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Interval · 区间重分和内点相容
 
 [Pentagon, buffers and (2)](../input/supplement/pentagon.md#缓冲和分解) and the original interval formulas (57), (59), (60) map to [factorization, interior action and cut independence](Interval.md) and [audit](../work/check/interval-geometry.log). Given the supplied factors of an interval, [IntervalChoice.Valid.move](Onsiteability/IntervalMargin.lean) passes to another cut or a larger common bound with the same interval and four-operator. `vanishing_iff_margins` 去除了预先留层及选定中点的附加要求。`Restriction.assemble_factors` 从盘级首层输入得到全部区间的四层分解，未保证其端点检验成立。
+
+## Correction criterion · 奇端点判据
+
+[Comparison (4)–(6)](../input/supplement/comparison.md#奇端点和式-60) maps to [actual paths, one shared extension and the equivalence](Interval.md#odd-endpoints--兼容于非分裂扩张的奇端点). [Final types](../work/check/correction-criterion-audit.log). 从完整计算的四元酉乘指定符号等于三上链余边界，构造原题的相容消失见证。主读法下不再需要额外假定补位通路或原电路深度留有余量。

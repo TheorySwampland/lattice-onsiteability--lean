@@ -1,0 +1,104 @@
+Checking AuditCorrectionCriterion at 2026-12-12T09:09:32Z
+def Onsiteability.OddEndpoint.correction : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → (B → B → Bit) → B → B → B → B → Phase :=
+fun {G B} [Group G] [Group B] {e} s χ g h k l => crossingSign (χ g h) (χ k l) * crossingSign (omega s g h) (χ k l)
+def Onsiteability.OddEndpoint.Closed : {B : Type} → [Group B] → (B → B → Bit) → Prop :=
+fun {B} [Group B] χ => ∀ (g h k : B), χ g h * χ (g * h) k = χ h k * χ g (h * k)
+@Route.of_interval : ∀ {L r : ℕ} {S : Set Site} {a b : ℝ} {i j : Site} (f : ℝ → Site → Prop),
+  a ≤ b →
+    f a i →
+      f b j →
+        (∀ (x : ℝ), ∃ m, f x m) →
+          (∀ x ∈ Set.Icc a b, ∀ (m : Site), f x m → m ∈ S) →
+            (∀ (x y : ℝ) (m n : Site), x ≤ y → y ≤ x + 1 → f x m → f y n → Onsiteability.Small L r {m, n}) →
+              Route L r S i j
+@Disk.Large.anchors : ∀ {D : Disk} {r : ℕ}, D.Large r → ∀ (x : ℝ), ∃ i, D.Anchor r x i
+@Disk.Anchor.ne : ∀ {D : Disk} {r : ℕ} {x y : ℝ} {i j : Site},
+  D.Anchor r x i → D.Anchor r y j → D.Large r → ∀ (d : Cut), x + 18 ≤ y → y + 18 ≤ x + D.circumference → i ≠ j
+@Disk.Anchor.step : ∀ {D : Disk} {r R : ℕ} {x y : ℝ} {i j : Site},
+  D.Anchor r x i →
+    D.Anchor r y j → D.Large r → ∀ (d : Cut), beltBound r ≤ R → x ≤ y → y ≤ x + 1 → Onsiteability.Small 0 R {i, j}
+@Disk.Anchor.route : ∀ {D : Disk} {d : Cut} {r R : ℕ} {a t : ℝ} {i j : Site},
+  D.Anchor r a i →
+    D.Anchor r (a + t) j →
+      D.Large r →
+        beltBound r ≤ R → innerBand D r ⊆ d.belt D R → 0 ≤ t → Route 0 R (↑(innerBand D r) ∩ ↑(d.expanded D R a t)) i j
+@slot_path : ∀ {D : Disk} {d : Cut} {r R : ℕ} {I : Arc} {t : ℝ},
+  D.Large r →
+    beltBound r ≤ R →
+      innerBand D r ⊆ d.belt D R →
+        D.Long R I → buffer R ≤ t → t + buffer R ≤ I.length → Nonempty (SlotPath d D R I (innerBand D r) t)
+@OddEndpoint.uniform_adjust : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {F : Family G} {D : Disk} {r R : ℕ} {a : Restriction B},
+  Central e →
+    D.Large R →
+      regularBound B r ≤ R →
+        a.Agrees D r F s →
+          a.BoundaryValid D r F s →
+            ∃ b,
+              b.cut.inside = a.cut.inside ∧
+                b.boundary = a.boundary ∧
+                  (∀ (g k : B), b.omegaBoundary D R F s g k = a.omegaBoundary D r F s g k) ∧
+                    b.Agrees D R F s ∧
+                      b.BoundaryValid D R F s ∧
+                        ∀ (I : Arc),
+                          D.Long R I →
+                            ∀ (i : IntervalChoice B),
+                              i.Factors a D r I F.cell →
+                                i.EvenAssociators a D r I F.cell →
+                                  i.EndpointSupport a D r I F.cell →
+                                    ∀ (t : ℝ),
+                                      buffer R ≤ t →
+                                        t + buffer R ≤ I.length →
+                                          ∀ (χ : B → B → Bit),
+                                            OddEndpoint.Closed χ →
+                                              ∀ (w : B → B → B → Phase),
+                                                ∃ j,
+                                                  j.split = t ∧
+                                                    j.cochain = w ∧
+                                                      j.Factors b D R I F.cell ∧
+                                                        j.EvenAssociators b D R I F.cell ∧
+                                                          j.EndpointSupport b D R I F.cell ∧
+                                                            (∀ (g h k l : B),
+                                                                j.four b D R I g h k l =
+                                                                  i.four a D r I g h k l *
+                                                                    phase (OddEndpoint.correction s χ g h k l)) ∧
+                                                              (j.Valid b D R I F.cell ↔
+                                                                ∀ (g h k l : B),
+                                                                  i.four a D r I g h k l *
+                                                                      phase (OddEndpoint.correction s χ g h k l) =
+                                                                    phase (d3 w g h k l))
+@vanishing_iff_correction : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {F : Family G},
+  Central e →
+    (Vanishing s F ↔
+      ∃ r,
+        0 < r ∧
+          ∀ (D : Disk),
+            D.Large r →
+              ∃ a,
+                a.Agrees D r F s ∧
+                  a.BoundaryValid D r F s ∧
+                    ∀ (I : Arc),
+                      D.Long r I →
+                        ∃ i,
+                          i.Factors a D r I F.cell ∧
+                            i.EvenAssociators a D r I F.cell ∧
+                              i.EndpointSupport a D r I F.cell ∧
+                                ∃ χ,
+                                  OddEndpoint.Closed χ ∧
+                                    ∃ w,
+                                      ∀ (g h k l : B),
+                                        i.four a D r I g h k l * phase (OddEndpoint.correction s χ g h k l) =
+                                          phase (d3 w g h k l))
+'Onsiteability.Route.of_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Disk.Large.anchors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Disk.Anchor.ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Disk.Anchor.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Disk.Anchor.route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.slot_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OddEndpoint.uniform_adjust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.vanishing_iff_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.99
+user 0.58
+sys 1.09

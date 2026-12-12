@@ -21,3 +21,17 @@ For two factorizations $XY=X'Y'$, the unitary $X^{-1}X'=Y(Y')^{-1}$ belongs to t
 [IntervalChoice.Valid.move and vanishing_iff_margins](Onsiteability/IntervalMargin.lean) prove that the original vanishing condition permits every sufficiently large uniform bound, every admissible split and at least two spare layers on each half. The old starting witness may have saturated its bound. The disk and table are still chosen before the interval. The equality of the old and new interval, discrepancy, four-operator and cochain is part of the result. [Audit](../work/check/interval-geometry.log).
 
 首层指标给出同盘同电路的区间分解。任一既有完整见证可以换到更大的统一界与任意合规切点，保留相位检验。此处没有从首层指标推出完整消失，也没有比较两个不同盘提升的四上闭链类。
+
+## Odd endpoints · 兼容于非分裂扩张的奇端点
+
+[ArcRoute](Onsiteability/ArcRoute.lean) samples a lifted arc at spacings at most one and rounds each sample on the six-site inner band. Repeated sites in the resulting walk can be erased. [slot_path](Onsiteability/SlotGeometry.lean) supplies distinct start, split and finish sites and two simple paths on the same spare band. No lower bound on the initial number of fermionic modes is required.
+
+[OddEndpoint.uniform_adjust](Onsiteability/UniformAdjustment.lean) combines this geometry with the [regular device calculation](Onsiteability/RegularChoice.lean). One extension works for every permitted interval, every source choice passing the first three tests and every binary two-cocycle $\chi$. The new four-operator equals the old one multiplied by the phase
+$$
+(-1)^{\chi(g,h)\chi(k,l)+\omega(g,h)\chi(k,l)}.
+$$
+Here the exponents denote binary values. Both signs are present in [OddEndpoint.correction](Onsiteability/OddPhase.lean). The first arises from the odd endpoint operators and the second from the kernel of the extension.
+
+[vanishing_iff_correction](Onsiteability/CorrectionCriterion.lean) shows that in the disk-level convention the corrected coboundary test gives exactly `Vanishing`. The forward implication uses $\chi=0$. The reverse constructs a new simultaneous witness with the supplied correction. The comparison still requires the actual interval, even associators and endpoint discrepancies in the statement. [Audit](../work/check/correction-criterion-audit.log).
+
+[补稿 (4)–(6)](../input/supplement/comparison.md#奇端点和式-60)中的路径与两层余量现在均可构造。该等价没有更换题面，亦没有把相位检验改为任意标量。双盘之间比较出二上闭链及相对相位仍是另一步。

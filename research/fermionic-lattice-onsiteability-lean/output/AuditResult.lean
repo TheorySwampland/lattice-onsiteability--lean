@@ -204,3 +204,10 @@ open Onsiteability
 #print axioms IntervalChoice.Valid.move
 #print axioms vanishing_iff_margins
 #print axioms Restriction.assemble_factors
+
+#check @slot_path
+#check @OddEndpoint.uniform_adjust
+#check @vanishing_iff_correction
+#print axioms slot_path
+#print axioms OddEndpoint.uniform_adjust
+#print axioms vanishing_iff_correction
