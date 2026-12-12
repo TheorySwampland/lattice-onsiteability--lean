@@ -1,8 +1,12 @@
-Checking Onsiteability at 2026-12-12T06:56:42Z
-real 2.03
-user 0.60
-sys 0.98
-Checking AuditResult at 2026-12-12T06:56:44Z
+Checking Onsiteability/FixedPoint at 2026-12-12T07:08:42Z
+real 10.68
+user 0.79
+sys 1.72
+Checking Onsiteability at 2026-12-12T07:08:53Z
+real 1.92
+user 0.56
+sys 0.97
+Checking AuditResult at 2026-12-12T07:08:55Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -304,6 +308,42 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.image_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.cyclic_full_onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.image_section_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 2.33
-user 0.68
-sys 0.93
+@Interaction.Increment.total : ∀ {L A : Type} [inst : AddCommGroup A] {n r : ℕ} {o : L} {f : Density.Rule L A}
+  {H : (Texture.Square n → L) → A} [NeZero n],
+  Interaction.Increment o f H →
+    Interaction.Depends r f →
+      4 * r < n →
+        ∀ {w : Density.Config L},
+          Density.Periodic n w →
+            (H fun v => w (Texture.rep v)) = (H fun x => o) + Density.total n w (Interaction.density o f)
+@RatioModel.fullScalar : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  {e : Extension G B} {F : Family G} {o : L} {f : B → Density.Rule L Angle} [Finite B],
+  RatioModel e F o f → FullScalar e F fun g => Interaction.density o (f g)
+@ratio_image_onsite : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L] {e : Extension G B}
+  {F : Family G} {o : L} {f : B → Density.Rule L Angle} [Finite B] (s : Section e),
+  Central e →
+    Admissible e F →
+      RatioModel e F o f →
+        (∀ (z : B → Angle) (a₁ a₂ : B → B → Density.Rule L Angle) (c : B → B → B → Density.Rule L Angle),
+            Density.Lifts (Density.recenter (fun g => Interaction.density o (f g)) z) a₁ a₂ c →
+              InImage s (Density.strong o c)) →
+          StablyOnsite e F
+@cyclic_ratio_onsite : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L] {e : Extension G B}
+  {F : Family G} {o : L} {f : B → Density.Rule L Angle} [Finite B] [IsCyclic B],
+  Central e → Admissible e F → RatioModel e F o f → StablyOnsite e F
+@Density.strong_fixed : ∀ {B L A : Type} [inst : Group B] [inst_1 : MulAction B L] {o : L} [inst_2 : AddCommGroup A],
+  (∀ (g : B), g • o = o) →
+    ∀ (c : B → B → B → Density.Rule L A),
+      Density.strong o c = Density.d₃ Density.trivial fun g h i => (Density.evaluate fun x => o) (c g h i)
+@fixed_point_ratio_onsite : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  {e : Extension G B} {F : Family G} {o : L} {f : B → Density.Rule L Angle} [Finite B] {a : L},
+  Central e → Admissible e F → RatioModel e F a f → (∀ (g : B), g • o = o) → StablyOnsite e F
+'Onsiteability.Interaction.Increment.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.RatioModel.fullScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ratio_image_onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.cyclic_ratio_onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.strong_fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.fixed_point_ratio_onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.58
+user 0.62
+sys 0.84

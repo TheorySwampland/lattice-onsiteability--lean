@@ -74,3 +74,7 @@
 ## 设备中的寄存器交换
 
 06:35–06:46 UTC。核对 TNLean [ShiftSwapMatrices](https://github.com/LionSR/TNLean/blob/4be0153a42371d519310898e7af23385dd84d729/TNLean/MPS/Examples/Shift/ShiftSwapMatrices.lean) 和 [SwapAncillaCompatibility](https://github.com/LionSR/TNLean/blob/4be0153a42371d519310898e7af23385dd84d729/TNLean/MPS/Examples/Shift/SwapAncillaCompatibility.lean)。其显式矩阵处理给定的移位例，依赖 QICLean，未给出这里整张 CAR/玻色网上投影、载体和奇元的同步搬运。按 Mathlib 的 `Fintype.equivOfCardEq` 和已有 PaperLib 基算符构造。这里没有以维数相等代替对称性证明。
+
+## 局域相位比
+
+06:59–07:09 UTC。在已有三家索引中检出 Google DeepMind [SubsetInclusion](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Order/MobiusInversion/SubsetInclusion.lean#L57-L219)，保留[原始 589 行](../draft/upstream/SubsetInclusion.lean)与[来源说明](../output/PaperLib/README.md)。第一节的所有证明逐字沿用，调整头部与导入，在锁定环境只编译这一节。已用 `diff` 比较移植件第 14 行到尾与上游 57–219 行，无差异。该结果适用任意交换环上的模。取整数作用于加法交换群可直接处理扭元和圆群，无需在相位上作除法。实例化、混合差分、局域最大点和物理矩阵元的[审计](check/ratio.log)均通过。

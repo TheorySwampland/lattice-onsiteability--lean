@@ -111,3 +111,7 @@
 ## 完成标量模型的入像充分性
 
 06:46–06:58 UTC。十三个主模块新编 957 行，累计 16,182 行。[补齐辅助及入像审计](check/fixed-image.log)十一项、[选择无关性审计](check/image-invariance.log)七项及[根审计](check/result.log)三十五项均在标准三项公理内。现在普通 `FixedScalar` 只需两次提升和强类落入修正像，不需给出自由坐标或 Majorana 作用。完整乘积标签时原群律提供两次提升，循环商群时也不需要另行检验强类。进一步说明见[标量专题](../output/FixedScalar.md)。这些是对标量输入的充分性，未证明任意原输入可归约到这里。
+
+## 单点重置见证
+
+06:59–07:09 UTC。六个新模块编译 491 行，累计 16,673 行。另实际复用 PaperLib 的 176 行移植件，来源及许可见[查重记录](upstream.md)。新编译记录有 [PaperLib](check/subset-inclusion.log)、[反演和局部顺序](check/patch-order.log)、[相位恢复](check/local-increment.log)、[局域比值审计](check/ratio.log)和[根审计](check/result.log)。根审计四十一项传递公理都在标准三项内。已在任意有限商群上从比值规则推出固定密度，标签作用有不动点时无需检验强类。尚缺由一般物理数据导出相对对角化、共同局域比值和所需的强类。

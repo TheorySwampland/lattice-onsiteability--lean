@@ -6,7 +6,7 @@ This package contains an independent **statement candidate** and reusable proofs
 
 ## Build
 
-The toolchain is `leanprover/lean4:v4.37.0-rc1`. The [manifest](lake-manifest.json) pins Mathlib to `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` and records each inherited dependency. The only bundled third-party Lean modules are the two [PaperLib files](PaperLib/README.md). No challenge, solution placeholder, private comparator package, or manuscript source is imported.
+The toolchain is `leanprover/lean4:v4.37.0-rc1`. The [manifest](lake-manifest.json) pins Mathlib to `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` and records each inherited dependency. The only bundled third-party Lean modules are the three [PaperLib files](PaperLib/README.md). No challenge, solution placeholder, private comparator package, or manuscript source is imported.
 
 With elan installed, enter this directory. For an independent checkout without a shared cache, use the checked-in manifest to fetch dependencies, obtain the Mathlib cache and build the package.
 
@@ -40,6 +40,7 @@ lake env lean AuditImage.lean
 lake env lean AuditPack.lean
 lake env lean AuditFixedImage.lean
 lake env lean AuditImageChange.lean
+lake env lean AuditIncrement.lean
 lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```

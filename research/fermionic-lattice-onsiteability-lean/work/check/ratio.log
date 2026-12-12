@@ -1,0 +1,105 @@
+Checking Onsiteability/ReadRatio at 2026-12-12T07:07:49Z
+real 5.23
+user 1.17
+sys 1.21
+Checking Onsiteability/RatioModel at 2026-12-12T07:07:54Z
+real 1.93
+user 0.83
+sys 0.96
+Checking AuditIncrement at 2026-12-12T07:07:56Z
+def Onsiteability.Interaction.Observed : {L I : Type} →
+  [inst : Fintype I] →
+    {n d r : ℕ} → {net : Site → Region} → Readout L I net (d * n) d n r → U → L → Density.Rule L Angle → Prop :=
+fun {L I} [Fintype I] {n d r} {net} p D o f =>
+  ∀ (x : Texture.Square n → L) (v : Texture.Square n),
+    ∃ i j X,
+      (fun w => p.label i (Texture.rep w)) = x ∧
+        (fun w => p.label j (Texture.rep w)) = Function.update x v o ∧
+          X ≠ 0 ∧
+            p.P i * X = X ∧
+              X * p.P j = X ∧ (conjugate D) X = scalar ((Density.evaluate fun z => x (v + (Texture.reduce n) z)) f) * X
+def Onsiteability.RatioAt : {G B L : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [MulAction B L] → Extension G B → Family G → L → (B → Density.Rule L Angle) → ℕ → ℕ → ℕ → Prop :=
+fun {G B L} [Group G] [Group B] [MulAction B L] e F o f q m r =>
+  ∃ b v u,
+    b.Bounded r ∧
+      (∀ x ∈ b.anchor,
+          Onsite e (b.auxiliary x) (v x) ∧ Reference e (b.auxiliary x) (v x) ∧ Onsite e (b.enlarged F.cell x) (u x)) ∧
+        ∃ n p,
+          ∀ (g : G),
+            ∃ H,
+              Interaction.Observed p ((b.product u g)⁻¹ * (F.op (q * m) g * b.product v g)) o (f (e.rightHom g)) ∧
+                ∀ (i : Fin n),
+                  ∃ j,
+                    p.label j = e.rightHom g • p.label i ∧
+                      p.P j * (↑(b.product u g) * p.P i) = ↑(b.product u g) * p.P i ∧
+                        ↑(F.op (q * m) g * b.product v g) * p.P i =
+                          scalar (H fun w => p.label i (Texture.rep w)) * (↑(b.product u g) * p.P i)
+def Onsiteability.RatioModel : {G B L : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] → [MulAction B L] → Extension G B → Family G → L → (B → Density.Rule L Angle) → Prop :=
+fun {G B L} [Group G] [Group B] [MulAction B L] e F o f =>
+  ∃ q M r, 0 < q ∧ F.cell.q ∣ q ∧ ∀ (m : ℕ), M ≤ m → RatioAt e F o f q m r
+@Finset.sum_powerset_mobius_iff : ∀ {α : Type u_1} {E : Type u_2} {R : Type u_3} [inst : CommRing R]
+  [inst_1 : AddCommGroup E] [inst_2 : Module R E] (Φ Ψ : Finset α → E),
+  (∀ (A : Finset α), Ψ A = ∑ Y ∈ A.powerset, Φ Y) ↔
+    ∀ (A : Finset α), Φ A = ∑ X ∈ A.powerset, (-1) ^ (A.card + X.card) • Ψ X
+@Interaction.expansion : ∀ {T A : Type} [inst : AddCommGroup A] (F : Finset T → A),
+  Interaction.Expands F (Interaction.coefficient F)
+@Interaction.off_pair : ∀ {T A : Type} [inst : AddCommGroup A] [inst_1 : DecidableEq T] (F : Finset T → A) {i j : T},
+  (∀ (s : Finset T), Interaction.difference i F s = Interaction.difference i F (s.erase j)) →
+    ∀ {u : Finset T}, i ∈ u → j ∈ u → Interaction.coefficient F u = 0
+@Interaction.recover : ∀ {T A : Type} [inst : AddCommGroup A] [inst_1 : DecidableEq T] [inst_2 : Fintype T]
+  (F : Finset T → A) (past : T → Finset T),
+  (∀ (u : Finset T), u.Nonempty → Interaction.coefficient F u ≠ 0 → ∃! i, i ∈ u ∧ u ⊆ past i) →
+    F Finset.univ = F ∅ + ∑ i, Interaction.difference i F (past i)
+@Interaction.last_in_clique : ∀ {r n : ℕ},
+  4 * r < n →
+    ∀ {s : Finset (Texture.Square n)},
+      s.Nonempty → (∀ i ∈ s, s ⊆ Interaction.near n r i) → ∃! i, i ∈ s ∧ s ⊆ Interaction.past n r i
+@Interaction.Increment.total : ∀ {L A : Type} [inst : AddCommGroup A] {n r : ℕ} {o : L} {f : Density.Rule L A}
+  {H : (Texture.Square n → L) → A} [NeZero n],
+  Interaction.Increment o f H →
+    Interaction.Depends r f →
+      4 * r < n →
+        ∀ {w : Density.Config L},
+          Density.Periodic n w →
+            (H fun v => w (Texture.rep v)) = (H fun x => o) + Density.total n w (Interaction.density o f)
+@Interaction.Observed.increment : ∀ {L I : Type} [inst : Fintype I] {n d r : ℕ} {net : Site → Region}
+  {p : Readout L I net (d * n) d n r} {D : U} {o : L} {f : Density.Rule L Angle} {H : (Texture.Square n → L) → Angle},
+  Interaction.Observed p D o f →
+    (∀ (i : I), Eigen D (p.P i) (H fun v => p.label i (Texture.rep v))) → Interaction.Increment o f H
+@Interaction.Observed.full : ∀ {L I : Type} [inst : Fintype I] {n d r : ℕ} {net : Site → Region}
+  {p : Readout L I net (d * n) d n r} {D : U} {o : L} {f : Density.Rule L Angle} [NeZero n],
+  Interaction.Observed p D o f → p.Full
+@RatioModel.fullScalar : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L]
+  {e : Extension G B} {F : Family G} {o : L} {f : B → Density.Rule L Angle} [Finite B],
+  RatioModel e F o f → FullScalar e F fun g => Interaction.density o (f g)
+@ratio_image_onsite : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L] {e : Extension G B}
+  {F : Family G} {o : L} {f : B → Density.Rule L Angle} [Finite B] (s : Section e),
+  Central e →
+    Admissible e F →
+      RatioModel e F o f →
+        (∀ (z : B → Angle) (a₁ a₂ : B → B → Density.Rule L Angle) (c : B → B → B → Density.Rule L Angle),
+            Density.Lifts (Density.recenter (fun g => Interaction.density o (f g)) z) a₁ a₂ c →
+              InImage s (Density.strong o c)) →
+          StablyOnsite e F
+@cyclic_ratio_onsite : ∀ {G B L : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B L] {e : Extension G B}
+  {F : Family G} {o : L} {f : B → Density.Rule L Angle} [Finite B] [IsCyclic B],
+  Central e → Admissible e F → RatioModel e F o f → StablyOnsite e F
+'Finset.sum_powerset_mobius_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Interaction.expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Interaction.off_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Interaction.recover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Interaction.last_in_clique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Interaction.Increment.total' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Interaction.Observed.increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Interaction.Observed.full' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.RatioModel.fullScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.ratio_image_onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.cyclic_ratio_onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.50
+user 0.55
+sys 0.86

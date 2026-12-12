@@ -19,12 +19,13 @@ import Onsiteability.TextureCancel
 import Onsiteability.ImageOnsite
 import Onsiteability.ImageChange
 import Onsiteability.ImageSection
+import Onsiteability.FixedPoint
 
 /-!
 # Atlas 96, periodic fermionic onsiteability
 
 The main target uses collar matrices at disk level. The reverse implication
-is proved. The scalar results concern a specified fixed density.
+is proved. The scalar results use a fixed density or a common one-site phase ratio.
 The image theorem constructs the additional regular modes. The post-defect,
 spectator and bare circuit readings have distinct declarations.
 -/

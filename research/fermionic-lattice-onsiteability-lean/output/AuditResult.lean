@@ -84,3 +84,16 @@ open Onsiteability
 #print axioms image_independent
 #print axioms cyclic_full_onsite
 #print axioms image_section_independent
+
+#check @Interaction.Increment.total
+#check @RatioModel.fullScalar
+#check @ratio_image_onsite
+#check @cyclic_ratio_onsite
+#check @Density.strong_fixed
+#check @fixed_point_ratio_onsite
+#print axioms Interaction.Increment.total
+#print axioms RatioModel.fullScalar
+#print axioms ratio_image_onsite
+#print axioms cyclic_ratio_onsite
+#print axioms Density.strong_fixed
+#print axioms fixed_point_ratio_onsite

@@ -81,3 +81,18 @@ Here $\chi$ is a closed binary two-cochain, $u$ is a constant circle-valued thre
 * [Texture](Onsiteability/ImageOnsite.lean) then produces an exact physical circuit. The local input, correction and character have all been transported back to the single-device format. With `FullScalar`, physical unitarity supplies the lifts. In particular, [cyclic_full_onsite](Onsiteability/ImageChange.lean) needs no specified free coordinate or class test. The earlier theorem `cyclic_scalar_onsite` remains available.
 
 [完整类型与公理](../work/check/fixed-image.log)显示，新定理已去掉给定自由坐标和指定目标模式两项要求。固定标量作用、实际标签读出和强类条件仍须证明。原盘见证尚未推出这些前提，故仍为条件充分性定理。
+
+## Local ratio · 从局域相位比到固定密度
+
+The arbitrary function $H_{m,g}$ of the entire label field in [RatioAt](Onsiteability/RatioModel.lean) is the relative phase of the physical columns. A nonzero operator from a reset sector to the original sector reads $H(x)-H(x[v:=o])$ from conjugation by $V_g^{-1}A_g$. We require that this conjugation ratio be given by a common local rule $f_{\bar g}$ at all sites and sufficiently large sizes. The readout radius and the radius of this rule can differ. The nonzero operators also imply full readout. They need no chosen fermionic sign convention.
+
+[Increment.total](Onsiteability/LocalIncrement.lean) gives a concrete density. Let $x_{\leq 0}$ agree with $x$ at the origin and the lexicographically earlier sites and equal $o$ elsewhere. For $m>4r$ the identity is
+$$
+H_{m,g}(x)=H_{m,g}(o)+\sum_{v\in(\mathbb Z/m)^2} f_{\bar g}((T^v x)_{\leq 0}).
+$$
+
+This works over any additive commutative coefficient group. A mixed difference vanishes if the two sites are outside each other's interaction range. By [Möbius inversion](PaperLib/Order/MobiusInversion/SubsetInclusion.lean), all nonzero anchored interactions are cliques. Each nonempty clique has a unique last site in the local lifted order. Assigning its coefficient to that site accounts for every term exactly once, including terms crossing either seam. There is no global linear order on the torus compatible with translation.
+
+[Audit](../work/check/ratio.log) gives the definition of each hypothesis. The image condition suffices for this model. It can be omitted for cyclic quotient or if the label action fixes a letter. In the second case evaluating the last lift at that invariant constant field commutes with the group differential, explicitly exhibiting the strong representative as a coboundary. The invariant letter may differ from the reset letter.
+
+原稿的单点差分已推到实际非零算符上。此处给定了统一的邻域比值和同一个按标签对角的相对酉。仍需从一般见证构造这种约化、证明其局域比值规则并匹配强类。原稿对任意乘积基对角输入只用玻色辅助的更强结论也未据此声称。
