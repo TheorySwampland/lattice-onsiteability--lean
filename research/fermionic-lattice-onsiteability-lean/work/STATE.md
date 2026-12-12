@@ -15,3 +15,7 @@
 ## 完整题面候选
 
 2026-12-12 03:26。[中英文题意复核](../output/Statement.md)和[实际输出](check/statement.log)列出全部等价、两向子目标、最关键定义与公理。新增 Disk、Restriction、Definition 共 314 行，累计 1,632 行本地 Lean，不含审计和外来文件。正式入口编译通过。候选使用有限体积上最终精确相等来测试局域作用，没有把连续延拓另作前提。待核对几何、盘级矩阵扩充、完整指标的基底归一化及与原文的关系。尚无等价证明。原 Comparator 在锁定版本没有 #96 的 Challenge、目标或核验配置，未运行整题 Comparator。
+
+## 真盘表示条件引理
+
+03:31。[ExactDisk](../output/Onsiteability/ExactDisk.lean) 的 `vanishing_of_exact_disks` 从同一族局域真表示出发，对任意规范截面构造空边界电路、空区间电路、恒等端点和常值三上链，逐条满足完整见证。它依赖 `HasExactDisks`，没有从 `StablyOnsite` 消去该前提。[实际类型与公理](check/exact-disk.log)保留三项定理和完整条件。原稿对应 necessity-route 的首节。
