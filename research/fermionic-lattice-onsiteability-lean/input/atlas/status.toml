@@ -1,0 +1,1 @@
+formalization = { value = "Blocked", note = "The full graded circuit family, its disk and interval restriction calculus, and the successive fermionic QCA and endpoint indices lack a common Lean definition." }

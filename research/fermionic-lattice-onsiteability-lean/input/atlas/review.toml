@@ -1,0 +1,16 @@
+[[review]]
+by = "ai"
+reviewer = "gpt-6.2-astra ultra"
+date = 2026-11-26
+scope = ["formalization"]
+verdict = "pass"
+note = "The two directions in the source require phase-sensitive graded torus actions, compatible disk and interval restrictions, the full fermionic QCA and endpoint obstruction indices, and uniform stabilization with honest parity ancillas. The examined finite Jordan–Wigner matrices and ungraded observable algebra do not supply the graded restriction and obstruction maps."
+
+[[review]]
+by = "ai"
+reviewer = "gpt-6.2-astra ultra"
+date = 2026-11-26
+scope = ["formalization"]
+fingerprint = "a0a4f3655f90adfc"
+verdict = "pass"
+note = "The condensed account retains the exact periodic-unitary phases and the compatible choices in the Majorana, rational, endpoint-parity and four-cocycle tests. The graded disk and interval restriction calculus remains necessary to compare these obstructions with honest, uniformly local stabilization."

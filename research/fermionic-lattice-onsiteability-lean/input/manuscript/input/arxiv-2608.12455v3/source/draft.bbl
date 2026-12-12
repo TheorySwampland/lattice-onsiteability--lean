@@ -1,0 +1,211 @@
+\providecommand{\href}[2]{#2}\begingroup\raggedright\begin{thebibliography}{10}
+
+\bibitem{else2014}
+D.~V. Else and C.~Nayak, ``Classifying symmetry-protected topological phases through the anomalous action of the symmetry on the edge,'' \href{http://dx.doi.org/10.1103/PhysRevB.90.235137}{{\em Phys. Rev. B} {\bfseries 90} (Dec, 2014) 235137}.
+
+\bibitem{seiberg2022lsm}
+M.~Cheng and N.~Seiberg, ``{Lieb-Schultz-Mattis, Luttinger, and 't Hooft - anomaly matching in lattice systems},'' \href{http://dx.doi.org/10.21468/SciPostPhys.15.2.051}{{\em SciPost Phys.} {\bfseries 15} (2023) 051}.
+
+\bibitem{Seifnashri2024lsm}
+S.~Seifnashri, ``Lieb-schultz-mattis anomalies as obstructions to gauging (non-on-site) symmetries,'' \href{http://dx.doi.org/10.21468/scipostphys.16.4.098}{{\em SciPost Physics} {\bfseries 16} no.~4, (Apr., 2024) }.
+
+\bibitem{kawagoe2025anomaly}
+K.~Kawagoe and W.~Shirley, ``Anomaly diagnosis via symmetry restriction in two-dimensional lattice systems,'' \href{http://arxiv.org/abs/2507.07430}{{\ttfamily arXiv:2507.07430 [cond-mat.str-el]}}.
+
+\bibitem{kapustin2025highersymmetries}
+A.~Kapustin and S.~Xu, ``Higher symmetries and anomalies in quantum lattice systems,'' \href{http://arxiv.org/abs/2505.04719}{{\ttfamily arXiv:2505.04719 [math-ph]}}.
+
+\bibitem{seifnashri2025disentangling}
+S.~Seifnashri and W.~Shirley, ``Disentangling anomaly-free symmetries of quantum spin chains,'' \href{http://arxiv.org/abs/2503.09717}{{\ttfamily arXiv:2503.09717 [cond-mat.str-el]}}.
+
+\bibitem{shirley2025QCA}
+W.~Shirley, C.~Zhang, W.~Ji, and M.~Levin, ``Anomaly-free symmetries with obstructions to gauging and onsiteability,'' \href{http://arxiv.org/abs/2507.21267}{{\ttfamily arXiv:2507.21267 [cond-mat.str-el]}}.
+
+\bibitem{Feng2026higherformanomalies}
+Y.~Feng, R.~Kobayashi, Y.-A. Chen, and S.~Ryu, ``Higher-form anomalies on lattices,'' \href{http://dx.doi.org/10.1103/2jz1-m1lb}{{\em Physical Review Letters} {\bfseries 136} no.~4, (Jan., 2026) }.
+
+\bibitem{Feng2026onsite}
+Y.~Feng, Y.-A. Chen, P.-S. Hsin, and R.~Kobayashi, ``When can higher-form symmetries be made on site,'' \href{http://dx.doi.org/10.1103/59dq-sl3m}{{\em Physical Review Letters} {\bfseries 137} no.~2, (2026) }.
+
+\bibitem{Tu2026anomalies}
+Y.-T. Tu, D.~M. Long, and D.~V. Else, ``Anomalies of global symmetries on the lattice,'' \href{http://dx.doi.org/10.1103/m188-w1ct}{{\em Physical Review X} {\bfseries 16} no.~1, (Feb., 2026) }.
+
+\bibitem{Kapustin2025LSM}
+A.~Kapustin and N.~Sopenko, ``Anomalous symmetries of quantum spin chains and a generalization of the lieb--schultz--mattis theorem,'' \href{http://dx.doi.org/10.1007/s00220-025-05422-2}{{\em Communications in Mathematical Physics} {\bfseries 406} no.~10, (2025) 238}.
+
+\bibitem{Kobayashi2026generalizedstatistics}
+R.~Kobayashi, Y.~Li, H.~Xue, P.-S. Hsin, and Y.-A. Chen, ``Generalized statistics on lattices,'' \href{http://dx.doi.org/10.1103/6k88-w52n}{{\em Physical Review X} {\bfseries 16} no.~1, (Jan., 2026) }.
+
+\bibitem{czajka2025anomalieslatticehomotopyquantum}
+A.~M. Czajka, R.~Geiko, and R.~Thorngren, ``Anomalies on the lattice, homotopy of quantum cellular automata, and a spectrum of invertible states,'' \href{http://arxiv.org/abs/2512.02105}{{\ttfamily arXiv:2512.02105 [cond-mat.str-el]}}.
+
+\bibitem{FidkowskiKitaev1d}
+L.~Fidkowski and A.~Kitaev, ``Topological phases of fermions in one dimension,'' \href{http://dx.doi.org/10.1103/PhysRevB.83.075103}{{\em Phys. Rev. B} {\bfseries 83} (Feb, 2011) 075103}.
+
+\bibitem{Kapustin2015spinbordism}
+A.~Kapustin, R.~Thorngren, A.~Turzillo, and Z.~Wang, ``Fermionic symmetry protected topological phases and cobordisms,'' \href{http://dx.doi.org/10.1007/jhep12(2015)052}{{\em Journal of High Energy Physics} {\bfseries 2015} no.~12, (Dec., 2015) 1–21}.
+
+\bibitem{Witten:2016cio}
+E.~Witten, ``{The "Parity" Anomaly on an Unorientable Manifold},'' \href{http://dx.doi.org/10.1103/PhysRevB.94.195150}{{\em Phys. Rev.} {\bfseries B94} no.~19, (2016) 195150},
+\href{http://arxiv.org/abs/1605.02391}{{\ttfamily arXiv:1605.02391 [hep-th]}}.
+%%CITATION = ARXIV:1605.02391;%%.
+
+\bibitem{Tata2022anomalies}
+S.~Tata, R.~Kobayashi, D.~Bulmash, and M.~Barkeshli, ``Anomalies in (2+1)d fermionic topological phases and (3+1)d path integral state sums for fermionic spts,'' \href{http://dx.doi.org/10.1007/s00220-022-04484-w}{{\em Communications in Mathematical Physics} {\bfseries 397} no.~1, (Dec., 2022) 199–336}.
+
+\bibitem{Tong_2020}
+D.~Tong and C.~Turner, ``Notes on 8 majorana fermions,'' \href{http://dx.doi.org/10.21468/scipostphyslectnotes.14}{{\em SciPost Physics Lecture Notes} (Mar., 2020) }.
+
+\bibitem{Hason_2020}
+I.~Hason, Z.~Komargodski, and R.~Thorngren, ``Anomaly matching in the symmetry broken phase: Domain walls, cpt, and the smith isomorphism,'' \href{http://dx.doi.org/10.21468/scipostphys.8.4.062}{{\em SciPost Physics} {\bfseries 8} no.~4, (Apr., 2020) }.
+
+\bibitem{gu2014}
+Z.-C. Gu and X.-G. Wen, ``Symmetry-protected topological orders for interacting fermions: Fermionic topological nonlinear $\ensuremath{\sigma}$ models and a special group supercohomology theory,'' \href{http://dx.doi.org/10.1103/PhysRevB.90.115141}{{\em Phys. Rev. B} {\bfseries 90} (Sep, 2014) 115141}.
+
+\bibitem{WangGu2020}
+Q.-R. Wang and Z.-C. Gu, ``Construction and classification of symmetry-protected topological phases in interacting fermion systems,'' \href{http://dx.doi.org/10.1103/physrevx.10.031055}{{\em Physical Review X} {\bfseries 10} no.~3, (2020) }.
+
+\bibitem{Kapustin:2017jrc}
+A.~Kapustin and R.~Thorngren, ``{Fermionic SPT phases in higher dimensions and bosonization},'' \href{http://dx.doi.org/10.1007/JHEP10(2017)080}{{\em JHEP} {\bfseries 10} (2017) 080}, \href{http://arxiv.org/abs/1701.08264}{{\ttfamily arXiv:1701.08264 [cond-mat.str-el]}}.
+
+\bibitem{barkeshli2021invertible}
+M.~Barkeshli, Y.-A. Chen, P.-S. Hsin, and N.~Manjunath, ``Classification of $(2+1)$d invertible fermionic topological phases with symmetry,'' \href{http://dx.doi.org/10.1103/PhysRevB.105.235143}{{\em Phys. Rev. B} {\bfseries 105} (Jun, 2022) 235143}.
+
+\bibitem{bhardwajGaiottoKapustin2017}
+L.~Bhardwaj, D.~Gaiotto, and A.~Kapustin, ``State sum constructions of spin-tfts and string net constructions of fermionic phases of matter,'' \href{http://dx.doi.org/10.1007/JHEP04(2017)096}{{\em Journal of High Energy Physics} {\bfseries 2017} no.~96, (2017) }.
+
+\bibitem{thorngren2019anomaliesbosonization}
+R.~Thorngren, ``Anomalies and bosonization,'' \href{http://arxiv.org/abs/1810.04414}{{\ttfamily arXiv:1810.04414 [cond-mat.str-el]}}.
+
+\bibitem{Delmastro2021global}
+D.~Delmastro, D.~Gaiotto, and J.~Gomis, ``Global anomalies on the hilbert space,'' \href{http://dx.doi.org/10.1007/jhep11(2021)142}{{\em Journal of High Energy Physics} {\bfseries 2021} no.~11, (Nov., 2021) }.
+
+\bibitem{brumfiel2018pontrjagindual3dimensionalspin}
+G.~Brumfiel and J.~Morgan, ``The pontrjagin dual of 3-dimensional spin bordism,'' \href{http://arxiv.org/abs/1612.02860}{{\ttfamily arXiv:1612.02860 [math.AT]}}.
+
+\bibitem{brumfiel2018pontrjagindual4dimensionalspin}
+G.~Brumfiel and J.~Morgan, ``The pontrjagin dual of 4-dimensional spin bordism,'' \href{http://arxiv.org/abs/1803.08147}{{\ttfamily arXiv:1803.08147 [math.GT]}}.
+
+\bibitem{Bulmash2022cascade}
+D.~Bulmash and M.~Barkeshli, ``Anomaly cascade in (2+1)-dimensional fermionic topological phases,'' \href{http://dx.doi.org/10.1103/physrevb.105.155126}{{\em Physical Review B} {\bfseries 105} no.~15, (Apr., 2022) }.
+
+\bibitem{Gaiotto2019spt}
+D.~Gaiotto and T.~Johnson-Freyd, ``Symmetry protected topological phases and generalized cohomology,'' \href{http://dx.doi.org/10.1007/jhep05(2019)007}{{\em Journal of High Energy Physics} {\bfseries 2019} no.~5, (May, 2019) }.
+
+\bibitem{chen2013SPT}
+X.~Chen, Z.-C. Gu, Z.-X. Liu, and X.-G. Wen, ``Symmetry protected topological orders and the group cohomology of their symmetry group,'' \href{http://dx.doi.org/10.1103/PhysRevB.87.155114}{{\em Phys. Rev. B} {\bfseries 87} (Apr, 2013) 155114}.
+
+\bibitem{Chatterjee2025quantum}
+A.~Chatterjee, S.~D. Pace, and S.-H. Shao, ``Quantized axial charge of staggered fermions and the chiral anomaly,'' \href{http://dx.doi.org/10.1103/physrevlett.134.021601}{{\em Physical Review Letters} {\bfseries 134} no.~2, (Jan., 2025) }.
+
+\bibitem{Pace2025Tduality}
+S.~D. Pace, A.~Chatterjee, and S.-H. Shao, ``Lattice t-duality from non-invertible symmetries in quantum spin chains,'' \href{http://dx.doi.org/10.21468/scipostphys.18.4.121}{{\em SciPost Physics} {\bfseries 18} no.~4, (Apr., 2025) }.
+
+\bibitem{Seiberg2025LSMCPT}
+N.~Seiberg, S.-H. Shao, and W.~Zhang, ``Lsm and cpt,'' \href{http://dx.doi.org/10.1007/jhep11(2025)116}{{\em Journal of High Energy Physics} {\bfseries 2025} no.~11, (Nov., 2025) }.
+
+\bibitem{seiberg2026torikleinbottlesmodulo}
+N.~Seiberg and W.~Zhang, ``Tori, klein bottles, and modulo 8 parity/time-reversal anomalies of 2+1d staggered fermions,'' \href{http://arxiv.org/abs/2601.01191}{{\ttfamily arXiv:2601.01191 [hep-th]}}.
+
+\bibitem{fidkowski2025noninvertiblebosonicchiralsymmetry}
+L.~Fidkowski, C.~Xu, and C.~Zhang, ``Non-invertible bosonic chiral symmetry on the lattice,'' \href{http://arxiv.org/abs/2510.17969}{{\ttfamily arXiv:2510.17969 [cond-mat.str-el]}}.
+
+\bibitem{thorngren2026chirallatticegaugetheories}
+R.~Thorngren, J.~Preskill, and L.~Fidkowski, ``Chiral lattice gauge theories from symmetry disentanglers,'' \href{http://arxiv.org/abs/2601.04304}{{\ttfamily arXiv:2601.04304 [hep-th]}}.
+
+\bibitem{Seiberg2024Majorana}
+N.~Seiberg and S.-H. Shao, ``Majorana chain and ising model - (non-invertible) translations, anomalies, and emanant symmetries,'' \href{http://dx.doi.org/10.21468/scipostphys.16.3.064}{{\em SciPost Physics} {\bfseries 16} no.~3, (Mar., 2024) }.
+
+\bibitem{Gioia2026exact}
+L.~Gioia and R.~Thorngren, ``Exact chiral symmetries of 3+1d hamiltonian lattice fermions,'' \href{http://dx.doi.org/10.1103/s5q2-317m}{{\em Physical Review Letters} {\bfseries 136} no.~6, (Feb., 2026) }.
+
+\bibitem{berkowitz2024exactlatticechiralsymmetry}
+E.~Berkowitz, A.~Cherman, and T.~Jacobson, ``Exact lattice chiral symmetry in 2d gauge theory,'' \href{http://arxiv.org/abs/2310.17539}{{\ttfamily arXiv:2310.17539 [hep-lat]}}.
+
+\bibitem{Kim2026fermi}
+M.~L. Kim, S.~D. Pace, and S.-H. Shao, ``Symmetry-enforced fermi surfaces,'' \href{http://dx.doi.org/10.1103/wpdt-4t1c}{{\em Physical Review Letters} {\bfseries 136} no.~17, (Apr., 2026) }.
+
+\bibitem{Pace2025parity}
+S.~D. Pace, M.~L. Kim, A.~Chatterjee, and S.-H. Shao, ``Parity anomaly from a lieb-schultz-mattis theorem: Exact valley symmetries on the lattice,'' \href{http://dx.doi.org/10.1103/4x4w-pfgq}{{\em Physical Review Letters} {\bfseries 135} no.~23, (Dec., 2025) }.
+
+\bibitem{liu2026anomaliesquantumspinsystems}
+R.~Liu, ``Anomalies in quantum spin systems and nielsen-ninomiya type theorems,'' \href{http://arxiv.org/abs/2602.13948}{{\ttfamily arXiv:2602.13948 [math-ph]}}.
+
+\bibitem{lu2026fermionicvillainmodelexact}
+Z.~Lu and S.-H. Shao, ``Fermionic villain model with exact lattice chiral symmetries,'' \href{http://arxiv.org/abs/2608.02728}{{\ttfamily arXiv:2608.02728 [hep-th]}}.
+
+\bibitem{lewsmith2026infiniteorderlatticechiralanomalies}
+E.~Lew-Smith, S.~D. Pace, and S.-H. Shao, ``Infinite-order lattice chiral anomalies and cpt,'' \href{http://arxiv.org/abs/2606.12510}{{\ttfamily arXiv:2606.12510 [hep-th]}}.
+
+\bibitem{dharanikota202611dlatticediracfermions}
+T.~Dharanikota and L.~Fidkowski, ``1+1d lattice dirac fermions from non-onsite vector and axial symmetries,'' \href{http://arxiv.org/abs/2608.02722}{{\ttfamily arXiv:2608.02722 [cond-mat.str-el]}}.
+
+\bibitem{williamson2017fermionicmatrixproductoperators}
+D.~J. Williamson, N.~Bultinck, J.~Haegeman, and F.~Verstraete, ``Fermionic matrix product operators and topological phases of matter,'' \href{http://arxiv.org/abs/1609.02897}{{\ttfamily arXiv:1609.02897 [quant-ph]}}.
+
+\bibitem{okada2025anomaliesfermionicunitaryoperators}
+M.~Okada, S.~Shimamura, Y.~Tachikawa, and Y.~Zhang, ``On anomalies and fermionic unitary operators,'' \href{http://arxiv.org/abs/2509.02989}{{\ttfamily arXiv:2509.02989 [hep-th]}}.
+
+\bibitem{evans2026operatoralgebraicapproachfusion}
+D.~E. Evans and C.~Jones, ``An operator algebraic approach to fusion category symmetry on the lattice,'' \href{http://arxiv.org/abs/2507.05185}{{\ttfamily arXiv:2507.05185 [math-ph]}}.
+
+\bibitem{inamura2026remarksnoninvertiblesymmetriestensor}
+K.~Inamura, ``Remarks on non-invertible symmetries on a tensor product hilbert space in 1+1 dimensions,'' \href{http://arxiv.org/abs/2602.12053}{{\ttfamily arXiv:2602.12053 [cond-mat.str-el]}}.
+
+\bibitem{wen2026noninvertiblesymmetriestensorproducthilbert}
+R.~Wen, K.~Inamura, and S.~Schafer-Nameki, ``Non-invertible symmetries on tensor-product hilbert spaces and quantum cellular automata,'' \href{http://arxiv.org/abs/2605.15194}{{\ttfamily arXiv:2605.15194 [cond-mat.str-el]}}.
+
+\bibitem{Bhardwaj2025fermionic}
+L.~Bhardwaj, K.~Inamura, and A.~Tiwari, ``Fermionic non-invertible symmetries in (1+1)d: Gapped and gapless phases, transitions, and symmetry tfts,'' \href{http://dx.doi.org/10.21468/scipostphys.18.6.194}{{\em SciPost Physics} {\bfseries 18} no.~6, (2025) }.
+
+\bibitem{Aksoy2021LSM}
+O.~M. Aksoy, A.~Tiwari, and C.~Mudry, ``Lieb-schultz-mattis type theorems for majorana models with discrete symmetries,'' \href{http://dx.doi.org/10.1103/physrevb.104.075146}{{\em Physical Review B} {\bfseries 104} no.~7, (Aug., 2021) }.
+
+\bibitem{Barkeshli:2022edm}
+M.~Barkeshli, Y.-A. Chen, P.-S. Hsin, and R.~Kobayashi, ``{Higher-group symmetry in finite gauge theory and stabilizer codes},'' \href{http://dx.doi.org/10.21468/scipostphys.16.4.089}{{\em SciPost Physics} {\bfseries 16} no.~4, (Apr., 2024) }, \href{http://arxiv.org/abs/2211.11764}{{\ttfamily arXiv:2211.11764 [cond-mat.str-el]}}.
+
+\bibitem{GNVW2012}
+D.~Gross, V.~Nesme, H.~Vogts, and R.~F. Werner, ``Index theory of one dimensional quantum walks and cellular automata,'' \href{http://dx.doi.org/10.1007/s00220-012-1423-1}{{\em Communications in Mathematical Physics} {\bfseries 310} no.~2, (Jan, 2012) 419–454}.
+
+\bibitem{Po2016chiral}
+H.~C. Po, L.~Fidkowski, T.~Morimoto, A.~C. Potter, and A.~Vishwanath, ``Chiral floquet phases of many-body localized bosons,'' \href{http://dx.doi.org/10.1103/PhysRevX.6.041070}{{\em Phys. Rev. X} {\bfseries 6} (Dec, 2016) 041070}.
+
+\bibitem{Fidkowski2019fermionicQCA}
+L.~Fidkowski, H.~C. Po, A.~C. Potter, and A.~Vishwanath, ``Interacting invariants for floquet phases of fermions in two dimensions,'' \href{http://dx.doi.org/10.1103/physrevb.99.085115}{{\em Physical Review B} {\bfseries 99} no.~8, (Feb., 2019) }.
+
+\bibitem{trezzini2025fermioniccellularautomatadimension}
+L.~S. Trezzini, M.~Lugli, P.~Meda, A.~Bisio, P.~Perinotti, and A.~Tosini, ``Fermionic cellular automata in one dimension,'' \href{http://arxiv.org/abs/2501.05349}{{\ttfamily arXiv:2501.05349 [quant-ph]}}.
+
+\bibitem{kobayashi2026remarks}
+R.~Kobayashi, K.~Inamura, and K.~Shiozaki, ``Remarks on invertible phases with non-onsite symmetry,'' \href{http://arxiv.org/abs/2609.12042}{{\ttfamily arXiv:2609.12042 [cond-mat.str-el]}}.
+
+\bibitem{ranard2026approximateqcasdimensionusing}
+D.~Ranard, M.~Walter, and F.~Witteveen, ``Approximate qcas in one dimension using approximate algebras,'' \href{http://arxiv.org/abs/2603.08702}{{\ttfamily arXiv:2603.08702 [quant-ph]}}.
+
+\bibitem{Ranard2022converse}
+D.~Ranard, M.~Walter, and F.~Witteveen, ``A converse to lieb–robinson bounds in one dimension using index theory,'' \href{http://dx.doi.org/10.1007/s00023-022-01193-x}{{\em Annales Henri Poincaré} {\bfseries 23} no.~11, (2022) 3905–3979}.
+
+\bibitem{Garcia_Etxebarria_2019}
+I.~Garcia-Etxebarria and M.~Montero, ``Dai-freed anomalies in particle physics,'' \href{http://dx.doi.org/10.1007/jhep08(2019)003}{{\em Journal of High Energy Physics} {\bfseries 2019} no.~8, (Aug., 2019) }.
+
+\bibitem{kwan2026fermionicQCA}
+J.~Kwan, D.~M. Long, and J.~Haah, ``Fermionic quantum cellular automata in 2d are trivial,'' \href{http://arxiv.org/abs/2609.09317}{{\ttfamily arXiv:2609.09317 [math-ph]}}.
+
+\bibitem{Kitaev2001unpaired}
+A.~Y. Kitaev, ``Unpaired majorana fermions in quantum wires,'' \href{http://dx.doi.org/10.1070/1063-7869/44/10s/s29}{{\em Physics-Uspekhi} {\bfseries 44} no.~10S, (Oct., 2001) 131–136}.
+
+\bibitem{Barkeshli:2023bta}
+M.~Barkeshli, P.-S. Hsin, and R.~Kobayashi, ``{Higher-group symmetry of (3+1)D fermionic $\mathbb{Z}_2$ gauge theory: logical CCZ, CS, and T gates from higher symmetry},'' \href{http://dx.doi.org/10.21468/scipostphys.16.5.122}{{\em SciPost Physics} {\bfseries 16} no.~5, (May, 2024) }, \href{http://arxiv.org/abs/2311.05674}{{\ttfamily arXiv:2311.05674 [cond-mat.str-el]}}.
+
+\bibitem{Barkeshli2019Symmetry}
+M.~Barkeshli, P.~Bonderson, M.~Cheng, and Z.~Wang, ``Symmetry fractionalization, defects, and gauging of topological phases,'' \href{http://dx.doi.org/10.1103/PhysRevB.100.115147}{{\em Phys. Rev. B} {\bfseries 100} (Sep, 2019) 115147}.
+
+\bibitem{Benini:2018reh}
+F.~Benini, C.~C{\'o}rdova, and P.-S. Hsin, ``{On 2-Group Global Symmetries and their Anomalies},'' \href{http://dx.doi.org/10.1007/JHEP03(2019)118}{{\em JHEP} {\bfseries 03} (2019) 118},
+\href{http://arxiv.org/abs/1803.09336}{{\ttfamily arXiv:1803.09336 [hep-th]}}.
+%%CITATION = ARXIV:1803.09336;%%.
+
+\bibitem{Seiberg2025transmutation}
+N.~Seiberg and S.~Seifnashri, ``Symmetry transmutation and anomaly matching,'' \href{http://dx.doi.org/10.1007/jhep09(2025)014}{{\em Journal of High Energy Physics} {\bfseries 2025} no.~9, (2025) }.
+
+\end{thebibliography}\endgroup

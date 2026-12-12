@@ -1,0 +1,9 @@
+/output/.lake/
+/draft/.lake/
+/draft/cache/
+*.olean
+*.olean.*
+*.ilean
+*.ir
+*.ir.sig
+.DS_Store
