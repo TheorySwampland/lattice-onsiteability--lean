@@ -1,5 +1,11 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 18:54 UTC lean-96-next 交付
+
+**原盘级完整宇称已证一般双向，同盘匹配已编。** 入口 `import Onsiteability.MatchedResult`。主定理 `Onsiteability.atlas96 : Onsiteability.Atlas96` 在 `7d02fa8`，同盘配对 `Face.matched_disks` 在 `a5450d2`。`048462b` 仅投影两种 After、Bare 的一般充分性和 Late 在所选截面乘法时的充分性。见[增量核验](Verification.md)与[旧稿边界](restriction.md)。
+
+原题约定交 Owner 复核，共享 Comparator 保持 Blocked。无待续编译或证明缺口，未改旧入口、未推送。周余最后实测 1%，本单元按完成交接。旧条目均为当时范围。
+
 ## 2026-12-12 18:50 UTC 同盘配对已编
 
 原盘级双向见 `7d02fa8`，扩充时点见 `048462b`。[Face.matched_disks](../output/Onsiteability/MatchedResult.lean) 从原假设取得同一格网的两次真实提升、同盘同东弧同界的共尾试验和原全弧见证。不同试验允许各自的盘限制。核对新增模块与日志，补交付说明。周余 1%。

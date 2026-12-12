@@ -38,7 +38,7 @@ Owner 可按[实际类型](../work/check/statement.log)逐层检查。统一界�
 
 ## Proof status
 
-[The proof](Onsiteability/AtlasResult.lean) establishes `atlas96 : Atlas96` for every finite quotient. [Necessity](Onsiteability/Necessity.lean) constructs a common trivial defect from the stable action. [The graded disk](Onsiteability/GradeResult.lean) and [the scalar disk](Onsiteability/ScalarResult.lean) give the forward implication using the same vanishing hypothesis. The [independent audit](../work/check/atlas-result-audit.log) prints the definitions, both proof types and the expanded equivalence. All three final declarations use only `propext`, `Classical.choice` and `Quot.sound`. The [older odd-order result](Onsiteability/OddOrderResult.lean) remains available separately.
+[The proof](Onsiteability/AtlasResult.lean) establishes `atlas96 : Atlas96` for every finite quotient. [Necessity](Onsiteability/Necessity.lean) constructs a common trivial defect from the stable action. [The graded disk](Onsiteability/GradeResult.lean) and [the scalar disk](Onsiteability/ScalarResult.lean) give the forward implication using the same vanishing hypothesis. [The paired version](Onsiteability/MatchedResult.lean) puts both computed restrictions and the all-arc witness on one physical disk with a common comparison bound. The [independent audit](../work/check/atlas-result-audit.log) prints the definitions, both proof types and the expanded equivalence. All three final declarations use only `propext`, `Classical.choice` and `Quot.sound`. The [older odd-order result](Onsiteability/OddOrderResult.lean) remains available separately.
 
 ### Disk restriction · 盘限制的版本
 

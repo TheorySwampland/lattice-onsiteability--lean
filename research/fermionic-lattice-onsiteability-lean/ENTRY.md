@@ -1,6 +1,8 @@
 # Lean 形式化
 
-**任意有限奇阶商群已证双向等价，一般商群已证必要性。** [子类定理](output/Onsiteability/OddOrderResult.lean)、[实际标量盘](output/Onsiteability/ScalarResult.lean)、[分次匹配缺口](output/Matching.md)、[末次专项](work/check/odd-order-result-audit.log)、[接续状态](work/STATE.md)和[续接位置](work/RESUME.md)。
+**原盘级完整宇称口径已证一般双向。** [主定理](output/Onsiteability/AtlasResult.lean)采用 [现行题面](output/Statement.md)，覆盖任意有限商群。见[分次盘](output/Onsiteability/GradeResult.lean)、[标量盘](output/Onsiteability/ScalarResult.lean)、[同盘匹配](output/Onsiteability/MatchedResult.lean)、[扩充时点的单向推论](output/Onsiteability/TimingResult.lean)和[交付核验](work/Verification.md)。
+
+完整结果从 `Onsiteability.MatchedResult` 导入，单独的等价从 `Onsiteability.AtlasResult` 导入。旧聚合模块和根报告保留原范围。题意与扩充时点仍供 Owner 复核，共享 Comparator 保持 Blocked。[接续状态](work/STATE.md)和[交接](work/RESUME.md)。
 
 ## 任务
 

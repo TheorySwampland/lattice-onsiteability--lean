@@ -6,6 +6,10 @@
 
 | 原文位置 · Source | Lean declaration | 已核范围 · Scope |
 | --- | --- | --- |
+| [Atlas 96](../input/atlas/source/entry.md) | [sufficiency, atlas96, vanishing_iff_stablyOnsite](Onsiteability/AtlasResult.lean) | 任意有限商群，使用盘级完整宇称。Both directions use the original section and family. [Audit](../work/check/atlas-result-audit.log) |
+| [Match (1)–(5)](../input/supplement/match.md) | [Setup.InstalledTail.grade_disks](Onsiteability/GradeResult.lean) | 物理盘和两帽的次数计算。The actual restriction tests the third class. |
+| [Both descents](Matching.md) | [Face.matched_disks](Onsiteability/MatchedResult.lean) | 同盘同弧同界，原见证覆盖全部长弧。The erasure and density come from the same grid. [Audit](../work/check/matched-result-audit.log) |
+| [Enlargement timing](Statement.md) | [After.sufficiency, Bare.sufficiency, Late.sufficiency_of_split](Onsiteability/TimingResult.lean) | 两种诚实晚扩充与原生版本均得充分性。The spectator projection requires a multiplicative chosen section. [Audit](../work/check/timing-result-audit.log) |
 | [Match (6)–(7)](../input/supplement/match.md) | [DensityTail.scalar_disks](Onsiteability/ScalarResult.lean) | 次数修正后，实际标量密度给出原盘检验。The measured fourth class lies in the correction image. [Audit](../work/check/odd-order-result-audit.log) |
 | Atlas 96, disk-level parity | [atlas96_odd_order](Onsiteability/OddOrderResult.lean) | 奇阶商群全部双向，允许非阿贝尔商群。The earlier cyclic theorem uses only the first test for sufficiency. This theorem uses the full witness. |
 | Exact lattice action | [Admissible](Onsiteability/Periodic.lean), [Admissible.unique_action](Onsiteability/Plane.lean) | 精确周期规则决定唯一平面分次作用。The induced action includes odd operators. [Audit](../work/check/plane.log) |
@@ -24,9 +28,11 @@
 | [Scalar correction](../input/manuscript/work/finite-volume-route.md#scalar-correction) | [scalar_of_equal_ad](Onsiteability/ScalarLift.lean), [character_of_phase, correct_target](Onsiteability/Character.lean) | 全局域代数上的同一共轭只差标量，真表示的标量差是特征标。It is trivial on parity and is absorbed on one target block. |
 | Same section | [OnsiteAdAt.to_exact, scalar_lift](Onsiteability/ScalarLift.lean) | 从已经给出的完整共轭作用恢复精确酉等式。This retains the partition, auxiliary representation, circuit and bounds. [Audit](../work/check/scalar.log) |
 
-## Open direction · 待证方向
+## General implication · 一般充分性
 
-The supplemented route constructs the [square and face tables](Grid.md), the [physical scalar density](Descent.md#common-density--跨体积密度已经构造) and the exact conjugator under the two class tests. For general finite quotients the two identifications in [match.md](../input/supplement/match.md) remain open. 原盘见证与所提取强三类、强四类的匹配仍待证明。奇阶循环商群已有下述完整子类结论。
+[The common grid](Grid.md) gives the actual vertex rule. The [two descents](Descent.md) first supply a binary lift and then the density after erasure. [The physical comparisons](Matching.md) show that the third class vanishes and the fourth lies in the correction image. [The final reduction](Onsiteability/LiftedReduction.lean) applies `DensityTail.single` to obtain the exact stable conjugator.
+
+由原见证计算第三层后，在同一格网作次数修正，再用修正后的真实标量密度计算第四层。后文各段按证明推进次序列出局部引理的条件，阶段内的待证项由后续构造衔接。一般结果及其适用范围以上表和[版本说明](../work/restriction.md)为准。
 
 ## Local reference · 局部参照
 

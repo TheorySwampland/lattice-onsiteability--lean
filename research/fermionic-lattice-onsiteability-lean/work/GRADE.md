@@ -1,5 +1,7 @@
 # 分次盘接续
 
+**已完成。** 下文保留当时的方案。[一般双向](../output/Onsiteability/AtlasResult.lean)、[同盘匹配](../output/Onsiteability/MatchedResult.lean)和[核验索引](Verification.md)给出实际结果。
+
 从 ea9f830 的 `Face.Setup.InstalledTail.sufficient_of_grade` 只需给出 `GradeDisks`。下述为方案，已编范围以 STATE 的专项为准。
 
 1. 用 `pattern_readout` 在整个环面的三号标签槽设分配投影 P。在原 `recorded` 网内，固定列的物理算符只在 `balanced` 的互不相交 `zones` 作用。用 `BlockAction` 记录逐列分布，0 分布子群下的电路要逐门成立。基准作用为 `L.T g * p.action g`，第一、二控制后相对算符的列为 `L.residue g z`。

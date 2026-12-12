@@ -1,16 +1,28 @@
 # Atlas 96 · Fermionic lattice onsiteability
 
-[Statement review](Statement.md) · [Proof map](Mapping.md) · [Dependency provenance](PaperLib/README.md) · [Lean entry](Onsiteability.lean)
+[Statement review](Statement.md) · [Proof map](Mapping.md) · [Dependency provenance](PaperLib/README.md) · [Lean result](Onsiteability/AtlasResult.lean) · [Audit index](../work/Verification.md)
 
-This package contains an independent **statement candidate** and reusable proofs. `Onsiteability.Atlas96` is a proposition. A type check or an axiom report for that proposition does not constitute a proof of the equivalence.
+[The theorem](Onsiteability/AtlasResult.lean) proves `Onsiteability.atlas96 : Onsiteability.Atlas96` for every finite quotient in the disk-level, full-parity convention. [The independent audit](../work/check/atlas-result-audit.log) prints the quantified proposition and checks the proof, its forward implication and the unfolded equivalence.
 
-[The equivalence for all finite odd-order quotients](Onsiteability/OddOrderResult.lean) and [necessity for all finite quotients](Onsiteability/Necessity.lean) have been proved. [The actual scalar disk construction](Onsiteability/ScalarResult.lean) reduces the remaining general direction to the [graded disk comparison](Matching.md). The named module `Onsiteability.OddOrderResult` is the latest independent entry point.
+[The matching theorem](Onsiteability/MatchedResult.lean) places both calculated trials and the original compatible witness on a common disk and arc. [TimingResult](Onsiteability/TimingResult.lean) derives the two conservative sufficiency statements and the native sufficiency statement. The spectator implication requires the selected section to be multiplicative. See [the version boundary](Statement.md#disk-restriction--盘限制的版本).
+
+```lean
+import Onsiteability.MatchedResult
+
+#check Onsiteability.atlas96
+#check Onsiteability.Face.matched_disks
+#print axioms Onsiteability.atlas96
+```
+
+The older aggregate `Onsiteability.lean` and `AuditResult.lean` retain their historical coverage. The named result modules above include the later proofs.
 
 ## Build
 
 The toolchain is `leanprover/lean4:v4.37.0-rc1`. The [manifest](lake-manifest.json) pins Mathlib to `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` and records each inherited dependency. The only bundled third-party Lean modules are the [PaperLib and TauCeti excerpts](PaperLib/README.md). No challenge, solution placeholder, private comparator package, or manuscript source is imported.
 
-With elan installed, enter this directory. For an independent checkout without a shared cache, use the checked-in manifest to fetch dependencies, obtain the Mathlib cache and build the package.
+For an independent checkout, use the checked-in manifest and the selected toolchain from this directory. The single target `lake build Onsiteability.MatchedResult` includes the theorem and its corollaries. The dedicated checks are [AuditAtlasResult](AuditAtlasResult.lean), [AuditTimingResult](AuditTimingResult.lean) and [AuditMatchedResult](AuditMatchedResult.lean). On the shared host follow the [one-module procedure](../work/Verification.md).
+
+The commands below record the earlier package and audit sequence for a separate checkout. The incremental run did not replay that sequence.
 
 ```sh
 export LEAN_NUM_THREADS=1

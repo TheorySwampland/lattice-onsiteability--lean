@@ -1,5 +1,7 @@
 # Disk comparison · 原盘匹配
 
+[The paired theorem](Onsiteability/MatchedResult.lean) constructs both trials on one physical disk and one oriented arc under a common bound. [The equivalence](Onsiteability/AtlasResult.lean) uses the two trials in descent order. The choice of grading and the timing of stabilization are recorded in [Statement](Statement.md). 下文从条件比较引理出发，最后给出实际构造和同盘量词。
+
 ## Endpoint degree · 左端次数
 
 [Match (1)–(5)](../input/supplement/match.md#次数的算符实现) uses unit faces indexed by their upper right vertices. [PlaquetteMask](Onsiteability/PlaquetteMask.lean) retains an edge if either incident face is present. Subtracting the curl of the masked face field from the masked curl leaves only the exterior neighbor’s coefficient. The full boundaries agree because the divergence of the curl is zero.
@@ -10,7 +12,7 @@
 
 [ColumnGrade](Onsiteability/ColumnGrade.lean) and [GradeAssociator](Onsiteability/GradeAssociator.lean) compute parity of the actual operator on moving columns. The disk’s own input degree cancels in the conjugation. [GradeTest](Onsiteability/GradeTest.lean) uses *all* projections and their sum to obtain one operator equality. [MeasuredGrade](Onsiteability/MeasuredGrade.lean) invokes the previously proved comparison of physical disks.
 
-[专项 37 项](../work/check/measured-grade-audit.log)打印了输入条件和公理。`Vanishing.measured_grade` 是条件引理。它需要在任意要求的尺度以上，找到一套合法盘、边带电路和长弧因子，使同一分辨率上的盘酉逐列齐次，区间酉保持标签且次数等于上述截断边场的帽内总和。它不预设结合子次数、强类消失或不同盘的见证相同。数字圆盘的格点恒等式已证，题面物理圆盘上的这套构造及其角坐标、传播和支撑界仍待证。
+[专项 37 项](../work/check/measured-grade-audit.log)打印了输入条件和公理。`Vanishing.measured_grade` 是条件引理。它需要在任意要求的尺度以上，找到一套合法盘、边带电路和长弧因子，使同一分辨率上的盘酉逐列齐次，区间酉保持标签且次数等于上述截断边场的帽内总和。它不预设结合子次数、强类消失或不同盘的见证相同。角坐标、传播和支撑界由后文的[实际构造](Onsiteability/SetupTrial.lean)给出。
 
 ## Oriented scalar arc · 标量层与有向长弧
 
@@ -20,7 +22,7 @@
 
 [LabelDiagonal](Onsiteability/LabelDiagonal.lean) and [DiagonalDelta](Onsiteability/DiagonalDelta.lean) use a single resolution of the identity. With the interval and its actual first part diagonal on that resolution, (60) gives the identity. [FourScore](Onsiteability/FourScore.lean) computes (57) as the phase of $-\kappa_4$. [ScalarColumns](Onsiteability/ScalarColumns.lean) also checks both endpoint supports and evenness as explicit premises. The comparison gives $-\kappa_4+T_\omega(\chi)=\delta z$ in additive notation. Negating the equality supplies the required primitive for $\kappa_4-T_\omega(\chi)$. The same closed $\chi$ is used throughout.
 
-[MeasuredScalar](Onsiteability/MeasuredScalar.lean) 和 [ColumnReduction](Onsiteability/ColumnReduction.lean) 将两种逐列检验连回同一个 `Vanishing` 和同一套装配。第一次的结论允许做次数修正，随后提取的实际密度才进入第二次检验。两次比较可以用不同的盘。每次都要求先固定统一余量，再选足够大的盘、边带和实际区间分解。参见[专项 37 项](../work/check/measured-scalar-audit.log)。这是条件充分性。物理盘上的局域截断、真实电路、边帽和基变换仍需构造。共轭前在某个块帽内的齐次性也不能直接当作共轭后在题面帽内的齐次性。
+[MeasuredScalar](Onsiteability/MeasuredScalar.lean) 和 [ColumnReduction](Onsiteability/ColumnReduction.lean) 将两种逐列检验连回同一个 `Vanishing` 和同一套装配。第一次的结论允许做次数修正，随后提取的实际密度才进入第二次检验。这个归约允许分别选盘。[配对构造](Onsiteability/CommonTrial.lean)进一步给出共同的盘。每次都要求先固定统一余量，再选足够大的盘、边带和实际区间分解。参见[专项 37 项](../work/check/measured-scalar-audit.log)。物理盘上的局域截断、真实电路、边帽和基变换见下文。共轭前在某个块帽内的齐次性也不能直接当作共轭后在题面帽内的齐次性。
 
 ## Transport to the working basis · 原盘与扩大盘之间的运送
 
@@ -32,7 +34,7 @@ $$
 
 [LiftedFormula](Onsiteability/LiftedFormula.lean) transports the chosen interval, its own first half and the left associator together. [LiftedDegree](Onsiteability/LiftedDegree.lean) splits the original associator using the support theorem and then carries both factors to disjoint, possibly larger, regions. This permits a cap made of whole blocks in the working basis. [LiftedScalar](Onsiteability/LiftedScalar.lean) computes (60) and (57) there and uses injectivity of conjugation to recover the original operator identities.
 
-[LiftedTest](Onsiteability/LiftedTest.lean) 和 [LiftedReduction](Onsiteability/LiftedReduction.lean) 对应 [专项 20 项](../work/check/lifted-reduction-audit.log)。`GradeDisks` 和 `ScalarDisks` 这两个几何构造条件仍待证明。前者要求在两个分离区域分别容纳原帽的像，并在左区验每列次数。后者要求保留原端帽局域偶性，对同一次共轭后的盘、区间、左半及两端给出同一分辨率。两者都要求可在任意所需大尺度上取得物理检验。
+[LiftedTest](Onsiteability/LiftedTest.lean) 和 [LiftedReduction](Onsiteability/LiftedReduction.lean) 对应 [专项 20 项](../work/check/lifted-reduction-audit.log)。`GradeDisks` 和 `ScalarDisks` 是此归约的两个中间目标。前者要求在两个分离区域分别容纳原帽的像，并在左区验每列次数。后者要求保留原端帽局域偶性，对同一次共轭后的盘、区间、左半及两端给出同一分辨率。两者都要求可在任意所需大尺度上取得物理检验。
 
 ## Calculated disk · 从环面电路截到物理圆盘
 
@@ -48,13 +50,13 @@ $$
 
 [SectorFactors](Onsiteability/SectorFactors.lean) retains the given first and last circuits. [SectorPatch](Onsiteability/SectorPatch.lean) grows supports by the light cone of the basis change. [SectorProgram](Onsiteability/SectorProgram.lean) concatenates three genuine implementations and [SectorReading](Onsiteability/SectorReading.lean) recovers the exact prescribed values after raising the measured disk and interval back to the working basis.
 
-[专项 16 项](../work/check/sector-reading-audit.log)给出 `Blocking.sector_reading` 的完整前提和核验。这里用一套边带电路得到了允许的左右端点调整。分次齐次端点可以同为奇。尚需为两个下降阶段分别给出 `Y` 的内区比较、三个扇区的实际门表和精确乘积。
+[专项 16 项](../work/check/sector-reading-audit.log)给出 `Blocking.sector_reading` 的完整前提和核验。这里用一套边带电路得到了允许的左右端点调整。分次齐次端点可以同为奇。后文为两个下降阶段分别给出 `Y` 的内区比较、三个扇区的实际门表和精确乘积。
 
 ## Scalar schedule · 标量盘的有限排程
 
 [The exact diagonal defect](Onsiteability/ScalarDisk.lean) uses an honest reference on all retained factors. The sector product, its two selected halves and the endpoint signs use one resolution and one lift. [ScalarSectors](Onsiteability/ScalarSectors.lean) gives these identities before any support estimates. [Audit of 14 declarations](../work/check/scalar-sectors-audit.log).
 
-[WindowSample](Onsiteability/WindowSample.lean) detects a difference of sampled phases at a single label and builds an even gate on its enlarged window. [RimCircuit](Onsiteability/RimCircuit.lean) schedules only the positive and negative crossing sets. [ScalarLayout](Onsiteability/ScalarLayout.lean) gives the disk, three sector circuits and both endpoint supports given a geometric layout, local readout and the reference circuit. The common dependence radius is independent of the disk. [Audit of 22 declarations](../work/check/scalar-layout-audit.log). 这一步尚未从原模型取得几何包含、读数和盘内作用。
+[WindowSample](Onsiteability/WindowSample.lean) detects a difference of sampled phases at a single label and builds an even gate on its enlarged window. [RimCircuit](Onsiteability/RimCircuit.lean) schedules only the positive and negative crossing sets. [ScalarLayout](Onsiteability/ScalarLayout.lean) gives the disk, three sector circuits and both endpoint supports given a geometric layout, local readout and the reference circuit. The common dependence radius is independent of the disk. [Audit of 22 declarations](../work/check/scalar-layout-audit.log). 后文从原模型取得几何包含、读数和盘内作用。
 
 ## Finite readout · 单盘装配与有限读数
 
@@ -85,3 +87,33 @@ $$
 [RelativeGrade](Onsiteability/RelativeGrade.lean) computes the degree of the actual vertex residual after two coherent controls. [PhysicalWord](Onsiteability/PhysicalWord.lean) checks the sign between the scheduled product and the algebraic word. The implementation uses the scheduled product itself. The sign belongs to the exact unitary quotient. [PanelProfile](Onsiteability/PanelProfile.lean) proves the block degrees and equality of cropped schedules where the fields agree.
 
 [MaskCurrent](Onsiteability/MaskCurrent.lean) identifies the centered periodic incidence with the planar current away from the seam. [WiredGrade](Onsiteability/WiredGrade.lean) and [GradedProduct](Onsiteability/GradedProduct.lean) identify the disk and rim degrees under the right-action convention. Both residuals have degree zero after right division by the respective physical words. For the rim this is a calculation assuming the assigned disk profile and stationary reference. Identifying the physical supports and realizing that disk are separate steps. [Audit of 75 declarations](../work/check/graded-product-audit.log).
+
+## Graded crop · 分次盘截断
+
+[GradedCrop](Onsiteability/GradedCrop.lean) restricts the neutral circuit and the actual edge program with margins fixed before the disk radius. [RelativeBoundary](Onsiteability/RelativeBoundary.lean) uses agreement on the full core algebra to confine the multiplication defect to the belt. [Audit](../work/check/graded-crop-audit.log).
+
+[SectorJoin](Onsiteability/SectorJoin.lean) orders the three neutral pieces together with the corresponding edge words. Moving a preceding word past a later correction conjugates the correction and enlarges its support by the corresponding light cone. [BeltWords](Onsiteability/BeltWords.lean) obtains the exact ordered defect $Q(PH)$ and the east profile of $PH$. [RoundProgram](Onsiteability/RoundProgram.lean) uses one block chart for the disk and all three pieces. See the [sector](../work/check/sector-join-audit.log), [belt](../work/check/belt-words-audit.log) and [round](../work/check/round-program-audit.log) audits.
+
+盘内截断和扇区重排都保留门序。选定的东半弧由南至北。西侧算子在乘积左端，实际区间仍由同一边界电路经截断和端点调整取得。
+
+## Physical cap · 端帽和基变换
+
+[CapSelection](Onsiteability/CapSelection.lean) adds every block whose enclosing window meets the enlarged south cap. This contains the image of the measured cap after the physical change of basis. The window diameter bounds the second enlargement. [CapAnchor](Onsiteability/CapAnchor.lean) locates the lower endpoint inside the selection and excludes the upper one. [PhysicalScore](Onsiteability/PhysicalScore.lean) sums the block degrees and obtains the column readout on the resulting region, disjoint from the transported north cap. [Audit](../work/check/cap-result-audit.log).
+
+[TargetSplit](Onsiteability/TargetSplit.lean) splits the onsite product into its inside and outside products without a residual scalar. The inside section has trivial defect for the **full retained parity**. [PackedCore](Onsiteability/PackedCore.lean) checks the changed action on the entire enlarged core patch. [RaisedTrial](Onsiteability/RaisedTrial.lean) combines the removed bulk representation with the exterior product. Both are disjoint from the active region. [PackedGrade](Onsiteability/PackedGrade.lean) realizes the calculation with one bundled device per site. [Audit](../work/check/packed-grade-audit.log).
+
+真实的盘提升只用允许的边带寄存器。外部真表示用于提升读数，和截断电路交换。它使全环面的标签都按所选截面移动。盘外没有增加参与原缺陷的寄存器。
+
+## Common disk · 同盘配对
+
+[GradeReady](Onsiteability/GradeReady.lean) fixes the uniform budget. [GradeVolume](Onsiteability/GradeVolume.lean) chooses a compatible torus after the requested radius, satisfying five divisibility conditions. [SetupTrial](Onsiteability/SetupTrial.lean) takes the first two controls and the real register projections from the installed grid. [GradeResult](Onsiteability/GradeResult.lean) obtains `GradeDisks`. The third-class measurement permits the erasure. The scalar trial uses the very density obtained after that erasure. [AtlasResult](Onsiteability/AtlasResult.lean) concludes with the exact stable conjugator and the existing necessity theorem. [Audit](../work/check/atlas-result-audit.log).
+
+For the paired readout take graded spacing $p=2nd$ and scalar spacing $pd$. With graded slack $w$ and scalar width requirement $a$, enlarge the scalar slack to $w+pa$. [The radius identity](Onsiteability/MatchedDisks.lean) is
+
+$$
+(pd)l + 4(w+pa)+1 = p(dl+4a) + 4w+1.
+$$
+
+[CommonTrial](Onsiteability/CommonTrial.lean) chooses the uniform bound before $l$. The original compatible restriction on this disk supplies valid intervals for **all** long arcs. Both calculated trials use the same disk, east arc and bound. Each has its own permitted restriction, actual circuit table and factorization. The comparison with the physical witness applies on that common geometry. [MatchedResult](Onsiteability/MatchedResult.lean) keeps both lifts, the erasure and density, `Degree.StrongZero` and `InImage` together. [Audit](../work/check/matched-result-audit.log).
+
+先用第三层测量取得次数修正，再从修正后的密度确定第二次计算所需的界。两者确定后才统一放大余量并按上式选同一物理盘。原见证在该盘上先固定一套限制和边界电路，再处理全部合规长弧。两次计算均使用该盘和东半弧，允许各自的限制与区间代表。无需假定不同代表逐项相等。
