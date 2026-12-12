@@ -1,5 +1,9 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 18:45 UTC 原盘级一般双向已编
+
+周余实测 1%。[AtlasResult](../output/Onsiteability/AtlasResult.lean) 已编 `sufficiency : Sufficiency`、`atlas96 : Atlas96`，附展开的 `vanishing_iff_stablyOnsite`。新入口导入 `Onsiteability.AtlasResult`，原题与主干未改。已通过 [独立导入](check/atlas-result-audit.log)。完成核对任务范围与文档，Comparator 维持 Blocked。
+
 ## 2026-12-12 18:42 UTC 分次单设备
 
 实测周余 1%。已到 `InputVolume.grade_trial`，由真实体积、门表、两帽和读数构造同一设备的分次试验。下一步取 `Setup` 的 `firstPair_schedule`，拼 `Wired.round_program`、`physical_score`、`grade_trial`，再用 `InputVolumes` 做共尾 `GradeTrial.cofinal`，最后 `InstalledTail.sufficient_of_grade`。

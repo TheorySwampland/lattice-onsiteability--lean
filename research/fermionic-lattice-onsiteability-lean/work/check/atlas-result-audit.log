@@ -1,0 +1,135 @@
+Checking AuditAtlasResult at 2026-12-12T18:45:06Z
+structure Onsiteability.Face.GradeReady (s : Face.GradeScale) (B : Type) (D n a d m k r : ℕ) : Prop
+number of parameters: 9
+fields:
+  Onsiteability.Face.GradeReady.sized : s.Sized (Face.diskCost n a d (Face.relativeCost n m)) (Face.wordCost n a d)
+      (2 * n * d) (Face.gradeWidth n a d)
+  Onsiteability.Face.GradeReady.allows : s.Allows (Face.diskCost n a d (Face.relativeCost n m)) (Face.wordCost n a d)
+      (2 * n * d) r
+  Onsiteability.Face.GradeReady.frame : Face.GradeRoom B D r (Face.initialCost n) k
+      (Face.diskCost n a d (Face.relativeCost n m)) s.endWidth (Face.rimPrice n a d (Face.relativeCost n m))
+      (margin s.crop)
+  Onsiteability.Face.GradeReady.cap : Plaquette.Round.wide s.slack + 8 * (Face.initialCost n * Face.initialCost n) +
+        8 * (2 * (2 * n * d)) ≤
+      margin r
+  Onsiteability.Face.GradeReady.pitch : 2 * (2 * n * d) ≤ r
+constructor:
+  Onsiteability.Face.GradeReady.mk {s : Face.GradeScale} {B : Type} {D n a d m k r : ℕ}
+    (sized :
+      s.Sized (Face.diskCost n a d (Face.relativeCost n m)) (Face.wordCost n a d) (2 * n * d) (Face.gradeWidth n a d))
+    (allows : s.Allows (Face.diskCost n a d (Face.relativeCost n m)) (Face.wordCost n a d) (2 * n * d) r)
+    (frame :
+      Face.GradeRoom B D r (Face.initialCost n) k (Face.diskCost n a d (Face.relativeCost n m)) s.endWidth
+        (Face.rimPrice n a d (Face.relativeCost n m)) (margin s.crop))
+    (cap :
+      Plaquette.Round.wide s.slack + 8 * (Face.initialCost n * Face.initialCost n) + 8 * (2 * (2 * n * d)) ≤ margin r)
+    (pitch : 2 * (2 * n * d) ≤ r) : Face.GradeReady s B D n a d m k r
+def Onsiteability.GradeDisks : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {L : Type} → [MulAction B L] → Section e → Family G → ℕ → (B → B → Density.Texture.Bits L) → Prop :=
+fun {G B} [Group G] [Group B] {e} {L} [MulAction B L] s f d c =>
+  CofinalTest s f fun i u D r I =>
+    ∃ T Z w R S,
+      Disjoint (u.cut.inside.sup (u.cut.net D r f.cell)) T ∧
+        Onsite e T Z ∧
+          Cut.Preserves w ∧
+            Disjoint R S ∧
+              Carries w (u.cut.capRegion D r f.cell I.start) R ∧
+                Carries w (u.cut.capRegion D r f.cell (I.start + I.length)) S ∧
+                  Plaquette.GradeRead (raisedLift s w u.disk Z) (pairIn w (i.interval u D r I)) R d c
+def Onsiteability.ScalarDisks : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {L : Type} →
+          [MulAction B L] →
+            Section e →
+              Family G →
+                ℕ →
+                  (B → B → Density.Rule L Angle) →
+                    (B → B → Density.Rule L Angle) → (B → B → B → Density.Rule L Angle) → Prop :=
+fun {G B} [Group G] [Group B] {e} {L} [MulAction B L] s f d a t c =>
+  CofinalTest s f fun i u D r I =>
+    ∃ T Z w,
+      Disjoint (u.cut.inside.sup (u.cut.net D r f.cell)) T ∧
+        Onsite e T Z ∧
+          (∀ (g h k : B),
+              LocalEven (u.cut.endRegion D r f.cell I.start) (i.gammaL g h k) ∧
+                LocalEven (u.cut.endRegion D r f.cell (I.start + I.length)) (i.gammaR g h k)) ∧
+            Plaquette.ScalarRead (raisedLift s w u.disk Z) (pairIn w (i.interval u D r I)) (pairIn w i.leftPart)
+              (tripleIn w i.gammaL) (tripleIn w i.gammaR) d a t c
+def Onsiteability.Sufficiency : Prop :=
+∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+  Central e → ∀ (s : Section e) (F : Family G), Admissible e F → Vanishing s F → StablyOnsite e F
+def Onsiteability.Necessity : Prop :=
+∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+  Central e → ∀ (s : Section e) (F : Family G), Admissible e F → StablyOnsite e F → Vanishing s F
+def Onsiteability.Atlas96 : Prop :=
+∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+  Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
+Face.common_period : ∀ (n a d i : ℕ), ∃ P, 0 < P ∧ ∀ (L : ℕ), P ∣ L → Face.GradePeriod n a d i L
+@Face.InputVolumes.grade : ∀ {G : Type} {f : Family G} {D : Disk} {n d k r : ℕ},
+  Face.InputVolumes f k →
+    D.Large (margin r) →
+      0 < n →
+        0 < d →
+          f.cell.q ∣ 2 * n →
+            ∀ (a i l m : ℕ),
+              ∃ N,
+                2 * (l + 1 + 1) < N ∧
+                  m ≤ d * N ∧ Face.GradePeriod n a d i (2 * n * (d * N)) ∧ Face.InputVolume f D (2 * n * (d * N)) r k
+Face.grade_room : ∀ (B : Type) (K j k l m q b : ℕ), ∃ R, ∀ r ≥ R, Face.GradeRoom B K r j k l m q b
+Face.grade_ready : ∀ (B : Type) (D n a d m k : ℕ), ∃ s R, ∀ r ≥ R, Face.GradeReady s B D n a d m k r
+@Face.Setup.Uses.grade_trial : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {f : Family G} {M N D j r k m n b a d : ℕ} {pn : 0 < n}
+  {v R : Site → G →* U} {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} {u t : B → Density.Texture.Bits B}
+  {c : B → B → Density.Texture.Bits B} [NeZero d] {s₀ : Face.GradeScale} {ρ l i : ℕ} {D₀ : Disk} [NeZero N]
+  {L : Face.Setup S q b C (d * N)},
+  L.Uses V α →
+    Face.RegularCopy e q →
+      0 < D →
+        Face.vertexSize b r j m ≤ n →
+          Density.Degree.BlockLift d (Face.inputBits V) u t c →
+            Face.GradeRange a u t c →
+              Face.GradeReady s₀ B D n a d m i ρ →
+                0 < l →
+                  D₀ = Plaquette.Round.disk (2 * n * d) l s₀.slack →
+                    2 * (l + 1 + 1) < N →
+                      Face.GradePeriod n a d (Face.relativeCost n m) (2 * n * (d * N)) →
+                        Face.InputVolume f D₀ (2 * n * (d * N)) ρ i →
+                          ∀ (p : Face.Letters e (2 * n * (d * N)) I),
+                            GradeTrial s f d c D₀ (margin ρ) (Plaquette.Round.eastArc D₀)
+@Face.Setup.InstalledTail.grade_disks : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  {e : Extension G B} {s : Section e} {f : Family G} {M D j r k m n b d : ℕ} {pn : 0 < n} {v R : Site → G →* U}
+  {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  {α : Face.VertexPhase B} {u t : B → Density.Texture.Bits B} {c : B → B → Density.Texture.Bits B} [NeZero d]
+  {H : Face.Setup S q b C M} [Finite G],
+  H.InstalledTail α →
+    Central e → Admissible e f → Density.Degree.BlockLift d (Face.inputBits H.rule) u t c → GradeDisks s f d c
+@Face.Setup.InstalledTail.stably_of_measurements : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B]
+  [inst_2 : Fintype B] {e : Extension G B} {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n}
+  {v R : Site → G →* U} {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  {α : Face.VertexPhase B} {H : Face.Setup S q b C M} [Finite G],
+  H.InstalledTail α → Admissible e f → Central e → Vanishing s f → StablyOnsite e f
+sufficiency : Sufficiency
+atlas96 : Atlas96
+@vanishing_iff_stablyOnsite : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B]
+  {e : Extension G B}, Central e → ∀ (s : Section e) {f : Family G}, Admissible e f → (Vanishing s f ↔ StablyOnsite e f)
+'Onsiteability.Face.common_period' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.InputVolumes.grade' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.grade_room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.grade_ready' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.Uses.grade_trial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.grade_disks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.stably_of_measurements' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Onsiteability.sufficiency' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.atlas96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.vanishing_iff_stablyOnsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.31
+user 0.47
+sys 0.81
