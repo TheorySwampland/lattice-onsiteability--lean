@@ -1,0 +1,149 @@
+Checking Onsiteability/FourLayers at 2026-12-12T08:21:53Z
+real 1.65
+user 0.65
+sys 0.79
+Checking AuditFourLayers at 2026-12-12T08:21:55Z
+structure Onsiteability.Cut.BandLayout : Type
+number of parameters: 0
+fields:
+  Onsiteability.Cut.BandLayout.K : Region
+  Onsiteability.Cut.BandLayout.J : Region
+  Onsiteability.Cut.BandLayout.I : Region
+  Onsiteability.Cut.BandLayout.V : Region
+  Onsiteability.Cut.BandLayout.W : Region
+  Onsiteability.Cut.BandLayout.L : Region
+  Onsiteability.Cut.BandLayout.R : Region
+  Onsiteability.Cut.BandLayout.O : Region
+  Onsiteability.Cut.BandLayout.P : Region
+  Onsiteability.Cut.BandLayout.A : Region
+  Onsiteability.Cut.BandLayout.B : Region
+  Onsiteability.Cut.BandLayout.carrier : Cut.Block
+constructor:
+  Onsiteability.Cut.BandLayout.mk (K J I V W L R O P A B : Region) (carrier : Cut.Block) : Cut.BandLayout
+structure Onsiteability.Cut.BandLayout.Valid (d : Cut.BandLayout) (u : U) (S : Region) (n : Site → Region)
+  (arena : Set Site) (L r : ℕ) : Prop
+number of parameters: 7
+fields:
+  Onsiteability.Cut.BandLayout.Valid.from_left : Cut.Window u S d.K d.J d.I d.W d.L d.R d.O d.P
+  Onsiteability.Cut.BandLayout.Valid.from_right : Cut.Window u S d.J d.K d.I d.V d.R d.L d.P d.O
+  Onsiteability.Cut.BandLayout.Valid.split : d.I = d.V ⊔ d.W
+  Onsiteability.Cut.BandLayout.Valid.halves : Disjoint d.V d.W
+  Onsiteability.Cut.BandLayout.Valid.one : IndexOneAt S d.K d.J u
+  Onsiteability.Cut.BandLayout.Valid.fresh : Disjoint S (d.A ⊔ d.B)
+  Onsiteability.Cut.BandLayout.Valid.ab : Disjoint d.A d.B
+  Onsiteability.Cut.BandLayout.Valid.a : d.A.1.Nonempty
+  Onsiteability.Cut.BandLayout.Valid.b : d.B.1.Nonempty
+  Onsiteability.Cut.BandLayout.Valid.placed : d.full ≤ Finset.sup d.carrier n
+  Onsiteability.Cut.BandLayout.Valid.nonempty : Finset.Nonempty d.carrier
+  Onsiteability.Cut.BandLayout.Valid.inside : ↑d.carrier ⊆ arena
+  Onsiteability.Cut.BandLayout.Valid.diameter : Onsiteability.Small L r d.carrier
+constructor:
+  Onsiteability.Cut.BandLayout.Valid.mk {d : Cut.BandLayout} {u : U} {S : Region} {n : Site → Region} {arena : Set Site}
+    {L r : ℕ} (from_left : Cut.Window u S d.K d.J d.I d.W d.L d.R d.O d.P)
+    (from_right : Cut.Window u S d.J d.K d.I d.V d.R d.L d.P d.O) (split : d.I = d.V ⊔ d.W) (halves : Disjoint d.V d.W)
+    (one : IndexOneAt S d.K d.J u) (fresh : Disjoint S (d.A ⊔ d.B)) (ab : Disjoint d.A d.B) (a : d.A.1.Nonempty)
+    (b : d.B.1.Nonempty) (placed : d.full ≤ Finset.sup d.carrier n) (nonempty : Finset.Nonempty d.carrier)
+    (inside : ↑d.carrier ⊆ arena) (diameter : Onsiteability.Small L r d.carrier) : d.Valid u S n arena L r
+def Onsiteability.Cut.Window : U →
+  Region → Region → Region → Region → Region → Region → Region → Region → Region → Prop :=
+fun u S K J I W L R O P =>
+  K ≤ S ∧
+    I ≤ S ∧
+      W ≤ I ∧
+        ∃ M F A H U₀ T Z,
+          Cut.Segment u K M F A H U₀ T R L I P O ∧
+            J = W ⊔ Z ∧ Disjoint I Z ∧ Disjoint (I ⊔ Z) (H ⊔ M) ∧ Z ≤ S ∧ H ⊔ M ≤ S
+structure Onsiteability.Cut.Segment (u : U) (K M L A I O P R B J Q T : Region) : Prop
+number of parameters: 13
+fields:
+  Onsiteability.Cut.Segment.first : Cut.Band u L A I O P
+  Onsiteability.Cut.Segment.last : Cut.Band u R B J Q T
+  Onsiteability.Cut.Segment.endpoints : Disjoint I J
+  Onsiteability.Cut.Segment.middle : Disjoint (I ⊔ J) M
+  Onsiteability.Cut.Segment.input : Disjoint K (L ⊔ R)
+  Onsiteability.Cut.Segment.output : Disjoint (I ⊔ J ⊔ M) (O ⊔ Q)
+  Onsiteability.Cut.Segment.front : Carries u K (I ⊔ J ⊔ M)
+  Onsiteability.Cut.Segment.back : Carries u⁻¹ (I ⊔ J ⊔ M) (K ⊔ (L ⊔ R))
+constructor:
+  Onsiteability.Cut.Segment.mk {u : U} {K M L A I O P R B J Q T : Region} (first : Cut.Band u L A I O P)
+    (last : Cut.Band u R B J Q T) (endpoints : Disjoint I J) (middle : Disjoint (I ⊔ J) M) (input : Disjoint K (L ⊔ R))
+    (output : Disjoint (I ⊔ J ⊔ M) (O ⊔ Q)) (front : Carries u K (I ⊔ J ⊔ M))
+    (back : Carries u⁻¹ (I ⊔ J ⊔ M) (K ⊔ (L ⊔ R))) : Cut.Segment u K M L A I O P R B J Q T
+def Onsiteability.Cut.Between : (Site → Region) → Region → U → List Cut.BandLayout → Cut.Block → Prop :=
+fun n S u ds c =>
+  ∃ a ∈ ds,
+    ∃ b ∈ ds,
+      ∃ K M H,
+        Cut.Segment u K M a.L a.R a.I a.O a.P b.R b.L b.I b.P b.O ∧
+          K = a.W ⊔ b.V ⊔ M ∧ Finset.sup c n = K ⊔ (a.B ⊔ b.A ⊔ H) ∧ Disjoint S H ∧ Cut.Avoids ds (M ⊔ H)
+def Onsiteability.Cut.Spaced : List Cut.BandLayout → Prop :=
+fun ds => List.Pairwise (fun a b => Disjoint a.carrier b.carrier) ds
+def Onsiteability.Cut.Avoids : List Cut.BandLayout → Region → Prop :=
+fun ds R => ∀ d ∈ ds, Disjoint d.full R
+structure Onsiteability.Cut.Path (n : Site → Region) (L r : ℕ) (l : List Cut.Block) : Prop
+number of parameters: 4
+fields:
+  Onsiteability.Cut.Path.separate : List.Pairwise Disjoint l
+  Onsiteability.Cut.Path.chain : List.IsChain (fun a b => Onsiteability.Small L r (a ∪ b)) l
+  Onsiteability.Cut.Path.mode : ∀ a ∈ l, (Finset.sup a n).1.Nonempty
+  Onsiteability.Cut.Path.size : ∀ a ∈ l, Onsiteability.Small L r a
+constructor:
+  Onsiteability.Cut.Path.mk {n : Site → Region} {L r : ℕ} {l : List Cut.Block} (separate : List.Pairwise Disjoint l)
+    (chain : List.IsChain (fun a b => Onsiteability.Small L r (a ∪ b)) l) (mode : ∀ a ∈ l, (Finset.sup a n).1.Nonempty)
+    (size : ∀ a ∈ l, Onsiteability.Small L r a) : Cut.Path n L r l
+@Cut.first_layer : ∀ {u : U} {S : Region} {n : Site → Region} {arena : Set Site} {L r : ℕ} {ds : List Cut.BandLayout},
+  ↑u ∈ localAlg S →
+    Separated n →
+      Cut.Spaced ds →
+        (∀ d ∈ ds, d.Valid u S n arena L r) →
+          ∃ l,
+            ValidLayer n arena L r l ∧
+              (∀ g ∈ l, ∃ d ∈ ds, g.support = d.carrier) ∧
+                (∀ d ∈ ds, d.Aligned u (layerValue l)) ∧
+                  ∀ (M : Region), Cut.Avoids ds M → ∀ X ∈ localAlg M, (conjugate (layerValue l)) X = X
+@Cut.Between.normalizes : ∀ {n : Site → Region} {arena : Set Site} {L r : ℕ} {u w : U} {S : Region}
+  {ds : List Cut.BandLayout} {c : Cut.Block},
+  Cut.Between n S u ds c →
+    LocalEven S u →
+      (∀ d ∈ ds, d.Valid u S n arena L r) →
+        (∀ d ∈ ds, d.Aligned u w) →
+          (∀ (M : Region), Cut.Avoids ds M → ∀ X ∈ localAlg M, (conjugate w) X = X) →
+            Cut.Normalizes (w * u) (Finset.sup c n)
+@Cut.align_all : ∀ {n : Site → Region} {arena : Set Site} {L r : ℕ} {u : U} {S : Region} {ds : List Cut.BandLayout}
+  {l : List Cut.Block},
+  LocalEven S u →
+    Separated n →
+      Cut.Spaced ds →
+        (∀ d ∈ ds, d.Valid u S n arena L r) →
+          (∀ c ∈ l, Cut.Between n S u ds c) → ∃ g, ValidLayer n arena L r g ∧ Cut.Blockwise n l (layerValue g * u)
+@Cut.four_open : ∀ {n : Site → Region} {L r : ℕ} {u : U} {S : Region} {ds : List Cut.BandLayout} {a arena : Cut.Block}
+  {l : List Cut.Block},
+  Separated n →
+    LocalEven S u →
+      4 ≤ r →
+        Cut.Path n L r (a :: l) →
+          Cut.sites (a :: l) ⊆ arena →
+            Cut.Spaced ds →
+              (∀ d ∈ ds, d.Valid u S n (↑arena) L r) →
+                (∀ c ∈ l, Cut.Between n S u ds c) →
+                  ∃ C,
+                    List.length C = 4 ∧ ValidCircuit n (↑arena) L r C ∧ Cut.AgreesOn (value C) u ((Cut.sites l).sup n)
+@Cut.four_ring : ∀ {n : Site → Region} {L r : ℕ} {u : U} {S : Region} {ds : List Cut.BandLayout} {a : Cut.Block}
+  {l : List Cut.Block},
+  Separated n →
+    LocalEven S u →
+      4 ≤ r →
+        Cut.Path n L r (a :: l) →
+          S ≤ (Cut.sites (a :: l)).sup n →
+            Cut.Spaced ds →
+              (∀ d ∈ ds, d.Valid u S n (↑(Cut.sites (a :: l))) L r) →
+                (∀ c ∈ a :: l, Cut.Between n S u ds c) →
+                  ∃ C, List.length C = 4 ∧ ValidCircuit n (↑(Cut.sites (a :: l))) L r C ∧ value C = u
+'Onsiteability.Cut.first_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Between.normalizes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.align_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.four_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.four_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.39
+user 0.53
+sys 0.78

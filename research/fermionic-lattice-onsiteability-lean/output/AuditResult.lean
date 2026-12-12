@@ -152,3 +152,18 @@ open Onsiteability
 #print axioms Cut.factor_parity
 #print axioms Cut.align_pair
 #print axioms Cut.index_one_gate
+
+#check @Cut.Path.sweep
+#check @Cut.Path.open_strip
+#check @Cut.Path.ring
+#check @Cut.reverse_test
+#check @Cut.align_all
+#check @Cut.four_open
+#check @Cut.four_ring
+#print axioms Cut.Path.sweep
+#print axioms Cut.Path.open_strip
+#print axioms Cut.Path.ring
+#print axioms Cut.reverse_test
+#print axioms Cut.align_all
+#print axioms Cut.four_open
+#print axioms Cut.four_ring

@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T08:10:11Z
-real 1.36
-user 0.48
-sys 0.81
-Checking AuditResult at 2026-12-12T08:10:12Z
+Checking Onsiteability at 2026-12-12T08:22:10Z
+real 1.67
+user 0.53
+sys 0.94
+Checking AuditResult at 2026-12-12T08:22:12Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -503,6 +503,64 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.Cut.factor_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Cut.align_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Cut.index_one_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 1.51
-user 0.65
-sys 0.80
+@Cut.Path.sweep : ∀ {n : Site → Region} {L r : ℕ} {a : Cut.Block} {l : List Cut.Block} {v : U},
+  Cut.Path n L r (a :: l) →
+    Separated n →
+      Cut.Signs n l v →
+        ∃ s t,
+          ValidLayer n (↑(Cut.sites (a :: l))) L r s ∧
+            ValidLayer n (↑(Cut.sites l)) L r t ∧
+              Cut.Blockwise n (a :: l) (layerValue s * layerValue t) ∧ Cut.Matches n l v (layerValue s * layerValue t)
+@Cut.Path.open_strip : ∀ {n : Site → Region} {L r : ℕ} {a : Cut.Block} {l : List Cut.Block} {v : U},
+  Cut.Path n L r (a :: l) →
+    Separated n →
+      Cut.Preserves v →
+        Cut.Blockwise n l v →
+          ∃ s t g, Cut.Triple n (Cut.sites (a :: l)) L r s t g ∧ Cut.AgreesOn (value [s, t, g]) v ((Cut.sites l).sup n)
+@Cut.Path.ring : ∀ {n : Site → Region} {L r : ℕ} {a : Cut.Block} {l : List Cut.Block} {v : U},
+  Cut.Path n L r (a :: l) →
+    Separated n →
+      LocalEven ((Cut.sites (a :: l)).sup n) v →
+        Cut.Blockwise n (a :: l) v → ∃ s t g, Cut.Triple n (Cut.sites (a :: l)) L r s t g ∧ value [s, t, g] = v
+@Cut.reverse_test : ∀ {S K J : Region} {u : U},
+  ↑u ∈ localAlg S → K ≤ S → J ≤ S → (IndexOneAt S K J u ↔ IndexOneAt S K J u⁻¹)
+@Cut.align_all : ∀ {n : Site → Region} {arena : Set Site} {L r : ℕ} {u : U} {S : Region} {ds : List Cut.BandLayout}
+  {l : List Cut.Block},
+  LocalEven S u →
+    Separated n →
+      Cut.Spaced ds →
+        (∀ d ∈ ds, d.Valid u S n arena L r) →
+          (∀ c ∈ l, Cut.Between n S u ds c) → ∃ g, ValidLayer n arena L r g ∧ Cut.Blockwise n l (layerValue g * u)
+@Cut.four_open : ∀ {n : Site → Region} {L r : ℕ} {u : U} {S : Region} {ds : List Cut.BandLayout} {a arena : Cut.Block}
+  {l : List Cut.Block},
+  Separated n →
+    LocalEven S u →
+      4 ≤ r →
+        Cut.Path n L r (a :: l) →
+          Cut.sites (a :: l) ⊆ arena →
+            Cut.Spaced ds →
+              (∀ d ∈ ds, d.Valid u S n (↑arena) L r) →
+                (∀ c ∈ l, Cut.Between n S u ds c) →
+                  ∃ C,
+                    List.length C = 4 ∧ ValidCircuit n (↑arena) L r C ∧ Cut.AgreesOn (value C) u ((Cut.sites l).sup n)
+@Cut.four_ring : ∀ {n : Site → Region} {L r : ℕ} {u : U} {S : Region} {ds : List Cut.BandLayout} {a : Cut.Block}
+  {l : List Cut.Block},
+  Separated n →
+    LocalEven S u →
+      4 ≤ r →
+        Cut.Path n L r (a :: l) →
+          S ≤ (Cut.sites (a :: l)).sup n →
+            Cut.Spaced ds →
+              (∀ d ∈ ds, d.Valid u S n (↑(Cut.sites (a :: l))) L r) →
+                (∀ c ∈ a :: l, Cut.Between n S u ds c) →
+                  ∃ C, List.length C = 4 ∧ ValidCircuit n (↑(Cut.sites (a :: l))) L r C ∧ value C = u
+'Onsiteability.Cut.Path.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Path.open_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Path.ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.reverse_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.align_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.four_open' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.four_ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.69
+user 0.71
+sys 0.87

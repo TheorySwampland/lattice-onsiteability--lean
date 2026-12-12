@@ -100,3 +100,7 @@
 ## 单切口的偶实现
 
 07:54–08:11 UTC。核对 Mathlib 的复矩阵及 C* 自同构相关声明和 GDM 的 [ApproxUnitaryEquiv](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/OperatorAlgebraClassification/Kirchberg/ApproxUnitaryEquiv.lean) 题录，未检得此有限分次带的精确偶门。继续使用已移植的极小中心角与单矩阵块定理、工程中源于 PaperLib 的局域矩阵单位、Mathlib 的星代数等价与特征指数取根。未引入近似共轭公理或把代数同构视为已给定的物理门。
+
+## 块路径和偶门调度
+
+08:12–08:22 UTC。接用已核 PaperLib 分块结果和 Mathlib 的 `List.IsChain`、`List.Pairwise`、`Finset.sup_union`。本单元早先的 `Route.pair_layers` 以相邻边反序取伴随；这里用同样的排层方式处理任意翻转模式，每步保留块上的宇称符号。TNLean 的普通自旋链路径未涉及奇块实现子的分次符号。

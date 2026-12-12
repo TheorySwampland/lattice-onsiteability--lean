@@ -155,3 +155,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## First normalization layer · 首层正规化
 
 [Cut, index-one construction](../input/supplement/cut.md) maps to [Cut.index_one_gate](Onsiteability/CutAlign.lean). The Lean proof uses an ordinary alignment and two parity switches to implement an even gate after adding the two auxiliary regions. [Detailed proof](Cut.md#first-layer--指标一的单切口偶门) and [audit](../work/check/alignment.log) distinguish the ordinary intertwiner from the final physical gate. 单带结论同时使用并送对两个原支撑因子。
+
+## Uniform circuit · 有限边正规形
+
+[Cut from (10) to the four-layer construction](../input/supplement/cut.md) maps to [BlockSign](Onsiteability/BlockSign.lean), [PairCorrection](Onsiteability/PairCorrection.lean), [ParitySweep](Onsiteability/ParitySweep.lean), [ThreeLayers](Onsiteability/ThreeLayers.lean) and [FourLayers](Onsiteability/FourLayers.lean). [Between](Onsiteability/Between.lean) derives block preservation using the same layer at all boundaries. [Hypotheses and implementation](Cut.md#four-layers--有限开边和整圈) and [audit](../work/check/four-layers.log). 已构造四层偶电路。开边忽略首个缓冲块，整圈保留酉的整体相位。直径界和实际布局仍是几何条件。

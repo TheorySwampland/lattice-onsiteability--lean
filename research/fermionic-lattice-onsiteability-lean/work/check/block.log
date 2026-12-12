@@ -1,0 +1,95 @@
+Checking Onsiteability/ReverseTest at 2026-12-12T08:19:25Z
+real 2.42
+user 1.15
+sys 0.89
+Checking AuditBlock at 2026-12-12T08:19:28Z
+structure Onsiteability.Cut.Path (n : Site → Region) (L r : ℕ) (l : List Cut.Block) : Prop
+number of parameters: 4
+fields:
+  Onsiteability.Cut.Path.separate : List.Pairwise Disjoint l
+  Onsiteability.Cut.Path.chain : List.IsChain (fun a b => Onsiteability.Small L r (a ∪ b)) l
+  Onsiteability.Cut.Path.mode : ∀ a ∈ l, (Finset.sup a n).1.Nonempty
+  Onsiteability.Cut.Path.size : ∀ a ∈ l, Onsiteability.Small L r a
+constructor:
+  Onsiteability.Cut.Path.mk {n : Site → Region} {L r : ℕ} {l : List Cut.Block} (separate : List.Pairwise Disjoint l)
+    (chain : List.IsChain (fun a b => Onsiteability.Small L r (a ∪ b)) l) (mode : ∀ a ∈ l, (Finset.sup a n).1.Nonempty)
+    (size : ∀ a ∈ l, Onsiteability.Small L r a) : Cut.Path n L r l
+def Onsiteability.Cut.Blockwise : (Site → Region) → List Cut.Block → U → Prop :=
+fun n l v => ∀ b ∈ l, Cut.Normalizes v (Finset.sup b n)
+def Onsiteability.Cut.Triple : (Site → Region) → Cut.Block → ℕ → ℕ → Layer → Layer → Layer → Prop :=
+fun n S L r s t g => ValidLayer n (↑S) L r s ∧ ValidLayer n (↑S) L r t ∧ ValidLayer n (↑S) L r g
+@Cut.Normalizes.sign : ∀ {u : U} {R : Region}, Cut.Normalizes u R → Cut.Preserves u → Cut.ParitySign u R
+@Cut.Normalizes.inner_even : ∀ {u : U} {R : Region},
+  Cut.Normalizes u R →
+    (conjugate u) ↑(regionParity R) = ↑(regionParity R) →
+      ∃ t, LocalEven R t ∧ ∀ X ∈ localAlg R, (conjugate t) X = (conjugate u) X
+@Cut.bond_choice : ∀ {A B : Region} {u v : U},
+  Disjoint A B →
+    A.1.Nonempty →
+      B.1.Nonempty →
+        Cut.ParitySign u B →
+          Cut.ParitySign v B →
+            ∃ t,
+              LocalEven (A ⊔ B) t ∧
+                Cut.Normalizes t A ∧
+                  Cut.Normalizes t B ∧ (conjugate (t * u)) ↑(regionParity B) = (conjugate v) ↑(regionParity B)
+@Cut.Path.sweep : ∀ {n : Site → Region} {L r : ℕ} {a : Cut.Block} {l : List Cut.Block} {v : U},
+  Cut.Path n L r (a :: l) →
+    Separated n →
+      Cut.Signs n l v →
+        ∃ s t,
+          ValidLayer n (↑(Cut.sites (a :: l))) L r s ∧
+            ValidLayer n (↑(Cut.sites l)) L r t ∧
+              Cut.Blockwise n (a :: l) (layerValue s * layerValue t) ∧ Cut.Matches n l v (layerValue s * layerValue t)
+@Cut.Path.block_layer : ∀ {n : Site → Region} {L r : ℕ} {l : List Cut.Block} {v : U},
+  Cut.Path n L r l →
+    Separated n →
+      Cut.Blockwise n l v →
+        Cut.FixesParity n l v →
+          ∃ g, ValidLayer n (↑(Cut.sites l)) L r g ∧ ∀ c ∈ l, Cut.AgreesOn (layerValue g) v (Finset.sup c n)
+@Cut.close_parity : ∀ {n : Site → Region} {L r : ℕ} {a : Cut.Block} {l : List Cut.Block} {u v : U},
+  Cut.Path n L r (a :: l) →
+    Separated n →
+      LocalEven ((Cut.sites (a :: l)).sup n) u →
+        LocalEven ((Cut.sites (a :: l)).sup n) v → Cut.Matches n l v u → Cut.Matches n (a :: l) v u
+@Cut.Path.open_strip : ∀ {n : Site → Region} {L r : ℕ} {a : Cut.Block} {l : List Cut.Block} {v : U},
+  Cut.Path n L r (a :: l) →
+    Separated n →
+      Cut.Preserves v →
+        Cut.Blockwise n l v →
+          ∃ s t g, Cut.Triple n (Cut.sites (a :: l)) L r s t g ∧ Cut.AgreesOn (value [s, t, g]) v ((Cut.sites l).sup n)
+@Cut.Path.ring : ∀ {n : Site → Region} {L r : ℕ} {a : Cut.Block} {l : List Cut.Block} {v : U},
+  Cut.Path n L r (a :: l) →
+    Separated n →
+      LocalEven ((Cut.sites (a :: l)).sup n) v →
+        Cut.Blockwise n (a :: l) v → ∃ s t g, Cut.Triple n (Cut.sites (a :: l)) L r s t g ∧ value [s, t, g] = v
+@Cut.reverse_test : ∀ {S K J : Region} {u : U},
+  ↑u ∈ localAlg S → K ≤ S → J ≤ S → (IndexOneAt S K J u ↔ IndexOneAt S K J u⁻¹)
+@Cut.direct_gate : ∀ {S K J : Region} {u : U} {I V W L R O P A B : Region},
+  ↑u ∈ localAlg S →
+    Cut.Window u S K J I W L R O P →
+      Cut.Window u S J K I V R L P O →
+        I = V ⊔ W →
+          Disjoint V W →
+            IndexOneAt S K J u →
+              Disjoint I A →
+                Disjoint (I ⊔ A) B →
+                  A.1.Nonempty →
+                    B.1.Nonempty →
+                      ∃ z,
+                        LocalEven (I ⊔ A ⊔ B) z ∧
+                          Cut.image z (Cut.edge u L I O ⊔ localAlg A) = localAlg (V ⊔ A) ∧
+                            Cut.image z (Cut.edge u R I P ⊔ localAlg B) = localAlg (W ⊔ B)
+'Onsiteability.Cut.Normalizes.sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Normalizes.inner_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.bond_choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Path.sweep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Path.block_layer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.close_parity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Path.open_strip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.Path.ring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.reverse_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.direct_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.36
+user 0.49
+sys 0.85

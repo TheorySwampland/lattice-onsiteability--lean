@@ -96,3 +96,20 @@ Here $X,Y$ are the two support algebras of the original band. The hypotheses all
 4. With Majoranas $a\in A_A$ and $b\in A_B$, [ParitySwitch](Onsiteability/ParitySwitch.lean) uses $S(p,a)$ inside the joint factor and $S(P_I p,pP_A b)$ in its ordinary commutant. Their composite preserves the joint factor and sends $P_I P_A P_B$ to $P_A P_B$. Do this on the source and target. [ParityBalance](Onsiteability/ParityBalance.lean) composes the inverse target change, the spectator transport, and the source change. The resulting single gate fixes total parity. Uniqueness of graded commutants forces the right factor equation too.
 
 中间换基算符可以没有确定宇称。真正用作门的只有最终复合酉，它是偶的，且同一扇门同时校正两侧。[审计](../work/check/alignment.log)列出实际类型、额外模式假设及传递公理。这一步尚未给出整圈或开边的分层电路。
+
+## Four layers · 有限开边和整圈
+
+[Cut.four_open and Cut.four_ring](Onsiteability/FourLayers.lean) produce a circuit of length exactly four with even gates, using the original `ValidCircuit`. These results take the following data. See the [unfolded audit](../work/check/four-layers.log) for the full types.
+
+* An even unitary $u$ supported in the original region $S$ inside a separated physical placement. The enlarged net $n$ and a path of disjoint site blocks are specified. Each block has a mode. Each single block and each union of consecutive blocks has gate diameter at most $r$, with $r\geq4$.
+* [BandLayout.Valid](Onsiteability/BandLayout.lean) for the selected cuts. Both windows are tested on the same $u$. The measured index is one at each selected cut. At each cut two fresh regions with at least one mode each are placed in the gate carrier. The carriers are small and pairwise disjoint.
+* [Between](Onsiteability/Between.lean) for each block being implemented. This is the geometric coverage of its old input and new registers, the segment light cones, and separation of the middle from all chosen gates. It places no condition on the existence of a gate or on block preservation after conjugation.
+
+[ReverseTest](Onsiteability/ReverseTest.lean) shows that testing one is unchanged when the inverse unitary is tested in the same windows. Thus the alignment gates may be taken for the direct action of $u$. [AlignLayer](Onsiteability/AlignLayer.lean) and [Between.normalizes](Onsiteability/Between.lean) produce one disjoint layer $W$ for which $Wu$ preserves each required full block algebra.
+
+The proof of the last three layers implements the parity correction in (10) without multiplying odd block implementers. [BlockSign](Onsiteability/BlockSign.lean) first obtains the possible signs on block parity. [PairCorrection](Onsiteability/PairCorrection.lean) and [ParitySweep](Onsiteability/ParitySweep.lean) construct two layers $B$ of neighboring bilinears or identities with the prescribed signs away from the first block. Reversing the two layers and taking adjoints in the induction frees an adjacent pair. A sign on a parity operator is its own inverse. Then $B^{-1}Wu$ fixes each required block parity, so [BlockLayer](Onsiteability/BlockLayer.lean) supplies a single layer $T$ of even block implementers. The output circuit is $W^{-1}BT$.
+
+* On an open strip the first block is a buffer. The conjugation agrees with $u$ on the entire algebra of the union of the remaining blocks, including odd inputs. There is no claim about the action on the buffer.
+* On a ring, global parity forces the last sign. [CloseParity](Onsiteability/CloseParity.lean) and [ThreeLayers](Onsiteability/ThreeLayers.lean) absorb the remaining scalar in the final layer. The circuit equals $u$ as an operator, with identity on the added factors.
+
+[末三层审计](../work/check/block.log)列出端点处理。层数不依赖切口数。这里以实际物理门径为输入，并未假定相邻列的物理直径自动有界。尚需从题面的圆环和有限边逐项提供几何条件、可用辅助模式及许可的真表示。
