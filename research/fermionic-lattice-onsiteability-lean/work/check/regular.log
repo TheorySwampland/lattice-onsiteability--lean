@@ -1,0 +1,86 @@
+Checking Onsiteability/Regular at 2026-12-12T04:37:08Z
+real 8.55
+user 2.94
+sys 1.11
+Checking Onsiteability/Reference at 2026-12-12T04:38:38Z
+real 10.16
+user 3.61
+sys 1.16
+Checking Onsiteability/Padding at 2026-12-12T04:38:49Z
+real 2.25
+user 0.83
+sys 0.92
+Checking AuditRegular at 2026-12-12T04:39:39Z
+@multiplier_mul : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e),
+  Central e → ∀ (g h : G) (b : B), multiplier s (g * h) b = multiplier s g (e.rightHom h * b) * multiplier s h b
+@relative_covariance : ∀ {G B A : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Group A] {e : Extension G B}
+  (s : Section e),
+  Central e →
+    ∀ (V R : G →* A),
+      V (parity e) = R (parity e) →
+        ∀ (g : G) (b : B), relative s V R (e.rightHom g * b) = V g * relative s V R b * (R g)⁻¹
+@primitive_covariance : ∀ {G B A X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Group A] {e : Extension G B}
+  (s : Section e) [inst_3 : MulAction B X] (V : G →* A) (S : G → X → A) (base : X → B),
+  (∀ (g : B) (x : X), base (g • x) = g * base x) →
+    (∀ (g h : G) (x : X), S g (e.rightHom h • x) * act (V g) (S h x) = S (g * h) x) →
+      (∀ (t : Bit) (g : G) (x : X), S (e.inl t * g) x = S g x) →
+        ∀ (g : G) (x : X), primitive s S base (e.rightHom g • x) = S g x * act (V g) (primitive s S base x)
+@finite_positive_character : ∀ {G : Type} [inst : Group G] [Finite G] (d : G → ℝ),
+  (∀ (g : G), 0 < d g) → d 1 = 1 → (∀ (g h : G), d (g * h) = d g * d h) → ∀ (g : G), d g = 1
+@MatrixFactor.column_unitary : ∀ {ι : Type} [inst : Fintype ι] [inst_1 : DecidableEq ι] {S : StarSubalgebra ℂ Op}
+  (m : MatrixFactor S ι) (τ : Equiv.Perm ι) (v : ι → U), (∀ (i : ι), ↑(v i) ∈ S) → m.column (⇑τ) v ∈ unitary Op
+even_ray : ∀ (R : Region), ∃ P, EvenRay R P
+@regularRep_val : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : DecidableEq B]
+  {e : Extension G B} (s : Section e) (he : Central e) {R : Region} (m : MatrixFactor (localAlg R) B) (g : G),
+  ↑((regularRep s m he) g) = m.column (fun b => e.rightHom g * b) fun b => (kernelRep R) (multiplier s g b)
+@regularRep_onsite : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : DecidableEq B]
+  {e : Extension G B} (s : Section e) (he : Central e) {R : Region} {x : Address} (hx : x ∉ R.2)
+  (σ : B ≃ Fin (level x + 1)), Onsite e (R ⊔ (∅, {x})) (regularRep s (labelFactor hx σ) he)
+@regularRep_reference : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] [inst_3 : DecidableEq B]
+  {e : Extension G B} (s : Section e) (he : Central e) {R : Region} {x : Address} (hx : x ∉ R.2)
+  (σ : B ≃ Fin (level x + 1)), Reference e (R ⊔ (∅, {x})) (regularRep s (labelFactor hx σ) he)
+@has_regular_padding : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B},
+  Central e →
+    ∃ d,
+      d + 1 = Nat.card B ∧
+        ∀ (R : Region) (x : Address),
+          level x = d → x ∉ R.2 → ∃ V, Onsite e (R ⊔ (∅, {x})) V ∧ Reference e (R ⊔ (∅, {x})) V
+@defect_pad_disjoint : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e)
+  {R S : Region},
+  Disjoint R S →
+    ∀ {D : B → U},
+      (∀ (b : B), LocalEven R (D b)) →
+        ∀ {V : G →* U},
+          Onsite e S V →
+            ∀ (g h : B), defect s (regionParity (R ⊔ S)) (padLift s D V) g h = defect s (regionParity R) D g h
+@defect_change : ∀ {G B A : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Group A] {e : Extension G B}
+  (s : Section e) (P : A) (D C : B → A),
+  (∀ (g : B), Commute P (C g)) →
+    ∀ (g h : B), defect s P (fun b => C b * D b) g h = C g * act (D g) (C h) * defect s P D g h * (C (g * h))⁻¹
+@interval_pad : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e) {R S : Region},
+  Disjoint R S →
+    ∀ {D : B → U} {O L : B → B → U} {Γ : B → B → B → U} {V : G →* U},
+      Onsite e S V →
+        (∀ (g : B), LocalEven R (D g)) →
+          (∀ (g h : B), LocalEven R (O g h)) →
+            (∀ (g h : B), LocalEven R (L g h)) →
+              (∀ (g h k : B), LocalEven R (Γ g h k)) →
+                gamma (padLift s D V) O = gamma D O ∧
+                  delta (padLift s D V) O L = delta D O L ∧
+                    delta (padLift s D V) O O = delta D O O ∧ nu (padLift s D V) O L Γ = nu D O L Γ
+'Onsiteability.multiplier_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.relative_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.primitive_covariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.finite_positive_character' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.MatrixFactor.column_unitary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.even_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.regularRep_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.regularRep_onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.regularRep_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.has_regular_padding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.defect_pad_disjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.defect_change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.interval_pad' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.12
+user 0.60
+sys 0.99

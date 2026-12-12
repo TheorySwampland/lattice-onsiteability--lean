@@ -1,4 +1,4 @@
-Checking AuditProof at 2026-12-12T03:31:01Z
+Checking AuditProof at 2026-12-12T04:39:41Z
 @honest_boundary : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e) (F : Family G)
   (D : Disk) (r : ℕ) (d : Cut) (V : G →* U), V (parity e) = d.P D r F.cell → (honestCut s d V).BoundaryValid D r F s
 @honest_interval : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e) (c : Cell)
@@ -14,13 +14,13 @@ fun {G B} [Group G] [Group B] e F =>
             d.Valid D r ∧
               V (parity e) = d.P D r F.cell ∧
                 ∀ (g : G),
-                  Implemented (d.net D r F.cell) (↑d.inside) 0 r (V g) ∧
+                  DiskQCA (d.net D r F.cell) d.inside r (V g) ∧
                     ∀ X ∈ localAlg ((D.core r).sup F.cell.net), PlaneValue F g X ((conjugate (V g)) X)
 @vanishing_of_exact_disks : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (s : Section e)
   (F : Family G), HasExactDisks e F → Vanishing s F
 'Onsiteability.honest_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.honest_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.vanishing_of_exact_disks' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 23.12
-user 0.86
-sys 2.73
+real 2.18
+user 0.56
+sys 0.92

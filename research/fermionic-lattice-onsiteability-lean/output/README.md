@@ -18,6 +18,8 @@ lake env lean AuditStatement.lean
 lake env lean AuditFoundation.lean
 lake env lean AuditNecessity.lean
 lake env lean AuditScalar.lean
+lake env lean AuditRegular.lean
+lake env lean AuditDescent.lean
 shasum -a 256 -c PaperLib/SHA256
 ```
 

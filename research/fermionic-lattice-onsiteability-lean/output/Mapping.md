@@ -25,3 +25,13 @@
 ## Open direction · 待证方向
 
 The [local sewing argument](../input/manuscript/work/local-sewing-route.md) still needs a passage from round disks to square faces, a finite-edge theorem with bounds fixed before the face scale, and comparison on a common padded graded system. The [scalar-density derivation](../input/manuscript/work/constructive-route.md) concerns a fixed periodic local density. It requires a separate argument connecting the original witness to its strong class. 上述精确相位恢复不产生所需共轭电路，不能据此推出充分性。
+
+## Local reference · 局部参照
+
+* [Allowed ancillary representation](../input/manuscript/work/constructive-route.md#allowed-ancillary-representation) maps to [regularRep](Onsiteability/Regular.lean), [even_ray](Onsiteability/Ray.lean) and [has_regular_padding](Onsiteability/Reference.lean). A single bosonic quotient register suffices in the construction. The action on a given input label applies the true parity of the entire old region with the exponent from `multiplier`. The even reference is a rank-one projection fixed by left multiplication. 选择一粒费米模式即得分次正则版本，空区域给出普通玻色正则版本。
+* [Relative absorption and the free-label step](../input/manuscript/work/local-sewing-route.md#explicit-edge-primitive) use [relative_covariance, primitive_covariance](Onsiteability/Transport.lean) and the exact [controlled multiplication rule](Onsiteability/Column.lean). These identities alone give no bound on the label support. `finite_positive_character` requires positivity and a multiplicative law. It supplies no index theorem.
+* [Comparison lemma](../input/manuscript/work/constructive-route.md#comparison-lemma) maps to [defect_pad_disjoint, defect_change, interval_pad](Onsiteability/Padding.lean). Changing the effective parity requires an honest complementary action. For such a disjoint addition, the old defect and all operator expressions using the same interval data are unchanged. 尚缺几何拼接、重叠指标稳定性与一般区间传送。[Audit](../work/check/regular.log)
+
+## Phase density · 固定相位密度
+
+[Scalar descent](../input/manuscript/work/constructive-route.md#local-phase-module) uses [d₀–d₃, weakPrimitive_spec](Onsiteability/Cochain.lean), [exact₁–exact₃](Onsiteability/Density.lean), [descend](Onsiteability/Descent.lean) and [periodic_primitive](Onsiteability/ScalarDescent.lean). The formula takes the phase on the input label. A free quotient coordinate selects one point in each orbit. All selected functions depend on finitely many sites. The last group argument is summed to absorb the two weak terms after blocking by the group order. `Lifts` and `StrongZero` document the prescribed strong representative and its constant primitive. 这是给定同一强类消失证据后的周期标量结论，尚无从任意盘见证到此条件的证明。[Audit](../work/check/descent.log)

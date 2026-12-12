@@ -43,3 +43,11 @@
 ## 支撑与精确相位
 
 04:18–04:22。MatrixFactor、Support、Character、ScalarLift 新增 566 行，已编译主源码累计 4,214 行。[独立核验](check/scalar.log)中 7 个声明仅依赖标准三公理。已证 `supported_iff`，所用操作支撑等价于指定有限局域代数中的偶酉。已证 `scalar_lift`，在给定整套共轭作用后恢复每个相容有限体积的精确酉等式。该定理保留原辅助表示和电路，允许在一个目标块吸收特征标。它与从固定周期标量密度的强类消失构造电路是两个不同结论。后者待证。见[双语映射](../output/Mapping.md)。已阅读本机 research-discussion 的 `zoo/lean/review/onsite-update.md`。
+
+## 分次辅助表示与补齐
+
+04:26–04:39。Transport、Column、Regular、Ray、Reference、Padding 共 771 行已编译。核验 13 个声明的[完整类型与传递公理](check/regular.log)，均只需标准三项。对任意原区域，只增加一个维数为商群阶的玻色寄存器，用截面乘子控制该区域的全宇称并移动寄存器标签，已构造偶真表示与极小偶不变投影。包含空区域、含一个原模式的分次正则作用及更多模式。补入与旧酉分离的真表示时，`defect_pad_disjoint` 保留原缺陷，`interval_pad` 同时保留式 (45)、左与总式 (60) 和式 (57)。这是算符层的结论。未由此证明扩充下的指标相等或有限边电路正规形。另已刷新[真盘条件引理的类型](check/exact-disk.log)，现为盘 QCA 版本。
+
+## 固定周期标量下降
+
+04:35–04:39。Cochain、Density、Descent、ScalarDescent 共 569 行，已编译主源码累计 5,554 行。[核验](check/descent.log)中 7 个声明仅依赖标准三公理。对有一个自由坐标的字母表，在加法交换群上证明 `Density.periodic_primitive`。前提是固定的密度、其两步 `Lifts` 与同一次提升的 `StrongZero`。原像是一个有限支撑规则，按商群阶固定分块后，其作用前后之差对每一个相容环面给出原密度之和。尚需实际电路实现。此处未证明任意密度都有提升、强类的选择无关性或其与题面消失见证的关系。

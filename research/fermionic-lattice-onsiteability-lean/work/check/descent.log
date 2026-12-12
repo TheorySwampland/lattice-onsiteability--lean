@@ -1,0 +1,77 @@
+Checking Onsiteability/Density at 2026-12-12T04:36:26Z
+real 2.44
+user 0.95
+sys 0.56
+Checking Onsiteability/Descent at 2026-12-12T04:36:28Z
+real 1.59
+user 0.58
+sys 0.59
+Checking Onsiteability/ScalarDescent at 2026-12-12T04:37:06Z
+real 1.69
+user 0.68
+sys 0.57
+Checking AuditDescent at 2026-12-12T04:38:51Z
+def Onsiteability.Density.Lifts : {L A G : Type} →
+  [inst : AddCommGroup A] →
+    [inst_1 : Group G] →
+      [MulAction G L] → (G → Rule L A) → (G → G → Rule L A) → (G → G → Rule L A) → (G → G → G → Rule L A) → Prop :=
+fun {L A G} [AddCommGroup A] [Group G] [MulAction G L] d a b c =>
+  (∀ (g h : G), d₁ pull d g h = div (move ex) (move ey) (a g h) (b g h)) ∧
+    ∀ (g h k : G),
+      ∃ r s,
+        d₂ pull a g h k + (move ey - 1) (c g h k) = (const L) r ∧
+          d₂ pull b g h k - (move ex - 1) (c g h k) = (const L) s
+def Onsiteability.Density.StrongZero : {L A G : Type} →
+  [inst : AddCommGroup A] → [inst_1 : Group G] → [MulAction G L] → (G → G → G → Rule L A) → Prop :=
+fun {L A G} [AddCommGroup A] [Group G] [MulAction G L] c =>
+  ∃ t, ∀ (g h k l : G), d₃ pull c g h k l = d₃ pull (fun i j w => (const L) (t i j w)) g h k l
+@exact₁ : ∀ {L A G : Type} [inst : AddCommGroup A] [inst_1 : Group G] [inst_2 : MulAction G L] (q : L → G),
+  (∀ (g : G) (a : L), q (g • a) = g * q a) →
+    ∀ [Fintype G] (d : G → Rule L A), (∀ (g h : G), d₁ pull d g h = 0) → ∃ f, ∀ (g : G), d₀ pull f g = d g
+@exact₂ : ∀ {L A G : Type} [inst : AddCommGroup A] [inst_1 : Group G] [inst_2 : MulAction G L] (q : L → G),
+  (∀ (g : G) (a : L), q (g • a) = g * q a) →
+    ∀ [Fintype G] (a : G → G → Rule L A), (∀ (g h k : G), d₂ pull a g h k = 0) → ∃ u, ∀ (g h : G), d₁ pull u g h = a g h
+@exact₃ : ∀ {L A G : Type} [inst : AddCommGroup A] [inst_1 : Group G] [inst_2 : MulAction G L] (q : L → G),
+  (∀ (g : G) (a : L), q (g • a) = g * q a) →
+    ∀ [Fintype G] (b : G → G → G → Rule L A),
+      (∀ (g h k l : G), d₃ pull b g h k l = 0) → ∃ a, ∀ (g h k : G), d₂ pull a g h k = b g h k
+@weakPrimitive_spec : ∀ {G M : Type} [inst : Group G] [inst_1 : AddCommGroup M] (ρ : G → End M) [inst_2 : Fintype G]
+  {w : G → G → G → M},
+  (∀ (g h k l : G), d₃ ρ w g h k l = 0) →
+    (∀ (t g h k : G), (ρ t) (w g h k) = w g h k) →
+      ∀ (g h k : G), d₂ ρ (weakPrimitive w) g h k = Fintype.card G • w g h k
+@local_descent : ∀ {L A G : Type} [inst : AddCommGroup A] [inst_1 : Group G] [inst_2 : MulAction G L]
+  [inst_3 : Fintype G] (q : L → G),
+  (∀ (g : G) (a : L), q (g • a) = g * q a) →
+    ∀ {d : G → Rule L A} {a b : G → G → Rule L A} {c : G → G → G → Rule L A},
+      Lifts d a b c →
+        StrongZero c →
+          have N := Fintype.card G;
+          ∃ f u v,
+            ∀ (g : G), (square (move ex) (move ey) N) (d g) = d₀ pull f g + div (move ex ^ N) (move ey ^ N) (u g) (v g)
+@telescope : ∀ {L A : Type} [inst : AddCommGroup A] (N n : ℕ) {x : Config L},
+  Periodic (N * n) x →
+    ∀ (a b : Rule L A),
+      have X := move ex ^ N;
+      have Y := move ey ^ N;
+      (evaluate x) ((square X Y n) (div X Y a b)) = 0
+@periodic_primitive : ∀ {L A G : Type} [inst : AddCommGroup A] [inst_1 : Group G] [inst_2 : MulAction G L]
+  [inst_3 : Fintype G] (q : L → G),
+  (∀ (g : G) (a : L), q (g • a) = g * q a) →
+    ∀ {d : G → Rule L A} {a b : G → G → Rule L A} {c : G → G → G → Rule L A},
+      Lifts d a b c →
+        StrongZero c →
+          have N := Fintype.card G;
+          ∃ f,
+            ∀ (n : ℕ) (x : Config L),
+              Periodic (N * n) x → ∀ (g : G), total (N * n) x (d g) = blocked N n (g • x) f - blocked N n x f
+'Onsiteability.Density.exact₁' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.exact₂' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.exact₃' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.weakPrimitive_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.local_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.periodic_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.46
+user 0.38
+sys 0.53
