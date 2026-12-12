@@ -40,6 +40,7 @@ import Onsiteability.CommonCutCriterion
 import Onsiteability.ArcCorrection
 import Onsiteability.IndependentArc
 import Onsiteability.UniversalMeasurement
+import Onsiteability.SquareTable
 
 /-!
 # Atlas 96, periodic fermionic onsiteability

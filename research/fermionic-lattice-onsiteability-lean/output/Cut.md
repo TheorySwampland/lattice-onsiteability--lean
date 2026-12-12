@@ -187,3 +187,14 @@ $$
 [Uniqueness](Onsiteability/FlowPrimitive.lean) follows because the quotient of two positive solutions is a character of a finite group.
 
 对应[面补稿式 (4)、(6)](../input/supplement/face.md#原型的取得)。`ρ` 是该文正向指标的平方表。其正性和两种数值形式直接由分次代数推出。此处仅固定一张圆盘的物理截断，尚未把不同半径和方形面的指标对齐。
+
+## Square table · 从一个真圆盘到所有足够大的方形
+
+[DiskTable.square_table](Onsiteability/SquareTable.lean) proves (5)–(6) with one pair of tables chosen before the face size. For the uniform boundary width $r$, put $k=100(r+1)^2$. Take a single disk with integer radius $n_0=8(100k)^2$ and center $(0,-n_0-1/2)$. The squares are the actual half-open lattice sets $[-n,n)\times[-2n,0)$ for every $n\ge n_0$. Their side length $2n$ can be chosen divisible by the microscopic period. Their lifted boundary coordinate is $n\arg(x+i(y+n+1/2))$ modulo $2\pi n$. Only the coordinate is circular. The support and all gates are on the true square.
+
+1. [TangentAngle](Onsiteability/TangentAngle.lean) and [TangentColumn](Onsiteability/TangentColumn.lean) bound the signed arclength error from $-x$ by strictly less than half a lattice spacing, for the lifts needed inside the window. [TangentStrip](Onsiteability/TangentStrip.lean) and [SquareFrame](Onsiteability/SquareFrame.lean) identify each active band in the top box as exactly $-r\le y<0$.
+2. [FlatWindow](Onsiteability/FlatWindow.lean) places the measured cut half a unit past the top ray. All four regions of the squared dimension ratio agree literally as sets of addresses. This handles endpoint inclusion without a generic-position assumption.
+3. [DefectCutoff](Onsiteability/DefectCutoff.lean) keeps the full parity factor in the ordered product. [DefectMatch](Onsiteability/DefectMatch.lean) proves equality of the actual defect actions on a common input window, including odd inputs, from agreement in a finite light cone. [WindowMatch](Onsiteability/WindowMatch.lean) applies this at the tangent point without rotating the periodic input.
+4. [SquareSupport](Onsiteability/SquareSupport.lean) uses a separate enclosing disk to fix the entire deep square algebra. It proves support on the frame and two-way propagation there. [SquareFlow](Onsiteability/SquareFlow.lean) moves from the top measurement to every cut of the frame. Both table values $j(g,h)$ and $\rho(g)$ are squared indices. The single disk determines them before any square is chosen. Only the threshold for the compatible ambient torus may depend on the face.
+
+该结论只读原始物理门的实际截断。没有由支撑适配电路的存在性代替区域比较。所证偶数边长子列可任取大到满足周期整除。尚需用表值构造载体和面酉，完成开边和顶点处理。[专项核验](../work/check/square-table-audit.log)。

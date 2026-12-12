@@ -342,3 +342,24 @@ open Onsiteability
 #print axioms vanishing_iff_independent_arc
 #print axioms vanishing_iff_independent_correction
 #print axioms Vanishing.measurements
+
+#check @CircleNet.Range.uniform
+#check @CircleNet.Range.oriented
+#check @positive_primitive_unique
+#check @Restriction.plain_primitive
+#check @Admissible.disk_table
+#check @Vanishing.disk_table
+#check @Tangent.top_match
+#check @Tangent.all_cuts
+#check @DiskTable.square_table
+#check @Vanishing.square_table
+#print axioms CircleNet.Range.uniform
+#print axioms CircleNet.Range.oriented
+#print axioms positive_primitive_unique
+#print axioms Restriction.plain_primitive
+#print axioms Admissible.disk_table
+#print axioms Vanishing.disk_table
+#print axioms Tangent.top_match
+#print axioms Tangent.all_cuts
+#print axioms DiskTable.square_table
+#print axioms Vanishing.square_table

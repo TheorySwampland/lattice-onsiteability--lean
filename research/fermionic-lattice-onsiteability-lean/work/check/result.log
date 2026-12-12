@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T11:28:59Z
-real 1.58
-user 0.51
-sys 0.90
-Checking AuditResult at 2026-12-12T11:29:11Z
+Checking Onsiteability at 2026-12-12T11:58:17Z
+real 2.10
+user 0.48
+sys 0.92
+Checking AuditResult at 2026-12-12T11:58:36Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -2038,6 +2038,95 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.vanishing_iff_independent_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.vanishing_iff_independent_correction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Vanishing.measurements' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 1.92
-user 0.97
-sys 0.87
+@CircleNet.Range.uniform : ∀ {s : CircleNet} {w : ℝ} {u : U},
+  s.Range u w → 0 ≤ w → 16 * w ≤ s.period → ∀ (a b : ℝ), s.flow u w a = s.flow u w b
+@CircleNet.Range.oriented : ∀ {s : CircleNet} {w : ℝ} {u : U},
+  s.Range u w →
+    ↑u ∈ localAlg s.whole →
+      0 ≤ w → 16 * w ≤ s.period → ∀ (t : ℝ), overlapIndex s.whole (s.left w t) (s.right w t) u ^ 2 = (↑(s.flow u w t))⁻¹
+@positive_primitive_unique : ∀ {B : Type} [inst : Group B] [Finite B] {j : B → B → ℚ} {x y : B → ℚ},
+  (∀ (g : B), 0 < x g) →
+    (∀ (g : B), 0 < y g) →
+      (∀ (g h : B), x g * x h * j g h = x (g * h)) → (∀ (g h : B), y g * y h * j g h = y (g * h)) → x = y
+@Restriction.plain_primitive : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {D : Disk} {r m R L : ℕ} {a b : Restriction B} (hd : D.Large R),
+  r ≤ m →
+    m + 16 * (m * m) ≤ R →
+      a.Agrees D r f s →
+        a.BoundaryValid D r f s →
+          (plainCut D).inside ⊆ a.cut.inside →
+            b.Agrees D r f s →
+              b.cut = a.cut →
+                b.omegaBoundary D r f s = f.theta s L (D.sites 0) →
+                  (∀ (g k : B), Bidirectional f.cell.net (D.sites 0) (3 * (m * m)) (f.theta s L (D.sites 0) g k)) →
+                    ∀ {W : B → Circuit},
+                      (∀ (g : B),
+                          ValidCircuit (a.cut.net D r f.cell) (↑a.cut.inside) 0 m (W g) ∧
+                            ∀ X ∈ localAlg ((D.core m).sup f.cell.net),
+                              PlaneValue f (lift s g) X ((conjugate (value (W g))) X)) →
+                        have n := (plainCut D).circle f.cell hd;
+                        have z := (a.cut.retain D r).circle f.cell hd;
+                        have w := buffer R / 10;
+                        have X := fun g => a.disk g * (b.disk g)⁻¹;
+                        have Θ := f.theta s L (D.sites 0);
+                        (∀ (g k : B), LocalEven n.whole (Θ g k) ∧ n.Range (Θ g k) w) ∧
+                          ∃ ρ,
+                            (∀ (g : B), 0 < ρ g) ∧
+                              ρ 1 = 1 ∧
+                                (∀ (g : B), IndexSquare (ρ g)) ∧
+                                  (∀ (g : B) (t : ℝ), ρ g = z.flow (X g) w t) ∧
+                                    ∀ (g k : B) (t : ℝ), ρ g * ρ k * n.flow (Θ g k) w t = ρ (g * k)
+@Admissible.disk_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {s : Section e} [Finite B],
+  Admissible e f →
+    Central e → (∃ r, ∀ (D : Disk), D.Large r → ∃ a, a.Agrees D r f s ∧ After.Initial a D r f s) → DiskTable s f
+@Vanishing.disk_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {s : Section e} [Finite B], Vanishing s f → Central e → Admissible e f → DiskTable s f
+@Tangent.top_match : ∀ {n N k r m : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {L : ℕ} {T : Finset Site},
+  1 ≤ k →
+    Tangent.threshold k ≤ n →
+      Tangent.threshold k ≤ N →
+        r ≤ k →
+          3 * m * (3 * m) ≤ k →
+            ∀ (hd : (Tangent.disk n).Large r) (pn : 0 < N),
+              f.Gates s L m T →
+                (Tangent.disk n).sites 0 ⊆ T →
+                  Tangent.square N ⊆ T →
+                    ∀ (g j : B),
+                      have d := (plainCut (Tangent.disk n)).circle f.cell hd;
+                      have q := Tangent.boundary N r f.cell pn;
+                      d.flow (f.theta s L ((Tangent.disk n).sites 0) g j) (↑k) (Tangent.between n 0) =
+                        q.flow (f.theta s L (Tangent.square N) g j) (↑k) (Tangent.between N 0)
+@Tangent.all_cuts : ∀ {n r N m : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {L : ℕ} {T : Finset Site} (a : Tangent.threshold (bufferNat r) ≤ n)
+  (b : Tangent.threshold (bufferNat r) ≤ N),
+  3 * m * (3 * m) ≤ r →
+    f.Gates s L m T →
+      (Tangent.disk n).sites 0 ⊆ T →
+        Tangent.square N ⊆ T →
+          ∀ (g j : B),
+            ((plainCut (Tangent.disk n)).circle f.cell ⋯).Range (f.theta s L ((Tangent.disk n).sites 0) g j)
+                (buffer r / 10) →
+              (Tangent.boundary N r f.cell ⋯).Range (f.theta s L (Tangent.square N) g j) (buffer r / 10) →
+                ∀ (x y : ℝ),
+                  ((plainCut (Tangent.disk n)).circle f.cell ⋯).flow (f.theta s L ((Tangent.disk n).sites 0) g j)
+                      (buffer r / 10) x =
+                    (Tangent.boundary N r f.cell ⋯).flow (f.theta s L (Tangent.square N) g j) (buffer r / 10) y
+@DiskTable.square_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {s : Section e}, DiskTable s f → SquareTable s f
+@Vanishing.square_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {s : Section e} [Finite B], Vanishing s f → Central e → Admissible e f → SquareTable s f
+'Onsiteability.CircleNet.Range.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Range.oriented' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.positive_primitive_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.plain_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.disk_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.disk_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.top_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.DiskTable.square_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.square_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 12.50
+user 1.07
+sys 1.71

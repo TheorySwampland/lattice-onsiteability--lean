@@ -1,0 +1,161 @@
+Checking AuditSquareTable at 2026-12-12T11:58:04Z
+def Onsiteability.Tangent.disk : ℕ → Disk :=
+fun n => { center := -(↑n + 1 / 2) * Complex.I, radius := ↑n }
+def Onsiteability.Tangent.inset : ℕ → ℕ → Finset Site :=
+fun n r => Finset.Ico (-↑n + ↑r) (↑n - ↑r) ×ˢ Finset.Ico (-2 * ↑n + ↑r) (-↑r)
+def Onsiteability.Tangent.square : ℕ → Finset Site :=
+fun n => Tangent.inset n 0
+def Onsiteability.Tangent.boundary : (n : ℕ) → ℕ → Cell → 0 < n → CircleNet :=
+fun n r c p =>
+  { n := c.net, separated := ⋯, active := Tangent.frame n r, coord := Tangent.coord n,
+    period := (Tangent.disk n).circumference, pos := ⋯ }
+def Onsiteability.Tangent.threshold : ℕ → ℕ :=
+fun k => 8 * (100 * k) ^ 2
+def Onsiteability.SquareTable : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} s f =>
+  ∃ m r,
+    3 * m * (3 * m) ≤ r ∧
+      ∃ ρ j,
+        (∀ (g : B), 0 < ρ g) ∧
+          ρ 1 = 1 ∧
+            (∀ (g : B), IndexSquare (ρ g)) ∧
+              (∀ (g h : B), 0 < j g h) ∧
+                (∀ (g h : B), ρ g * ρ h * j g h = ρ (g * h)) ∧
+                  ∀ n ≥ Tangent.threshold (bufferNat r),
+                    ∀ (pn : 0 < n),
+                      ∃ N,
+                        ∀ (L : ℕ),
+                          Compatible f.cell.q N L →
+                            f.Gates s L m (Tangent.square n) ∧
+                              ∀ (g h : B),
+                                have u := f.theta s L (Tangent.square n) g h;
+                                have z := Tangent.boundary n r f.cell pn;
+                                LocalEven z.whole u ∧
+                                  z.Range u (buffer r / 10) ∧ ∀ (t : ℝ), z.flow u (buffer r / 10) t = j g h
+@Tangent.linear_error : ∀ {ρ l θ K : ℝ},
+  1 ≤ K → 8 * K ^ 2 ≤ ρ → |ρ * θ| ≤ K → |l - ρ| ≤ K → |ρ * θ - l * Real.sin θ| < 1 / 2
+@Tangent.columns : ∀ {n k : ℕ} {x : Site} {a b : ℤ} {s : CircleNet},
+  1 ≤ k →
+    Tangent.threshold k ≤ n →
+      s.coord = Tangent.coord n →
+        s.period = (Tangent.disk n).circumference →
+          (∀ y ∈ s.active, ∀ (i : ℤ), |Tangent.offset n y i| ≤ 4 * ↑k → y ∈ box (11 * k)) →
+            -(3 * ↑k) ≤ a →
+              b ≤ 3 * ↑k →
+                (x ∈ s.slice (Tangent.between n a) (Tangent.between n b) ↔
+                  x ∈ s.active ∧ x ∈ box (11 * k) ∧ a < -x.1 ∧ -x.1 ≤ b)
+@Tangent.disk_core : ∀ {n k r : ℕ} {x : Site},
+  1 ≤ k → Tangent.threshold k ≤ n → r ≤ k → x ∈ box (12 * k) → (x ∈ (Tangent.disk n).core r ↔ x.2 < -↑r)
+@Tangent.disk_belt : ∀ {n k r : ℕ} {x : Site},
+  1 ≤ k →
+    Tangent.threshold k ≤ n →
+      r ≤ k → x ∈ box (12 * k) → (x ∈ (plainCut (Tangent.disk n)).belt (Tangent.disk n) r ↔ -↑r ≤ x.2 ∧ x.2 < 0)
+@Tangent.frame_window : ∀ {n k r : ℕ} {x : Site},
+  1 ≤ k → Tangent.threshold k ≤ n → r ≤ k → x ∈ box (12 * k) → (x ∈ Tangent.frame n r ↔ -↑r ≤ x.2 ∧ x.2 < 0)
+@Tangent.frame_lower : ∀ {n r : ℕ} {x : Site}, x ∈ Tangent.frame n r → ↑n - ↑r ≤ ‖Tangent.vector n x‖
+@Tangent.disk_flat : ∀ {n k r : ℕ},
+  1 ≤ k →
+    Tangent.threshold k ≤ n →
+      r ≤ k →
+        ∀ (c : Cell) (hd : (Tangent.disk n).Large r), Tangent.Flat ((plainCut (Tangent.disk n)).circle c hd) c n r k
+@Tangent.square_flat : ∀ {n k r : ℕ},
+  1 ≤ k → Tangent.threshold k ≤ n → r ≤ k → ∀ (c : Cell) (pn : 0 < n), Tangent.Flat (Tangent.boundary n r c pn) c n r k
+@Tangent.Flat.flow : ∀ {n k r : ℕ} {s : CircleNet} {c : Cell},
+  Tangent.Flat s c n r k → ∀ (u : U), s.flow u (↑k) (Tangent.between n 0) = Tangent.ratio c r k u
+@Family.theta_value : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} (f : Family G)
+  (s : Section e) (L : ℕ) (A : Finset Site) (g k : B),
+  f.theta s L A g k =
+    value (f.defectCircuit s L A g k) * (parityPower (regionParity (A.sup f.cell.net)) (omega s g k))⁻¹
+@Family.theta_range : ∀ {A : Finset Site} {m : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {f : Family G} {s : Section e} {L : ℕ},
+  (∀ (g : B), ValidCircuit f.cell.net (↑A) 0 m (f.truncated s L A g)) →
+    ∀ (g h : B), Bidirectional f.cell.net A (3 * (m * m)) (f.theta s L A g h)
+@Family.Gates.matching : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {L m : ℕ} {S A T : Finset Site},
+  f.Gates s L m T →
+    ∀ {C : Finset Site},
+      A ⊆ T →
+        C ⊆ T →
+          S ⊆ A →
+            S ⊆ C →
+              (∀ x ∈ S, ∀ (y : Site), close (3 * m * (3 * m)) x y → (y ∈ A ↔ y ∈ C)) →
+                ∀ (g j : B),
+                  ∀ X ∈ localAlg (S.sup f.cell.net),
+                    (conjugate (f.theta s L A g j)) X = (conjugate (f.theta s L C g j)) X
+@Cut.ratio_agree : ∀ {u v : U} {L : Region},
+  (∀ X ∈ localAlg L, (conjugate u) X = (conjugate v) X) → ∀ (I O V : Region), Cut.ratio u L I O V = Cut.ratio v L I O V
+@Tangent.top_match : ∀ {n N k r m : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {L : ℕ} {T : Finset Site},
+  1 ≤ k →
+    Tangent.threshold k ≤ n →
+      Tangent.threshold k ≤ N →
+        r ≤ k →
+          3 * m * (3 * m) ≤ k →
+            ∀ (hd : (Tangent.disk n).Large r) (pn : 0 < N),
+              f.Gates s L m T →
+                (Tangent.disk n).sites 0 ⊆ T →
+                  Tangent.square N ⊆ T →
+                    ∀ (g j : B),
+                      have d := (plainCut (Tangent.disk n)).circle f.cell hd;
+                      have q := Tangent.boundary N r f.cell pn;
+                      d.flow (f.theta s L ((Tangent.disk n).sites 0) g j) (↑k) (Tangent.between n 0) =
+                        q.flow (f.theta s L (Tangent.square N) g j) (↑k) (Tangent.between N 0)
+@Tangent.support : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e} {f : Family G}
+  {L m r n : ℕ} {D : Disk},
+  f.Gates s L m (D.sites 0) →
+    Tangent.square n ⊆ D.core r →
+      3 * m * (3 * m) ≤ r →
+        ∀ (g h : B),
+          LocalEven (((plainCut D).belt D r).sup ((plainCut D).net D r f.cell)) (f.theta s L (D.sites 0) g h) →
+            LocalEven ((Tangent.frame n r).sup f.cell.net) (f.theta s L (Tangent.square n) g h)
+@Tangent.boundary_range : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {L m r n : ℕ},
+  f.Gates s L m (Tangent.square n) →
+    ∀ (pn : 0 < n),
+      2 * r ≤ n →
+        8 * ↑(3 * (m * m)) ≤ buffer r / 10 →
+          ∀ (g h : B),
+            LocalEven ((Tangent.frame n r).sup f.cell.net) (f.theta s L (Tangent.square n) g h) →
+              (Tangent.boundary n r f.cell pn).Range (f.theta s L (Tangent.square n) g h) (buffer r / 10)
+@Tangent.all_cuts : ∀ {n r N m : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {L : ℕ} {T : Finset Site} (a : Tangent.threshold (bufferNat r) ≤ n)
+  (b : Tangent.threshold (bufferNat r) ≤ N),
+  3 * m * (3 * m) ≤ r →
+    f.Gates s L m T →
+      (Tangent.disk n).sites 0 ⊆ T →
+        Tangent.square N ⊆ T →
+          ∀ (g j : B),
+            ((plainCut (Tangent.disk n)).circle f.cell ⋯).Range (f.theta s L ((Tangent.disk n).sites 0) g j)
+                (buffer r / 10) →
+              (Tangent.boundary N r f.cell ⋯).Range (f.theta s L (Tangent.square N) g j) (buffer r / 10) →
+                ∀ (x y : ℝ),
+                  ((plainCut (Tangent.disk n)).circle f.cell ⋯).flow (f.theta s L ((Tangent.disk n).sites 0) g j)
+                      (buffer r / 10) x =
+                    (Tangent.boundary N r f.cell ⋯).flow (f.theta s L (Tangent.square N) g j) (buffer r / 10) y
+@DiskTable.square_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {s : Section e}, DiskTable s f → SquareTable s f
+@Vanishing.square_table : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {f : Family G}
+  {s : Section e} [Finite B], Vanishing s f → Central e → Admissible e f → SquareTable s f
+'Onsiteability.Tangent.linear_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.disk_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.disk_belt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.frame_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.frame_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.disk_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.square_flat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.Flat.flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Family.theta_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Family.theta_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Family.Gates.matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.ratio_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.top_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.boundary_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.all_cuts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.DiskTable.square_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.square_table' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.49
+user 0.53
+sys 0.88

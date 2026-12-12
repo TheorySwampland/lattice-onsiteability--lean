@@ -227,3 +227,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Physical table · 面补稿式 (4)、(6)
 
 [Face (4), (6)](../input/supplement/face.md#原型的取得) map to the [disk table proof](Cut.md#physical-table--纯物理盘的有限指标表), [original-gate definitions](Onsiteability/PlainReference.lean) and [audit](../work/check/disk-table-audit.log). 式 (6) 采用正向支撑代数指标的平方。其与题面逆共轭重叠公式的关系已单独核验。当前单盘公式不依赖式 (5)。
+
+## Square table · 面补稿式 (5)–(6)
+
+[Face (5)–(6)](../input/supplement/face.md#原型的取得) maps to the [tangent-window proof](Cut.md#square-table--从一个真圆盘到所有足够大的方形), [uniform table](Onsiteability/SquareTable.lean) and [audit](../work/check/square-table-audit.log). 选择同切向、真实半开的偶数边长正方形，使用以其中心线为基准的实角度参数。有限指标表先于面边长给出，不要求盘限制的平移协变。

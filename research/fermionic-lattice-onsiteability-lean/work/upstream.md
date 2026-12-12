@@ -160,3 +160,7 @@
 ## 指标表的方向约定
 
 11:31–11:45 UTC。针对分次 QCA 指标、Majorana 位移及 GNVW 支撑因子查重，见 [TNLean #7122](https://github.com/LionSR/TNLean/issues/7122)。该项的相邻块支撑代数工作不足以直接调用为本题有限混合分次圈的定量重叠公式。实际复用本工程 `Cut.overlap_index_sq`、`overlapIndex_padding`、`CircleNet.Range.product`、`Band.shape`、`placed_perm` 与 `finite_positive_character`。同一有向量用有理数平方表示。无新增第三方源码。
+
+## 切窗
+
+11:48–11:59 UTC。实际调用 [锁定版三角函数估计](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/SpecialFunctions/Trigonometric/Bounds.lean) 的 `Real.abs_sub_sin_le`，结合 `Complex.arg` 及原工程 `arc_diameter`、`angular_near`、`ValidCircuit.patch`。未发现能直接套用到整数格点半开扇区判定和这个混合分次门表的现成上游定理，无新增外部包。
