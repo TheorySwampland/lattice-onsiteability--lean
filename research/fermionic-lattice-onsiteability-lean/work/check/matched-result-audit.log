@@ -1,0 +1,101 @@
+Checking AuditMatchedResult at 2026-12-12T18:49:48Z
+def Onsiteability.Face.MatchedDisks : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        Section e →
+          Family G →
+            (d : ℕ) →
+              (B → B → Density.Texture.Bits B) →
+                (B → B → Density.Rule (Grid d → B) Angle) →
+                  (B → B → Density.Rule (Grid d → B) Angle) → (B → B → B → Density.Rule (Grid d → B) Angle) → Prop :=
+fun {G B} [Group G] [Group B] {e} s f d c A E c₀ =>
+  ∀ (r₀ : ℕ),
+    ∃ r ≥ r₀,
+      ∀ N ≥ r,
+        ∃ D a,
+          D.Large N ∧
+            D.Long N (Plaquette.Round.eastArc D) ∧
+              a.Agrees D r f s ∧
+                a.BoundaryValid D r f s ∧
+                  (∀ (I : Arc), D.Long r I → ∃ i, i.Valid a D r I f.cell) ∧
+                    GradeTrial s f d c D r (Plaquette.Round.eastArc D) ∧
+                      ScalarTrial s f d A E c₀ D r (Plaquette.Round.eastArc D)
+def Onsiteability.Face.Setup.Matched : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [Fintype B] →
+        {e : Extension G B} →
+          {s : Section e} →
+            {f : Family G} →
+              {M D j r k m n b : ℕ} →
+                {pn : 0 < n} →
+                  {v R : Site → G →* U} →
+                    {X : G → U} →
+                      {S : Face.Mesh s f D j r k m pn v R X M} →
+                        {q : Site → G →* U} →
+                          {C : Face.EdgeRule B} → Face.Setup S q b C M → Face.VertexPhase B → Prop :=
+fun {G B} [Group G] [Group B] [Fintype B] {e} {s} {f} {M D j r k m n b} {pn} {v R} {X} {S} {q} {C} H α =>
+  let d := Nat.card B;
+  have x := ⋯;
+  ∃ x_1 y c u t u₀ t₀ F z a₁ a₂ c₀ A E,
+    Density.Degree.Lifts (Face.inputBits H.rule) x_1 y c ∧
+      Density.Degree.BlockLift d (Face.inputBits H.rule) u t c ∧
+        Face.Erases H.rule d u₀ t₀ ∧
+          Face.DensityTail s S q b C H.rule α u₀ t₀ d F ∧
+            Density.Lifts (Density.recenter F z) a₁ a₂ c₀ ∧
+              Density.BlockLift d (Density.recenter F z) A E c₀ ∧
+                Face.MatchedDisks s f d c A E c₀ ∧ Density.Degree.StrongZero c ∧ InImage s (Density.strong 1 c₀)
+@Face.MatchedDisks.tests : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {d : ℕ} {c : B → B → Density.Texture.Bits B} {A E : B → B → Density.Rule (Grid d → B) Angle}
+  {c₀ : B → B → B → Density.Rule (Grid d → B) Angle},
+  Face.MatchedDisks s f d c A E c₀ → GradeDisks s f d c ∧ ScalarDisks s f d A E c₀
+Face.same_radius : ∀ (p d l w a : ℕ),
+  Plaquette.Round.disk (p * d) l (w + p * a) = Plaquette.Round.disk p (d * l + 4 * a) w
+@Face.Setup.InstalledTail.grade_at : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  {e : Extension G B} {s : Section e} {f : Family G} {M D j r k m n b a d : ℕ} {pn : 0 < n} {v R : Site → G →* U}
+  {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  {α : Face.VertexPhase B} {u t : B → Density.Texture.Bits B} {c : B → B → Density.Texture.Bits B} [NeZero d]
+  {s₀ : Face.GradeScale} {ρ l i : ℕ} {D₀ : Disk} {H : Face.Setup S q b C M} [Finite G],
+  H.InstalledTail α →
+    Central e →
+      Density.Degree.BlockLift d (Face.inputBits H.rule) u t c →
+        Face.GradeRange a u t c →
+          Face.InputVolumes f i →
+            Face.GradeReady s₀ B D n a d m i ρ →
+              0 < l →
+                D₀ = Plaquette.Round.disk (2 * n * d) l s₀.slack →
+                  D₀.Large (margin ρ) → GradeTrial s f d c D₀ (margin ρ) (Plaquette.Round.eastArc D₀)
+@Face.Setup.InstalledTail.match_trials : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  {e : Extension G B} {s : Section e} {f : Family G} {M D j r k m n b d : ℕ} {pn : 0 < n} {v R : Site → G →* U}
+  {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  {α : Face.VertexPhase B} {u t : B → Density.Texture.Bits B} {c : B → B → Density.Texture.Bits B} [inst_3 : NeZero d]
+  {H : Face.Setup S q b C M} [Finite G] {u₀ t₀ : Density.Texture.Bits B} {F : B → Density.Rule (Grid d → B) Angle}
+  {z : B → Angle} {A E : B → B → Density.Rule (Grid d → B) Angle} {c₀ : B → B → B → Density.Rule (Grid d → B) Angle},
+  H.InstalledTail α →
+    Admissible e f →
+      Central e →
+        Vanishing s f →
+          Density.Degree.BlockLift d (Face.inputBits H.rule) u t c →
+            Face.Erases H.rule d u₀ t₀ →
+              Face.DensityTail s S q b C H.rule α u₀ t₀ d F →
+                Density.BlockLift d (Density.recenter F z) A E c₀ → Face.MatchedDisks s f d c A E c₀
+@Face.Setup.InstalledTail.matched : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  {e : Extension G B} {s : Section e} {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U}
+  {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  {α : Face.VertexPhase B} {H : Face.Setup S q b C M} [Finite G],
+  H.InstalledTail α → Admissible e f → Central e → Vanishing s f → H.Matched α
+@Face.matched_disks : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B] {e : Extension G B}
+  {s : Section e} {f : Family G} [Finite G],
+  Central e →
+    Admissible e f →
+      Vanishing s f → ∃ q D j r k m b n, ∃ (pn : 0 < n), ∃ v R X M S C H α, H.InstalledTail α ∧ H.Matched α
+'Onsiteability.Face.MatchedDisks.tests' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.same_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.grade_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.match_trials' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.InstalledTail.matched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.matched_disks' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.28
+user 0.46
+sys 0.80

@@ -1,5 +1,9 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 18:50 UTC 同盘配对已编
+
+原盘级双向见 `7d02fa8`，扩充时点见 `048462b`。[Face.matched_disks](../output/Onsiteability/MatchedResult.lean) 从原假设取得同一格网的两次真实提升、同盘同东弧同界的共尾试验和原全弧见证。不同试验允许各自的盘限制。核对新增模块与日志，补交付说明。周余 1%。
+
 ## 2026-12-12 18:48 UTC 扩充时点验收
 
 `7d02fa8` 的盘级双向已核。[TimingResult](../output/Onsiteability/TimingResult.lean) 已附两种 After、Bare 的一般充分性及 Late 在指定截面乘法时的投影。旧稿和现稿见[版本记录](restriction.md)。实测周余 1%，下一步完成同盘配对与交付汇总。
