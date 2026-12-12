@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T08:30:05Z
-real 1.60
+Checking Onsiteability at 2026-12-12T08:49:34Z
+real 1.45
 user 0.53
-sys 0.89
-Checking AuditResult at 2026-12-12T08:30:06Z
+sys 0.85
+Checking AuditResult at 2026-12-12T08:49:36Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -590,6 +590,92 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.CircleNet.Step.index_one' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Cut.belt_index' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Restriction.boundary_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 1.68
-user 0.71
-sys 0.84
+@CircleNet.normal_form : ∀ {s p : CircleNet} {w : ℝ} {r : ℕ} {u : U},
+  s.Padding p w r →
+    0 < w →
+      16 * w ≤ s.period →
+        4 ≤ r →
+          LocalEven s.whole u →
+            s.Range u w →
+              s.Tests w u → ∃ C, List.length C = 4 ∧ ValidCircuit (s.joined p) (↑p.active) 0 r C ∧ value C = u
+@Cut.normal_form : ∀ {D : Disk} {r m : ℕ} {d : Cut} {c : Cell} {u : U} (B : Type),
+  D.Large r →
+    d.Valid D r →
+      LocalEven ((d.belt D r).sup (d.net D r c)) u →
+        m ≤ 6 * (r + 1) ^ 2 →
+          Spreads (d.net D r c) (d.belt D r) m u →
+            Spreads (d.net D r c) (d.belt D r) m u⁻¹ →
+              d.IndexOne D r c u →
+                ∃ C,
+                  List.length C = 4 ∧
+                    ValidCircuit (d.net D r c ⊔ RegularNet.partialNet B (innerBand D r)) (↑(d.belt D (r + 6))) 0
+                        (beltBound r) C ∧
+                      value C = u
+@Restriction.Agrees.defect_range : ∀ {r : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {D : Disk} {a : Restriction B} {F : Family G},
+  a.Agrees D r F s →
+    ∀ (x y : B), Bidirectional (a.cut.net D r F.cell) a.cut.inside (3 * (r * r)) (a.omegaBoundary D r F s x y)
+@Restriction.Agrees.defect_circuits : ∀ {r : ℕ} {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {D : Disk} {a : Restriction B} {F : Family G},
+  a.Agrees D r F s →
+    D.Large r →
+      After.Initial a D r F s →
+        ∃ cs,
+          ∀ (x y : B),
+            List.length (cs x y) = 4 ∧
+              ValidCircuit (a.cut.net D r F.cell ⊔ RegularNet.partialNet B (innerBand D r)) (↑(a.cut.belt D (r + 6))) 0
+                  (beltBound r) (cs x y) ∧
+                value (cs x y) = a.omegaBoundary D r F s x y
+@Restriction.assemble_boundary : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {D : Disk} {a : Restriction B} {F : Family G} {r R : ℕ},
+  Central e →
+    D.Large R →
+      regularBound B r ≤ R →
+        a.Agrees D r F s →
+          After.Initial a D r F s →
+            ∃ b,
+              b.cut = a.cut.retain D r ∧
+                b.disk = a.disk ∧
+                  b.Agrees D R F s ∧
+                    After.Initial b D R F s ∧
+                      ∃ p v,
+                        p.add = RegularNet.partialNet B (innerBand D r) ∧
+                          (∀ (i : Site), Onsite e (p.add i) (v i) ∧ Reference e (p.add i) (v i)) ∧
+                            (After.extended s b p v).Agrees D R F s ∧
+                              (After.extended s b p v).BoundaryValid D R F s ∧
+                                ∀ (g k : B),
+                                  List.length (b.boundary g k) = 4 ∧
+                                    b.omegaBoundary D R F s g k = a.omegaBoundary D r F s g k ∧
+                                      (After.extended s b p v).omegaBoundary D R F s g k = a.omegaBoundary D r F s g k ∧
+                                        value (b.boundary g k) = a.omegaBoundary D r F s g k
+@After.initial_iff_circuits : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {F : Family G} {allow : Bool},
+  Central e →
+    ((∃ r,
+        0 < r ∧
+          ∀ (D : Disk), D.Large r → ∃ a, After.Available allow a.cut ∧ a.Agrees D r F s ∧ After.Initial a D r F s) ↔
+      ∃ R,
+        0 < R ∧
+          ∀ (D : Disk),
+            D.Large R →
+              ∃ b,
+                After.Available allow b.cut ∧
+                  b.Agrees D R F s ∧
+                    ∃ p v,
+                      (∀ (i : Site), Onsite e (p.add i) (v i) ∧ Reference e (p.add i) (v i)) ∧
+                        (After.extended s b p v).Agrees D R F s ∧
+                          ∀ (g k : B),
+                            LocalEven ((b.cut.belt D R).sup (b.cut.net D R F.cell)) (b.omegaBoundary D R F s g k) ∧
+                              List.length (b.boundary g k) = 4 ∧
+                                ValidCircuit (p.result.net D R F.cell) (↑(p.result.belt D R)) 0 R (b.boundary g k) ∧
+                                  value (b.boundary g k) = b.omegaBoundary D R F s g k ∧
+                                    (After.extended s b p v).omegaBoundary D R F s g k = b.omegaBoundary D R F s g k)
+'Onsiteability.CircleNet.normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.normal_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.Agrees.defect_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.Agrees.defect_circuits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Restriction.assemble_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.After.initial_iff_circuits' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.90
+user 0.78
+sys 0.91

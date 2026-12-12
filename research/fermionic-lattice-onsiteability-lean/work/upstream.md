@@ -108,3 +108,7 @@
 ## 弧长传播
 
 08:23–08:31 UTC。查锁定 Mathlib 的 [Complex.norm_sub_sq_eq_norm_sub_norm_sq_add](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/SpecialFunctions/Complex/Arg.lean#L92)、[Real.mul_abs_le_abs_sin](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/SpecialFunctions/Trigonometric/Bounds.lean#L95)、`Real.sin_sub_int_mul_pi` 和 `existsUnique_sub_zsmul_mem_Ioc`，均直接使用。带内传播和截断用自身必要性证明中的 `circuit_lightCone`，同时比较前后两套有限窗口。
+
+## 圆环分块与内侧补位
+
+08:32–08:49 UTC。直接使用锁定 Mathlib 的 `Real.abs_sin_le_abs`、`Complex.norm_mul_exp_arg_mul_I`、`Complex.exp_eq_exp_iff_exists_int`、整数取整和自然数取整，以及 Lean 的 `List.range` 递推。复用本单元借助 GDM 有限星代数分类得到的切口偶门、四层合成、正则现场表示和现场直积。已有文献索引中的直链或单个自旋系统未提供对真实格点圆盘、原盘奇算符与非分裂扩张兼容的 Lean 组装定理。对照本机补稿 1144556c，限定在整圈。

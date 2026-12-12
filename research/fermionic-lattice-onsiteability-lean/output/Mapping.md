@@ -163,3 +163,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Collar circuit · 既有边带电路的指标
 
 [Cut, finite circuit paragraph](../input/supplement/cut.md) and [BoundaryValid](Onsiteability/Restriction.lean) map to [belt_index](Onsiteability/BeltIndex.lean) and [the geometric derivation](Cut.md#actual-collar--题面圆盘与弧长). [Audit](../work/check/belt.log). 仅在同一酉、同一活动代数和同一电路见证下导出指标测试。
+
+## Disk normalization · 盘级指标与电路的双向联系
+
+[Finite cut lemma, circle case](../input/supplement/cut.md) maps to [CircleNet.normal_form](Onsiteability/CircleNormal.lean), [Cut.normal_form](Onsiteability/BeltNormal.lean) and [Restriction.assemble_boundary](Onsiteability/BoundaryAssembly.lean). The latter constructs one enlargement for every pair on the same disk. [Bounds and scope](Cut.md#boundary-assembly--传播有界盘上的实际正规形) and [audit](../work/check/boundary.log). `After.initial_iff_circuits` 在原始支撑和盘相容条件下证明首层指标测试与统一补位后精确四层电路的等价。该结果覆盖全宇称后扩充约定的首层，未断言其余层有解。

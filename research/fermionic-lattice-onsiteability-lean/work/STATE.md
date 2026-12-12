@@ -143,3 +143,7 @@
 ## 大圆盘的实际指标
 
 08:23–08:32 UTC。九模块增编 567 行，累计 21,904 行。已由原始 `Large` 条件及带内 `ValidCircuit` 导出每道 `IndexOneAt`。编译见[十二项独立审计](check/belt.log)和[七十七项根审计](check/result.log)，均在标准三项公理内。反向要从盘上给定传播和指标构造电路，仍需圆周分块及辅助模式的统一放置。
+
+## 缺陷电路与同一扩充盘
+
+08:32–08:50 UTC。十七模块增编 1,258 行，累计 23,162 行。`Restriction.assemble_boundary` 保持全部原盘缺陷，`After.initial_iff_circuits` 给出带有初始支撑和一致盘限制的指标测试与电路存在的双向推导。[独立十六项](check/boundary.log)与[根八十三项](check/result.log)均只有标准三项公理。依次处理了真实格点的圆周覆盖、实际正反传播、同一套正则补位与原有设备在扩大统一界时的作用域。见[细节](../output/Cut.md#boundary-assembly--传播有界盘上的实际正规形)。接下来处理区间截断和相容端点数据。未作整库重放。

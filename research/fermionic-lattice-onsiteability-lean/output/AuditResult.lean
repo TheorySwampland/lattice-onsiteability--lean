@@ -176,3 +176,16 @@ open Onsiteability
 #print axioms CircleNet.Step.index_one
 #print axioms Cut.belt_index
 #print axioms Restriction.boundary_iff
+
+#check @CircleNet.normal_form
+#check @Cut.normal_form
+#check @Restriction.Agrees.defect_range
+#check @Restriction.Agrees.defect_circuits
+#check @Restriction.assemble_boundary
+#check @After.initial_iff_circuits
+#print axioms CircleNet.normal_form
+#print axioms Cut.normal_form
+#print axioms Restriction.Agrees.defect_range
+#print axioms Restriction.Agrees.defect_circuits
+#print axioms Restriction.assemble_boundary
+#print axioms After.initial_iff_circuits
