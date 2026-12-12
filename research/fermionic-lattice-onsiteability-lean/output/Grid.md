@@ -101,3 +101,13 @@ The [twisted product](Onsiteability/PieceLaw.lean) carries the second factor by 
 [LinkedControl](Onsiteability/LinkedControl.lean) follows the initial residue through its cone. [LinkedEdge](Onsiteability/LinkedEdge.lean) includes the new odd generators. Finally [EdgePrototype](Onsiteability/EdgePrototype.lean) applies this comparison only on the required middle and keeps the entire home circuit.
 
 依据[面补稿第 (10) 式之后的原型要求](../input/supplement/face.md#消去边的作用)。原型取得后不再逐边重选，实际半径和端部损失未变。最低面数六保证几何窗口嵌入，物理输入的共同稳定阈值另取充分大。此处跨体积统一的是开边门表。顶点齐次因子的选择与全局相位仍要分别处理。
+
+## Uniform vertex · 跨体积顶点原型
+
+[UniformVertex](Onsiteability/UniformVertex.lean) fixes one four-label table of homogeneous vertex factors and one phase for each vertex multiplication law before the number of faces in the target torus. The [printed types](../work/check/uniform-vertex-audit.log) include the concrete setup and both local and global laws.
+
+[RegularCopy](Onsiteability/RegularCopy.lean) transports one honest representation and reference to all fresh graded slots. [LinkedGate](Onsiteability/LinkedGate.lean) compares the two routes for moving a gate. [LinkedCorner](Onsiteability/LinkedCorner.lean) and [LinkedSecond](Onsiteability/LinkedSecond.lean) handle occupied sites and gaps in both directions. The reference on the new odd generators enters [LinkedReference](Onsiteability/LinkedReference.lean) before the [full vertex action](Onsiteability/LinkedResidue.lean) is compared.
+
+[PieceTransfer](Onsiteability/PieceTransfer.lean) permits a change of ambient complement. It tests the corrected local matrix action and proves membership of the translated factor in a decomposition of the destination unitary. [VertexPrototype](Onsiteability/VertexPrototype.lean) uses these actual translates in the ordered product. [VertexMultiplier](Onsiteability/VertexMultiplier.lean) transports the phase of (12) without changing it.
+
+至此，式 (11) 与式 (12) 的顶点代表和逐点乘法相位在所有充分大的环面使用同一个四面标签表。每个体积的全部顶点因子相乘后，与总余量之间仍有一个整体相位，其大小可以依赖完整配置和体积。未假定该相位有局部表达。后续步骤须由受控电路的作用恢复局部相位差，并逐层匹配盘上的障碍。

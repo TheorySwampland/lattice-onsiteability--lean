@@ -40,3 +40,5 @@
 13:57 UTC。已验 [`GradedTable`](../output/Onsiteability/GradedTable.lean)、[式 (11)](check/vertex-factor-audit.log)和[式 (12)](check/graded-table-audit.log)。正式 41,599 行，根报告 232 项。下一步处理固定标签光锥可读范围以及跨环面原型。此前 `EdgeTable` 允许各边独立实现，`Piece.read` 仅在同一命名代数且作用相同时给出字面相同的选择。仍需统一平移规则、量子控制、两次下降、原盘匹配和一般充分性。低优先级逐项编译保持单锁。
 
 14:16 UTC。`072c481` 的四相邻面读取和[开边固定原型](../output/Grid.md#uniform-edge--跨体积的开边原型)已验。正式 42,893 行，[根审计 243 项](check/result.log)。由 `UniformEdge` 提供 `Mesh.Installed` 的同一门表，下一步以 `FullShift`、`Window` 和 `Links.location` 比较基准顶点和目标顶点。要对新增正则表示选相容平移，并搬移基准 `Piece` 因子，注意仅限定共轭时有逐点相位。受控电路、下降、匹配和一般充分性仍待完成。
+
+14:27 UTC。正式 43,710 行。`fff60c6` 的统一开边已延伸到 [`Vanishing.uniform_vertex`](check/uniform-vertex-audit.log)。每个足够大环面的顶点分次因子都是同一四标签原型的实际平移。通过 `Setup.Uses` 的乘积次数和 `RuleLaw` 的乘法求面标签密度，注意输出标签须先换为输入标签再调用 `Degree.Laws.lifts`。尚待盘匹配、实体受控电路、整体相位下降、最终一般充分性。

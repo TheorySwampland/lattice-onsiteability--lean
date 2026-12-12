@@ -289,3 +289,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Uniform edge · 开边固定原型
 
 [Face after (10)](../input/supplement/face.md#消去边的作用) maps to [the common home list](Grid.md#uniform-edge--跨体积的开边原型), [`Admissible.uniform_edge` and `Vanishing.uniform_edge`](Onsiteability/UniformEdge.lean) and the [audit](../work/check/uniform-edge-audit.log). 同一套开边门表及端部处理对所有充分大的目标环面有效。比较酉只用于重命名寄存器。
+
+## Uniform vertex · 同一组代表
+
+[Face (11)–(12)](../input/supplement/face.md#分次顶点分解) maps to [the vertex translation argument](Grid.md#uniform-vertex--跨体积顶点原型), [`Vanishing.uniform_vertex`](Onsiteability/UniformVertex.lean) and [audit](../work/check/uniform-vertex-audit.log). 输入和参考共用逐点平移的新增表示。顶点酉表、次数和逐点乘子均跨体积统一。总乘积相位未作局域假设。

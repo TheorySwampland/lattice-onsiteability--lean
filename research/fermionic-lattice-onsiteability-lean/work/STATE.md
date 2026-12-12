@@ -271,3 +271,7 @@
 ## 跨体积电路
 
 14:03–14:16 UTC。十二模块净增 928 行，累计 42,893 行。`Vanishing.uniform_edge` 统一固定两种方向和每对标签的平面电路，见[双语映射](../output/Grid.md#uniform-edge--跨体积的开边原型)和[专项 27 项](check/uniform-edge-audit.log)。[根审计 243 项](check/result.log)通过，公理限于标准三项的子集。未作全树重放。下一步比较各顶点因子并取得统一局部规则。
+
+## 跨体积顶点
+
+14:17–14:27 UTC。十二模块净增 817 行，累计 43,710 行。`Vanishing.uniform_vertex` 在所有充分大的目标环面只用一份[顶点酉表和逐点乘子](../output/Grid.md#uniform-vertex--跨体积顶点原型)。[专项 25 项](check/uniform-vertex-audit.log)均标准三项公理。沿用 `FullShift`、`RegularNet.single`、`Interlaces` 和 `Piece.compare` 等同一组局域接口，无新依赖。根报告暂留在 243 项，下一步用实际次数建立 `Density.Degree.Laws`。

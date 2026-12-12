@@ -1,0 +1,284 @@
+Checking AuditUniformVertex at 2026-12-12T14:27:04Z
+structure Onsiteability.Face.Setup {G B : Type} [Group G] [Group B] {e : Extension G B} {s : Section e} {f : Family G}
+  {M D j r k m n : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U} (S : Face.Mesh s f D j r k m pn v R X M)
+  (q : Site → G →* U) (b : ℕ) (C : Face.EdgeRule B) (N : ℕ) : Type
+number of parameters: 23
+fields:
+  Onsiteability.Face.Setup.mesh : Face.Mesh s f D j r k m pn v R X N
+  Onsiteability.Face.Setup.W : Grid N → U
+  Onsiteability.Face.Setup.installed : S.Installed b C self.mesh self.W
+  Onsiteability.Face.Setup.Q : G →* U
+  Onsiteability.Face.Setup.A : G →* U
+  Onsiteability.Face.Setup.T : G →* U
+  Onsiteability.Face.Setup.pad : Face.CommonPad e f.cell D (2 * n * N) m q self.mesh.A self.mesh.T self.Q self.A self.T
+constructor:
+  Onsiteability.Face.Setup.mk {G B : Type} [Group G] [Group B] {e : Extension G B} {s : Section e} {f : Family G}
+    {M D j r k m n : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M}
+    {q : Site → G →* U} {b : ℕ} {C : Face.EdgeRule B} {N : ℕ} (mesh : Face.Mesh s f D j r k m pn v R X N)
+    (W : Grid N → U) (installed : S.Installed b C mesh W) (Q A T : G →* U)
+    (pad : Face.CommonPad e f.cell D (2 * n * N) m q mesh.A mesh.T Q A T) : Face.Setup S q b C N
+def Onsiteability.Face.Setup.residue : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {s : Section e} →
+          {f : Family G} →
+            {M N D j r k m n b : ℕ} →
+              {pn : 0 < n} →
+                {v R : Site → G →* U} →
+                  {X : G → U} →
+                    {S : Face.Mesh s f D j r k m pn v R X M} →
+                      {q : Site → G →* U} → {C : Face.EdgeRule B} → Face.Setup S q b C N → B → (Grid N → B) → U :=
+fun {G B} [Group G] [Group B] {e} {s} {f} {M N D j r k m n b} {pn} {v R} {X} {S} {q} {C} L =>
+  Face.reduced s L.A L.T L.mesh.Y L.mesh.P L.gates
+def Onsiteability.Face.Setup.rule : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {s : Section e} →
+          {f : Family G} →
+            {M D j r k m n b : ℕ} →
+              {pn : 0 < n} →
+                {v R : Site → G →* U} →
+                  {X : G → U} →
+                    {S : Face.Mesh s f D j r k m pn v R X M} →
+                      {q : Site → G →* U} → {C : Face.EdgeRule B} → Face.Setup S q b C M → Face.VertexRule B :=
+fun {G B} [Group G] [Group B] {e} {s} {f} {M D j r k m n b} {pn} {v R} {X} {S} {q} {C} H =>
+  Face.readFour (Face.vertexNet f.cell D n b r j m B) H.residue S.start
+def Onsiteability.Face.RuleLaw : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} → Section e → Region → (G →* U) → Face.VertexRule B → Face.VertexPhase B → Prop :=
+fun {G B} [Group G] [Group B] {e} s K T V α =>
+  (∀ (g : B) (x : Face.Quad B), LocalDegree K (V g x).1 (V g x).2) ∧
+    ∀ (g h : B) (x : Face.Quad B),
+      (V (g * h) x).2 = (V g x).2 * (V h (Face.rotate g⁻¹ x)).2 ∧
+        (V (g * h) x).1 = phase (α g h x) * ((V g x).1 * act (T (lift s g)) (V h (Face.rotate g⁻¹ x)).1)
+def Onsiteability.Face.ApplicationLaw : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {N : ℕ} →
+          Section e → (Grid N → Region) → (G →* U) → (Grid N → U) → Face.VertexRule B → Face.VertexPhase B → Prop :=
+fun {G B} [Group G] [Group B] {e} {N} s K T W V α =>
+  have F := Face.applyRule W V;
+  have ε := Face.applyDegree V;
+  (∀ (g : B) (z : Grid N → B) (i : Grid N), LocalDegree (K i) (F g z i) (ε g z i)) ∧
+    ∀ (i : Grid N) (g h : B) (z : Grid N → B),
+      ε (g * h) z i = ε g z i * ε h (g⁻¹ • z) i ∧
+        F (g * h) z i = phase (α g h (Face.around i z)) * (F g z i * act (T (lift s g)) (F h (g⁻¹ • z) i))
+def Onsiteability.Face.Setup.Uses : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      {e : Extension G B} →
+        {s : Section e} →
+          {f : Family G} →
+            {M N D j r k m n b : ℕ} →
+              {pn : 0 < n} →
+                {v R : Site → G →* U} →
+                  {X : G → U} →
+                    {S : Face.Mesh s f D j r k m pn v R X M} →
+                      {q : Site → G →* U} →
+                        {C : Face.EdgeRule B} → Face.Setup S q b C N → Face.VertexRule B → Face.VertexPhase B → Prop :=
+fun {G B} [Group G] [Group B] {e} {s} {f} {M N D j r k m n b} {pn} {v R} {X} {S} {q} {C} L V α =>
+  have K := Face.vertexNet f.cell D n b r j m B;
+  have F := Face.applyRule L.W V;
+  have ε := Face.applyDegree V;
+  Face.VertexEquations s f.cell D n b r j m L.mesh.A L.mesh.T L.A L.T L.mesh.Y L.mesh.P L.gates ∧
+    Face.ApplicationLaw s K L.T L.W V α ∧
+      ∀ (g : B) (z : Grid N → B),
+        (∀ (i : Grid N), Piece (K i) (Piece.outside K Finset.univ i) (L.residue g z) (F g z i) (ε g z i)) ∧
+          ∏ i, ε g z i = 1 ∧ ∃! a, L.residue g z = phase a * Face.across (F g z)
+def Onsiteability.UniformVertex : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} s f =>
+  ∃ q,
+    Face.RegularCopy e q ∧
+      ∃ D j r k m J,
+        0 < D ∧
+          ∀ b ≥ Face.gridWidth r k j,
+            ∀ n ≥ max J (Face.vertexSize b r j m),
+              ∀ (pn : 0 < n), f.cell.q ∣ 2 * n → ∃ v R X a S C H α, H.Law α ∧ ∀ N ≥ a, ∃ L, L.Uses H.rule α
+Relabel.single_device : ∀ (d : Device) (i : ℕ) (x y : Site), ∃ w, IsEven ↑w ∧ Relabel.Moves w d i x y
+@Face.regular_copy : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} [Finite B] (s : Section e),
+  Central e → ∃ q, Face.RegularCopy e q
+@Face.Mesh.Installed.setup : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  {T : Face.Mesh s f D j r k m pn v R X N} {W : Grid N → U},
+  S.Installed b C T W → Face.RegularCopy e q → Nonempty (Face.Setup S q b C N)
+@Face.Links.paths : ∀ {M N n : ℕ} {p : 6 ≤ M} {i k : Grid N} {l : Grid M} {x : Site} {c : Cell} {D : ℕ} {B : Type}
+  {u v w : U},
+  Face.Links p i l k →
+    0 < n →
+      6 ≤ N →
+        c.q ∣ 2 * n →
+          Face.FullShift c D B n l u →
+            Face.FullShift c D B n i w →
+              Face.FullShift c D B n k v → x ∈ box (2 * n) → Cut.AgreesOn (w * u) v (Face.balanced c D B x)
+@Face.Setup.linked_gate : ∀ {M N n b : ℕ} {i k : Grid N} {l : Grid M} {D : ℕ} {B G : Type} [inst : Group G]
+  [inst_1 : Group B] {e : Extension G B} {s : Section e} {f : Family G} {j r K m : ℕ} {pn : 0 < n} {v R : Site → G →* U}
+  {X : G → U} {S : Face.Mesh s f D j r K m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  (H : Face.Setup S q b C M) (L : Face.Setup S q b C N),
+  Face.vertexSize b r j m ≤ n →
+    Face.Links ⋯ i l k →
+      ∀ (d : Face.Side) (z : Face.Quad B),
+        act (L.W i) (value (Face.select H.gates (Face.paint S.start z) (d, l))) =
+          value (Face.select L.gates (Face.paint i z) (d, k))
+@Face.Links.arena_iff : ∀ {M N n b : ℕ} {p : 6 ≤ M} {i k : Grid N} {l : Grid M} {x : Site},
+  Face.Links p i l k →
+    0 < n →
+      6 ≤ N →
+        ∀ (d : Face.Side),
+          b ≤ n →
+            ∀ (a : ℕ),
+              x ∈ box (4 * n) → (Face.placeAt n i x ∈ Face.Side.middle n b a k d ↔ x ∈ Face.Side.middle n b a l d)
+@Face.corner_hits : ∀ {M N n a b : ℕ} {x : Site},
+  0 < n →
+    ∀ (p : 6 ≤ M),
+      6 ≤ N →
+        a + b ≤ n →
+          x ∈ Face.corner n a (Face.home p) →
+            ∀ (i : Grid N) (r : ℕ), (∃ j, Face.placeAt n i x ∈ Face.arena n b r j) → ∃ j, x ∈ Face.arena n b r j
+@Parallel.occupied : ∀ {ι : Type} {I : Finset ι} {u : ι → U} {A : ι → Finset Site} {t : Site → Region} {x : Site},
+  Separated t →
+    (∀ i ∈ I, ∀ j ∈ I, i ≠ j → Disjoint (A i) (A j)) →
+      (∀ i ∈ I, LocalEven ((A i).sup t) (u i)) →
+        ∀ {i : ι}, i ∈ I → x ∈ A i → BothActions (Parallel.over I u) (u i) (t x)
+@Parallel.unused : ∀ {ι : Type} {I : Finset ι} {u : ι → U} {A : ι → Finset Site} {t : Site → Region} {x : Site},
+  Separated t → (∀ i ∈ I, LocalEven ((A i).sup t) (u i)) → (¬∃ i, x ∈ A i) → BothActions (Parallel.over I u) 1 (t x)
+@Face.Setup.linked_second : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M)
+  (L : Face.Setup S q b C N),
+  Face.vertexSize b r j m ≤ n →
+    a + b ≤ n →
+      ∀ (i : Grid N) (z : Face.Quad B),
+        have A := H.secondGate (Face.paint S.start z);
+        have U := L.secondGate (Face.paint i z);
+        have R_1 := Face.atVertex (Face.balanced f.cell D B) n a S.start;
+        Interlaces (L.W i) A U R_1 ∧ Interlaces (L.W i) A⁻¹ U⁻¹ R_1
+@Face.Setup.corner_index : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (L : Face.Setup S q b C N),
+  a ≤ n →
+    ∀ (i : Grid N),
+      Reindexes (L.W i) (Face.atVertex (Face.balanced f.cell D B) n a S.start)
+        (Face.atVertex (Face.balanced f.cell D B) n a i)
+@Face.Setup.linked_reference : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M)
+  (L : Face.Setup S q b C N),
+  Face.RegularCopy e q →
+    a ≤ n →
+      ∀ (i : Grid N) (g : G), Interlaces (L.W i) (H.T g) (L.T g) (Face.atVertex (Face.balanced f.cell D B) n a S.start)
+@Face.Setup.linked_first : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M)
+  (L : Face.Setup S q b C N),
+  a + (m + j) ≤ n →
+    ∀ (i : Grid N) (g : B) (z : Face.Quad B),
+      Interlaces (L.W i) (H.mesh.Z g (Face.paint S.start z)) (L.mesh.Z g (Face.paint i z))
+        (Face.atVertex (Face.balanced f.cell D B) n a S.start)
+@Face.Setup.linked_residue : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M)
+  (L : Face.Setup S q b C N),
+  Face.RegularCopy e q →
+    Face.vertexSize b r j m ≤ n →
+      ∀ (i : Grid N) (g : B) (z : Face.Quad B),
+        Interlaces (L.W i) (H.residue g (Face.paint S.start z)) (L.residue g (Face.paint i z))
+          (Face.atVertex (Face.balanced f.cell D B) n (Face.edgeLoss b (Face.radius r j m)) S.start)
+@Face.Setup.moved_vertex : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M)
+  (L : Face.Setup S q b C N),
+  Face.RegularCopy e q →
+    Face.vertexSize b r j m ≤ n →
+      ∀ (i : Grid N) (g : B) (z : Face.Quad B),
+        Cut.AgreesOn (act (L.W i) (H.residue g (Face.paint S.start z))) (L.residue g (Face.paint i z))
+          (Face.atVertex (Face.balanced f.cell D B) n (Face.edgeLoss b (Face.radius r j m)) i)
+@Piece.of_corrected : ∀ {R S : Region} {u x : U} {b : Bit},
+  Cut.Normalizes u R →
+    Disjoint R S →
+      LocalEven (R ⊔ S) u → LocalDegree R x b → Cut.AgreesOn u (x * parityPower (regionParity R) b) R → Piece R S u x b
+@Piece.transfer : ∀ {R S A B : Region} {u v x w : U} {b : Bit},
+  Piece R S u x b →
+    Disjoint R S →
+      LocalEven (R ⊔ S) u →
+        Reindexes w R A →
+          Cut.AgreesOn (act w u) v A → Cut.Normalizes v A → Disjoint A B → LocalEven (A ⊔ B) v → Piece A B v (act w x) b
+@Face.Setup.applied_piece : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M)
+  (L : Face.Setup S q b C N),
+  Face.RegularCopy e q →
+    Face.gridWidth r k j ≤ b →
+      Face.vertexSize b r j m ≤ n →
+        ∀ (g : B) (z : Grid N → B) (i : Grid N),
+          have K := Face.vertexNet f.cell D n b r j m B;
+          Piece (K i) (Piece.outside K Finset.univ i) (L.residue g z) (Face.applyRule L.W H.rule g z i)
+            (Face.applyDegree H.rule g z i)
+@Face.Setup.applied_product : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M)
+  (L : Face.Setup S q b C N),
+  Face.RegularCopy e q →
+    Face.gridWidth r k j ≤ b →
+      Face.vertexSize b r j m ≤ n →
+        ∀ (g : B) (z : Grid N → B),
+          ∏ i, Face.applyDegree H.rule g z i = 1 ∧
+            ∃! a, L.residue g z = phase a * Face.across (Face.applyRule L.W H.rule g z)
+@Face.Setup.multiplier : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M),
+  Face.gridWidth r k j ≤ b → Face.vertexSize b r j m ≤ n → ∃! α, H.Law α
+@Face.Setup.applied_law : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M)
+  (L : Face.Setup S q b C N),
+  Face.RegularCopy e q →
+    Face.vertexSize b r j m ≤ n →
+      ∀ {α : Face.VertexPhase B}, H.Law α → Face.ApplicationLaw s (Face.vertexNet f.cell D n b r j m B) L.T L.W H.rule α
+@Face.Setup.uses_rule : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} (H : Face.Setup S q b C M)
+  (L : Face.Setup S q b C N),
+  Face.RegularCopy e q →
+    Face.gridWidth r k j ≤ b → Face.vertexSize b r j m ≤ n → ∀ {α : Face.VertexPhase B}, H.Law α → L.Uses H.rule α
+@UniformEdge.uniform_vertex : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B], UniformEdge s f → Central e → UniformVertex s f
+@Admissible.uniform_vertex : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B] [Finite G],
+  Admissible e f →
+    Central e → (∃ r, ∀ (D : Disk), D.Large r → ∃ a, a.Agrees D r f s ∧ After.Initial a D r f s) → UniformVertex s f
+@Vanishing.uniform_vertex : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} [Finite B] [Finite G], Vanishing s f → Central e → Admissible e f → UniformVertex s f
+'Onsiteability.Relabel.single_device' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.regular_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Mesh.Installed.setup' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Links.paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.linked_gate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Links.arena_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.corner_hits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Parallel.occupied' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Parallel.unused' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.linked_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.corner_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.linked_reference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.linked_first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.linked_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.moved_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.of_corrected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Piece.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.applied_piece' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.applied_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.multiplier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.applied_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.uses_rule' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.UniformEdge.uniform_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.uniform_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing.uniform_vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.42
+user 0.55
+sys 0.82
