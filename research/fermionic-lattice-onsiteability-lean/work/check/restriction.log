@@ -1,0 +1,16 @@
+Checking Onsiteability/Propagation at 2026-12-12T04:10:21Z
+real 5.97
+user 1.30
+sys 1.15
+Checking Onsiteability/Restriction at 2026-12-12T04:10:27Z
+real 4.25
+user 1.11
+sys 0.96
+Checking Onsiteability/Definition at 2026-12-12T04:10:31Z
+real 4.04
+user 0.59
+sys 0.90
+Checking Onsiteability/ExactDisk at 2026-12-12T04:10:35Z
+real 8.02
+user 2.09
+sys 1.03

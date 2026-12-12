@@ -1,4 +1,5 @@
 import Onsiteability.Disk
+import Onsiteability.Propagation
 import Onsiteability.Stable
 import Onsiteability.Index
 import Onsiteability.Phase
@@ -90,7 +91,7 @@ variable (a : Restriction B) (D : Disk) (r : ℕ) (F : Family G)
 the core, including odd ones, against the original periodic family. -/
 def Agrees : Prop :=
   a.cut.Valid D r ∧ ∀ g,
-    Implemented (a.cut.net D r F.cell) (a.cut.inside : Set Site) 0 r (a.disk g) ∧
+    DiskQCA (a.cut.net D r F.cell) a.cut.inside r (a.disk g) ∧
     ∀ X ∈ localAlg ((D.core r).sup F.cell.net),
       PlaneValue F (lift s g) X (conjugate (a.disk g) X)
 

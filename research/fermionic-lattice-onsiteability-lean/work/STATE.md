@@ -29,3 +29,13 @@
 03:50。Adjoint、Product、DiskCone、BlockCut 已按模块通过，[后两项日志](check/block-cut.log)。用每个块的物理直径和 W 的传播界，把盘的截断定在整块并集上，不要求任意相邻的环面共用 W。已证 `Blocking.dressed_rep` 在所给网的截断内形成真表示，且中心元恰是所保留区域的宇称。它尚未除掉辅助因子。
 
 同一时段重读 [Shirley 等人的正文](../input/manuscript/input/arxiv-2507.21267v1/source/main.tex) 第 134、151、170 行。盘限制按严格 QCA 和内外作用定义，允许边界 QCA 改变。d62b5d0 的盘级 FDQC 要求比这更强，正单独修订。原输入规则和区间所用缺陷电路仍须实际为 FDQC。后续以最新题面及其独立导入核验为准。
+
+## 必要性成立于本题面候选
+
+04:10–04:14。[修正记录](restriction.md)和[编译日志](check/restriction.log)对应现行的有限偶 QCA 盘限制。03:31 的条件引理日志保留了早期较强的电路条件，现行题面以 [04:14 的输出](check/statement.log)为准。Propagation、Necessity 和题面改动净增 560 行，累计通过 3,648 行本地 Lean 主源码，不含独立审计与移植。
+
+[必要性](../output/Onsiteability/Necessity.lean)已由 Lean 编译并独立导入，见[完整类型和传递公理](check/necessity.log)。`necessity : Necessity` 直接由 `Admissible e F`、`StablyOnsite e F` 推出 `Vanishing s F`。对每个盘先取一个够大的相容环面，再截取整块，精确消去内部辅助表示，保留边带普通矩阵因子。所得真表示的截面给出一整套恒等缺陷。该证明不要求 W 周期性、不要求非零物理费米模式，也不要求扩张分裂。九个核查声明的传递公理均为 Lean 标准三项。只运行本次增量，未整套重放。
+
+## 充分性待证
+
+本机审查要求单列原稿中仍缺论证的环节。先读 [local-sewing-route](../input/manuscript/work/local-sewing-route.md) 41、47、64、83、85 行，以及 [constructive-route](../input/manuscript/work/constructive-route.md) 569–585 行。不能从圆盘的传播有界限制直接取得方格上支撑适配的电路。有限边的指标正规形需要先于面尺度的统一界。两套限制若用不同的盘或矩阵扩充，扩到共同区域时还须保持有效宇称。标量在有限周期体积上的修正、局部标签恒等式及任一符号计算都不能替代这些步骤。尚无 `Sufficiency` 或 `Atlas96` 的证明。

@@ -1,0 +1,76 @@
+Checking Onsiteability/Necessity at 2026-12-12T04:13:50Z
+real 15.82
+user 4.59
+sys 1.33
+Checking AuditNecessity at 2026-12-12T04:14:06Z
+def Onsiteability.Necessity : Prop :=
+∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+  Central e → ∀ (s : Section e) (F : Family G), Admissible e F → StablyOnsite e F → Vanishing s F
+necessity : Necessity
+@exact_disks_of_stablyOnsite : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {F : Family G}
+  [Finite G], Admissible e F → StablyOnsite e F → HasExactDisks e F
+@OnsiteAt.exact_disk : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {F : Family G} {L r : ℕ}
+  (D : Disk),
+  OnsiteAt e F r L →
+    FitsDisk D L (2 * r + 1) →
+      (∀ (g : G), LocalEven ((torus L).sup F.cell.net) (F.op L g)) →
+        (∀ (g : G),
+            ∀ X ∈ localAlg ((D.core (margin (2 * r + 1))).sup F.cell.net),
+              PlaneValue F g X ((conjugate (F.op L g)) X)) →
+          ∃ d V,
+            d.Valid D (margin (2 * r + 1)) ∧
+              V (parity e) = d.P D (margin (2 * r + 1)) F.cell ∧
+                ∀ (g : G),
+                  DiskQCA (d.net D (margin (2 * r + 1)) F.cell) d.inside (margin (2 * r + 1)) (V g) ∧
+                    ∀ X ∈ localAlg ((D.core (margin (2 * r + 1))).sup F.cell.net),
+                      PlaneValue F g X ((conjugate (V g)) X)
+@Admissible.choose_volume : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {F : Family G}
+  [Finite G],
+  Admissible e F →
+    ∀ (D : Disk) (w N : ℕ) {q : ℕ},
+      0 < q →
+        F.cell.q ∣ q →
+          ∃ L,
+            Compatible q N L ∧
+              FitsDisk D L w ∧
+                (∀ (g : G), LocalEven ((torus L).sup F.cell.net) (F.op L g)) ∧
+                  ∀ (g : G),
+                    ∀ X ∈ localAlg ((D.core (margin w)).sup F.cell.net), PlaneValue F g X ((conjugate (F.op L g)) X)
+@Blocking.dressed_rep : ∀ {L r : ℕ} (b : Blocking L) {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {net : Site → Region} (D : Disk),
+  Separated net →
+    ∀ {u : Site → G →* U},
+      (∀ x ∈ b.anchor, Onsite e ((b.block x).sup net) (u x)) →
+        ∀ {W : Circuit},
+          ValidCircuit net (↑(torus L)) L r W →
+            ∃ V,
+              V (parity e) = regionParity ((b.inside D).sup net) ∧
+                ∀ (g : G), V g = value (cutoff (b.inside D) (dressed W (b.layer u g)))
+@cancel_onsite : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {R T : Region},
+  Disjoint R T →
+    ∀ {V Z : G →* U},
+      Onsite e (R ⊔ T) V →
+        Onsite e T Z →
+          (∀ (g : G), ∀ X ∈ localAlg T, (conjugate (V g)) X = (conjugate (Z g)) X) →
+            ∃ Y,
+              Y (parity e) = regionParity R ∧
+                ∀ (g : G), Supported R (Y g) ∧ ∀ X ∈ localAlg R, (conjugate (Y g)) X = (conjugate (V g)) X
+@circuit_spread : ∀ {net : Site → Region},
+  Geometric net →
+    ∀ {A : Finset Site} {r : ℕ} {C : Circuit}, ValidCircuit net (↑A) 0 r C → Spreads net A (r * r) (value C)
+def Onsiteability.DiskQCA : (Site → Region) → Finset Site → ℕ → U → Prop :=
+fun net A r u => Supported (A.sup net) u ∧ Spreads net A (r * r) u ∧ Spreads net A (r * r) u⁻¹
+def Onsiteability.Supported : Region → U → Prop :=
+fun R u => (∃ T, LocalEven T u) ∧ ∀ (S : Region), Separate R S → ∀ X ∈ localAlg S, (conjugate u) X = X
+'Onsiteability.necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.exact_disks_of_stablyOnsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.OnsiteAt.exact_disk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.choose_volume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Blocking.dressed_rep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.cancel_onsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.circuit_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.diskQCA_of_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.unique_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.73
+user 0.62
+sys 1.03

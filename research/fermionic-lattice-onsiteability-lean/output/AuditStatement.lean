@@ -10,6 +10,9 @@ open Onsiteability
 #print OnsiteAt
 #print Vanishing
 #print Restriction.Agrees
+#print DiskQCA
+#print Supported
+#print Spreads
 #print Restriction.BoundaryValid
 #print IntervalChoice.Valid
 #print IntervalChoice.Factors

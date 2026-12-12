@@ -84,7 +84,7 @@ This is a sufficient input for the necessity calculation, not part of `Admissibl
 def HasExactDisks (e : Extension G B) (F : Family G) : Prop :=
   ∃ r : ℕ, 0 < r ∧ ∀ D : Disk, D.Large r → ∃ (d : Cut) (V : G →* U),
     d.Valid D r ∧ V (parity e) = d.P D r F.cell ∧
-    ∀ g, Implemented (d.net D r F.cell) (d.inside : Set Site) 0 r (V g) ∧
+    ∀ g, DiskQCA (d.net D r F.cell) d.inside r (V g) ∧
       ∀ X ∈ localAlg ((D.core r).sup F.cell.net), PlaneValue F g X (conjugate (V g) X)
 
 /-- All four tests for every section, every sufficiently large disk and every

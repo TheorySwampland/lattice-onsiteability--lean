@@ -1,4 +1,4 @@
-Checking AuditStatement at 2026-12-12T03:26:30Z
+Checking AuditStatement at 2026-12-12T04:14:09Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -43,8 +43,14 @@ def Onsiteability.Restriction.Agrees : {G B : Type} →
 fun {G B} [Group G] [Group B] a D r F {e} s =>
   a.cut.Valid D r ∧
     ∀ (g : B),
-      Implemented (a.cut.net D r F.cell) (↑a.cut.inside) 0 r (a.disk g) ∧
+      DiskQCA (a.cut.net D r F.cell) a.cut.inside r (a.disk g) ∧
         ∀ X ∈ localAlg ((D.core r).sup F.cell.net), PlaneValue F (lift s g) X ((conjugate (a.disk g)) X)
+def Onsiteability.DiskQCA : (Site → Region) → Finset Site → ℕ → U → Prop :=
+fun net A r u => Supported (A.sup net) u ∧ Spreads net A (r * r) u ∧ Spreads net A (r * r) u⁻¹
+def Onsiteability.Supported : Region → U → Prop :=
+fun R u => (∃ T, LocalEven T u) ∧ ∀ (S : Region), Separate R S → ∀ X ∈ localAlg S, (conjugate u) X = X
+def Onsiteability.Spreads : (Site → Region) → Finset Site → ℕ → U → Prop :=
+fun net A w u => ∀ x ∈ A, ∀ X ∈ localAlg (net x), ∃ S, Located (close w x) S ∧ (conjugate u) X ∈ localAlg S
 def Onsiteability.Restriction.BoundaryValid : {G B : Type} →
   [inst : Group G] →
     [inst_1 : Group B] → Restriction B → Disk → ℕ → Family G → {e : Extension G B} → Section e → Prop :=
@@ -109,6 +115,6 @@ fun R A B u v =>
 'Onsiteability.Induces' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.StablyOnsite' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 9.30
-user 0.74
-sys 1.62
+real 2.51
+user 0.64
+sys 0.98
