@@ -1,0 +1,147 @@
+Checking AuditGradedCrop at 2026-12-12T18:20:15Z
+def Onsiteability.Face.relativeCost : ℕ → ℕ → ℕ :=
+fun n m => Face.initialCost n * Face.initialCost n + m + Face.initialCost n * Face.initialCost n
+def Onsiteability.Face.defectReach : ℕ → ℕ → ℕ :=
+fun q j => q + 2 * j + 2 * j
+def Onsiteability.Face.wordCost : ℕ → ℕ → ℕ → ℕ :=
+fun n a d => Face.layers (Face.gradeWidth n a d)
+def Onsiteability.Face.balanceReach : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun n a d s => s + Face.wordCost n a d * Face.wordCost n a d
+def Onsiteability.Face.diskCost : ℕ → ℕ → ℕ → ℕ → ℕ :=
+fun n a d s => neutralCost (Face.balanceReach n a d s) (2 * n * d) + Face.wordCost n a d
+@Face.relative_law : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {A T : G →* U} {w : U}
+  (s : Section e),
+  A (parity e) = T (parity e) →
+    Commute (T (parity e)) w →
+      ∀ (g h : B), Face.residueDefect (⇑T ∘ lift s) (fun g => w⁻¹ * A (lift s g) * w * (T (lift s g))⁻¹) g h = 1
+@Face.Setup.register_motion : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  [inst_3 : Fintype I] {e : Extension G B} {f : Family G} {N D n : ℕ} (p : Face.Letters e (2 * n * N) I) (g : G),
+  Mobile (Face.recorded f.cell D B) (torus (2 * n * N)) (2 * n * N) 0 (p.action g)
+@Face.Setup.target_motion : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n}
+  {v R : Site → G →* U} {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  (L : Face.Setup S q b C N) (p : Face.Letters e (2 * n * N) I) (g : G),
+  Mobile (Face.recorded f.cell D B) (torus (2 * n * N)) (2 * n * N) 0 (L.target p g)
+@Face.Setup.extended_motion : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n}
+  {v R : Site → G →* U} {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  (L : Face.Setup S q b C N) (p : Face.Letters e (2 * n * N) I) (g : G),
+  Mobile (Face.recorded f.cell D B) (torus (2 * n * N)) (2 * n * N) m (L.extended p g)
+@Face.Setup.relative_motion : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n}
+  {v R : Site → G →* U} {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  {W : Circuit} (L : Face.Setup S q b C N) (p : Face.Letters e (2 * n * N) I),
+  ValidCircuit (Face.recorded f.cell D B) (↑(torus (2 * n * N))) (2 * n * N) (Face.initialCost n) W →
+    ∀ (g : B),
+      Mobile (Face.recorded f.cell D B) (torus (2 * n * N)) (2 * n * N) (Face.relativeCost n m) (L.relative p W g)
+@Face.Setup.relative_group : ∀ {G B I : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : Fintype B]
+  [inst_3 : Fintype I] {e : Extension G B} {s : Section e} {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n}
+  {v R : Site → G →* U} {X : G → U} {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B}
+  {W : Circuit} (L : Face.Setup S q b C N) (p : Face.Letters e (2 * n * N) I),
+  ValidCircuit (Face.recorded f.cell D B) (↑(torus (2 * n * N))) (2 * n * N) (Face.initialCost n) W →
+    ∀ (g h : B), Face.residueDefect (L.target p ∘ lift s) (L.relative p W) g h = 1
+Disk.core_sub : ∀ (D : Disk) (r : ℕ), D.core r ⊆ D.sites 0
+@Disk.core_anti : ∀ {a b : ℕ} (D : Disk), a ≤ b → D.core b ⊆ D.core a
+@FitsDisk.down : ∀ {L r j : ℕ} {D : Disk}, FitsDisk D L r → j ≤ r → FitsDisk D L j
+@FitsDisk.expand_core : ∀ {L r j a b : ℕ} {D : Disk},
+  FitsDisk D L r → j ≤ r → a + 2 * j ≤ b → ∀ {x y : Site}, x ∈ D.core b → y ∈ torus L → Near L j x y → y ∈ D.core a
+@FitsDisk.near_core : ∀ {L r j a b : ℕ} {D : Disk},
+  FitsDisk D L r → j ≤ r → a + 2 * j ≤ b → ∀ {x : Site}, x ∈ D.core b → window L j x ⊆ D.core a
+@Travels.cores : ∀ {L r j a b : ℕ} {D : Disk} {n : Site → Region} {u : U},
+  Travels n (torus L) L j u → FitsDisk D L r → j ≤ r → a + 2 * j ≤ b → Carries u ((D.core b).sup n) ((D.core a).sup n)
+@Mobile.keeps : ∀ {L : ℕ} {A : Finset Site} {n : Site → Region} {u : U},
+  Mobile n (torus L) L 0 u → A ⊆ torus L → Carries u (A.sup n) (A.sup n)
+@shared_core : ∀ {L r j a : ℕ} {D : Disk} {n : Site → Region} {C H : Circuit},
+  FitsDisk D L r →
+    Separated n →
+      ValidCircuit n (↑(torus L)) L j C →
+        ValidCircuit n (↑(torus L)) L j H →
+          j ≤ r →
+            a ≤ 2 * r →
+              cutoff (D.core a) C = cutoff (D.core a) H → Cut.AgreesOn (value C) (value H) ((D.core (margin r)).sup n)
+@Disk.inner_patch : ∀ {j a b : ℕ} {A : Finset Site} (D : Disk), a + 2 * j ≤ b → patch A (D.core b) j ⊆ D.core a
+@cut_stationary : ∀ {L : ℕ} {A : Finset Site} {n : Site → Region} {u v w : U},
+  Mobile n (torus L) L 0 w → A ⊆ torus L → Cut.AgreesOn u v (A.sup n) → Cut.AgreesOn (act w u) (act w v) (A.sup n)
+@Face.relative_spread : ∀ {L j : ℕ} {n : Site → Region} {B : Type} [inst : Group B] {Z U₀ : B → U},
+  (∀ (i : B), Mobile n (torus L) L 0 (Z i)) →
+    (∀ (i : B), Mobile n (torus L) L j (U₀ i)) →
+      ∀ (g h : B), Mobile n (torus L) L (j + j + j) (Face.residueDefect Z U₀ g h)
+@Face.relative_interior : ∀ {L r j q : ℕ} {D : Disk} {n : Site → Region} {B : Type} [inst : Group B] {Z U₀ U₁ : B → U},
+  (∀ (i : B), Mobile n (torus L) L 0 (Z i)) →
+    (∀ (i : B), Mobile n (torus L) L j (U₀ i)) →
+      (∀ (i l : B), Face.residueDefect Z U₁ i l = 1) →
+        (∀ (i : B), Cut.AgreesOn (U₀ i) (U₁ i) ((D.core q).sup n)) →
+          FitsDisk D L r →
+            j ≤ r → ∀ (g h : B), Cut.AgreesOn (Face.residueDefect Z U₀ g h) 1 ((D.core (Face.defectReach q j)).sup n)
+@Face.relative_belt : ∀ {L r j q : ℕ} {D : Disk} {A : Finset Site} {n : Site → Region} {B : Type} [inst : Group B]
+  {Z U₀ U₁ : B → U},
+  (∀ (i : B), Mobile n (torus L) L 0 (Z i)) →
+    (∀ (i : B), Mobile n (torus L) L j (U₀ i)) →
+      (∀ (i l : B), Face.residueDefect Z U₁ i l = 1) →
+        (∀ (i : B), Cut.AgreesOn (U₀ i) (U₁ i) ((D.core q).sup n)) →
+          FitsDisk D L r →
+            j ≤ r →
+              (∀ (g : B), LocalEven (A.sup n) (U₀ g)) →
+                A ⊆ torus L →
+                  ∀ (g h : B), LocalEven ((A \ D.core (Face.defectReach q j)).sup n) (Face.residueDefect Z U₀ g h)
+@Face.Wired.residual_program : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {p : Face.PhysicalPanel P K net a f} {u t : B → Density.Texture.Bits B} {c₀ : B → B → Density.Texture.Bits B}
+  {v : 0 < 2 * n * (d * N)} {k : ℕ} {V : U} {g : B} {y : Texture.Square N → Site},
+  Face.Wired p →
+    Face.GradeRange a u t c₀ →
+      BlockChart K net (2 * n * (d * N)) (2 * n * d) y →
+        2 * (2 * n * d) + 1 ∣ 2 * n * (d * N) →
+          2 * Face.balanceReach n a d k + 1 ∣ 2 * n * (d * N) →
+            Mobile net (torus (2 * n * (d * N))) (2 * n * (d * N)) k V →
+              Profile P K V (Face.fullBits n d N v u t g) →
+                NeutralOn P K net (torus (2 * n * (d * N))) (2 * n * (d * N))
+                  (neutralCost (Face.balanceReach n a d k) (2 * n * d))
+                  (V * (value (PairPanel.program p (Face.fill v u t g)))⁻¹)
+@Face.Wired.crop : ∀ {B : Type} [inst : Group B] [inst_1 : Fintype B] {N n d a : ℕ} [inst_2 : NeZero N]
+  {net aux : Site → Region} {K : Texture.Square N → Region} {f : Texture.Square N → Address}
+  {P : Resolution ((torus (2 * n * (d * N))).sup aux) (↥(torus (2 * n * (d * N))) → B)}
+  {p : Face.PhysicalPanel P K net a f} {u t : B → Density.Texture.Bits B} {c₀ : B → B → Density.Texture.Bits B}
+  {v : 0 < 2 * n * (d * N)} {l : ℕ} {D₀ : Disk} {τ ρ k : ℕ} {A : Finset Site} {V : U} {g : B},
+  Face.Wired p →
+    Face.GradeRange a u t c₀ →
+      2 * (l + 1 + 1) < N →
+        FitsDisk D₀ (2 * n * (d * N)) ρ →
+          Face.diskCost n a d k ≤ ρ →
+            τ ≤ 2 * ρ →
+              D₀.core τ ⊆ A →
+                A ⊆ D₀.sites 0 →
+                  (∀ (i : Texture.Edge (Texture.Square N)),
+                      PairPanel.supp p i ⊆ D₀.core τ → Plaquette.coord i.2 ∈ Plaquette.cells l) →
+                    PairPanel.Fits p A (Face.partialFill v l u t g) →
+                      NeutralOn P K net (torus (2 * n * (d * N))) (2 * n * (d * N))
+                          (neutralCost (Face.balanceReach n a d k) (2 * n * d))
+                          (V * (value (PairPanel.program p (Face.fill v u t g)))⁻¹) →
+                        ∃ Y,
+                          Implemented net (↑A) (2 * n * (d * N)) (Face.diskCost n a d k) Y ∧
+                            Profile P K Y (Face.zoneBits v l u t g) ∧ Cut.AgreesOn Y V ((D₀.core (margin ρ)).sup net)
+'Onsiteability.Face.relative_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.register_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.target_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.extended_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.relative_motion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Setup.relative_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Disk.core_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Disk.core_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.FitsDisk.down' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.FitsDisk.expand_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.FitsDisk.near_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Travels.cores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Mobile.keeps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.shared_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Disk.inner_patch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.cut_stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.relative_spread' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.relative_interior' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.relative_belt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Wired.residual_program' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Wired.crop' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.31
+user 0.49
+sys 0.80

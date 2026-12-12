@@ -1,5 +1,9 @@
 # Atlas #96 恢复点
 
+## 2026-12-12 18:20 UTC 周余 1% 断点
+
+lean-96-next，默认 codex 实测周余 1%，无 Credits。已编到 `Wired.crop`，见 [分次接续及数量界](GRADE.md)。继续零次数边带余量的 `Profile.neutral` 和三段弧拆分。`GradeDisks` 尚缺物理扇区、几何、同盘搬移及装配。`ScalarDisks` 已证，奇阶全部双向。只用前述单锁串行增编手段，禁止整套重放。
+
 ## 2026-12-12 18:14 UTC 分次门词
 
 从 `15fc182` 至 [GradedProduct](../output/Onsiteability/GradedProduct.lean)。`Uses.relative_profile` 给出真实两段控制和次数。`PairPanel.program` 统一排整表、`partialFill` 与 `currentEdges`，`Wired.*_read`、`disk_profile`、`rim_remainder` 已编。接续 [分次方案](GRADE.md)，先从真实两段控制及 `Products` 证明 `Setup.relative` 的统一 `Mobile`；由 `full_remainder` + `Profile.entire` 截零次数部分，另用 `PairPanel.agrees` 截边词，得内区比较。`residueDefect` 的支撑需由全域律推出，再 `rim_remainder` + `Profile.neutral`、三段弧、帽内总和和设备回填。

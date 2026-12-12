@@ -377,3 +377,7 @@
 ## 2026-12-12 18:14 UTC 分次门词
 
 17:59–18:14 UTC。十七模块净增 1,097 行，累计 56,447 行。`FirstControls` 首稿用保留字 `prefix` 导致语法错误并触发[内存上限退出](check/first-controls.log)。确认该项停止、锁释放、无目标缓存，改名 `firstPair` 并分拆 `RelativeRead` 后均通过。复用 `Setup.first_schedule/second_schedule`、`BlockAction.word`、`Uses.edge_action`、`Resolution.select`、`defect_current` 和 `circuit_lightCone`。实物门序差异的符号由 `physical_sign` 核对，标量留在精确酉商中。盘和边带两项余量的零次数已证，尚缺物理支撑与电路装配。[独立 75 项](check/graded-product-audit.log)均只用标准三公理子集。
+
+## 2026-12-12 18:20 UTC 周余 1% 断点
+
+18:14–18:20 UTC。四模块净增 269 行，累计 56,716 行。`Setup.relative_group`、`relative_belt`、`Wired.crop` 的[独立 21 项](check/graded-crop-audit.log)均只依赖三标准公理的子集。复用 `output_mul`、`Mobile`、`LocalEven.trim`、`cutoff_on_disk`。18:20 UTC 本端默认账号实测周已用 99%，以下勤留断点。
