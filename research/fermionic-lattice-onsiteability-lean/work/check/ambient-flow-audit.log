@@ -1,0 +1,151 @@
+Checking AuditAmbientFlow at 2026-12-12T13:24:03Z
+def Onsiteability.Relabel.doubled : (Site → Region) → ℕ → Site → Region :=
+fun t L x => if x ∈ torus L then Relabel.total (Relabel.pairSites L x) (Relabel.keys (t x)) else ⊥
+def Onsiteability.Face.radius : ℕ → ℕ → ℕ → ℕ :=
+fun r j m => Tangent.frameBound r + 6 * j + m + 1
+def Onsiteability.Face.scale : ℕ → ℕ → ℕ → ℝ :=
+fun r j m => ↑(Face.radius r j m) * ↑(Face.radius r j m)
+def Onsiteability.Face.measured : CircleNet → Cell → ℕ → CircleNet :=
+fun s c D => s.replaceNet ⋯
+@Travels.extend : ∀ {A : Finset Site} {t m : Site → Region} {u : U} {L j : ℕ},
+  Travels t A L j u → LocalEven (A.sup t) u → Separated m → (∀ i ∈ A, t i ≤ m i) → Travels m A L j u
+@Mobile.extend : ∀ {A : Finset Site} {t m : Site → Region} {u : U} {L j : ℕ},
+  Mobile t A L j u → Separated m → (∀ i ∈ A, t i ≤ m i) → Mobile m A L j u
+@CircleNet.Step.mobile : ∀ {A : Finset Site} {u : U} {L j : ℕ} {s : CircleNet} {e w : ℝ},
+  s.Step L j e → e ≤ w → s.active ⊆ A → LocalEven s.whole u → Mobile s.n A L j u → s.Range u w
+@CircleNet.Step.reads_one : ∀ {L j : ℕ} {s : CircleNet} {e w : ℝ} {C : Circuit},
+  s.Step L j e → 0 ≤ e → ↑j * e ≤ w → 9 * w ≤ s.period → ValidCircuit s.n (↑s.active) L j C → s.Reads (value C) w 1
+Relabel.doubled_sep : ∀ (t : Site → Region) (L : ℕ), Separated (Relabel.doubled t L)
+@Relabel.copy_site : ∀ {x : Site} {L : ℕ} {t : Site → Region},
+  Geometric t → x ∈ torus L → ∃ w, LocalEven (Relabel.doubled t L x) w ∧ Carries w (t x) (Relabel.twin t L x)
+@Relabel.copy_set : ∀ {L : ℕ} {t : Site → Region} {H : Finset Site},
+  Geometric t →
+    H ⊆ torus L →
+      ∃ w,
+        LocalEven (H.sup (Relabel.doubled t L)) w ∧
+          Mobile (Relabel.doubled t L) (torus L) L 0 w ∧ Carries w (H.sup t) (H.sup (Relabel.twin t L))
+@Relabel.localized_identity : ∀ {u v w : U}, Commute v (act w u) → act (act v w⁻¹ * w) u = act v u
+@Face.localized_swap : ∀ {j : ℕ} {t : Site → Region} {v : U} {n N k : ℕ},
+  0 < n →
+    0 < N →
+      Geometric t →
+        Mobile t (torus (2 * n * N)) (2 * n * N) j v →
+          have m := Relabel.doubled t (2 * n * N);
+          ∃ w,
+            LocalEven ((Face.strip n N (k + j)).sup m) w ∧
+              Mobile m (torus (2 * n * N)) (2 * n * N) (j + j) w ∧
+                ∀ (u : U), LocalEven ((Face.strip n N k).sup t) u → act w u = act v u
+@CircleNet.Range.extend_active : ∀ {s : CircleNet} {m : Site → Region} {w : ℝ} {u : U},
+  s.Range u w →
+    LocalEven s.whole u →
+      ∀ (g : Separated m),
+        (∀ i ∈ s.active, s.n i ≤ m i) →
+          (s.replaceNet g).Range u w → 0 ≤ w → 16 * w ≤ s.period → ∀ (x : ℝ), (s.replaceNet g).flow u w x = s.flow u w x
+@CircleNet.Step.ambient : ∀ {s : CircleNet} {j m k b J n N : ℕ} {w : ℝ} {u v : U},
+  s.Step (2 * n * N) J w →
+    0 ≤ w →
+      24 * w ≤ s.period →
+        0 < n →
+          0 < N →
+            Geometric s.n →
+              s.active = Face.strip n N b →
+                k + j ≤ b →
+                  j + m + j ≤ J →
+                    Mobile s.n (torus (2 * n * N)) (2 * n * N) m u →
+                      LocalEven ((Face.strip n N k).sup s.n) u →
+                        Mobile s.n (torus (2 * n * N)) (2 * n * N) j v →
+                          s.Range (act v u) w ∧ ∀ (t : ℝ), s.flow (act v u) w t = s.flow u w t
+@CircleNet.Step.stable_circuit : ∀ {s : CircleNet} {j m J L : ℕ} {w : ℝ} {u : U} {t : Site → Region} {C : Circuit}
+  {e : ℝ},
+  s.Step L J e →
+    16 * w ≤ s.period →
+      0 ≤ e →
+        e ≤ w →
+          j ≤ J →
+            m ≤ J →
+              ↑m * e ≤ w →
+                Separated t →
+                  (∀ (i : Site), s.n i ≤ t i) →
+                    s.active ⊆ torus L →
+                      LocalEven s.whole u →
+                        Mobile s.n (torus L) L j u → ValidCircuit t (↑s.active) L m C → value C = u → s.Reads u w 1
+@Face.TileData.faults_index : ∀ {N n D j k r m b : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  {e : Extension G B} {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U},
+  Face.TileData e f D j r k pn v R Y →
+    0 < N →
+      ∀ {s : CircleNet},
+        Tangent.threshold (bufferNat (r + 1)) ≤ n →
+          s.Step (2 * n * N) (Face.radius r j m) ↑(Face.radius r j m) →
+            24 * Face.scale r j m ≤ s.period →
+              s.active = Face.strip n N b →
+                Face.gridWidth r k j ≤ b →
+                  ∀ (g : G) (u : Grid N → G), (Face.measured s f.cell D).Reads (Face.faults Y g u) (Face.scale r j m) 1
+@CircleNet.finite_error : ∀ {s : CircleNet} {w : ℝ} {G : Type} [inst : Group G] [Finite G] {X Y : G → U}
+  {K : G → G → U},
+  0 ≤ w →
+    24 * w ≤ s.period →
+      (∀ (g : G), s.Range (X g) w) →
+        (∀ (g l : G), s.Range (act (Y g) (X l)) w ∧ ∀ (t : ℝ), s.flow (act (Y g) (X l)) w t = s.flow (X l) w t) →
+          (∀ (g l : G), s.Reads (K g l) w 1) →
+            (∀ (g l : G), X (g * l) = X g * act (Y g) (X l) * K g l) → ∀ (g : G) (t : ℝ), s.flow (X g) w t = 1
+@Face.TileData.error_index : ∀ {N n D j k r m b : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  [Finite B] {e : Extension G B} {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {A T : G →* U}
+  {P : Grid N → G →* U} {s : Section e},
+  Face.TileData e f D j r k pn v R Y →
+    Face.GridEquations s f n D j r k m Y v R A T P →
+      0 < N →
+        ∀ {z : CircleNet},
+          Tangent.threshold (bufferNat (r + 1)) ≤ n →
+            z.Step (2 * n * N) (Face.radius r j m) ↑(Face.radius r j m) →
+              24 * Face.scale r j m ≤ z.period →
+                z.active = Face.strip n N b →
+                  Face.gridWidth r k j ≤ b →
+                    ∀ (g : G), (Face.measured z f.cell D).Reads (Face.error A Y g) (Face.scale r j m) 1
+@Face.TileData.initial_index : ∀ {N n D j k r m b : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  [Finite B] {e : Extension G B} {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {A T : G →* U}
+  {P : Grid N → G →* U} {s : Section e},
+  Face.TileData e f D j r k pn v R Y →
+    Face.GridEquations s f n D j r k m Y v R A T P →
+      0 < N →
+        ∀ {z : CircleNet},
+          Tangent.threshold (bufferNat (r + 1)) ≤ n →
+            z.Step (2 * n * N) (Face.radius r j m) ↑(Face.radius r j m) →
+              24 * Face.scale r j m ≤ z.period →
+                z.active = Face.strip n N b →
+                  Face.gridWidth r k j ≤ b →
+                    ∀ (g : B) (y : Grid N → B),
+                      (Face.measured z f.cell D).Reads (Face.initial s A T Y P g y) (Face.scale r j m) 1
+@Face.TileData.edge_index : ∀ {N n D j k r m b : ℕ} {pn : 0 < n} {G B : Type} [inst : Group G] [inst_1 : Group B]
+  [Finite B] {e : Extension G B} {f : Family G} {Y : Grid N → G → U} {v R : Site → G →* U} {A T : G →* U}
+  {P : Grid N → G →* U} {s : Section e},
+  Face.TileData e f D j r k pn v R Y →
+    Face.GridEquations s f n D j r k m Y v R A T P →
+      0 < N →
+        ∀ {z : CircleNet},
+          Tangent.threshold (bufferNat (r + 1)) ≤ n →
+            z.Step (2 * n * N) (Face.radius r j m) ↑(Face.radius r j m) →
+              24 * Face.scale r j m ≤ z.period →
+                z.active = Face.strip n N b →
+                  Face.gridWidth r k j ≤ b →
+                    ∀ (i l : Grid N) (x y : B),
+                      (Face.measured z f.cell D).Reads (Face.edge s A T Y P i l x y) (Face.scale r j m) 1
+'Onsiteability.Travels.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Mobile.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Step.mobile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Step.reads_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.doubled_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.copy_site' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.copy_set' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Relabel.localized_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.localized_swap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Range.extend_active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Step.ambient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Step.stable_circuit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.faults_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.finite_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.error_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.initial_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.TileData.edge_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 4.33
+user 0.53
+sys 1.09

@@ -33,3 +33,11 @@
 * [FacePadding](Onsiteability/FacePadding.lean) supplies the balancing modes and applies the closed four-layer theorem. [CircuitPlacement](Onsiteability/CircuitPlacement.lean) changes the declared support to the actual wrapped addresses. [ParallelCircuit](Onsiteability/ParallelCircuit.lean) combines all face circuits without increasing depth.
 
 对应[有限边补稿的圈构造](../input/supplement/cut.md#指标一的偶门构造)及[面补稿中 $K$ 的乘积](../input/supplement/face.md#消去边的作用)。`Face.TileData.four_faults` 允许第二个群元依面而变，`four_uniform` 取同一对。此处的分次正则槽为额外的现场张量因子，合并为正式稳定化设备还需换码。结论不包含全局误差 $E$ 的电路实现。
+
+## Ambient conjugation · 环境共轭与格网读数
+
+The [localized swap](Onsiteability/LocalizedSwap.lean) only copies the supported set to unused addresses in the faithful representation. For a unitary $u$ on that set, $WuW^{-1}$ commutes with the ambient $v$. Thus $vW^{-1}v^{-1}W$ acts on $u$ just as $v$ does. With the two copies grouped at each site, this new conjugator lives in the widened strip and has propagation at most twice that of $v$.
+
+[AmbientFlow](Onsiteability/AmbientFlow.lean) cancels the conjugator's flow, then removes the formal copies by the spectator comparison. No coloring is needed for this index identity. [ErrorIndex](Onsiteability/ErrorIndex.lean) uses the nonabelian law of $E$ and the [four-layer product](Onsiteability/GridCircuit.lean) to obtain a positive multiplicative character of the finite group. [InitialIndex](Onsiteability/InitialIndex.lean) treats the label-dependent defects and applies the same ambient comparison to the inverse controlled unitary at fixed labels.
+
+依据[有限边补稿式 (7)–(8)](../input/supplement/cut.md#环境共轭和相向支撑的交换子)和[格网公式](../input/supplement/face.md#消去边的作用)。这里证明格网上满足传播放大和周期界的任意圆周坐标的结论。复制槽仅用于指标比较。[专项报告](../work/check/ambient-flow-audit.log)保留了全部几何前提。下一步须给出读到指定直边的具体坐标。

@@ -261,3 +261,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Defect product · $K$ 的统一正规形
 
 [Closed case of the finite-edge construction](../input/supplement/cut.md#指标一的偶门构造) gives the [four-layer grid circuit](Grid.md#four-layers--格网面缺陷的精确四层实现). Each face may take its own pair of group elements. [Audit](../work/check/grid-circuit-audit.log). 使用单一分次正则槽，门径界与面数和面大小无关。
+
+## Ambient flow · 环境共轭
+
+[Cut (7)–(8)](../input/supplement/cut.md#环境共轭和相向支撑的交换子) and the [grid error argument](../input/supplement/face.md#消去边的作用) map to the [doubled strip proof](Grid.md#ambient-conjugation--环境共轭与格网读数) and [audit](../work/check/ambient-flow-audit.log). 环境共轭与有限群特征消去已核，结论以传播放大及周期界为前提。

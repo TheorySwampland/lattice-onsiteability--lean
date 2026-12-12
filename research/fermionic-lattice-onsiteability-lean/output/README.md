@@ -74,6 +74,7 @@ lake env lean AuditTorusMove.lean
 lake env lean AuditTiledTable.lean
 lake env lean AuditGridTable.lean
 lake env lean AuditGridCircuit.lean
+lake env lean AuditAmbientFlow.lean
 lake env lean AuditResult.lean
 shasum -a 256 -c PaperLib/SHA256
 ```

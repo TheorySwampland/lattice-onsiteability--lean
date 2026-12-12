@@ -192,3 +192,7 @@
 ## 方形圈的四层实现
 
 13:08–13:15 UTC。沿用角度窗口、分次 QCA 及实际环面调度的查重。新增几何直接复用 `polar_lift`、`angular_near`、`arc_diameter` 和 [Mathlib 的 `abs_max_sub_max_le_max`](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Algebra/Order/Group/MinMax.lean)，并调用 `CircleNet.normal_form` 与 `RegularNet.single`。无新依赖。
+
+## 环境共轭
+
+13:16–13:24 UTC。沿用分次 QCA 查重和 [Kwan–Long–Haah](https://arxiv.org/abs/2609.09317) 的双份系统背景。具体局部化依补稿 cut.md，并用 `Relabel.per_slot` 直接实现复制，复用 `CircleNet.Range.flow_act`、`Range.same_flow`、`Finite.of_equiv` 和 `finite_positive_character`。无需为比较算子安排门调度。无新增外部源码。

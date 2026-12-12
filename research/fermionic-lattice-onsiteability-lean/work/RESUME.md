@@ -30,3 +30,5 @@
 12:51 UTC。[格网面表](../output/Grid.md)和[精确平移](check/torus-move.log)已验。`Vanishing.tiled_table` 的[展开声明](check/tiled-table-audit.log)提供同一面原型及现场、参考表示在每个兼容环面上的全套搬移。根审计 188 项，正式模块 37,420 行。接续使用 `Face.TileData`、`Mobile` 和 `Parallel.over` 计算面乘积与格网余量。未证整题。
 
 13:04 UTC。[格网余量](../output/Grid.md#residue--标签下的格网余量)已达 `Vanishing.grid_table`。`Face.GridEquations` 的[展开报告](check/grid-table-audit.log)含同一实际格网上的式 (8)、(9) 和 (10) 中段共轭、全群误差、固定标签传播界。正式模块 38,328 行，根审计 197 项。待从 `Mobile` 和 `strip` 推出开边窗口、环境共轭和指标乘法，再把 `Face.edge` 替换为有界偶电路。顶点、下降、盘匹配与一般充分性未完成。
+
+13:24 UTC。`efe8401` 的[面缺陷并行四层](check/grid-circuit-audit.log)和[环境共轭](check/ambient-flow-audit.log)已验。`Face.TileData.edge_index` 仍需一个坐标见证，其活动集为加宽格网，步长有界，周期足够大。当前 39,431 行，根审计在 197 项阶段。下一步让每条边的中段单独绕圆一周，其余支路收在同一坐标，再从开边四层构造取得中段实际实现。
