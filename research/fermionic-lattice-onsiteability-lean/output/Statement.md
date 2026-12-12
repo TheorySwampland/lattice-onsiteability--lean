@@ -1,0 +1,35 @@
+# 96. Completeness of fermionic lattice onsiteability obstructions
+
+[Atlas input](../input/atlas/source/entry.md) · [Original review](../input/atlas/review.toml) · [Source section](../input/manuscript/input/arxiv-2608.12455v3/source/draft.tex) · [Lean printout](../work/check/statement.log)
+
+This is a review candidate for the periodic exact-unitary problem in Comparator `72201c4d`. It has no imported or local proof placeholder. All operator tests take place in one common representation, so that an identity here includes scalar phases unless the formula explicitly uses conjugation.
+
+## Main
+
+* **Claim.** For each finite central extension with kernel of order two, each normalized set-theoretic section and each admissible periodic family, the existence of compatible vanishing choices for the four successive tests is equivalent to uniform stable onsiteability.
+* **Reading order.** Start with [Atlas96](Onsiteability/Definition.lean), then [Admissible](Onsiteability/Periodic.lean), [Vanishing](Onsiteability/Restriction.lean) and [StablyOnsite](Onsiteability/Stable.lean). The respective dependencies are [Extension](Onsiteability/Extension.lean), [Net](Onsiteability/Net.lean), [Boson](Onsiteability/Boson.lean), [Parity](Onsiteability/Parity.lean), [Circuit](Onsiteability/Circuit.lean), [Disk](Onsiteability/Disk.lean), [Index](Onsiteability/Index.lean), [Endpoint](Onsiteability/Endpoint.lean) and [Phase](Onsiteability/Phase.lean).
+* **Deviation.** See the representation choices below. Several equivalences between concrete conventions and the literature are mathematical review obligations. The separate shared status has not been changed.
+
+The printed target is
+
+```lean
+∀ (G B : Type) [Group G] [Group B] [Finite G] [Finite B] (e : Extension G B),
+  Central e → ∀ (s : Section e) (F : Family G),
+    Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
+```
+
+The quantified section can be any normalized section. Its existence is proved. An extension is Mathlib's short exact sequence with kernel `Multiplicative (ZMod 2)`. Centrality is the stated condition on the image of the nonidentity bit. A section need not be a homomorphism. The identity `lift_mul` fixes the orientation of the multiplier.
+
+## Representation choice
+
+* Each mode is an independent address in PaperLib Fock space. The bosonic factor is an orthogonal Hilbert sum indexed by configurations of all the registers. The algebra of a finite region uses exactly its specified addresses, with arbitrary multiplicity from the unused factors. A complex gate is a finite star polynomial because the finite matrix units and CAR creators generate the finite factors. `grade` uses the gauge angle π and `regionParity` uses the product of the involutions 1 − 2a†a.
+* `torus L` uses centered representatives of both coordinates. Gate formulas are copied at every cell origin with their original order and coefficients. Raw circuit equality fixes the lifts. `PlaneValue` compares a local input and output on every sufficiently large compatible volume, with literal equality. `quasiLocal` and `Induces` describe the continuous extension. The statement is phrased on local operators, so that existence of an extension is not an extra hypothesis. Passing from eventual local equality to the full plane action is a separate proof obligation.
+* A blocking is an arbitrary disjoint cover, with a representative in each block. The permitted upper bound can absorb displacement to that representative, and a product of qudits can be stored as one. Each ancillary factor must have a minimal projection fixed by left multiplication, which specifies a fixed vector with phase one. Products over disjoint even operators are graded tensor products in the common algebra. The exact equation uses the same circuit for every element. Choices may vary with the volume. One further period and one bound precede the quantifier over volumes.
+* The disk convention uses closed Euclidean disks with arbitrary centers and real radii, a lattice cutoff between two concentric disks, angular arclength, half-open arc bins, and a fixed buffer dominating the circuit light cone. Both the arc and its complement must be long enough to separate the endpoints. Enlarging a uniform constant absorbs the fixed numerical factors. The source does not specify a metric binning. Extending a result about these disks to unrestricted irregular lattice domains or to the square prototypes used in the proof draft requires justification.
+* The cutoff uses physical factors and optional ordinary fermion and boson matrix factors confined to its collar. Disk lifts are uniformly implemented there and agree on the original deep interior. No independent ancillary symmetry enters the test. Changing the disk circuit within these rules is allowed. The interpretation of ordinary collar amplification for the disk stage, including zero original fermion modes, needs review against [the necessity note](../input/manuscript/work/necessity-route.md). A circuit on a system enlarged throughout the bulk does not immediately meet this definition.
+* `IndexOneAt` compares the two squared overlaps in [Fidkowski et al., (26), (28) and Appendix A](https://arxiv.org/pdf/1703.07360#page=6) with the [rational-layer convention](../input/manuscript/input/arxiv-2507.21267v1/source/supplement.tex). The one-mode matrix units in fixed order form occupation matrix units up to signs. Each side uses the same unnormalized trace on the ring and the same two operator bases. Multiplying both sums by the same basis and trace normalization does not affect equality. This test includes odd operators. The normalization argument and basis completeness still require Lean comparison if one wants a separately formalized literature-index theorem.
+* The defect equals the value of the boundary circuit, including phase. The only changes of an interval cutoff are localized endpoint factors, each homogeneous and together even. The very same interval operator must factor into the left and right circuits with overlap confined to the middle. The `gamma` product is (45). `deltaL` is (60). In (57) the superscript on the second numerator term denotes conjugation by the transformed interval two-cochain, as in (49). The last denominator term likewise uses the two successive disk conjugations of the interval two-cochain. The whole-interval version `nonabelian_identity` verifies these orders. `nu_rephase_trivial_iff` keeps the left interval factor fixed. The cochain can depend on the chosen interval and disk, with all earlier choices retained.
+
+## 题意复核
+
+Owner 可按[实际类型](../work/check/statement.log)逐层检查。统一界先于所有盘，盘上的电路代表先于所有区间，区间内所有群元共用一次分解与三上链。等价两端没有交叉引用。原稿中的有限长边正规形、三角化、标量密度分解和辅助对称化步骤均未加入题面。上面的具体几何、矩阵扩充和指标归一化约定需要人审。题面类型检查与整题证明分别记录。

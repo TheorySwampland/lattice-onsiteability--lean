@@ -1,0 +1,114 @@
+Checking AuditStatement at 2026-12-12T03:26:30Z
+def Onsiteability.Atlas96 : Prop :=
+∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+  Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
+def Onsiteability.Sufficiency : Prop :=
+∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+  Central e → ∀ (s : Section e) (F : Family G), Admissible e F → Vanishing s F → StablyOnsite e F
+def Onsiteability.Necessity : Prop :=
+∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
+  Central e → ∀ (s : Section e) (F : Family G), Admissible e F → StablyOnsite e F → Vanishing s F
+def Onsiteability.Admissible : {G B : Type} → [inst : Group G] → [inst_1 : Group B] → Extension G B → Family G → Prop :=
+fun {G B} [Group G] [Group B] e F =>
+  ∃ N r,
+    ∀ (L : ℕ),
+      Compatible F.cell.q N L →
+        (∀ (g : G),
+            raw (F.volume L g) = instantiate L (F.rule g) ∧ ValidCircuit F.cell.net (↑(torus L)) L r (F.volume L g)) ∧
+          (∀ (g h : G), F.op L g * F.op L h = F.op L (g * h)) ∧
+            F.op L 1 = 1 ∧ F.op L (parity e) = regionParity ((torus L).sup F.cell.net)
+def Onsiteability.StablyOnsite : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → Extension G B → Family G → Prop :=
+fun {G B} [Group G] [Group B] e F => ∃ q' N r, 0 < q' ∧ F.cell.q ∣ q' ∧ ∀ (L : ℕ), Compatible q' N L → OnsiteAt e F r L
+def Onsiteability.OnsiteAt : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → Extension G B → Family G → ℕ → ℕ → Prop :=
+fun {G B} [Group G] [Group B] e F r L =>
+  ∃ b v u W,
+    b.Bounded r ∧
+      (∀ x ∈ b.anchor,
+          Onsite e (b.auxiliary x) (v x) ∧ Reference e (b.auxiliary x) (v x) ∧ Onsite e (b.enlarged F.cell x) (u x)) ∧
+        ValidCircuit (b.net F.cell) (↑(torus L)) L r W ∧
+          ∀ (g : G), value W * (F.op L g * b.product v g) * (value W)⁻¹ = b.product u g
+def Onsiteability.Vanishing : {G B : Type} →
+  [inst : Group G] → [inst_1 : Group B] → {e : Extension G B} → Section e → Family G → Prop :=
+fun {G B} [Group G] [Group B] {e} s F =>
+  ∃ r,
+    0 < r ∧
+      ∀ (D : Disk),
+        D.Large r →
+          ∃ a, a.Agrees D r F s ∧ a.BoundaryValid D r F s ∧ ∀ (I : Arc), D.Long r I → ∃ i, i.Valid a D r I F.cell
+def Onsiteability.Restriction.Agrees : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] → Restriction B → Disk → ℕ → Family G → {e : Extension G B} → Section e → Prop :=
+fun {G B} [Group G] [Group B] a D r F {e} s =>
+  a.cut.Valid D r ∧
+    ∀ (g : B),
+      Implemented (a.cut.net D r F.cell) (↑a.cut.inside) 0 r (a.disk g) ∧
+        ∀ X ∈ localAlg ((D.core r).sup F.cell.net), PlaneValue F (lift s g) X ((conjugate (a.disk g)) X)
+def Onsiteability.Restriction.BoundaryValid : {G B : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] → Restriction B → Disk → ℕ → Family G → {e : Extension G B} → Section e → Prop :=
+fun {G B} [Group G] [Group B] a D r F {e} s =>
+  ∀ (g h : B),
+    a.cut.IndexOne D r F.cell (a.omegaBoundary D r F s g h) ∧
+      ValidCircuit (a.cut.net D r F.cell) (↑(a.cut.belt D r)) 0 r (a.boundary g h) ∧
+        value (a.boundary g h) = a.omegaBoundary D r F s g h
+def Onsiteability.IntervalChoice.Valid : {B : Type} →
+  [Group B] → IntervalChoice B → Restriction B → Disk → ℕ → Arc → Cell → Prop :=
+fun {B} [Group B] i a D r I c =>
+  i.Factors a D r I c ∧ i.EvenAssociators a D r I c ∧ i.EndpointSupport a D r I c ∧ i.Coboundary a D r I
+def Onsiteability.IntervalChoice.Factors : {B : Type} →
+  IntervalChoice B → Restriction B → Disk → ℕ → Arc → Cell → Prop :=
+fun {B} i a D r I c =>
+  buffer r ≤ i.split ∧
+    i.split + buffer r ≤ I.length ∧
+      ∀ (g h : B),
+        EndpointPair (a.cut.endRegion D r c I.start) (a.cut.endRegion D r c (I.start + I.length)) (i.adjustL g h)
+            (i.adjustR g h) ∧
+          ValidCircuit (a.cut.net D r c) (↑(a.cut.expanded D r I.start i.split)) 0 r (i.first g h) ∧
+            ValidCircuit (a.cut.net D r c) (↑(a.cut.expanded D r (I.start + i.split) (I.length - i.split))) 0 r
+                (i.last g h) ∧
+              i.interval a D r I g h = i.leftPart g h * value (i.last g h)
+def Onsiteability.IntervalChoice.EvenAssociators : {B : Type} →
+  [Group B] → IntervalChoice B → Restriction B → Disk → ℕ → Arc → Cell → Prop :=
+fun {B} [Group B] i a D r I c =>
+  ∀ (g h k : B),
+    gamma a.disk (i.interval a D r I) g h k = i.gammaL g h k * i.gammaR g h k ∧
+      LocalEven (a.cut.endRegion D r c I.start) (i.gammaL g h k) ∧
+        LocalEven (a.cut.endRegion D r c (I.start + I.length)) (i.gammaR g h k)
+def Onsiteability.IntervalChoice.EndpointSupport : {B : Type} →
+  [Group B] → IntervalChoice B → Restriction B → Disk → ℕ → Arc → Cell → Prop :=
+fun {B} [Group B] i a D r I c =>
+  ∀ (g h k l : B),
+    LocalEven (a.cut.endRegion D r c I.start) (i.deltaL a D r I g h k l) ∧
+      LocalEven (a.cut.endRegion D r c (I.start + I.length))
+        ((i.deltaL a D r I g h k l)⁻¹ * delta a.disk (i.interval a D r I) (i.interval a D r I) g h k l)
+def Onsiteability.IntervalChoice.Coboundary : {B : Type} →
+  [Group B] → IntervalChoice B → Restriction B → Disk → ℕ → Arc → Prop :=
+fun {B} [Group B] i a D r I => ∀ (g h k l : B), i.four a D r I g h k l = phase (d3 i.cochain g h k l)
+def Onsiteability.IntervalChoice.interval : {B : Type} →
+  IntervalChoice B → Restriction B → Disk → ℕ → Arc → B → B → U :=
+fun {B} i a D r I g h =>
+  i.adjustL g h * i.adjustR g h * value (cutoff (a.cut.strip D r I.start I.length) (a.boundary g h))
+def Onsiteability.IntervalChoice.four : {B : Type} →
+  [Group B] → IntervalChoice B → Restriction B → Disk → ℕ → Arc → B → B → B → B → U :=
+fun {B} [Group B] i a D r I => nu a.disk (i.interval a D r I) i.leftPart i.gammaL
+def Onsiteability.IntervalChoice.deltaL : {B : Type} →
+  [Group B] → IntervalChoice B → Restriction B → Disk → ℕ → Arc → B → B → B → B → U :=
+fun {B} [Group B] i a D r I => delta a.disk (i.interval a D r I) i.leftPart
+def Onsiteability.IndexOneAt : Region → Region → Region → U → Prop :=
+fun R A B u => overlapSq R A B u 1 = overlapSq R A B 1 u
+def Onsiteability.overlapSq : Region → Region → Region → U → U → ℝ :=
+fun R A B u v =>
+  ∑ a,
+    ∑ b,
+      ∑ c, ∑ d, ‖patchTrace R (star ((conjugate u⁻¹) (operatorUnit A a b)) * (conjugate v⁻¹) (operatorUnit B c d))‖ ^ 2
+'Onsiteability.Atlas96' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.split_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Induces' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Vanishing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.StablyOnsite' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 9.30
+user 0.74
+sys 1.62

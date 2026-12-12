@@ -1,0 +1,26 @@
+# Atlas 96 · Fermionic lattice onsiteability
+
+[Statement review](Statement.md) · [Dependency provenance](PaperLib/README.md) · [Lean entry](Onsiteability.lean)
+
+This package contains an independent **statement candidate** and reusable proofs. `Onsiteability.Atlas96` is a proposition. A type check or an axiom report for that proposition does not constitute a proof of the equivalence.
+
+## Build
+
+The toolchain is `leanprover/lean4:v4.37.0-rc1`. The [manifest](lake-manifest.json) pins Mathlib to `31ce06eaadf4a200c0e1407c5f10953cf606b8f8` and records each inherited dependency. The only bundled third-party Lean modules are the two [PaperLib files](PaperLib/README.md). No challenge, solution placeholder, private comparator package, or manuscript source is imported.
+
+With elan installed, enter this directory. For an independent checkout without a shared cache, use the checked-in manifest to fetch dependencies, obtain the Mathlib cache and build the package.
+
+```sh
+export LEAN_NUM_THREADS=1
+lake exe cache get
+lake build Onsiteability
+lake env lean AuditStatement.lean
+lake env lean AuditFoundation.lean
+shasum -a 256 -c PaperLib/SHA256
+```
+
+On the shared host the existing matching Mathlib and dependency checkouts can be selected with a local `.lake/package-overrides.json`. This file is deliberately absent from Git. The checked-in lock is authoritative. Do not regenerate it to select the cache. The unit's incremental tool `../draft/serial` writes only local Lean build products and requires the inputs in import order. Each audit imports the compiled declarations from a fresh process.
+
+## Scope
+
+The bundled sources retain the upstream Apache-2.0 license and change history. For external dependencies see the exact revisions in the manifest and their licenses, including [Mathlib](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/LICENSE). No release license for the Owner's work or the input manuscripts is granted here.
