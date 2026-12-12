@@ -164,3 +164,7 @@
 ## 切窗
 
 11:48–11:59 UTC。实际调用 [锁定版三角函数估计](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/SpecialFunctions/Trigonometric/Bounds.lean) 的 `Real.abs_sub_sin_le`，结合 `Complex.arg` 及原工程 `arc_diameter`、`angular_near`、`ValidCircuit.patch`。未发现能直接套用到整数格点半开扇区判定和这个混合分次门表的现成上游定理，无新增外部包。
+
+## 有向位移
+
+12:00–12:12 UTC。沿用 05:34 的 TNLean 开链 Majorana 比较和 11:31 的 QCA 查重。本题要求完整混合代数、保留符号、实际闭合方格周界和确定的有向指标，原有自旋链表示不能直接提供这些结论。实际使用 [Mathlib 的 `Equiv.Perm.swap_induction_on`](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/GroupTheory/Perm/Sign.lean)、本单元 `exchange_boson`、`Cut.turn_odd`、`majorana_anticomm`、`CircleNet.Range.flow_act`，没有新增第三方依赖。

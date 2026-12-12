@@ -231,3 +231,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Square table · 面补稿式 (5)–(6)
 
 [Face (5)–(6)](../input/supplement/face.md#原型的取得) maps to the [tangent-window proof](Cut.md#square-table--从一个真圆盘到所有足够大的方形), [uniform table](Onsiteability/SquareTable.lean) and [audit](../work/check/square-table-audit.log). 选择同切向、真实半开的偶数边长正方形，使用以其中心线为基准的实角度参数。有限指标表先于面边长给出，不要求盘限制的平移协变。
+
+## Rim shift · 方形面的两种有向位移
+
+[Face before (7)](../input/supplement/face.md#方形面) maps to the [rim index and signed implementation](Cut.md#rim-shift--真实玻色与-majorana-位移) and [audit](../work/check/rim-shift.log). 保留真实偶酉和一步双向传播。两种载体的正向指标平方为 $d^2$ 和 $2$。

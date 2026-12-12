@@ -198,3 +198,13 @@ $$
 4. [SquareSupport](Onsiteability/SquareSupport.lean) uses a separate enclosing disk to fix the entire deep square algebra. It proves support on the frame and two-way propagation there. [SquareFlow](Onsiteability/SquareFlow.lean) moves from the top measurement to every cut of the frame. Both table values $j(g,h)$ and $\rho(g)$ are squared indices. The single disk determines them before any square is chosen. Only the threshold for the compatible ambient torus may depend on the face.
 
 该结论只读原始物理门的实际截断。没有由支撑适配电路的存在性代替区域比较。所证偶数边长子列可任取大到满足周期整除。尚需用表值构造载体和面酉，完成开边和顶点处理。[专项核验](../work/check/square-table-audit.log)。
+
+## Rim shift · 真实玻色与 Majorana 位移
+
+The [rim permutation](Onsiteability/Rim.lean) moves by one physical site and follows all four corners of the half-open square. Its direction at the top is toward decreasing horizontal coordinate. [SitePermutation](Onsiteability/SitePermutation.lean) converts transport of complete local factors to two-way propagation. [RimIndex](Onsiteability/RimIndex.lean) measures the action on the row of height $-1$. The left input comprises columns $0,\ldots,15$. Its output comprises $-1,\ldots,14$. After adjoining columns $8,\ldots,23$ and intersecting with the band, one new factor remains at $(-1,-1)$. This yields the square of its Hilbert dimension as the exact flow.
+
+* [BosonPermutation](Onsiteability/BosonPermutation.lean) realizes the permutation with actual even matrix-unit swaps. A register of dimension $d$ gives squared flow $d^2$.
+* [MajoranaRotation](Onsiteability/MajoranaRotation.lean) uses $(1+c_x c_y)/\sqrt 2$ for a signed transposition of the first Majoranas. [HalfPermutation](Onsiteability/HalfPermutation.lean) composes such gates to obtain the desired permutation up to explicitly permitted signs. Every second Majorana is fixed pointwise.
+* [ModeTurns](Onsiteability/ModeTurns.lean) rotates both real axes locally. The product of the shift and its rotated copy moves the whole complex mode. [MajoranaShift](Onsiteability/MajoranaShift.lean) thus obtains the square of the flow as $4$ and the positive flow as $2$.
+
+对应[方形面式 (7) 前的载体说明](../input/supplement/face.md#方形面)。位移为有限偶酉，证明的是一步双向传播。没有宣称非平凡指标可由沿边的有界深度电路实现。这里允许按逐次有向交换产生分布在各处的符号，各第二分量保持固定。[专项核验](../work/check/rim-shift.log)。

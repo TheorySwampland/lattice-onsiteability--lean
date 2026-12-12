@@ -1,0 +1,106 @@
+Checking AuditRimShift at 2026-12-12T12:12:10Z
+def Onsiteability.Tangent.nextSite : ℕ → Site → Site :=
+fun n x =>
+  if x.2 = -1 ∧ -↑n < x.1 then (x.1 - 1, x.2)
+  else
+    if x.1 = -↑n ∧ -2 * ↑n < x.2 then (x.1, x.2 - 1)
+    else if x.2 = -2 * ↑n ∧ x.1 < ↑n - 1 then (x.1 + 1, x.2) else (x.1, x.2 + 1)
+def Onsiteability.Permutes : (A : Finset Site) → (Site → Region) → U → Equiv.Perm ↥A → Prop :=
+fun A t u σ => ∀ (x : ↥A), Cut.image u (localAlg (t ↑x)) = localAlg (t ↑(σ x))
+def Onsiteability.Majorana.second : Address → Op :=
+fun x => Complex.I • (↑(regionParity (Majorana.port x)) * Majorana.first x)
+def Onsiteability.Majorana.Signed : U → Op → Op → Prop :=
+fun u X Y => (conjugate u) X = Y ∨ (conjugate u) X = -Y
+def Onsiteability.Majorana.Shifts : (A : Finset Site) → (Site → Address) → U → Equiv.Perm ↥A → Prop :=
+fun A f u σ =>
+  ∀ (i : ↥A),
+    Majorana.Signed u (Majorana.first (f ↑i)) (Majorana.first (f ↑(σ i))) ∧
+      (conjugate u) (Majorana.second (f ↑i)) = Majorana.second (f ↑i)
+@Tangent.next_mem : ∀ {n : ℕ} {x : Site}, x ∈ Tangent.rim n → Tangent.nextSite n x ∈ Tangent.rim n
+@Tangent.step_near : ∀ {n : ℕ} (a : ↥(Tangent.rim n)), close 1 ↑a ↑((Tangent.step n) a)
+@Permutes.propagation : ∀ {A : Finset Site} {t : Site → Region} {u : U} {σ : Equiv.Perm ↥A},
+  Permutes A t u σ →
+    Geometric t → LocalEven (A.sup t) u → ∀ {j : ℕ}, (∀ (x : ↥A), close j ↑x ↑(σ x)) → Bidirectional t A j u
+@Tangent.rim_ratio : ∀ {n : ℕ} {t : Site → Region} (h : Geometric t) (pn : 0 < n),
+  Tangent.threshold 8 ≤ n →
+    ∀ (u : U),
+      (Tangent.belt n 1 h pn).flow u 8 (Tangent.between n 0) =
+        Cut.ratio u ((Tangent.row 0 16).sup t) ((Tangent.row (-8) 8).sup t) ((Tangent.row 8 24).sup t)
+          ((Tangent.row 0 8).sup t)
+@Cut.ratio_extra : ∀ {u : U} {L I O V X : Region},
+  Cut.image u (localAlg L) ⊔ localAlg O = localAlg (V ⊔ X) ⊔ localAlg O →
+    Disjoint I O → Disjoint V X → V ⊔ X ≤ I → Cut.ratio u L I O V = ↑(states X) ^ 2
+@Tangent.shift_flow : ∀ {n : ℕ} {u : U} {t : Site → Region} (h : Geometric t) (pn : 0 < n),
+  Tangent.threshold 8 ≤ n →
+    LocalEven ((Tangent.rim n).sup t) u →
+      Permutes (Tangent.rim n) t u (Tangent.step n) →
+        ∀ (a : ℝ), (Tangent.belt n 1 h pn).flow u 8 a = ↑(states (t (-1, -1))) ^ 2
+@boson_permutation : ∀ {A : Finset Site} {t : Site → Region},
+  Geometric t →
+    (∀ (i : Site), (t i).1 = ∅) →
+      ∀ {d : ℕ}, (∀ (i : Site), states (t i) = d) → ∀ (σ : Equiv.Perm ↥A), ∃ u, LocalEven (A.sup t) u ∧ Permutes A t u σ
+@Tangent.boson_shift : ∀ {t : Site → Region} {n : ℕ} (h : Geometric t),
+  (∀ (i : Site), (t i).1 = ∅) →
+    ∀ {d : ℕ},
+      (∀ (i : Site), states (t i) = d) →
+        ∀ (pn : 0 < n),
+          Tangent.threshold 8 ≤ n →
+            ∃ u,
+              LocalEven ((Tangent.rim n).sup t) u ∧
+                Permutes (Tangent.rim n) t u (Tangent.step n) ∧
+                  Bidirectional t (Tangent.rim n) 1 u ∧
+                    (Tangent.belt n 1 h pn).Range u 8 ∧ ∀ (a : ℝ), (Tangent.belt n 1 h pn).flow u 8 a = ↑d ^ 2
+Majorana.generate : ∀ (x : Address), Majorana.first x + Complex.I • Majorana.second x = 2 • create x
+@Majorana.rotation_local : ∀ {x y : Address} (h : x ≠ y),
+  LocalEven (Majorana.port x ⊔ Majorana.port y) (Majorana.rotation h)
+@Majorana.rotate_left : ∀ {x y : Address} (h : x ≠ y),
+  (conjugate (Majorana.rotation h)) (Majorana.first x) = -Majorana.first y
+@Majorana.rotate_right : ∀ {x y : Address} (h : x ≠ y),
+  (conjugate (Majorana.rotation h)) (Majorana.first y) = Majorana.first x
+@Majorana.rotate_second : ∀ {x y : Address} (h : x ≠ y) (z : Address),
+  (conjugate (Majorana.rotation h)) (Majorana.second z) = Majorana.second z
+@Majorana.signed_permutation : ∀ {A : Finset Site} {f : Site → Address},
+  (∀ (i : Site), (f i).1 = i) →
+    ∀ (σ : Equiv.Perm ↥A), ∃ u, LocalEven (A.sup (Majorana.sites f)) u ∧ Majorana.Shifts A f u σ
+@Majorana.Shifts.propagation : ∀ {A : Finset Site} {f : Site → Address} {σ : Equiv.Perm ↥A} {u : U} {k : ℕ},
+  Majorana.Shifts A f u σ →
+    (∀ (i : Site), (f i).1 = i) →
+      LocalEven (A.sup (Majorana.sites f)) u → (∀ (x : ↥A), close k ↑x ↑(σ x)) → Bidirectional (Majorana.sites f) A k u
+@Majorana.turns : ∀ {f : Site → Address} (A : Finset Site),
+  (∀ (i : Site), (f i).1 = i) →
+    ∃ p, LocalEven (A.sup (Majorana.sites f)) p ∧ Permutes A (Majorana.sites f) p 1 ∧ Majorana.Turns A f p
+@Majorana.Turns.combined : ∀ {A : Finset Site} {f : Site → Address} {σ : Equiv.Perm ↥A} {u p : U},
+  Majorana.Turns A f p → Majorana.Shifts A f u σ → Permutes A (Majorana.sites f) (u * act p u) σ
+@CircleNet.Range.double_flow : ∀ {s : CircleNet} {w : ℝ} {u p : U},
+  s.Range u w →
+    s.Range p w →
+      s.Range (u * act p u) w → 0 ≤ w → 32 * w ≤ s.period → ∀ (a : ℝ), s.flow (u * act p u) w a = s.flow u w a ^ 2
+@Tangent.majorana_shift : ∀ {n : ℕ} {f : Site → Address} (hf : ∀ (i : Site), (f i).1 = i) (pn : 0 < n),
+  Tangent.threshold 8 ≤ n →
+    have s := Tangent.belt n 1 ⋯ pn;
+    ∃ u,
+      LocalEven ((Tangent.rim n).sup (Majorana.sites f)) u ∧
+        Majorana.Shifts (Tangent.rim n) f u (Tangent.step n) ∧
+          Bidirectional (Majorana.sites f) (Tangent.rim n) 1 u ∧ s.Range u 8 ∧ ∀ (a : ℝ), s.flow u 8 a = 2
+'Onsiteability.Tangent.next_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.step_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Permutes.propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.rim_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Cut.ratio_extra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.shift_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.boson_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.boson_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Majorana.generate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Majorana.rotation_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Majorana.rotate_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Majorana.rotate_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Majorana.rotate_second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Majorana.signed_permutation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Majorana.Shifts.propagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Majorana.turns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Majorana.Turns.combined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.CircleNet.Range.double_flow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Tangent.majorana_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 7.34
+user 0.59
+sys 1.38
