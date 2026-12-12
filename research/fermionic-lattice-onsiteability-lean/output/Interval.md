@@ -134,3 +134,19 @@ $$
 When $\chi=1$, [even_phase](Onsiteability/PassageEven.lean) gives $O'$'s four-operator as the original four-operator times a scalar coboundary. [PassageJoint](Onsiteability/PassageJoint.lean) verifies agreement at the joint for alternative half operators. [PassagePair](Onsiteability/PassagePair.lean) and [PassageRatio](Onsiteability/PassageRatio.lean) compare the endpoint factors and the two pentagon paths after including propagation. [Types and axioms](../work/check/even-lift.log).
 
 两套盘的比较电路只用于构造辅助提升。第二套区间仍取实际的原始截断。相对端点的次数由实际算子唯一决定。这里的偶分支要求逐点平凡，尚未抵消奇分支。
+
+## Common cut · 同一切口的带符号比较
+
+[Admissible.common_cut_phase](Onsiteability/CommonCutPhase.lean) fixes the extension, a section, the admissible action and the original bound $r$. It gives one $N\ge r$ before all disks, restrictions and arcs. Take two restrictions on the **same cut** (same sites and device assignment), both agreeing on the disk core and having valid boundary tables. Choose a long arc and an actual factored interval with even associators on each side. The lifts, representative circuits, split points and endpoint adjustments can differ. There are a binary two-cocycle $\chi$ and a phase three-cochain $z$ such that
+$$
+\nu'_{g,h,k,l}=\operatorname{phase}((\delta z)_{g,h,k,l})\,
+  \nu_{g,h,k,l}\,\operatorname{phase}(T_\omega(\chi)_{g,h,k,l}).
+$$
+The equality holds for the two supplied four-operators. There is no final coboundary assumption. The precise signs are in [correction](Onsiteability/OddPhase.lean), with their [Lean expansion](../work/check/common-cut.log).
+
+1. [Common comparison](Onsiteability/CommonComparison.lean) supplies a common enlarged disk, keeping both computations, and exact circuits for the change of lifts.
+2. [Circuit phase](Onsiteability/CircuitPhase.lean) moves both split points and creates spare slots inside a wider belt. For a fixed circuit table and scale, the degree of the relative quotient determines the cocycle uniquely. No uniqueness across circuit tables is asserted.
+3. [Common collar](Onsiteability/PassageCollar.lean) preserves the actual angular cutoff and the transported operator using the same regular action on both lifts. [Cancellation](Onsiteability/PassageCancel.lean) compensates the **target** interval by a Majorana pair. Its degree times the old degree is one. [Passage phase](Onsiteability/PassagePhase.lean) applies the even calculation and uses $T_\omega(\chi)^2=1$.
+4. [Transfer and criterion](Onsiteability/CommonCutCriterion.lean) give a corrected coboundary on every such second interval if the first is valid. `vanishing_iff_common_cut` keeps a single cut and requires an actual common system with even choices for all long arcs. Only on that cut does it quantify over every lift and interval with even associators. Its converse applies this universal test to the supplied system and constructs a compatible witness.
+
+对应[补稿比较式 (1)–(7)](../input/supplement/comparison.md)。该证明把补偿放在第二套区间上，故最后用修正符号平方为一还原公式。盘扩充覆盖完整盘宇称，原缺陷保持。此结论尚未把两种不同的盘内格点集合或设备表变到共同切口，也未推出一般稳定现场化。

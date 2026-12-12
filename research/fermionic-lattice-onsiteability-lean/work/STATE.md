@@ -191,3 +191,7 @@
 ## 比较电路的实际端点
 
 10:35–10:46 UTC。十一模块新增 726 行，累计 30,165 行。已从同一切口的实际商电路推出相对端点分解、闭二上链、偶分支四相位比较。复用已有五边形路径、局域商分解及端点次数传送。[十三项独立审计](check/even-lift.log)均只依赖标准三项。下一步在同一几何上同时扩充两套提升，以真实的正则模式抵消相对奇性。
+
+## 同切口任意盘提升的四相位
+
+10:46–10:53 UTC。六模块新增 372 行，累计 30,537 行。实现 `IntervalChoice.circuit_phase`、`Admissible.common_cut_phase`、`Admissible.transfer_cut`、`vanishing_iff_common_cut`。见[分支和统一界](../output/Interval.md#common-cut--同一切口的带符号比较)、[十项专项](check/common-cut.log)和[一百三十六项根审计](check/result.log)。纯标准公理，已纳入辅助提升及偶分支。此处假设两组区间的结合子已有偶分解。下一步允许第二套区间只具备 Factors，证明其第三层次数为实际相对二上链的余边界。

@@ -1,8 +1,8 @@
-Checking Onsiteability at 2026-12-12T10:20:44Z
-real 8.68
-user 0.53
-sys 1.51
-Checking AuditResult at 2026-12-12T10:21:14Z
+Checking Onsiteability at 2026-12-12T10:52:42Z
+real 1.98
+user 0.50
+sys 0.91
+Checking AuditResult at 2026-12-12T10:52:49Z
 def Onsiteability.Atlas96 : Prop :=
 ∀ (G B : Type) [inst : Group G] [inst_1 : Group B] [Finite G] [Finite B] (e : Extension G B),
   Central e → ∀ (s : Section e) (F : Family G), Admissible e F → (Vanishing s F ↔ StablyOnsite e F)
@@ -1498,6 +1498,162 @@ indexOneAt_iff : ∀ (R A B : Region) (u : U), IndexOneAt R A B u ↔ overlapInd
 'Onsiteability.Restriction.physical_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Admissible.change_circuits' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Onsiteability.Admissible.common_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
-real 14.23
-user 0.93
-sys 1.95
+@Passage.Reading.cutoff_four : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {p : Passage}
+  {s : Section e} {f : Family G} {a : Restriction B} {i : IntervalChoice B},
+  p.Reading s f a i →
+    ∀ {C : B → Circuit},
+      (∀ (g : B), ValidCircuit p.n (↑(p.d.belt p.D p.r)) 0 p.r (C g)) →
+        have b := fun g => p.truncated (C g);
+        ∃ u v,
+          (∀ (g : B), p.Division (b g) (u g) (v g)) ∧
+            (∀ (g h k : B),
+                SeparatedProduct (p.region 14 p.a p.a) (p.region 14 p.b p.b)
+                  (gamma (Pentagon.lifts a.disk b) (Pentagon.lifted a.disk (p.op a i) b) g h k)
+                  (Pentagon.liftedLeft a.disk (p.op a i) i.gammaL b u g h k)
+                  (Pentagon.liftedLeft a.disk (p.op a i) i.gammaR b v g h k)) ∧
+              nu (Pentagon.lifts a.disk b) (Pentagon.lifted a.disk (p.op a i) b) (Pentagon.lifted a.disk i.leftPart u)
+                  (Pentagon.liftedLeft a.disk (p.op a i) i.gammaL b u) =
+                i.four a p.D p.r p.I
+@Passage.Bridge.relative_cocycle : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {p : Passage} {a b : Restriction B} {i t : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Reading s f a i →
+      p.Reading s f b t →
+        ∃! χ, OddEndpoint.Closed χ ∧ ∀ (g k : B), EndDegree (p.region 30 p.a p.a) (p.difference a b i t C g k) (χ g k)
+@Passage.Bridge.even_phase : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {p : Passage} {a b : Restriction B} {i t : IntervalChoice B} {C : B → Circuit},
+  p.Bridge a b C →
+    p.Reading s f a i →
+      p.Reading s f b t →
+        (∀ (g k : B), EndDegree (p.region 30 p.a p.a) (p.difference a b i t C g k) 1) →
+          ∃ z, ∀ (g h k l : B), t.four b p.D p.r p.I g h k l = phase (d3 z g h k l) * i.four a p.D p.r p.I g h k l
+@IntervalChoice.circuit_phase : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {s : Section e} {f : Family G} {a b : Restriction B} {i t : IntervalChoice B} {D : Disk} {r R : ℕ} {I : Arc}
+  {C : B → Circuit},
+  Central e →
+    ∀ (hd : D.Large (passageBound R)),
+      regularBound B r ≤ R →
+        ∀ (hi : D.Long (passageBound R) I),
+          b.cut = a.cut →
+            a.Agrees D r f s →
+              a.BoundaryValid D r f s →
+                b.Agrees D r f s →
+                  b.BoundaryValid D r f s →
+                    i.Factors a D r I f.cell →
+                      i.EvenAssociators a D r I f.cell →
+                        t.Factors b D r I f.cell →
+                          t.EvenAssociators b D r I f.cell →
+                            (∀ (g : B), ValidCircuit (a.cut.net D r f.cell) (↑(a.cut.belt D r)) 0 r (C g)) →
+                              (∀ (g : B), b.disk g = value (C g) * a.disk g) →
+                                have p :=
+                                  { D := D, I := I, d := a.cut.retain D r, c := f.cell, r := R, large := hd,
+                                    long := hi };
+                                ∃! χ,
+                                  OddEndpoint.Closed χ ∧
+                                    (∀ (g k : B),
+                                        EndDegree (p.region 30 p.a p.a)
+                                          (t.interval b D r I g k *
+                                            (Pentagon.lifted a.disk (i.interval a D r I) (p.part C) g k)⁻¹)
+                                          (χ g k)) ∧
+                                      ∃ z,
+                                        ∀ (g h k l : B),
+                                          t.four b D r I g h k l =
+                                            phase (d3 z g h k l) *
+                                              (i.four a D r I g h k l * phase (OddEndpoint.correction s χ g h k l))
+@Admissible.common_cut_phase : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {f : Family G},
+  Admissible e f →
+    Central e →
+      ∀ (s : Section e) (r : ℕ),
+        ∃ N ≥ r,
+          ∀ (D : Disk),
+            D.Large N →
+              ∀ (a b : Restriction B),
+                b.cut = a.cut →
+                  a.Agrees D r f s →
+                    a.BoundaryValid D r f s →
+                      b.Agrees D r f s →
+                        b.BoundaryValid D r f s →
+                          ∀ (I : Arc),
+                            D.Long N I →
+                              ∀ (i t : IntervalChoice B),
+                                i.Factors a D r I f.cell →
+                                  i.EvenAssociators a D r I f.cell →
+                                    t.Factors b D r I f.cell →
+                                      t.EvenAssociators b D r I f.cell →
+                                        ∃ χ,
+                                          OddEndpoint.Closed χ ∧
+                                            ∃ z,
+                                              ∀ (g h k l : B),
+                                                t.four b D r I g h k l =
+                                                  phase (d3 z g h k l) *
+                                                    (i.four a D r I g h k l *
+                                                      phase (OddEndpoint.correction s χ g h k l))
+@Admissible.transfer_cut : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {f : Family G},
+  Admissible e f →
+    Central e →
+      ∀ (s : Section e) (r : ℕ),
+        ∃ N ≥ r,
+          ∀ (D : Disk),
+            D.Large N →
+              ∀ (a b : Restriction B),
+                b.cut = a.cut →
+                  a.Agrees D r f s →
+                    a.BoundaryValid D r f s →
+                      b.Agrees D r f s →
+                        b.BoundaryValid D r f s →
+                          ∀ (I : Arc),
+                            D.Long N I →
+                              ∀ (i t : IntervalChoice B),
+                                i.Valid a D r I f.cell →
+                                  t.Factors b D r I f.cell →
+                                    t.EvenAssociators b D r I f.cell →
+                                      ∃ χ,
+                                        OddEndpoint.Closed χ ∧
+                                          ∃ z,
+                                            ∀ (g h k l : B),
+                                              t.four b D r I g h k l * phase (OddEndpoint.correction s χ g h k l) =
+                                                phase (d3 z g h k l)
+@vanishing_iff_common_cut : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] [Finite B] {e : Extension G B}
+  {f : Family G} {s : Section e},
+  Central e →
+    Admissible e f →
+      (Vanishing s f ↔
+        ∃ r,
+          0 < r ∧
+            ∃ N ≥ r,
+              ∀ (D : Disk),
+                D.Large N →
+                  ∃ d,
+                    (∃ a,
+                        a.cut = d ∧
+                          a.Agrees D r f s ∧
+                            a.BoundaryValid D r f s ∧
+                              ∀ (I : Arc),
+                                D.Long N I → ∃ i, i.Factors a D r I f.cell ∧ i.EvenAssociators a D r I f.cell) ∧
+                      ∀ (b : Restriction B),
+                        b.cut = d →
+                          b.Agrees D r f s →
+                            b.BoundaryValid D r f s →
+                              ∀ (I : Arc),
+                                D.Long N I →
+                                  ∀ (t : IntervalChoice B),
+                                    t.Factors b D r I f.cell →
+                                      t.EvenAssociators b D r I f.cell →
+                                        ∃ χ,
+                                          OddEndpoint.Closed χ ∧
+                                            ∃ z,
+                                              ∀ (g h k l : B),
+                                                t.four b D r I g h k l * phase (OddEndpoint.correction s χ g h k l) =
+                                                  phase (d3 z g h k l))
+'Onsiteability.Passage.Reading.cutoff_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.relative_cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Passage.Bridge.even_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.IntervalChoice.circuit_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.common_cut_phase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Admissible.transfer_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.vanishing_iff_common_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.90
+user 0.91
+sys 0.85

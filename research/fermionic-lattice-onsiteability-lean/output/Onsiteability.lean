@@ -36,6 +36,7 @@ import Onsiteability.EvenDegree
 import Onsiteability.ThirdCriterion
 import Onsiteability.PhaseTransfer
 import Onsiteability.CommonComparison
+import Onsiteability.CommonCutCriterion
 
 /-!
 # Atlas 96, periodic fermionic onsiteability

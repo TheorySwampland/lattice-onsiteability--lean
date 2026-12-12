@@ -207,3 +207,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Relative endpoint · 式 (13)–(16) 的实际盘比较
 
 [Pentagon (13)–(16)](../input/supplement/pentagon.md#换回真实共轭并比较端点) maps to the [physical comparison](Interval.md#relative-endpoint--不同盘提升的端点比较) and [audit](../work/check/even-lift.log). 两套盘及边界表可不同，需同一切口、给定商电路和中点分段。两个端点均偶的情形得四相位相差余边界，任意次数均得闭的相对二上链。
+
+## Same cut · 不同盘提升的完整四相位比较
+
+[Comparison (1)–(7)](../input/supplement/comparison.md) on a common cut maps to the [signed comparison and equivalence](Interval.md#common-cut--同一切口的带符号比较), [actual interval formula](Onsiteability/CircuitPhase.lean), [uniform theorem](Onsiteability/CommonCutPhase.lean) and [types and axioms](../work/check/common-cut.log). 保留相容的一套盘数据和所有长弧的偶端点选择后，原消失条件等价于在这个切口上对任意盘提升及其偶端点区间代表的修正读数检验。

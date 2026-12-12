@@ -148,3 +148,7 @@
 ## 辅助提升
 
 10:23–10:35 UTC。复用本工程的 `Pentagon.Base.fourth`、`shift_third`、`edge_interior`、`CircleNet.Step.split`、`IntervalChoice.interior_action`。上游索引中 4-cocycle 与 crossed-module 相关条目未见物理截断传送的直接实现。实际公式按补稿 pentagon.md (11)–(12)，没有新增外部包。
+
+## 真实盘和端点
+
+10:35–10:53 UTC。沿用已查过的补稿 comparison.md (1)–(7)、pentagon.md (11)–(16) 和同一物理端点问题的上游检索。实际用到 `Cut.patch_factor`、`EndDegree.pair_transport`、`OddEndpoint.adjust`、`RegularNet.action`、`Admissible.common_comparison` 及本单元的五边形恒等式。无新增第三方源码。专项审计展开了相对商及带扩张符号的修正函数。

@@ -289,3 +289,18 @@ open Onsiteability
 #print axioms Restriction.physical_comparison
 #print axioms Admissible.change_circuits
 #print axioms Admissible.common_comparison
+
+#check @Passage.Reading.cutoff_four
+#check @Passage.Bridge.relative_cocycle
+#check @Passage.Bridge.even_phase
+#check @IntervalChoice.circuit_phase
+#check @Admissible.common_cut_phase
+#check @Admissible.transfer_cut
+#check @vanishing_iff_common_cut
+#print axioms Passage.Reading.cutoff_four
+#print axioms Passage.Bridge.relative_cocycle
+#print axioms Passage.Bridge.even_phase
+#print axioms IntervalChoice.circuit_phase
+#print axioms Admissible.common_cut_phase
+#print axioms Admissible.transfer_cut
+#print axioms vanishing_iff_common_cut
