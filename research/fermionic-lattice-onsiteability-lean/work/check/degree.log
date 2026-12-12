@@ -1,0 +1,87 @@
+Checking Onsiteability/Degree at 2026-12-12T05:05:23Z
+real 3.87
+user 0.99
+sys 1.08
+Checking Onsiteability/DegreePrimitive at 2026-12-12T05:08:52Z
+real 2.10
+user 0.91
+sys 0.90
+Checking AuditDegree at 2026-12-12T05:08:55Z
+def Onsiteability.Density.Degree.Laws : {G L A : Type} →
+  [inst : Group G] → [inst_1 : AddCommGroup A] → [MulAction G L] → (G → Onsiteability.Density.Rule L A) → Prop :=
+fun {G L A} [Group G] [AddCommGroup A] [MulAction G L] d =>
+  (∀ (g h : G), Onsiteability.Density.d₁ Onsiteability.Density.pull d g h = 0) ∧
+    ∃ M,
+      ∀ (n : ℕ),
+        M ≤ n →
+          ∀ (x : Onsiteability.Density.Config L),
+            Onsiteability.Density.Periodic n x → ∀ (g : G), Onsiteability.Density.total n x (d g) = 0
+def Onsiteability.Density.Degree.Lifts : {G L A : Type} →
+  [inst : Group G] →
+    [inst_1 : AddCommGroup A] →
+      [MulAction G L] →
+        (G → Onsiteability.Density.Rule L A) →
+          (G → Onsiteability.Density.Rule L A) →
+            (G → Onsiteability.Density.Rule L A) → (G → G → Onsiteability.Density.Rule L A) → Prop :=
+fun {G L A} [Group G] [AddCommGroup A] [MulAction G L] d a b c =>
+  (∀ (g : G), d g = Onsiteability.Density.dx (a g) + Onsiteability.Density.dy (b g)) ∧
+    ∀ (g h : G),
+      ∃ r s,
+        Onsiteability.Density.d₁ Onsiteability.Density.pull a g h + Onsiteability.Density.dy (c g h) =
+            (Onsiteability.Density.const L) r ∧
+          Onsiteability.Density.d₁ Onsiteability.Density.pull b g h - Onsiteability.Density.dx (c g h) =
+            (Onsiteability.Density.const L) s
+def Onsiteability.Density.Degree.StrongZero : {G L A : Type} →
+  [inst : Group G] → [inst_1 : AddCommGroup A] → [MulAction G L] → (G → G → Onsiteability.Density.Rule L A) → Prop :=
+fun {G L A} [Group G] [AddCommGroup A] [MulAction G L] c =>
+  ∃ t,
+    ∀ (g h k : G),
+      Onsiteability.Density.d₂ Onsiteability.Density.pull c g h k =
+        Onsiteability.Density.d₂ Onsiteability.Density.pull (fun i j => (Onsiteability.Density.const L) (t i j)) g h k
+@Laws.lifts : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] (o : L)
+  {d : G → Onsiteability.Density.Rule L A}, Laws d → ∃ a b c, Lifts d a b c
+@Lifts.cocycle : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] (o : L)
+  {d a b : G → Onsiteability.Density.Rule L A} {c : G → G → Onsiteability.Density.Rule L A},
+  Lifts d a b c → ∀ (g i j k : G), Onsiteability.Density.d₃ Onsiteability.Density.trivial (strong o c) g i j k = 0
+@Lifts.test : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] (o : L)
+  {d a b : G → Onsiteability.Density.Rule L A} {c : G → G → Onsiteability.Density.Rule L A},
+  Lifts d a b c →
+    (StrongZero c ↔
+      ∃ t, ∀ (g i j : G), strong o c g i j = Onsiteability.Density.d₂ Onsiteability.Density.trivial t g i j)
+@Lifts.change : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] (o : L)
+  {d a b : G → Onsiteability.Density.Rule L A} {c : G → G → Onsiteability.Density.Rule L A}
+  {a' b' : G → Onsiteability.Density.Rule L A} {c' : G → G → Onsiteability.Density.Rule L A},
+  Lifts d a b c →
+    Lifts d a' b' c' →
+      ∃ v t,
+        ∀ (g i : G),
+          c' g i - c g i =
+            Onsiteability.Density.d₁ Onsiteability.Density.pull v g i + (Onsiteability.Density.const L) (t g i)
+@Lifts.strongZero_congr : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] (o : L)
+  {d a b : G → Onsiteability.Density.Rule L A} {c : G → G → Onsiteability.Density.Rule L A}
+  {a' b' : G → Onsiteability.Density.Rule L A} {c' : G → G → Onsiteability.Density.Rule L A},
+  Lifts d a b c → Lifts d a' b' c' → (StrongZero c ↔ StrongZero c')
+@primitive : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] [inst_3 : Fintype G]
+  (q : L → G) {d a b : G → Onsiteability.Density.Rule L A} {c : G → G → Onsiteability.Density.Rule L A},
+  Lifts d a b c →
+    StrongZero c →
+      (∀ (g : G) (a : L), q (g • a) = g * q a) →
+        have N := Fintype.card G;
+        ∃ u v,
+          ∀ (g : G),
+            (Onsiteability.Density.square (Onsiteability.Density.move Onsiteability.Density.ex)
+                  (Onsiteability.Density.move Onsiteability.Density.ey) N)
+                (d g) =
+              Onsiteability.Density.d₀ Onsiteability.Density.pull
+                (Onsiteability.Density.div (Onsiteability.Density.move Onsiteability.Density.ex ^ N)
+                  (Onsiteability.Density.move Onsiteability.Density.ey ^ N) u v)
+                g
+'Onsiteability.Density.Degree.Laws.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Degree.Lifts.cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Degree.Lifts.test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Degree.Lifts.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Degree.Lifts.strongZero_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Degree.primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.46
+user 0.55
+sys 0.82

@@ -1,0 +1,89 @@
+Checking Onsiteability/PhaseLaw at 2026-12-12T05:03:27Z
+real 4.28
+user 1.51
+sys 1.01
+Checking Onsiteability/FullScalar at 2026-12-12T05:05:27Z
+real 1.74
+user 0.77
+sys 0.90
+Checking AuditFullScalar at 2026-12-12T05:05:29Z
+def Onsiteability.FullScalarAt : {G B X : Type} →
+  [inst : Group G] →
+    [inst_1 : Group B] →
+      [MulAction B X] → Extension G B → Family G → (B → Density.Rule X Angle) → ℕ → ℕ → ℕ → ℕ → Prop :=
+fun {G B X} [Group G] [Group B] [MulAction B X] e F d L q m r =>
+  ∃ b v u,
+    b.Bounded r ∧
+      (∀ x ∈ b.anchor,
+          Onsite e (b.auxiliary x) (v x) ∧ Reference e (b.auxiliary x) (v x) ∧ Onsite e (b.enlarged F.cell x) (u x)) ∧
+        ∃ n p,
+          p.Full ∧
+            ∀ (g : G),
+              ∃ z,
+                ∀ (i : Fin n),
+                  ∃ j,
+                    p.label j = e.rightHom g • p.label i ∧
+                      p.P j * (↑(b.product u g) * p.P i) = ↑(b.product u g) * p.P i ∧
+                        ↑(F.op L g * b.product v g) * p.P i =
+                          scalar (z + Density.total m (p.label i) (d (e.rightHom g))) * (↑(b.product u g) * p.P i)
+def Onsiteability.Readout.Full : {X I : Type} →
+  [inst : Fintype I] → {L q m r : ℕ} → {net : Site → Region} → Readout X I net L q m r → Prop :=
+fun {X I} [Fintype I] {L q m r} {net} p =>
+  ∀ (x : Density.Config X), Density.Periodic m x → ∃ i, p.label i = x ∧ p.P i ≠ 0
+def Onsiteability.Density.StrongTrivial : {G L A : Type} →
+  [inst : Group G] → [inst_1 : AddCommGroup A] → [MulAction G L] → (G → Density.Rule L A) → Prop :=
+fun {G L A} [Group G] [AddCommGroup A] [MulAction G L] d =>
+  ∃ z a b c, Density.Lifts (Density.recenter d z) a b c ∧ Density.StrongZero c
+@Readout.phaseLaw : ∀ {G B X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B X] {e : Extension G B}
+  (s : Section e) {I : Type} [inst_3 : Fintype I] {L q m r : ℕ} {net : Site → Region} (p : Readout X I net L q m r),
+  p.Full →
+    ∀ {A V : G →* U},
+      A (parity e) = V (parity e) →
+        ∀ (d : B → Density.Rule X Angle),
+          (∀ (g : G),
+              ∃ z,
+                ∀ (i : I),
+                  ∃ j,
+                    p.label j = e.rightHom g • p.label i ∧
+                      p.P j * (↑(V g) * p.P i) = ↑(V g) * p.P i ∧
+                        ↑(A g) * p.P i =
+                          scalar (z + Density.total m (p.label i) (d (e.rightHom g))) * (↑(V g) * p.P i)) →
+            ∃ z,
+              ∀ (x : Density.Config X),
+                Density.Periodic m x →
+                  ∀ (g k : B), Density.d₁ Density.trivial z g k + Density.total m x (Density.d₁ Density.pull d g k) = 0
+@FullScalar.laws : ∀ {G B X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B X] {e : Extension G B}
+  {F : Family G} {d : B → Density.Rule X Angle}, FullScalar e F d → Admissible e F → Density.Laws d
+@FullScalar.extract : ∀ {G B X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B X] {e : Extension G B}
+  {F : Family G} {d : B → Density.Rule X Angle},
+  FullScalar e F d →
+    Admissible e F →
+      ∀ (o : X),
+        ∃ z a b c,
+          Density.Lifts (Density.recenter d z) a b c ∧
+            (∀ (g h i j k : B), Density.d₄ Density.trivial (Density.strong o c) g h i j k = 0) ∧
+              (Density.StrongTrivial d ↔
+                ∃ t, ∀ (g h i j : B), Density.strong o c g h i j = Density.d₃ Density.trivial t g h i j)
+@onsite_of_strong_trivial : ∀ {G B X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B X]
+  {e : Extension G B} {F : Family G} {d : B → Density.Rule X Angle} [Fintype B],
+  Admissible e F →
+    FixedScalar e F d →
+      ∀ (base : X → B), (∀ (g : B) (x : X), base (g • x) = g * base x) → Density.StrongTrivial d → StablyOnsite e F
+@full_scalar_sufficient : ∀ {G B X : Type} [inst : Group G] [inst_1 : Group B] [inst_2 : MulAction B X]
+  {e : Extension G B} {F : Family G} {d : B → Density.Rule X Angle} [Fintype B],
+  Admissible e F →
+    FullScalar e F d →
+      ∀ (o : X) (base : X → B),
+        (∀ (g : B) (x : X), base (g • x) = g * base x) →
+          (∀ (z : B → Angle) (a b : B → B → Density.Rule X Angle) (c : B → B → B → Density.Rule X Angle),
+              Density.Lifts (Density.recenter d z) a b c →
+                ∃ t, ∀ (g h i j : B), Density.strong o c g h i j = Density.d₃ Density.trivial t g h i j) →
+            StablyOnsite e F
+'Onsiteability.Readout.phaseLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.FullScalar.laws' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.FullScalar.extract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.onsite_of_strong_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.full_scalar_sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.35
+user 0.50
+sys 0.82

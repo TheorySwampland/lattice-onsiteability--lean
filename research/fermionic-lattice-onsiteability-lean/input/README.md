@@ -5,3 +5,4 @@
 * 定义核对 [Chavda–Kobayashi v3](manuscript/input/arxiv-2608.12455v3/source/draft.tex) 第 5 节和 [Shirley–Zhang–Ji–Levin v1](manuscript/input/arxiv-2507.21267v1/source/supplement.tex)。[Kobayashi–Inamura–Shiozaki v1](manuscript/input/arxiv-2609.12042v1/source/main.tex) 供辨明作用范围。
 * 本目录是私有研究输入快照，原有权利和许可不变。论文源码未随 Lean 项目再许可。可在本目录执行 `shasum -a 256 -c SHA256` 核对快照。
 * [盘下降的本机复核](patch/ATTEMPT.md)、[分次切口](patch/cut.md)、[方格](patch/face.md)、[标量](patch/descent.md)与[稳定化次序反例草案](patch/wall.md)来自 `research-atlas-cache@0d4f3430599269208c12227823743b81b2c8def0` 的 `problem/0096-fermionic-lattice-onsiteability/attempt/20261211-atlas-96-disk-descent`。按 Git 对象原样保留该次提交的七个文件供私有复核。补充材料中的上级相对链接以原仓为准，题源仍用 Comparator 指定提交。脚本为输入资料，不作为 Lean 核验结果。
+* [atlas-96 的后续纸面证明](continuation/proof.md)来自上述复核目录的 `bf6a0b10cbdab340640aba2346e1213460ad7130`。保留本次提交的所有文件，四个相同对象以本目录内的相对链接复用，逐个 cmp 核对。该稿区分完整分次的晚扩充与旁观扩充，见[旁观者草案](continuation/spectator.md)。原题、原稿、后续综合和本单元的 Lean 验证各自保留来源和范围。

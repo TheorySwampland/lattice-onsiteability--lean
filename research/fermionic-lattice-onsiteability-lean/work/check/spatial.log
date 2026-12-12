@@ -1,0 +1,95 @@
+Checking Onsiteability/Axis at 2026-12-12T04:53:10Z
+real 3.72
+user 0.81
+sys 0.77
+Checking Onsiteability/Anchor at 2026-12-12T04:53:13Z
+real 1.73
+user 0.81
+sys 0.52
+Checking Onsiteability/Spatial at 2026-12-12T04:56:03Z
+real 6.29
+user 1.93
+sys 0.64
+Checking Onsiteability/Strong at 2026-12-12T04:57:13Z
+real 2.42
+user 0.95
+sys 0.63
+Checking Onsiteability/Anchored at 2026-12-12T04:59:16Z
+real 2.12
+user 1.46
+sys 0.55
+Checking Onsiteability/PeriodTest at 2026-12-12T05:00:18Z
+real 2.11
+user 0.96
+sys 0.89
+Checking Onsiteability/Divergence at 2026-12-12T05:01:28Z
+real 2.95
+user 0.96
+sys 0.96
+Checking Onsiteability/Normalize at 2026-12-12T05:01:31Z
+real 2.20
+user 0.81
+sys 0.97
+Checking Onsiteability/SpatialChange at 2026-12-12T05:02:41Z
+real 1.84
+user 0.77
+sys 0.86
+Checking AuditSpatial at 2026-12-12T05:02:43Z
+@spatial_exact : ∀ {L A : Type} [inst : AddCommGroup A] (o : L) {u v : Rule L A},
+  dx u + dy v = 0 → ∃ w a b, u + dy w = (const L) a ∧ v - dx w = (const L) b
+@lift_exists : ∀ {L A : Type} [inst : AddCommGroup A] {G : Type} [inst_1 : Group G] [inst_2 : MulAction G L] (o : L)
+  {d : G → Rule L A} {a b : G → G → Rule L A},
+  (∀ (g h : G), d₁ pull d g h = div (move ex) (move ey) (a g h) (b g h)) → ∃ c, Lifts d a b c
+@Lifts.constant : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L]
+  {d : G → Rule L A} {a b : G → G → Rule L A} {c : G → G → G → Rule L A} (o : L),
+  Lifts d a b c → ∀ (g h k l : G), d₃ pull c g h k l = (const L) (strong o c g h k l)
+@Lifts.cocycle : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] {d : G → Rule L A}
+  {a b : G → G → Rule L A} {c : G → G → G → Rule L A} (o : L),
+  Lifts d a b c → ∀ (g h k l m : G), d₄ Onsiteability.Density.trivial (strong o c) g h k l m = 0
+@Lifts.change : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] {d : G → Rule L A}
+  {a b : G → G → Rule L A} {c : G → G → G → Rule L A} (o : L) {a' b' : G → G → Rule L A} {c' : G → G → G → Rule L A},
+  Lifts d a b c → Lifts d a' b' c' → ∃ v t, ∀ (g h k : G), c' g h k - c g h k = d₂ pull v g h k + (const L) (t g h k)
+@Lifts.strongZero_congr : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L]
+  {d : G → Rule L A} {a b : G → G → Rule L A} {c : G → G → G → Rule L A} (o : L) {a' b' : G → G → Rule L A}
+  {c' : G → G → G → Rule L A}, Lifts d a b c → Lifts d a' b' c' → (StrongZero c ↔ StrongZero c')
+@anchored_decomposition : ∀ {L A : Type} [inst : AddCommGroup A] (o : L) (f : Rule L A),
+  ∃ u v w, f = (const L) ((evaluate fun x => o) f) + (dx u + dy v) + w ∧ east.Anchored o w ∧ north.Anchored o w
+@flat_iff : ∀ {L A : Type} [inst : AddCommGroup A] (o : L) (f : Rule L A),
+  Flat f ↔ ∃ u v, f = (const L) ((evaluate fun x => o) f) + (dx u + dy v)
+@sum_zero_iff : ∀ {L A : Type} [inst : AddCommGroup A] (o : L) (f : Rule L A),
+  (∃ N, ∀ (n : ℕ), N ≤ n → ∀ (x : Config L), Periodic n x → total n x f = 0) ↔ ∃ u v, f = dx u + dy v
+def Onsiteability.Density.Laws : {G L A : Type} →
+  [inst : Group G] → [inst_1 : AddCommGroup A] → [MulAction G L] → (G → Rule L A) → Prop :=
+fun {G L A} [Group G] [AddCommGroup A] [MulAction G L] d =>
+  ∃ M,
+    ∀ (n : ℕ),
+      M ≤ n →
+        ∃ z,
+          ∀ (x : Config L),
+            Periodic n x → ∀ (g h : G), d₁ Onsiteability.Density.trivial z g h + total n x (d₁ pull d g h) = 0
+@Laws.constant_primitive : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] (o : L)
+  {d : G → Rule L A},
+  Laws d → ∃ a, ∀ (g j : G), d₁ Onsiteability.Density.trivial a g j = (evaluate fun x => o) (d₁ pull d g j)
+@Laws.lifts : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] (o : L)
+  {d : G → Rule L A}, Laws d → ∃ z a b c, Lifts (recenter d z) a b c
+@Lifts.strongTrivial_iff : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L] (o : L)
+  {d : G → Rule L A} {z : G → A} {a b : G → G → Rule L A} {c : G → G → G → Rule L A},
+  Lifts (recenter d z) a b c → (StrongTrivial d ↔ StrongZero c)
+@strongTrivial_congr : ∀ {G L A : Type} [inst : Group G] [inst_1 : AddCommGroup A] [inst_2 : MulAction G L]
+  {d d' : G → Rule L A} (o : L), (∀ (g : G), Flat (d' g - d g)) → (StrongTrivial d ↔ StrongTrivial d')
+'Onsiteability.Density.spatial_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.lift_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Lifts.constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Lifts.cocycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Lifts.change' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Lifts.strongZero_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.anchored_decomposition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.flat_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.sum_zero_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Laws.constant_primitive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Laws.lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.Lifts.strongTrivial_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Density.strongTrivial_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 1.41
+user 0.51
+sys 0.88

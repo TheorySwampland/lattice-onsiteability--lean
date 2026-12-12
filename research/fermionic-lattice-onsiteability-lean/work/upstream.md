@@ -44,3 +44,7 @@
 ## 扩充时点与调度
 
 04:33–04:44。补核 [atlas-96 本机推导](../input/patch/wall.md) 与 [Mathlib 的平方根无理性](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/NumberTheory/Real/Irrational.lean#L139)，实际使用 `irrational_sqrt_two.ne_rat`。源稿的门模拟未作为定理引用。核对 TNLean 的投影和支撑代数文件，其链几何不具备当前二维有中心代表的环面调度接口。分色和跨周期接缝的证明使用 `Int.emod_add_mul_ediv`、`Finset.sum_fiberwise_of_maps_to`、`Finset.sum_map_toList` 与本单元的 `Supported.localEven`。
+
+## 空间正合与低阶上同调
+
+04:47–05:08 UTC。补查 GDM 文件索引、OpenAI 清单、对应 Mathlib 和公开检索。PaperLib 的 Subshift 文件处理符号动力系统，Spectral/KoszulComplex 处理谱论。[Livšic 形式化](https://github.com/marcmorningstar/lean4-ergodic-theory/blob/main/README.md) 的相关结果是沿单个动力系统的周期轨及 Hölder 原像。当前需要任意交换群系数、精确有限支撑和二维空间散度，故用 Mathlib `Finset.sum_range_sub`、`Finset.sum_range_sub'`、`Int.induction_on` 直接构造。此处未复制外部工程文件。纸面补充材料 [bf6a0b10](../input/continuation/proof.md) 的术语与早期复核记录不同，详见[对照](../output/Mapping.md)。

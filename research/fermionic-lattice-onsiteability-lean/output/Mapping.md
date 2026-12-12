@@ -46,3 +46,25 @@ The [local sewing argument](../input/manuscript/work/local-sewing-route.md) stil
 ## Fixed periodic scalar theorem · 固定周期标量定理
 
 The [circuit construction](FixedScalar.md) uses [diagonal locality](Onsiteability/Diagonal.lean), [window geometry](Onsiteability/Grid.lean), [tiling](Onsiteability/Tile.lean), [color scheduling](Onsiteability/Schedule.lean) and [single-coordinate readout](Onsiteability/Readout.lean). [fixed_scalar_sufficient](Onsiteability/FixedScalar.lean) reaches the exact `StablyOnsite` predicate. It needs the fixed representation of the phase density, the free coordinate and the particular strong-class certificate. No conjugator is included in `FixedScalar`. [Audit](../work/check/fixed-scalar.log)
+
+### 版本对照 · Version dictionary
+
+| bf6a0b10 纸面记号 | Lean | 对照范围 |
+| --- | --- | --- |
+| $\mathsf Z_{\rm col}$ | `Vanishing` | 盘级边带，整套检验使用完整宇称。Main candidate. |
+| $\mathsf Z_{\rm late}$ | 参考 [Padding](Onsiteability/Padding.lean) | 原缺陷先定，再用真表示补齐有效盘分次。与 paper-96 的 timing 想法一致。No identification with the spectator predicate. |
+| $\mathsf Z_{\rm sp}$ | `Late.Vanishing` | `Late` 名称沿用 ad3ed7d，实际为旁观约定。The old section acts trivially on the late fermion factors. |
+| $\mathsf Z_{\rm bare}^{\rm circ}$ | 尚无一般必要性证明 | 原生模式和盘内有界电路。The strengthened paper claim is separate. |
+
+[新综合稿](../input/continuation/proof.md)中有限边、面、端点、匹配与 Majorana 修正的纸面论证已给出，尚未在本单元证明整条归约。旧稿缺项的记录描述 Lean 工程的待证事项，不能据此判定新纸面论证的正误。
+
+## Spatial and group descent · 两次下降
+
+The source is [descent.md](../input/continuation/descent.md) in the follow-up mathematics and the [original finite-volume note](../input/manuscript/work/finite-volume-route.md). The proof of spatial exactness uses column and row increments. Its finite sums are valid for the circle and for parity without any divisibility hypothesis.
+
+| Source step | Lean conclusion | Scope |
+| --- | --- | --- |
+| Spatial facts 1 and 2 | [spatial_exact](Onsiteability/Spatial.lean), [flat_iff, sum_zero_iff](Onsiteability/Divergence.lean) | 证明两方向的空间正合性、周期和检测及常数处理。The reference letter is arbitrary. |
+| Scalar (1) and (2) | [FullScalar.laws, FullScalar.extract](Onsiteability/FullScalar.lean) | 每个周期配置出现于非零扇区时，精确群律给出校正量、两步提升和常值四余循环。[Audit](../work/check/phase-law.log) |
+| Independence | [Lifts.change](Onsiteability/Strong.lean), [strongTrivial_congr](Onsiteability/SpatialChange.lean) | 提升改变的显式边界，周期和相差常数时强类消失判据一致。[Audit](../work/check/spatial.log) |
+| Degree (1) to (3) | [Degree.Laws.lifts](Onsiteability/Degree.lean), [Degree.primitive](Onsiteability/DegreePrimitive.lean) | 由次数群律和全环面总和为零取提升。若强三类消失则按群阶分块构造两个有限支撑的边原像。[Audit](../work/check/degree.log) |
