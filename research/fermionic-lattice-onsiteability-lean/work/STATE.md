@@ -315,3 +315,7 @@
 ## 局部双边乘积
 
 15:52–16:00 UTC。八模块净增 523 行，累计 48,761 行。[专项 34 项](check/reset-window-audit.log)均标准三项。`PairAt.parallel` 和 `PairAt.signed` 在跨体积比较中保留显式交叉符号，见[说明](../output/Descent.md#local-product-comparison--局部双边乘积)。沿用已有 `SignWord.Relations`、`Texture.form_atom`、`window_shift` 和 `Interaction.rep_unique`。根报告停在 300 项。
+
+## 四段控制的重置响应
+
+16:01–16:12 UTC。十五模块净增 945 行，累计 49,706 行。`Reset.Patch.compare` 对同一有限标签窗口给出两体积上实际四层酉之商的平移等式与支撑界。[专项 55 项](check/control-variation-audit.log)均标准三项，根报告保留 300 项。使用 `Relabel.Moves.same`、`Mesh.placement`、`FullShift`、`blockEquiv` 和两种 `PairAt` 层比较。无新依赖。

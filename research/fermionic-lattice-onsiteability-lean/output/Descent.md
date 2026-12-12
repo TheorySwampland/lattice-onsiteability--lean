@@ -127,3 +127,13 @@ $$
 [ParallelTrim](Onsiteability/ParallelTrim.lean) gives the disjoint even version. [ResetWindow](Onsiteability/ResetWindow.lean) and [ResetList](Onsiteability/ResetList.lean) match windows across the seam. [Sandwich](Onsiteability/Sandwich.lean), [RowMatch](Onsiteability/RowMatch.lean) and [SignedSandwich](Onsiteability/SignedSandwich.lean) compare two volumes. If $X$ is supported within $r$ coarse pitches and every gate within three pitches of its center, centers within $r+3$ suffice under the stated exterior agreement. Signs read one further row of cells. The output is supported within $r+6$.
 
 [核验报告](../work/check/reset-window-audit.log)中 `PairAt.parallel` 和 `PairAt.signed` 共用一个坐标变换。应用到实际四段程序，还需逐层提供中心配对、门平移、未改变区域和输入作用的相容证明。
+
+## Four-layer variation · 四层实际控制的酉之商
+
+[MatchAt](Onsiteability/MatchAt.lean), [FineMatch](Onsiteability/FineMatch.lean) and [FineEdges](Onsiteability/FineEdges.lean) pass from shifted coarse fields to every fine label used by a corner, edge or incidence bit. [LayerShape](Onsiteability/LayerShape.lean), [BoundedControls](Onsiteability/BoundedControls.lean) and [UnchangedControls](Onsiteability/UnchangedControls.lean) bound the gate supports and show that a remote gate is unchanged under a single reset.
+
+[TileProduct](Onsiteability/TileProduct.lean) fixes the phase of the tile reference exactly. [PairedTile](Onsiteability/PairedTile.lean) and [PairedCell](Onsiteability/PairedCell.lean) compare all three types of physical address with a single shift. [ModePairing](Onsiteability/ModePairing.lean), [PairedControls](Onsiteability/PairedControls.lean) and [PairedLast](Onsiteability/PairedLast.lean) carry the gates, the homogeneous vertex factors and the reference-rotated mode without reselecting phases.
+
+[ResetPatch](Onsiteability/ResetPatch.lean) records the two fields on each side, the shared shift and the available radii. [LayerComparison](Onsiteability/LayerComparison.lean) and [ControlVariation](Onsiteability/ControlVariation.lean) start with the identity, then pass through the last block, signed word, open edges and face gates, in that order. For support bound $a$ on the two bit rules and block length $d$, the variation fits a physical radius of $(2nd)(a+d+25)$ about the changed cell.
+
+[专项报告](../work/check/control-variation-audit.log)中 `Reset.Patch.compare` 在两个环面给出四段酉之商的逐算符等式及双边支撑。`Reset.Patch.linked` 在此基础上还要求原物理输入连同辅助槽的共轭在该窗口内相容。实际应用需要构造这个相容窗口，最后代入重置比较。

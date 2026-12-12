@@ -56,3 +56,5 @@
 15:51 UTC。由 `0a6e19d` 继续完成[同一见证下的归约](../output/Descent.md#reset-comparison--单格点重置与原盘入口)。正式 48,238 行，[专项 27 项](check/reset-density-audit.log)，根报告停在 300 项。下一步证明 `Setup.ResetLocal`，从 `Face.vary_product` 逐层传递物理酉之商。需共用坐标变换。符号边门词用 `Texture.unit_mul` 只取改变的边和交叉符号。原盘强三类、四类匹配仍另待证明。
 
 16:00 UTC。由 `5afea90` 的重置归约推进到[跨体积逐层比较](../output/Onsiteability/SignedSandwich.lean)，正式 48,761 行。三段普通层用 `PairAt.parallel`，符号边门用 `PairAt.signed`。从局部算符 1 开始按末块、边词、开边、面门的方向递推，每层半径加 6，再用 `Admissible.patch` 及辅助作用的现场性证明 `Linked`。需选同一个大窗口的平移，对两组输入及其群移位都成立。`ResetLocal` 尚未完成。奇阶循环商群只差这一项，一般情形另缺两次盘匹配。
+
+16:12 UTC。由 `2683c15` 的逐层比较得到[四层完整的求商和支撑](../output/Onsiteability/ControlVariation.lean)，正式 49,706 行。对来源足够大的基准环面，取中心 0，目标取 `L.W (Reset.center d o)`。`Reset.cells` 给出保留门的配对。还需在半径 `(2*n*d)*(a+d+25)` 的物理框上建立输入的 `Interlaces`。物理部分用 `Admissible.patch` 和 `Transports.covariant`，载体按 `tile_cases` 及 `Paired.carrier`，正则槽按 `RegularCopy`。然后代入 `Patch.linked`、`ResetLocal` 和 `InstalledTail.sufficient`。盘匹配仍待证。

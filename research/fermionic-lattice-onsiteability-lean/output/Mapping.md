@@ -333,3 +333,7 @@ The [supplement, equation (1)](../input/supplement/cut.md) maps to [Band.decompo
 ## Local product comparison · 局部双边乘积
 
 [The diagonal operator argument](../input/supplement/descent.md#空间算子) and the ordered edge sign in [texture](../input/supplement/texture.md) map to [the retained physical gates](Descent.md#local-product-comparison--局部双边乘积) and [audit](../work/check/reset-window-audit.log). 这一步仅对满足局部配对和外部一致条件的各层成立。
+
+## Four-layer variation · 四段控制的重置响应
+
+[Locality of the residual phase](../input/supplement/descent.md#标量的提升与消去) maps to [the physical reset variation](Descent.md#four-layer-variation--四层实际控制的酉之商) and [audit](../work/check/control-variation-audit.log). 精确比较采用同一平移和固定局部门相位，并逐层保留费米符号。

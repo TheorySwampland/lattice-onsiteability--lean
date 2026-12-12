@@ -1,0 +1,469 @@
+Checking AuditControlVariation at 2026-12-12T16:11:53Z
+def Onsiteability.Face.Reset.Paired : {M N : ℕ} → Cell → ℕ → Type → ℕ → Grid M → Grid N → U → Prop :=
+fun {M N} c D B n i o w =>
+  ∀ x ∈ box (2 * n),
+    Relabel.Moves w (c.device x) 0 (Face.placeAt n i x) (Face.placeAt n o x) ∧
+      Relabel.Moves w (Tangent.Carrier.device D) 1 (Face.placeAt n i x) (Face.placeAt n o x) ∧
+        Relabel.Moves w (Face.regularDevice B) 2 (Face.placeAt n i x) (Face.placeAt n o x)
+def Onsiteability.Face.Reset.Cells : {M N : ℕ} →
+  [NeZero M] → [NeZero N] → Cell → ℕ → Type → ℕ → ℕ → Texture.Square M → Texture.Square N → ℕ → U → Prop :=
+fun {M N} [NeZero M] [NeZero N] c D B n d i j r w =>
+  ∀ z ∈ box r,
+    ∀ (l : Grid d),
+      Face.Reset.Paired c D B n ((Face.blockEquiv d M) (i + (Texture.reduce M) z, l))
+        ((Face.blockEquiv d N) (j + (Texture.reduce N) z, l)) w
+structure Onsiteability.Face.Reset.Patch {B : Type} {N d : ℕ} [NeZero N] {K : ℕ} [NeZero K] (c : Cell) (D n a l : ℕ)
+  (i : Texture.Square K) (o : Texture.Square N) (w : U) (x x' : Texture.Square K → Grid d → B)
+  (y y' : Texture.Square N → Grid d → B) : Prop
+number of parameters: 18
+fields:
+  Onsiteability.Face.Reset.Patch.bound : a + d + 1 ≤ l
+  Onsiteability.Face.Reset.Patch.left : 2 * (l + 4) < K
+  Onsiteability.Face.Reset.Patch.right : 2 * (l + 4) < N
+  Onsiteability.Face.Reset.Patch.pair : Face.Reset.Cells c D B n d i o (l + 4) w
+  Onsiteability.Face.Reset.Patch.same : Interaction.MatchAt (l + 4 + (a + d + 1)) i x o y
+  Onsiteability.Face.Reset.Patch.other : Interaction.MatchAt (l + 4 + (a + d + 1)) i x' o y'
+  Onsiteability.Face.Reset.Patch.here : Interaction.SingleChange i x x'
+  Onsiteability.Face.Reset.Patch.there : Interaction.SingleChange o y y'
+constructor:
+  Onsiteability.Face.Reset.Patch.mk {B : Type} {N d : ℕ} [NeZero N] {K : ℕ} [NeZero K] {c : Cell} {D n a l : ℕ}
+    {i : Texture.Square K} {o : Texture.Square N} {w : U} {x x' : Texture.Square K → Grid d → B}
+    {y y' : Texture.Square N → Grid d → B} (bound : a + d + 1 ≤ l) (left : 2 * (l + 4) < K) (right : 2 * (l + 4) < N)
+    (pair : Face.Reset.Cells c D B n d i o (l + 4) w) (same : Interaction.MatchAt (l + 4 + (a + d + 1)) i x o y)
+    (other : Interaction.MatchAt (l + 4 + (a + d + 1)) i x' o y') (here : Interaction.SingleChange i x x')
+    (there : Interaction.SingleChange o y y') : Face.Reset.Patch c D n a l i o w x x' y y'
+@Interaction.MatchAt.slide : ∀ {M N r t : ℕ} {i : Texture.Square M} {j : Texture.Square N} {X : Type}
+  {x : Texture.Square M → X} {y : Texture.Square N → X} {z : Site},
+  Interaction.MatchAt (r + t) i x j y →
+    z ∈ box r → Interaction.MatchAt t (i + (Texture.reduce M) z) x (j + (Texture.reduce N) z) y
+@Interaction.MatchAt.update : ∀ {M N r : ℕ} {i : Texture.Square M} {j : Texture.Square N} {X : Type}
+  {x : Texture.Square M → X} {y : Texture.Square N → X},
+  Interaction.MatchAt r i x j y →
+    2 * r < M → 2 * r < N → ∀ (o : X), Interaction.MatchAt r i (Function.update x i o) j (Function.update y j o)
+@Interaction.SingleChange.far : ∀ {N r : ℕ} {j k : Texture.Square N} {X : Type} {y y' : Texture.Square N → X},
+  Interaction.SingleChange j y y' → k ∉ Interaction.near N r j → Interaction.MatchAt r k y k y'
+@Face.Reset.coordinate : ∀ {d : ℕ}, 0 < d → ∀ (x : ℤ), ∃ i z, x = ↑d * z + ↑↑i
+@Face.Reset.fine_offset : ∀ {a d : ℕ} [NeZero d] {z : Site},
+  z ∈ box a → ∃ k ∈ box (a + 1), ∃ l, z = shift d k + gridPoint l
+@Face.Reset.plain_at : ∀ {M d : ℕ} [inst : NeZero M] [inst_1 : NeZero d] {B : Type} (x : Texture.Square M → Grid d → B)
+  (i : Texture.Square M) (z : Site) (l : Grid d),
+  Face.Reset.plain x (shift d (Texture.rep i) + (shift d z + gridPoint l)) = x (i + (Texture.reduce M) z) l
+@Face.Reset.fine : ∀ {M N a d : ℕ} [inst : NeZero M] [inst_1 : NeZero N] [inst_2 : NeZero d] {B : Type}
+  {i : Texture.Square M} {j : Texture.Square N} {x : Texture.Square M → Grid d → B} {y : Texture.Square N → Grid d → B},
+  Interaction.MatchAt (a + 1) i x j y → Face.Reset.Fine a i x j y
+@Face.Reset.Fine.corner : ∀ {M N a d : ℕ} [inst : NeZero M] [inst_1 : NeZero N] [inst_2 : NeZero d] {B : Type}
+  {i : Texture.Square M} {j : Texture.Square N} {x : Texture.Square M → Grid d → B} {y : Texture.Square N → Grid d → B},
+  Face.Reset.Fine (a + d) i x j y →
+    ∀ (l : Grid d),
+      Face.around ((Face.blockEquiv d M) (i, l)) (Face.board x) =
+        Face.around ((Face.blockEquiv d N) (j, l)) (Face.board y)
+@Face.Reset.Fine.edge : ∀ {M N a d : ℕ} [inst : NeZero M] [inst_1 : NeZero N] [inst_2 : NeZero d] {B : Type}
+  {i : Texture.Square M} {j : Texture.Square N} {x : Texture.Square M → Grid d → B} {y : Texture.Square N → Grid d → B}
+  {u v : Density.Texture.Bits B},
+  Face.Reset.Fine (a + d) i x j y →
+    Face.Bounds a u v →
+      ∀ (b : Bool) {z : Site},
+        z ∈ box 1 →
+          Face.Reset.bits u v x (b, i + (Texture.reduce M) z) = Face.Reset.bits u v y (b, j + (Texture.reduce N) z)
+@Face.Reset.Fine.incident : ∀ {M N a d : ℕ} [inst : NeZero M] [inst_1 : NeZero N] [inst_2 : NeZero d] {B : Type}
+  {i : Texture.Square M} {j : Texture.Square N} {x : Texture.Square M → Grid d → B} {y : Texture.Square N → Grid d → B}
+  {u v : Density.Texture.Bits B},
+  Face.Reset.Fine (a + d) i x j y →
+    Face.Bounds a u v → Face.incidenceAt d u v (Face.board x) i = Face.incidenceAt d u v (Face.board y) j
+@Face.Reset.Fine.adjacent : ∀ {M N a d : ℕ} [inst : NeZero M] [inst_1 : NeZero N] [inst_2 : NeZero d] {B : Type}
+  {i : Texture.Square M} {j : Texture.Square N} {x : Texture.Square M → Grid d → B} {y : Texture.Square N → Grid d → B},
+  Face.Reset.Fine (a + d) i x j y →
+    ∀ (l : Grid d) (b : Face.Side),
+      Face.board x (Face.Side.next ((Face.blockEquiv d M) (i, l)) b) =
+        Face.board y (Face.Side.next ((Face.blockEquiv d N) (j, l)) b)
+@Face.Reset.same_bits : ∀ {M N a d r : ℕ} [inst : NeZero M] [inst_1 : NeZero N] [inst_2 : NeZero d] {B : Type}
+  {i : Texture.Square M} {j : Texture.Square N} {x : Texture.Square M → Grid d → B} {y : Texture.Square N → Grid d → B}
+  {u v : Density.Texture.Bits B},
+  Face.Bounds a u v →
+    Interaction.MatchAt (r + (a + d + 1)) i x j y →
+      Face.Reset.SameEdges i j r (Face.Reset.bits u v x) (Face.Reset.bits u v y)
+@Face.Reset.far_bits : ∀ {N a d r : ℕ} [inst : NeZero N] [inst_1 : NeZero d] {B : Type} {j : Texture.Square N}
+  {y : Texture.Square N → Grid d → B} {u v : Density.Texture.Bits B} {y' : Texture.Square N → Grid d → B},
+  Face.Bounds a u v →
+    Interaction.SingleChange j y y' →
+      a + d + 1 ≤ r → Face.Reset.EdgeSame j r (Face.Reset.bits u v y) (Face.Reset.bits u v y')
+@Face.Reset.fine_window : ∀ {N d : ℕ} [inst : NeZero N] (n : ℕ) (i : Grid (d * N)),
+  window (2 * n * (d * N)) (2 * n) (shift (2 * n) (gridPoint i)) ⊆
+    Face.Reset.view (2 * n * d) 3 ((Face.blockEquiv d N).symm i).1
+@Face.Reset.block_window : ∀ {N d : ℕ} (n : ℕ) (i : Texture.Square N),
+  window (2 * n * (d * N)) (2 * n * d) (shift (2 * n * d) (Texture.rep i)) ⊆ Face.Reset.view (2 * n * d) 3 i
+@Face.Reset.pair_support : ∀ {N n d : ℕ} [NeZero N] [NeZero d],
+  0 < n →
+    ∀ (c : Cell) (D : ℕ) (B : Type),
+      Face.Reset.EdgeSupport (Face.balanced c D B) (2 * n * d)
+        (Texture.gate (Texture.X N) (Texture.Y N) (Face.blockMode n d))
+@Face.Reset.first_bound : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  (L : Face.Setup S q b C (d * N)) (z : Grid (d * N) → B),
+  Face.Reset.BoundedLayer (Face.balanced f.cell D B) (2 * n * d) (Face.blockEquiv d N) (Face.Reset.first L z)
+@Face.Reset.open_bound : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  (L : Face.Setup S q b C (d * N)),
+  Face.vertexSize b r j m ≤ n →
+    ∀ (z : Grid (d * N) → B),
+      Face.Reset.BoundedLayer (Face.balanced f.cell D B) (2 * n * d) (Face.Reset.atBond d N) (Face.Reset.opened L z)
+@Face.Reset.last_bound : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {V : Face.VertexRule B} {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} {L : Face.Setup S q b C (d * N)}
+  [inst_3 : NeZero N],
+  L.Uses V α →
+    Face.RegularCopy e q →
+      Face.vertexSize b r j m ≤ n →
+        Face.Erases V d u t →
+          ∀ (z : Grid (d * N) → B),
+            Face.Reset.BoundedLayer (Face.balanced f.cell D B) (2 * n * d) (Face.Reset.atBlock N)
+              (Face.Reset.last L V u t z)
+@Face.Reset.first_same : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N]
+  {i : Texture.Square N} {x y : Texture.Square N → Grid d → B} (L : Face.Setup S q b C (d * N)),
+  Interaction.SingleChange i x y →
+    ∀ (r_1 : ℕ),
+      Face.Reset.Unchanged (Face.blockEquiv d N) i r_1 (Face.Reset.first L (Face.board x))
+        (Face.Reset.first L (Face.board y))
+@Face.Reset.open_same : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [NeZero d]
+  [inst_3 : NeZero N] {i : Texture.Square N} {x y : Texture.Square N → Grid d → B} (L : Face.Setup S q b C (d * N))
+  {l : ℕ},
+  Interaction.SingleChange i x y →
+    a + d + 1 ≤ l →
+      Face.Reset.Unchanged (Face.Reset.atBond d N) i l (Face.Reset.opened L (Face.board x))
+        (Face.Reset.opened L (Face.board y))
+@Face.Reset.last_same : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {u t : Density.Texture.Bits B} [inst_3 : NeZero N] {i : Texture.Square N} {x y : Texture.Square N → Grid d → B}
+  (L : Face.Setup S q b C (d * N)) {l : ℕ},
+  Interaction.SingleChange i x y →
+    a + d + 1 ≤ l →
+      Face.Bounds a u t →
+        ∀ (V : Face.VertexRule B),
+          Face.Reset.Unchanged (Face.Reset.atBlock N) i l (Face.Reset.last L V u t (Face.board x))
+            (Face.Reset.last L V u t (Face.board y))
+@Face.Reset.image_product : ∀ {A : Finset Site} {p : Site → Site} {v : Site → U} (t : Site → U) (w : U),
+  Set.InjOn p ↑A →
+    (∀ x ∈ A, v (p x) = act w (t x)) →
+      (∀ i ∈ Finset.image p A, ∀ j ∈ Finset.image p A, i ≠ j → Commute (v i) (v j)) →
+        Parallel.over (Finset.image p A) v = act w (Parallel.over A t)
+@Face.Reset.tile_ref : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M D j r k m n : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  (P : Face.Mesh s f D j r k m pn v R X M) (i : Grid M) (g : G),
+  (P.P i) g = act (P.W i) (onsiteProduct (Tangent.square n).toList R g)
+@Face.Reset.template_ref : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M D j r k m n : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  (P : Face.Mesh s f D j r k m pn v R X M) (g : G),
+  ↑(onsiteProduct (Tangent.square n).toList R g) ∈ localAlg ((Tangent.square n).sup (Face.enlarged f.cell D))
+@Face.Reset.Paired.agrees : ∀ {B : Type} {M N D n : ℕ} {w : U} {i : Grid M} {o : Grid N} {c : Cell} {p t : U},
+  Face.Reset.Paired c D B n i o w →
+    Relabel.Transports c (Tangent.Carrier.device D) (2 * n * M) (shift (2 * n) (gridPoint i)) p →
+      Relabel.Transports c (Tangent.Carrier.device D) (2 * n * N) (shift (2 * n) (gridPoint o)) t →
+        box (2 * n) ⊆ torus (2 * n * M) →
+          box (2 * n) ⊆ torus (2 * n * N) → Cut.AgreesOn (w * p) t ((box (2 * n)).sup (Face.enlarged c D))
+@Face.Reset.Paired.balanced_agrees : ∀ {B : Type} {M N D n : ℕ} {w : U} {i : Grid M} {o : Grid N} {c : Cell} {p t : U},
+  Face.Reset.Paired c D B n i o w →
+    Face.FullShift c D B n i p →
+      Face.FullShift c D B n o t →
+        box (2 * n) ⊆ torus (2 * n * M) →
+          box (2 * n) ⊆ torus (2 * n * N) → Cut.AgreesOn (w * p) t ((box (2 * n)).sup (Face.balanced c D B))
+@Face.Reset.Paired.on_tile : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U} {w : U} {i : Grid M} {o : Grid N},
+  Face.Reset.Paired f.cell D B n i o w →
+    ∀ (P : Face.Mesh s f D j r k m pn v R X M) (T : Face.Mesh s f D j r k m pn v R X N) {z : U},
+      ↑z ∈ localAlg ((Tangent.square n).sup (Face.enlarged f.cell D)) → act w (act (P.W i) z) = act (T.W o) z
+@Face.Reset.Paired.choice : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U} {w : U} {i : Grid M} {o : Grid N},
+  Face.Reset.Paired f.cell D B n i o w →
+    ∀ (P : Face.Mesh s f D j r k m pn v R X M) (T : Face.Mesh s f D j r k m pn v R X N) {x : Grid M → B}
+      {y : Grid N → B}, x i = y o → act w (Face.pick s P.Y P.P x i) = Face.pick s T.Y T.P y o
+@Face.Reset.Paired.carrier : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U} {w : U} {i : Grid M} {o : Grid N},
+  Face.Reset.Paired f.cell D B n i o w →
+    ∀ (P : Face.Mesh s f D j r k m pn v R X M) (T : Face.Mesh s f D j r k m pn v R X N) {x : Site},
+      x ∈ Tangent.square n → ∀ (g : G), act w ((P.aux (Face.placeAt n i x)) g) = (T.aux (Face.placeAt n o x)) g
+@Face.Reset.center_coord : ∀ {N : ℕ} [inst : NeZero N] (d : ℕ) [inst_1 : NeZero d] (j : Texture.Square N),
+  gridPoint (Face.Reset.center d j) = shift d (Texture.rep j)
+@Face.Reset.center_place : ∀ {N : ℕ} [inst : NeZero N] (n d : ℕ) [inst_1 : NeZero d] (j : Texture.Square N) (x : Site),
+  Face.placeAt n (Face.Reset.center d j) x = wrap (2 * n * (d * N)) (x + shift (2 * n * d) (Texture.rep j))
+@Face.Reset.mode_place : ∀ {N : ℕ} [inst : NeZero N] (n d : ℕ) [inst_1 : NeZero d] (j : Texture.Square N),
+  Face.blockSite n d j = Face.placeAt n (Face.Reset.center d j) (↑n, 0)
+@Face.Reset.offset_place : ∀ {d N : ℕ} [inst : NeZero N] (n : ℕ) (j : Texture.Square N) (z : Site) (l : Grid d)
+  (x : Site),
+  Face.placeAt n ((Face.blockEquiv d N) (j + (Texture.reduce N) z, l)) x =
+    wrap (2 * n * (d * N)) (x + shift (2 * n) (gridPoint l) + shift (2 * n * d) z + shift (2 * n * d) (Texture.rep j))
+@Face.Reset.room : ∀ {n d N r : ℕ},
+  2 * (r + 1) < N → 0 < n → 0 < d → box (2 * n * d * (r + 1)) ⊆ torus (2 * n * (d * N))
+@Face.Reset.cells : ∀ {n d M N r D : ℕ} [inst : NeZero d] [inst_1 : NeZero M] [inst_2 : NeZero N] {j : Texture.Square N}
+  {w : U} {B : Type} {c : Cell},
+  0 < n →
+    c.q ∣ 2 * n →
+      2 * (r + 1) < M →
+        2 * (r + 1) < N → Face.FullShift c D B n (Face.Reset.center d j) w → Face.Reset.Cells c D B n d 0 j r w
+@Face.Reset.BlockPair.slot : ∀ {n d M N D : ℕ} [NeZero d] [inst : NeZero M] [inst_1 : NeZero N] {i : Texture.Square M}
+  {j : Texture.Square N} {w : U} {B : Type} {c : Cell},
+  Face.Reset.BlockPair c D B n d i j w →
+    Relabel.Moves w (Face.regularDevice B) 2 (Face.blockSite n d i) (Face.blockSite n d j)
+@Face.Reset.BlockPair.mode : ∀ {n d M N D : ℕ} [NeZero d] [inst : NeZero M] [inst_1 : NeZero N] {i : Texture.Square M}
+  {j : Texture.Square N} {w : U} {B : Type} {c : Cell},
+  Face.Reset.BlockPair c D B n d i j w → act w (majorana (Face.blockMode n d i)) = majorana (Face.blockMode n d j)
+@Face.Reset.Cells.gates : ∀ {n d M N r D : ℕ} [NeZero d] [inst : NeZero M] [inst_1 : NeZero N] {i : Texture.Square M}
+  {j : Texture.Square N} {w : U} {B : Type} {c : Cell},
+  Face.Reset.Cells c D B n d i j (r + 1) w →
+    Face.Reset.Translated (Face.Reset.edgeIndex M) (Face.Reset.edgeIndex N) i j r w
+      (Texture.gate (Texture.X M) (Texture.Y M) (Face.blockMode n d))
+      (Texture.gate (Texture.X N) (Texture.Y N) (Face.blockMode n d))
+@Face.Reset.moved : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d K : ℕ} {w : U}
+  (P : Face.Setup S q b C (d * K)) (L : Face.Setup S q b C (d * N)) {i : Grid (d * K)} {j_1 : Grid (d * N)},
+  Face.Reset.Paired f.cell D B n i j_1 w →
+    ∀ {a : U}, ↑a ∈ localAlg ((box (2 * n)).sup (Face.balanced f.cell D B)) → act w (act (P.W i) a) = act (L.W j_1) a
+@Face.Reset.Cells.first_move : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero N] {K : ℕ}
+  [inst_3 : NeZero K] {i : Texture.Square K} {o : Texture.Square N} {x : Texture.Square K → Grid d → B}
+  {y : Texture.Square N → Grid d → B} {w : U} {l : ℕ} (P : Face.Setup S q b C (d * K)) (L : Face.Setup S q b C (d * N)),
+  Face.Reset.Cells f.cell D B n d i o l w →
+    Interaction.MatchAt l i x o y →
+      Face.Reset.Translated (Face.blockEquiv d K) (Face.blockEquiv d N) i o l w (Face.Reset.first P (Face.board x))
+        (Face.Reset.first L (Face.board y))
+@Face.Reset.Cells.open_move : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [NeZero d]
+  [inst_3 : NeZero N] {K : ℕ} [inst_4 : NeZero K] {i : Texture.Square K} {o : Texture.Square N}
+  {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B} {w : U} {l : ℕ}
+  (P : Face.Setup S q b C (d * K)) (L : Face.Setup S q b C (d * N)),
+  Face.Reset.Cells f.cell D B n d i o l w →
+    Face.vertexSize b r j m ≤ n →
+      Interaction.MatchAt (l + (a + d + 1)) i x o y →
+        Face.Reset.Translated (Face.Reset.atBond d K) (Face.Reset.atBond d N) i o l w
+          (Face.Reset.opened P (Face.board x)) (Face.Reset.opened L (Face.board y))
+@Face.Reset.BlockPair.vertex : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {α : Face.VertexPhase B} [inst_3 : NeZero N] {K : ℕ} [inst_4 : NeZero K] {i : Texture.Square K} {o : Texture.Square N}
+  {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B} {w : U} {H : Face.Setup S q b C M}
+  (P : Face.Setup S q b C (d * K)) (L : Face.Setup S q b C (d * N)),
+  Face.Reset.BlockPair f.cell D B n d i o w →
+    Face.vertexSize b r j m ≤ n →
+      H.Law α →
+        Face.Reset.Fine (a + d) i x o y →
+          ∀ (g : B) (k' : Grid d),
+            act w (Face.applyRule P.W H.rule g (Face.board x) ((Face.blockEquiv d K) (i, k'))) =
+              Face.applyRule L.W H.rule g (Face.board y) ((Face.blockEquiv d N) (o, k'))
+@Face.Reset.BlockPair.gather : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {α : Face.VertexPhase B} [inst_3 : NeZero N] {K : ℕ} [inst_4 : NeZero K] {i : Texture.Square K} {o : Texture.Square N}
+  {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B} {w : U} {H : Face.Setup S q b C M}
+  (P : Face.Setup S q b C (d * K)) (L : Face.Setup S q b C (d * N)),
+  Face.Reset.BlockPair f.cell D B n d i o w →
+    Face.vertexSize b r j m ≤ n →
+      H.Law α →
+        Face.Reset.Fine (a + d) i x o y →
+          ∀ (g : B),
+            act w (Face.gathered d P.W H.rule g (Face.board x) i) = Face.gathered d L.W H.rule g (Face.board y) o
+@Face.Reset.BlockPair.mode_at : ∀ {B : Type} {N D n a d : ℕ} [inst : NeZero d] {u t : Density.Texture.Bits B}
+  [inst_1 : NeZero N] {K : ℕ} [inst_2 : NeZero K] {i : Texture.Square K} {o : Texture.Square N}
+  {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B} {w : U} {c : Cell},
+  Face.Reset.BlockPair c D B n d i o w →
+    Face.Reset.Fine (a + d) i x o y →
+      Face.Bounds a u t → act w (Face.modeAt n d u t (Face.board x) i) = Face.modeAt n d u t (Face.board y) o
+@Face.Reset.BlockPair.block_unit : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B}
+  {s : Section e} {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} [inst_3 : NeZero N] {K : ℕ} [inst_4 : NeZero K]
+  {i : Texture.Square K} {o : Texture.Square N} {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B}
+  {w : U} {H : Face.Setup S q b C M} (P : Face.Setup S q b C (d * K)) (L : Face.Setup S q b C (d * N)),
+  Face.Reset.BlockPair f.cell D B n d i o w →
+    Face.vertexSize b r j m ≤ n →
+      H.Law α →
+        Face.RegularCopy e q →
+          Face.Reset.Fine (a + d) i x o y →
+            Face.Bounds a u t →
+              ∀ (g : B),
+                act w (Face.blockUnit s q n d P.W H.rule u t g (Face.board x) i) =
+                  Face.blockUnit s q n d L.W H.rule u t g (Face.board y) o
+@Face.Reset.Cells.last_move : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} [inst_3 : NeZero N] {K : ℕ} [inst_4 : NeZero K]
+  {i : Texture.Square K} {o : Texture.Square N} {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B}
+  {w : U} {H : Face.Setup S q b C M} {l : ℕ} (P : Face.Setup S q b C (d * K)) (L : Face.Setup S q b C (d * N)),
+  Face.Reset.Cells f.cell D B n d i o l w →
+    Face.vertexSize b r j m ≤ n →
+      H.Law α →
+        Face.RegularCopy e q →
+          Face.Bounds a u t →
+            Interaction.MatchAt (l + (a + d + 1)) i x o y →
+              Face.Reset.Translated (Face.Reset.atBlock K) (Face.Reset.atBlock N) i o l w
+                (Face.Reset.last P H.rule u t (Face.board x)) (Face.Reset.last L H.rule u t (Face.board y))
+@Face.Reset.Patch.shrink : ∀ {B : Type} {N D n a d : ℕ} [inst : NeZero N] {K : ℕ} [inst_1 : NeZero K]
+  {i : Texture.Square K} {o : Texture.Square N} {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B}
+  {w : U} {l : ℕ} {x' : Texture.Square K → Grid d → B} {y' : Texture.Square N → Grid d → B} {c : Cell},
+  Face.Reset.Patch c D n a l i o w x x' y y' →
+    ∀ {b : ℕ}, a + d + 1 ≤ b → b ≤ l → Face.Reset.Patch c D n a b i o w x x' y y'
+@Face.Reset.Patch.smul : ∀ {B : Type} [inst : Group B] {N D n a d : ℕ} [inst_1 : NeZero N] {K : ℕ} [inst_2 : NeZero K]
+  {i : Texture.Square K} {o : Texture.Square N} {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B}
+  {w : U} {l : ℕ} {x' : Texture.Square K → Grid d → B} {y' : Texture.Square N → Grid d → B} {c : Cell},
+  Face.Reset.Patch c D n a l i o w x x' y y' →
+    ∀ (g : B), Face.Reset.Patch c D n a l i o w (g • x) (g • x') (g • y) (g • y')
+@Face.Reset.PairAt.face : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [NeZero d]
+  [inst_3 : NeZero N] {K : ℕ} [inst_4 : NeZero K] {i : Texture.Square K} {o : Texture.Square N}
+  {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B} {w : U} {l : ℕ}
+  {x' : Texture.Square K → Grid d → B} {y' : Texture.Square N → Grid d → B} {A T : U},
+  Face.Reset.PairAt (Face.balanced f.cell D B) (2 * n * d) l i o w A T →
+    Face.Reset.Patch f.cell D n a l i o w x x' y y' →
+      ∀ (P : Face.Setup S q b C (d * K)) (L : Face.Setup S q b C (d * N)),
+        Face.Reset.PairAt (Face.balanced f.cell D B) (2 * n * d) (l + 6) i o w
+          (Face.control s P.mesh.Y P.mesh.P (Face.board x) * A * (Face.control s P.mesh.Y P.mesh.P (Face.board x'))⁻¹)
+          (Face.control s L.mesh.Y L.mesh.P (Face.board y) * T * (Face.control s L.mesh.Y L.mesh.P (Face.board y'))⁻¹)
+@Face.Reset.PairAt.edge : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [NeZero d]
+  [inst_3 : NeZero N] {K : ℕ} [inst_4 : NeZero K] {i : Texture.Square K} {o : Texture.Square N}
+  {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B} {w : U} {l : ℕ}
+  {x' : Texture.Square K → Grid d → B} {y' : Texture.Square N → Grid d → B} {A T : U},
+  Face.Reset.PairAt (Face.balanced f.cell D B) (2 * n * d) l i o w A T →
+    Face.Reset.Patch f.cell D n a l i o w x x' y y' →
+      ∀ (P : Face.Setup S q b C (d * K)) (L : Face.Setup S q b C (d * N)),
+        Face.vertexSize b r j m ≤ n →
+          Face.Reset.PairAt (Face.balanced f.cell D B) (2 * n * d) (l + 6) i o w
+            (P.secondGate (Face.board x) * A * (P.secondGate (Face.board x'))⁻¹)
+            (L.secondGate (Face.board y) * T * (L.secondGate (Face.board y'))⁻¹)
+@Face.Reset.PairAt.word : ∀ {G B : Type} {f : Family G} {N D n a : ℕ} {pn : 0 < n} {d : ℕ} [inst : NeZero d]
+  {u t : Density.Texture.Bits B} [inst_1 : NeZero N] {K : ℕ} [inst_2 : NeZero K] {i : Texture.Square K}
+  {o : Texture.Square N} {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B} {w : U} {l : ℕ}
+  {x' : Texture.Square K → Grid d → B} {y' : Texture.Square N → Grid d → B} {A T : U},
+  Face.Reset.PairAt (Face.balanced f.cell D B) (2 * n * d) l i o w A T →
+    Face.Reset.Patch f.cell D n a l i o w x x' y y' →
+      Face.Bounds a u t →
+        Face.Reset.PairAt (Face.balanced f.cell D B) (2 * n * d) (l + 6) i o w
+          (Face.adjust n d u t (Face.board x) * A * (Face.adjust n d u t (Face.board x'))⁻¹)
+          (Face.adjust n d u t (Face.board y) * T * (Face.adjust n d u t (Face.board y'))⁻¹)
+@Face.Reset.PairAt.block : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} [inst_3 : NeZero N] {K : ℕ} [inst_4 : NeZero K]
+  {i : Texture.Square K} {o : Texture.Square N} {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B}
+  {w : U} {H : Face.Setup S q b C M} {l : ℕ} {x' : Texture.Square K → Grid d → B} {y' : Texture.Square N → Grid d → B}
+  {A T : U},
+  Face.Reset.PairAt (Face.balanced f.cell D B) (2 * n * d) l i o w A T →
+    Face.Reset.Patch f.cell D n a l i o w x x' y y' →
+      ∀ (P : Face.Setup S q b C (d * K)) (L : Face.Setup S q b C (d * N)),
+        Face.vertexSize b r j m ≤ n →
+          H.Law α →
+            Face.RegularCopy e q →
+              Face.Bounds a u t →
+                Face.Erases H.rule d u t →
+                  P.Uses H.rule α →
+                    L.Uses H.rule α →
+                      Face.Reset.PairAt (Face.balanced f.cell D B) (2 * n * d) (l + 6) i o w
+                        (P.explicitLast H.rule u t (Face.board x) * A * (P.explicitLast H.rule u t (Face.board x'))⁻¹)
+                        (L.explicitLast H.rule u t (Face.board y) * T * (L.explicitLast H.rule u t (Face.board y'))⁻¹)
+@Face.Reset.Patch.compare : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} {L : Face.Setup S q b C (d * N)} [inst_3 : NeZero N] {K : ℕ}
+  [inst_4 : NeZero K] {P : Face.Setup S q b C (d * K)} {i : Texture.Square K} {o : Texture.Square N}
+  {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B} {w : U} {H : Face.Setup S q b C M}
+  {x' : Texture.Square K → Grid d → B} {y' : Texture.Square N → Grid d → B},
+  Face.Reset.Patch f.cell D n a (a + d + 19) i o w x x' y y' →
+    Face.vertexSize b r j m ≤ n →
+      H.Law α →
+        Face.RegularCopy e q →
+          Face.Bounds a u t →
+            Face.Erases H.rule d u t →
+              P.Uses H.rule α →
+                L.Uses H.rule α →
+                  Face.Reset.PairAt (Face.balanced f.cell D B) (2 * n * d) (a + d + 25) i o w
+                    (Face.variation (P.explicitControl H.rule u t) (Face.board x) (Face.board x'))
+                    (Face.variation (L.explicitControl H.rule u t) (Face.board y) (Face.board y'))
+@Face.Reset.Patch.linked : ∀ {G B : Type} [inst : Group G] [inst_1 : Group B] {e : Extension G B} {s : Section e}
+  {f : Family G} {M N D j r k m n b a : ℕ} {pn : 0 < n} {v R : Site → G →* U} {X : G → U}
+  {S : Face.Mesh s f D j r k m pn v R X M} {q : Site → G →* U} {C : Face.EdgeRule B} {d : ℕ} [inst_2 : NeZero d]
+  {α : Face.VertexPhase B} {u t : Density.Texture.Bits B} {L : Face.Setup S q b C (d * N)} [inst_3 : NeZero N] {K : ℕ}
+  [inst_4 : NeZero K] {P : Face.Setup S q b C (d * K)} {i : Texture.Square K} {o : Texture.Square N}
+  {x : Texture.Square K → Grid d → B} {y : Texture.Square N → Grid d → B} {w : U} {H : Face.Setup S q b C M}
+  {x' : Texture.Square K → Grid d → B} {y' : Texture.Square N → Grid d → B},
+  Face.Reset.Patch f.cell D n a (a + d + 19) i o w x x' y y' →
+    Face.vertexSize b r j m ≤ n →
+      H.Law α →
+        Face.RegularCopy e q →
+          Face.Bounds a u t →
+            Face.Erases H.rule d u t →
+              P.Uses H.rule α →
+                L.Uses H.rule α →
+                  ∀ (g : B),
+                    Interlaces w (P.A (lift s g)) (L.A (lift s g))
+                        (Face.Reset.region (Face.balanced f.cell D B) (2 * n * d) (a + d + 25) i) →
+                      Face.Linked P.A L.A s (P.explicitControl H.rule u t) (L.explicitControl H.rule u t) g
+                        (Face.board x) (Face.board x') (Face.board y) (Face.board y')
+'Onsiteability.Interaction.MatchAt.slide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Interaction.MatchAt.update' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Interaction.SingleChange.far' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.coordinate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.fine_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.plain_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.fine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Fine.corner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Fine.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Fine.incident' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Fine.adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.same_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.far_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.fine_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.block_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.pair_support' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.first_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.open_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.last_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.first_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.open_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.last_same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.image_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.tile_ref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.template_ref' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Paired.agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Paired.balanced_agrees' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Paired.on_tile' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Paired.choice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Paired.carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.center_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.center_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.mode_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.offset_place' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.cells' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.BlockPair.slot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.BlockPair.mode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Cells.gates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.moved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Cells.first_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Cells.open_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.BlockPair.vertex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.BlockPair.gather' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.BlockPair.mode_at' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.BlockPair.block_unit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Cells.last_move' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Patch.shrink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Patch.smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.PairAt.face' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.PairAt.edge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.PairAt.word' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.PairAt.block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Patch.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Onsiteability.Face.Reset.Patch.linked' depends on axioms: [propext, Classical.choice, Quot.sound]
+real 2.24
+user 0.63
+sys 0.89
