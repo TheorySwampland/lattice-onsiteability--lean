@@ -13,7 +13,7 @@
 
 * 原单元在本机 `Topic/lattice-onsiteability/research/fermionic-lattice-onsiteability/`，下称旧稿。基线为 [70cb5d3](https://github.com/ACACIA0047/lattice-onsiteability/tree/70cb5d33a3f1449119fd098a38658087bbb59876/research/fermionic-lattice-onsiteability)。沿用其正规表示辅助因子、面标签、局域空间散度、标量相位提取及相位密度提升思路。
 * 审阅为 `research-discussion/zoo/lean/review/onsite-update.md`，本轮读取的 SHA-256 为 `b568fd13b34cd9f74069960e2c1d018bdf0a86b57559f41bef11847f5f49eda2`。特别保留非分裂扩张下直接补恒等会改变乘法缺陷的检验。
-* [8c45322](https://github.com/ACACIA0047/lattice-onsiteability/tree/8c4532267a4f6c09a9ef70d261653e6755ac1880/research/fermionic-lattice-onsiteability-lean) 的有限环面必要性及其盘级解释可复用。本端没有重编 Lean。盘允许的普通稳定化与物理输入中新增的逐点真表示须逐次区别。
+* [37c54d6](https://github.com/ACACIA0047/lattice-onsiteability--lean/tree/37c54d62f5ff21c66547c7eb8ddb7257e325e787/research/fermionic-lattice-onsiteability-lean) 的有限环面必要性及其盘级解释可复用。本端没有重编 Lean。盘允许的普通稳定化与物理输入中新增的逐点真表示须逐次区别。
 * `research-task/problem/fermionic-onsiteability-96/status.toml` 为原登记。本端不修改它，也不借用任何其它题目的内容。
 
 ## 阶段结果

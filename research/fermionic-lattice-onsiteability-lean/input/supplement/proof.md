@@ -6,7 +6,7 @@
 
 给原文的检验明确两项操作约定。实际盘是只在有界宽边带中调整的格点截取。盘酉支撑在实际盘内，有统一的正逆传播界，远离边带的内侧按原作用，远外侧恒等。固定一次实际的完整盘宇称 $P_D$，它对整个检验中使用的有效矩阵代数给出分次。特别是，若为已算出的缺陷补一组恒等矩阵因子，为保留原缺陷可用这些因子上的逐点真表示截面补盘提升，并将其宇称计入 $P_D$。不让一个只覆盖部分因子的宇称充当所有因子的分次。
 
-* $\mathsf Z_{\rm col}$ 允许在选择盘提升时即使用内侧边带上的普通有界维费米和玻色矩阵因子。无任何体内辅助输入。所有缺陷必须有实际偶电路，区间和半区间使用同一组代表和允许的端点调整。此为 [8c45322 盘级约定](https://github.com/ACACIA0047/lattice-onsiteability/blob/8c4532267a4f6c09a9ef70d261653e6755ac1880/research/fermionic-lattice-onsiteability-lean/work/restriction.md) 所对应的数学版本。
+* $\mathsf Z_{\rm col}$ 允许在选择盘提升时即使用内侧边带上的普通有界维费米和玻色矩阵因子。无任何体内辅助输入。所有缺陷必须有实际偶电路，区间和半区间使用同一组代表和允许的端点调整。此为 [37c54d6 盘级约定](https://github.com/ACACIA0047/lattice-onsiteability--lean/blob/37c54d62f5ff21c66547c7eb8ddb7257e325e787/research/fermionic-lattice-onsiteability-lean/work/restriction.md) 所对应的数学版本。
 * $\mathsf Z_{\rm late}$ 先在原格点（至多添玻色因子）选定盘提升并计算缺陷，要求所有原缺陷的完整指标已经为一，然后才允许张量普通矩阵因子实现这些缺陷的电路。如此扩充保持旧缺陷，后续计算仍在同一个完整分次代数内。
 * $\mathsf Z_{\rm bare}^{\rm circ}$ 只用原格点，盘提升本身也要求具有支撑适配的有界深度偶电路。其余要求相同。
 
@@ -29,7 +29,7 @@ $$
 
 ## 必要性
 
-设 $\mathsf S(U)$。以下论证复用原 Lean 单元 [8c45322 的有限环面构造](https://github.com/ACACIA0047/lattice-onsiteability/blob/8c4532267a4f6c09a9ef70d261653e6755ac1880/research/fermionic-lattice-onsiteability-lean/output/Onsiteability/Necessity.lean#L327-L445)。取所有分块直径、门径与深度的共同上界。每个辅助因子安置在本块锚点。把每层可扩大的距离累加，计入块径、输入、$W_L$ 和逆电路，再取固定余量。每个指定圆盘可在一个足够大的相容环面上连同上述光锥一并读出。盘和所有群元共用同一体积与同一个 $W_L$，体积可随盘改变。
+设 $\mathsf S(U)$。以下论证复用原 Lean 单元 [37c54d6 的有限环面构造](https://github.com/ACACIA0047/lattice-onsiteability--lean/blob/37c54d62f5ff21c66547c7eb8ddb7257e325e787/research/fermionic-lattice-onsiteability-lean/output/Onsiteability/Necessity.lean#L327-L445)。取所有分块直径、门径与深度的共同上界。每个辅助因子安置在本块锚点。把每层可扩大的距离累加，计入块径、输入、$W_L$ 和逆电路，再取固定余量。每个指定圆盘可在一个足够大的相容环面上连同上述光锥一并读出。盘和所有群元共用同一体积与同一个 $W_L$，体积可随盘改变。
 
 只保留完整落在盘内的块，记其并为 $J$，截取支撑完全在这些块的 $W_L$ 门得 $W_J$。对 $h\in G_f$ 令
 

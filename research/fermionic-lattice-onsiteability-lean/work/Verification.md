@@ -8,11 +8,11 @@
 | 实际盘的两次下降 | [分次盘](../output/Onsiteability/GradeResult.lean)、[标量盘](../output/Onsiteability/ScalarResult.lean)、[同盘配对](../output/Onsiteability/MatchedResult.lean) | [共同几何及两项结论](check/matched-result-audit.log) |
 | 保守扩充与旁观读法 | [TimingResult](../output/Onsiteability/TimingResult.lean) | [三条充分性](check/timing-result-audit.log) |
 
-主定理采用 [Definition](../output/Onsiteability/Definition.lean) 的 `Atlas96` 和 [Restriction](../output/Onsiteability/Restriction.lean) 的原量词。证明使用 `8c45322` 已确立的有限偶 QCA 盘限制。题源约定与第一稿差异见[版本记录](restriction.md)及[题面说明](../output/Statement.md)。`After` 两种取值和 `Bare` 只给一般充分性。`Late` 的充分性要求选定截面乘法。共享 Comparator 的 Blocked 状态不变。
+主定理采用 [Definition](../output/Onsiteability/Definition.lean) 的 `Atlas96` 和 [Restriction](../output/Onsiteability/Restriction.lean) 的原量词。证明使用 `37c54d6` 已确立的有限偶 QCA 盘限制。题源约定与第一稿差异见[版本记录](restriction.md)及[题面说明](../output/Statement.md)。`After` 两种取值和 `Bare` 只给一般充分性。`Late` 的充分性要求选定截面乘法。共享 Comparator 的 Blocked 状态不变。
 
 ## 范围和计数
 
-以 `0d26194dd415c0243ba4e469d685ce026ea38dc8` 为基点，至 `a5450d2`。2026-12-12 17:12–18:49 UTC 增量编译。Lean 工具链、Mathlib 锁、第三方引文和许可见[工程说明](../output/README.md)。
+以 `d906ef2cca182d06e84cfa497e660a07626eb78e` 为基点，至 `0081701`。2026-12-12 17:12–18:49 UTC 增量编译。Lean 工具链、Mathlib 锁、第三方引文和许可见[工程说明](../output/README.md)。
 
 * `output/Onsiteability/*.lean` 新增 101 个模块，增加 6,111 行，从 52,500 行到 58,611 行。扣除三份已转正草稿的 163 行后，非审计 Lean 净增 5,948 行。另有 17 个独立审计文件共 998 行。此口径不含移植、聚合入口、文档、日志和缓存。
 * 按完整名称核对 395 条 `#check` 及 395 条 `#print axioms`，共 395 个不同声明。其中 380 条为本次新增模块的定理或引理，另有 `Resolution.evenChange` 和上批待审计的 14 个声明。计入跨行输出以及 `does not depend on any axioms`。`Plaquette.Round.close_grow` 不依赖公理，其余 394 条只用 `propext`、`Classical.choice`、`Quot.sound` 的子集。末次等价的三条声明各用这三项。另有 140 条普通 `#print` 命令，单独计数。

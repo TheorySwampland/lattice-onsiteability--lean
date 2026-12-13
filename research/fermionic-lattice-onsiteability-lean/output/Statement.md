@@ -42,7 +42,7 @@ Owner 可按[实际类型](../work/check/statement.log)逐层检查。统一界�
 
 ### Disk restriction · 盘限制的版本
 
-The first draft `d62b5d0` required `Implemented` for each chosen disk lift. [Shirley et al.](../input/manuscript/input/arxiv-2507.21267v1/source/main.tex) lines 134, 151 and 170 distinguish the existence of a truncation of a circuit from the freedom to modify it by a one-dimensional boundary QCA. [Chavda–Kobayashi](../input/manuscript/input/arxiv-2608.12455v3/source/draft.tex) lines 528 and 539–549 use that freedom and then truncate an actual defect circuit. Commit `8c45322` changed this clause of `Restriction.Agrees` to [DiskQCA](Onsiteability/Propagation.lean). It retains exact core agreement, finite even support and uniform propagation in both directions. The input family, boundary defects and interval implementations retain their circuit requirements. The [version note](../work/restriction.md) explains why necessity for a disk QCA gives no disk circuit on the remaining registers after ancillary cancellation.
+The first draft `18e2b21` required `Implemented` for each chosen disk lift. [Shirley et al.](../input/manuscript/input/arxiv-2507.21267v1/source/main.tex) lines 134, 151 and 170 distinguish the existence of a truncation of a circuit from the freedom to modify it by a one-dimensional boundary QCA. [Chavda–Kobayashi](../input/manuscript/input/arxiv-2608.12455v3/source/draft.tex) lines 528 and 539–549 use that freedom and then truncate an actual defect circuit. Commit `37c54d6` changed this clause of `Restriction.Agrees` to [DiskQCA](Onsiteability/Propagation.lean). It retains exact core agreement, finite even support and uniform propagation in both directions. The input family, boundary defects and interval implementations retain their circuit requirements. The [version note](../work/restriction.md) explains why necessity for a disk QCA gives no disk circuit on the remaining registers after ancillary cancellation.
 
 ## When the collar is enlarged · 扩充时点
 
@@ -60,13 +60,13 @@ In all predicates the input is the original action. The disk must agree on its f
 
 The [local wall analysis](../input/patch/wall.md) proposes separating the predicates by pulling back a purely bosonic wall-translation symmetry along the quotient from the cyclic group of order four to that of order two. The [coefficient proof](Onsiteability/WallCoefficient.lean) verifies the entire four-by-four cochain equation. If the original index is two on odd-odd label pairs and one otherwise, a strictly positive rational correction is impossible, while the odd-label value √2/2 works over the enlarged value group. The [audit](../work/check/convention.log) also checks the change of defect when an extra mode is merely counted in the grading. These results do not prove the microscopic wall model, its index or its onsiteability.
 
-必要性定理的适用范围是**选盘提升时已经可以使用普通边带矩阵因子**。若只在原缺陷通过完整指标检验后才开放费米因子且随后采用完整分次，应查 `After.Claim false` 或 `After.Claim true`。若后续盘共轭在新增模式上仍为恒等，应查 `Late.Claim`。[时点专项](../work/check/timing-result-audit.log)核过两种 `After` 与 `Bare` 的一般充分性。`Late` 只覆盖所选截面本身为同态的情形。盘级必要性不覆盖这四种读法或 `d62b5d0` 的强盘电路要求。
+必要性定理的适用范围是**选盘提升时已经可以使用普通边带矩阵因子**。若只在原缺陷通过完整指标检验后才开放费米因子且随后采用完整分次，应查 `After.Claim false` 或 `After.Claim true`。若后续盘共轭在新增模式上仍为恒等，应查 `Late.Claim`。[时点专项](../work/check/timing-result-audit.log)核过两种 `After` 与 `Bare` 的一般充分性。`Late` 只覆盖所选截面本身为同态的情形。盘级必要性不覆盖这四种读法或 `18e2b21` 的强盘电路要求。
 
 ### Two post-defect conventions
 
 The paper-96 timing proposal (coordination note of 2026-12-12) and `Late.Vanishing` agree on evaluating the physical defect before adding new fermions. They use **different** disk conjugations after that evaluation.
 
-* In `Late.Vanishing` at `ad3ed7d`, `IntervalChoice.Valid` still uses the original `a.disk` on the enlarged system. An interval gate may contain an even product of one old and one new odd operator. The old parity alone need not commute with this product.
+* In `Late.Vanishing` at `882be50`, `IntervalChoice.Valid` still uses the original `a.disk` on the enlarged system. An interval gate may contain an even product of one old and one new odd operator. The old parity alone need not commute with this product.
 * In the paper-96 timing proposal, one first computes the physical defect, then extends the disk lift by the section of an honest onsite action on new factors and uses the product of old and new parities. [defect_pad_disjoint](Onsiteability/Padding.lean) explains why the initial defect survives. Its companion `interval_pad` assumes that all old interval data are supported in the original region. This does not compare interval choices that already mix the old and new registers.
 
 The proposed separation by the first index layer applies to either timing of subsequent interval conjugations. We make no identification of the later tests, particularly in a nonsplit extension. The main `Vanishing` admits new collar factors when the disk lifts themselves are chosen.

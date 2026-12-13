@@ -28,7 +28,7 @@ lean-96 由 lean-96-next 接续。时间用 UTC，工作量只统计本单元。
 
 03:50。Adjoint、Product、DiskCone、BlockCut 已按模块通过，[后两项日志](check/block-cut.log)。用每个块的物理直径和 W 的传播界，把盘的截断定在整块并集上，不要求任意相邻的环面共用 W。已证 `Blocking.dressed_rep` 在所给网的截断内形成真表示，且中心元恰是所保留区域的宇称。它尚未除掉辅助因子。
 
-同一时段重读 [Shirley 等人的正文](../input/manuscript/input/arxiv-2507.21267v1/source/main.tex) 第 134、151、170 行。盘限制按严格 QCA 和内外作用定义，允许边界 QCA 改变。d62b5d0 的盘级 FDQC 要求比这更强，正单独修订。原输入规则和区间所用缺陷电路仍须实际为 FDQC。后续以最新题面及其独立导入核验为准。
+同一时段重读 [Shirley 等人的正文](../input/manuscript/input/arxiv-2507.21267v1/source/main.tex) 第 134、151、170 行。盘限制按严格 QCA 和内外作用定义，允许边界 QCA 改变。18e2b21 的盘级 FDQC 要求比这更强，正单独修订。原输入规则和区间所用缺陷电路仍须实际为 FDQC。后续以最新题面及其独立导入核验为准。
 
 ## 必要性成立于本题面候选
 
@@ -60,7 +60,7 @@ lean-96 由 lean-96-next 接续。时间用 UTC，工作量只统计本单元。
 
 04:40–04:47。Grid、Tile、Diagonal、Schedule、Readout、FixedScalar 增加 619 行，累计 6,427 行本地主模块，不含入口、审计和外部移植。[电路层](check/readout.log)已编译，[定理审计](check/fixed-scalar.log)核实 9 个声明。[独立根入口](check/result.log)导入所有现有结果，检查 7 个传递公理集，均为标准三项。详见[标量定理](../output/FixedScalar.md)。电路作用于题目的混合代数，处理固定传播界下的环面接缝和所有体积相位。假设有固定周期密度、自由坐标、局部可分辨的配置、两次提升与同一强类消失。一般 `Vanishing` 尚未推出它们。`atlas96_iff_sufficiency` 只刻画余下证明目标。
 
-已按 paper-96 的核对，单列 `ad3ed7d` 的晚扩充区间共轭和其 timing 方案的差别。两版都先算物理缺陷，后续对混合门的演算不能直接等同。该项只更新映射与说明。
+已按 paper-96 的核对，单列 `882be50` 的晚扩充区间共轭和其 timing 方案的差别。两版都先算物理缺陷，后续对混合门的演算不能直接等同。该项只更新映射与说明。
 
 ## 空间正合与两次下降
 
@@ -70,7 +70,7 @@ lean-96 由 lean-96-next 接续。时间用 UTC，工作量只统计本单元。
 * [标量](check/phase-law.log) 已从完整乘积标签及精确物理群律取得提升。此前给出的稀疏标签充分性仍成立。完整模型需要条件见 [说明](../output/FixedScalar.md)。
 * [次数](check/degree.log) 已在任意系数下完成宇称分支的局域代数步骤。由强三类为零可得固定分块的边函数，几何实现与和圆盘端点的比较未在此定理中假设。
 
-本机综合稿的晚扩充术语已更新。`Late.Vanishing` 实际对应其旁观读法。盘级题面仍按 8c45322。论文中晚扩充完整分次、原生加强及两项反例均不能由当前 Lean 结果直接宣告完成。
+本机综合稿的晚扩充术语已更新。`Late.Vanishing` 实际对应其旁观读法。盘级题面仍按 37c54d6。论文中晚扩充完整分次、原生加强及两项反例均不能由当前 Lean 结果直接宣告完成。
 
 ## 循环商群与有限环重叠
 
@@ -170,7 +170,7 @@ lean-96 由 lean-96-next 接续。时间用 UTC，工作量只统计本单元。
 
 ## 按指令收束
 
-09:46 UTC。收到 Owner 资源集中到 Ising 的指令，未再启动 Lean 核验。已运行的单模块命令自然结束，60 行扩充次数稿原样移至 [当时的草稿，已原样移回 output](../output/Onsiteability/DegreeExtension.lean)，保留[单模块日志](check/degree-extension.log)。正式根审计停在 `b096f78` 的 111 项。见[恢复位置、版本、作用域和未证项](RESUME.md)。
+09:46 UTC。收到 Owner 资源集中到 Ising 的指令，未再启动 Lean 核验。已运行的单模块命令自然结束，60 行扩充次数稿原样移至 [当时的草稿，已原样移回 output](../output/Onsiteability/DegreeExtension.lean)，保留[单模块日志](check/degree-extension.log)。正式根审计停在 `926c3f6` 的 111 项。见[恢复位置、版本、作用域和未证项](RESUME.md)。
 
 ## 恢复与第三层消去
 
@@ -262,7 +262,7 @@ lean-96 由 lean-96-next 接续。时间用 UTC，工作量只统计本单元。
 
 ## 顶点乘法律
 
-13:55–13:57 UTC。三模块净增 162 行，累计 41,599 行。[式 (12)](../output/Grid.md#vertex-law--同组顶点因子的乘法律)已接到 `Admissible.graded_table` 和 `Vanishing.graded_table`，使用 `5fa2bc3` 的同组选择。[专项 8 项](check/graded-table-audit.log)与[根审计 232 项](check/result.log)通过，公理限于标准三项的子集。当前结论按各有限环面陈述。
+13:55–13:57 UTC。三模块净增 162 行，累计 41,599 行。[式 (12)](../output/Grid.md#vertex-law--同组顶点因子的乘法律)已接到 `Admissible.graded_table` 和 `Vanishing.graded_table`，使用 `ac0c695` 的同组选择。[专项 8 项](check/graded-table-audit.log)与[根审计 232 项](check/result.log)通过，公理限于标准三项的子集。当前结论按各有限环面陈述。
 
 ## 顶点四标签
 
@@ -346,13 +346,13 @@ lean-96 由 lean-96-next 接续。时间用 UTC，工作量只统计本单元。
 
 ## 周额度交接
 
-17:01–17:09 UTC。在 `411f8f9` 后正式源码净增 184 行，累计 52,500 行。单项编译通过 [LabelDefect](check/label-defect.log)、[ScalarDisk](check/scalar-disk.log)、[ScalarSectors](check/scalar-sectors.log)，三者待专项类型与公理验收。已审计范围仍为[根 364 项](check/result.log)及[三段弧专项 16 项](check/sector-reading-audit.log)。锁定题面仍无可执行 Comparator。
+17:01–17:09 UTC。在 `e74a849` 后正式源码净增 184 行，累计 52,500 行。单项编译通过 [LabelDefect](check/label-defect.log)、[ScalarDisk](check/scalar-disk.log)、[ScalarSectors](check/scalar-sectors.log)，三者待专项类型与公理验收。已审计范围仍为[根 364 项](check/result.log)及[三段弧专项 16 项](check/sector-reading-audit.log)。锁定题面仍无可执行 Comparator。
 
 新增排程文件曾与原 `WindowSchedule` 重名，造成循环导入。`WindowSample` 的[异常项](check/window-sample-stopped.log)由 t13y 核实后终止。原文件与原记录已从安全提交恢复并核对无差异。新增导入检查及 `-M 2048`，在途[原模块重建](check/window-schedule-restored.log)成功，缓存保留。三个待验稿分别移入 [draft/next](../draft/next)。17:08:29 UTC 协调端确认 codex1 周余 0%，按指令停止。全账号共享用量不计作此项消耗。
 
 ## 2026-12-12 17:17 UTC 扇区排程
 
-17:12–17:17 UTC。接续 `0d26194`，三个上批模块经[14 项专项](check/scalar-sectors-audit.log)核验。正式新增六模块 342 行，累计 52,842 行。草稿转正前共 163 行，扣除草稿后本批 Lean 净增 179 行，均不计审计和移植。`PlaquetteSchedule` 保留原 `WindowSchedule`，`WindowSample` 分开差异、测试和门的局域性。`RimCircuit` 初稿的局部名遮蔽及 `ScalarLayout` 的隐参数推断已修正，见[22 项专项](check/scalar-layout-audit.log)。两次独立导入只用标准三公理。根报告仍为 364 项。每一项经 `draft/serial` 导入预检，单锁、单线程、2048 MiB 上限。
+17:12–17:17 UTC。接续 `d906ef2`，三个上批模块经[14 项专项](check/scalar-sectors-audit.log)核验。正式新增六模块 342 行，累计 52,842 行。草稿转正前共 163 行，扣除草稿后本批 Lean 净增 179 行，均不计审计和移植。`PlaquetteSchedule` 保留原 `WindowSchedule`，`WindowSample` 分开差异、测试和门的局域性。`RimCircuit` 初稿的局部名遮蔽及 `ScalarLayout` 的隐参数推断已修正，见[22 项专项](check/scalar-layout-audit.log)。两次独立导入只用标准三公理。根报告仍为 364 项。每一项经 `draft/serial` 导入预检，单锁、单线程、2048 MiB 上限。
 
 ## 2026-12-12 17:24 UTC 有限读数
 
@@ -408,7 +408,7 @@ lean-96 由 lean-96-next 接续。时间用 UTC，工作量只统计本单元。
 
 ## 2026-12-12 18:48 UTC 扩充时点验收
 
-18:46–18:47 UTC，TimingResult 新增 29 行，正式模块 58,431 行。[独立短导入](check/timing-result-audit.log) 3 项类型及公理逐名吻合，仅标准三项。核对 d62b5d0 至 8c45322 的 Restriction.Agrees 变更，补充 [Statement](../output/Statement.md) 和 [版本记录](restriction.md)，订正 Chavda–Kobayashi 边界 FQCA 所在行为 528。无保守时点必要性或任意截面旁观充分性结论。
+18:46–18:47 UTC，TimingResult 新增 29 行，正式模块 58,431 行。[独立短导入](check/timing-result-audit.log) 3 项类型及公理逐名吻合，仅标准三项。核对 18e2b21 至 37c54d6 的 Restriction.Agrees 变更，补充 [Statement](../output/Statement.md) 和 [版本记录](restriction.md)，订正 Chavda–Kobayashi 边界 FQCA 所在行为 528。无保守时点必要性或任意截面旁观充分性结论。
 
 ## 2026-12-12 18:50 UTC 同盘配对已编
 
@@ -416,4 +416,4 @@ lean-96 由 lean-96-next 接续。时间用 UTC，工作量只统计本单元。
 
 ## 2026-12-12 18:54 UTC lean-96-next 交付
 
-2026-12-12 17:12–18:54 UTC。由 `0d26194` 起新增正式模块 101 个共 6,111 行，扣转正草稿后非审计 Lean 净增 5,948 行。另有 17 份独立导入，395 个不同声明逐名核过类型和传递公理，394 个仅标准子集，1 个零公理。新增正式源码的 380 条定理或引理均在其中。[完整索引](Verification.md)区分初稿记录与最终成功记录。核对全部 118 份最终产物、原题面未变、文档链接和路径限定提交。未重放旧模块或历史根报告。`FirstControls` 初稿限额退出后已拆分通过，最终三个未用节变量提示列于索引。主张范围仅为[现稿与时点说明](../output/Statement.md)，共享 Comparator 未动。
+2026-12-12 17:12–18:54 UTC。由 `d906ef2` 起新增正式模块 101 个共 6,111 行，扣转正草稿后非审计 Lean 净增 5,948 行。另有 17 份独立导入，395 个不同声明逐名核过类型和传递公理，394 个仅标准子集，1 个零公理。新增正式源码的 380 条定理或引理均在其中。[完整索引](Verification.md)区分初稿记录与最终成功记录。核对全部 118 份最终产物、原题面未变、文档链接和路径限定提交。未重放旧模块或历史根报告。`FirstControls` 初稿限额退出后已拆分通过，最终三个未用节变量提示列于索引。主张范围仅为[现稿与时点说明](../output/Statement.md)，共享 Comparator 未动。

@@ -2,7 +2,7 @@
 
 **已完成。** 下文保留当时的方案。[一般双向](../output/Onsiteability/AtlasResult.lean)、[同盘匹配](../output/Onsiteability/MatchedResult.lean)和[核验索引](Verification.md)给出实际结果。
 
-从 ea9f830 的 `Face.Setup.InstalledTail.sufficient_of_grade` 只需给出 `GradeDisks`。下述为方案，已编范围以 STATE 的专项为准。
+从 8f088c6 的 `Face.Setup.InstalledTail.sufficient_of_grade` 只需给出 `GradeDisks`。下述为方案，已编范围以 STATE 的专项为准。
 
 1. 用 `pattern_readout` 在整个环面的三号标签槽设分配投影 P。在原 `recorded` 网内，固定列的物理算符只在 `balanced` 的互不相交 `zones` 作用。用 `BlockAction` 记录逐列分布，0 分布子群下的电路要逐门成立。基准作用为 `L.T g * p.action g`，第一、二控制后相对算符的列为 `L.residue g z`。
 2. 式 (2) 和 (4) 都先右除相应的受控 Majorana 边门词。余项每列每块次数零。用一个通用引理调度此余项 E。重置一处标签的酉之商正是 E 与单点标签平移的交换子在该列上的值；按着色顺序用有限个已重置位置作共轭，得到真正局域的逐点差分门。全体乘积望远镜消去，余下固定背景用 `BlockAction.even_blocks`。E 在某区域支撑时，区域外的重置门恒等。依此兼顾全盘与边带，不略去重排标量。

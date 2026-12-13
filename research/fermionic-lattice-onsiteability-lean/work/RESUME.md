@@ -2,17 +2,17 @@
 
 ## 2026-12-12 18:54 UTC lean-96-next 交付
 
-**原盘级完整宇称已证一般双向，同盘匹配已编。** 入口 `import Onsiteability.MatchedResult`。主定理 `Onsiteability.atlas96 : Onsiteability.Atlas96` 在 `7d02fa8`，同盘配对 `Face.matched_disks` 在 `a5450d2`。`048462b` 仅投影两种 After、Bare 的一般充分性和 Late 在所选截面乘法时的充分性。见[增量核验](Verification.md)与[旧稿边界](restriction.md)。
+**原盘级完整宇称已证一般双向，同盘匹配已编。** 入口 `import Onsiteability.MatchedResult`。主定理 `Onsiteability.atlas96 : Onsiteability.Atlas96` 在 `ad7f04f`，同盘配对 `Face.matched_disks` 在 `0081701`。`1769fb2` 仅投影两种 After、Bare 的一般充分性和 Late 在所选截面乘法时的充分性。见[增量核验](Verification.md)与[旧稿边界](restriction.md)。
 
 原题约定交 Owner 复核，共享 Comparator 保持 Blocked。无待续编译或证明缺口，未改旧入口、未推送。周余最后实测 1%，本单元按完成交接。旧条目均为当时范围。
 
 ## 2026-12-12 18:50 UTC 同盘配对已编
 
-原盘级双向见 `7d02fa8`，扩充时点见 `048462b`。[Face.matched_disks](../output/Onsiteability/MatchedResult.lean) 从原假设取得同一格网的两次真实提升、同盘同东弧同界的共尾试验和原全弧见证。不同试验允许各自的盘限制。核对新增模块与日志，补交付说明。周余 1%。
+原盘级双向见 `ad7f04f`，扩充时点见 `1769fb2`。[Face.matched_disks](../output/Onsiteability/MatchedResult.lean) 从原假设取得同一格网的两次真实提升、同盘同东弧同界的共尾试验和原全弧见证。不同试验允许各自的盘限制。核对新增模块与日志，补交付说明。周余 1%。
 
 ## 2026-12-12 18:48 UTC 扩充时点验收
 
-`7d02fa8` 的盘级双向已核。[TimingResult](../output/Onsiteability/TimingResult.lean) 已附两种 After、Bare 的一般充分性及 Late 在指定截面乘法时的投影。旧稿和现稿见[版本记录](restriction.md)。实测周余 1%，下一步完成同盘配对与交付汇总。
+`ad7f04f` 的盘级双向已核。[TimingResult](../output/Onsiteability/TimingResult.lean) 已附两种 After、Bare 的一般充分性及 Late 在指定截面乘法时的投影。旧稿和现稿见[版本记录](restriction.md)。实测周余 1%，下一步完成同盘配对与交付汇总。
 
 ## 2026-12-12 18:45 UTC 原盘级一般双向已编
 
@@ -44,7 +44,7 @@ lean-96-next，默认 codex 实测周余 1%，无 Credits。已编到 `Wired.cro
 
 ## 2026-12-12 18:14 UTC 分次门词
 
-从 `15fc182` 至 [GradedProduct](../output/Onsiteability/GradedProduct.lean)。`Uses.relative_profile` 给出真实两段控制和次数。`PairPanel.program` 统一排整表、`partialFill` 与 `currentEdges`，`Wired.*_read`、`disk_profile`、`rim_remainder` 已编。接续 [分次方案](GRADE.md)，先从真实两段控制及 `Products` 证明 `Setup.relative` 的统一 `Mobile`；由 `full_remainder` + `Profile.entire` 截零次数部分，另用 `PairPanel.agrees` 截边词，得内区比较。`residueDefect` 的支撑需由全域律推出，再 `rim_remainder` + `Profile.neutral`、三段弧、帽内总和和设备回填。
+从 `c5c79ab` 至 [GradedProduct](../output/Onsiteability/GradedProduct.lean)。`Uses.relative_profile` 给出真实两段控制和次数。`PairPanel.program` 统一排整表、`partialFill` 与 `currentEdges`，`Wired.*_read`、`disk_profile`、`rim_remainder` 已编。接续 [分次方案](GRADE.md)，先从真实两段控制及 `Products` 证明 `Setup.relative` 的统一 `Mobile`；由 `full_remainder` + `Profile.entire` 截零次数部分，另用 `PairPanel.agrees` 截边词，得内区比较。`residueDefect` 的支撑需由全域律推出，再 `rim_remainder` + `Profile.neutral`、三段弧、帽内总和和设备回填。
 
 ## 2026-12-12 17:59 UTC 分次重置电路
 
@@ -56,15 +56,15 @@ lean-96-next，默认 codex 实测周余 1%，无 Credits。已编到 `Wired.cro
 
 ## 2026-12-12 17:37 UTC 余下标量几何
 
-`7f06065` 后 [DensityTail.round](../output/Onsiteability/DensityTrial.lean) 已编。只差 `∀ j h, Face.RoundTrials j n d h` 可得 `ScalarDisks`，此项无算符前提。下一步用中心零、半径 `p*N+padding` 的真圆盘，数字盘 `cells N`，`p=2*n*d*d`。角向按 `angular_near`、`Disk.cap_close`，东半弧由南到北。`GradeDisks` 仍需分次构造。
+`bd09804` 后 [DensityTail.round](../output/Onsiteability/DensityTrial.lean) 已编。只差 `∀ j h, Face.RoundTrials j n d h` 可得 `ScalarDisks`，此项无算符前提。下一步用中心零、半径 `p*N+padding` 的真圆盘，数字盘 `cells N`，`p=2*n*d*d`。角向按 `angular_near`、`Disk.cap_close`，东半弧由南到北。`GradeDisks` 仍需分次构造。
 
 ## 2026-12-12 17:33 UTC 标量内区
 
-从 `4a805a3` 续到 [ScalarCore](../output/Onsiteability/ScalarCore.lean) 和 [36 项专项](check/scalar-core-audit.log)。`Packing.products/change`、`packed_input`、`Copies.density` 提供单设备物理计算。下步 `Registers.retained` + `pattern_readout` 选择盘和全体积，再 `scalar_core` + `TestFrame.scalar`。给定 `Admissible.choose_volume` 取 `2*n*(d*(d*N))`，要求控制着色整除；`Layout` 和 `Covers` 由数字圆盘对真圆盘的内缩估计给出。分次侧需另构造。
+从 `5fac9a1` 续到 [ScalarCore](../output/Onsiteability/ScalarCore.lean) 和 [36 项专项](check/scalar-core-audit.log)。`Packing.products/change`、`packed_input`、`Copies.density` 提供单设备物理计算。下步 `Registers.retained` + `pattern_readout` 选择盘和全体积，再 `scalar_core` + `TestFrame.scalar`。给定 `Admissible.choose_volume` 取 `2*n*(d*(d*N))`，要求控制着色整除；`Layout` 和 `Covers` 由数字圆盘对真圆盘的内缩估计给出。分次侧需另构造。
 
 ## 2026-12-12 17:24 UTC 有限读数
 
-接续 `6ce5ec7`。[单盘装配](../output/Onsiteability/ScalarTrial.lean)与[投影保留](../output/Onsiteability/PlaneRegisters.lean)已验。下一步 `Face.Bundle.global` 和 `Setup.products` 把 `Letters.single` 搬至 `Bundle.single` 的 `net`，取得 `Registers`。用 `Letters.select` 把 `QuantumAt` 的列公式限制在实际分配上。将环面总和分出 `cells n` 相位，余项在内区平凡。另需原盘几何及分次侧受控截断。
+接续 `73021cf`。[单盘装配](../output/Onsiteability/ScalarTrial.lean)与[投影保留](../output/Onsiteability/PlaneRegisters.lean)已验。下一步 `Face.Bundle.global` 和 `Setup.products` 把 `Letters.single` 搬至 `Bundle.single` 的 `net`，取得 `Registers`。用 `Letters.select` 把 `QuantumAt` 的列公式限制在实际分配上。将环面总和分出 `cells n` 相位，余项在内区平凡。另需原盘几何及分次侧受控截断。
 
 ## 2026-12-12 17:17 UTC 扇区排程
 
@@ -72,7 +72,7 @@ lean-96-next，Owner 指定主端单独接续，周余实测 2%。[ScalarLayout]
 
 ## 2026-12-12 17:09 UTC 交接
 
-Owner 额度线已触及，本端和编译队列释放。**一般充分性仍未证。** 最后完整专项为 `411f8f9` 的 [Blocking.sector_reading](../output/Onsiteability/SectorReading.lean)，见[16 项专项](check/sector-reading-audit.log)。根报告为 `705ea0a` 的 [364 项](check/result.log)。[奇阶循环商群等价](../output/Onsiteability/OddCyclicResult.lean)和任意有限群的必要性均已通过。主读法和锁定版本见下文。最近提交号可用 `git log -1 -- .` 取得。
+Owner 额度线已触及，本端和编译队列释放。**一般充分性仍未证。** 最后完整专项为 `e74a849` 的 [Blocking.sector_reading](../output/Onsiteability/SectorReading.lean)，见[16 项专项](check/sector-reading-audit.log)。根报告为 `8af9034` 的 [364 项](check/result.log)。[奇阶循环商群等价](../output/Onsiteability/OddCyclicResult.lean)和任意有限群的必要性均已通过。主读法和锁定版本见下文。最近提交号可用 `git log -1 -- .` 取得。
 
 1. 三个新增模块单项已编到 [ScalarSectors](../output/Onsiteability/ScalarSectors.lean)，其中 `scalar_sectors` 和 `scalar_read` 给出对角盘的真实西、东南、东北三段分解。尚未加入根审计，先补这三个模块的 `#check` 和 `#print axioms`。
 2. [待验稿](../draft/next)依次为 `PlaquetteSchedule`、`WindowSample`、`RimCircuit`。在 `output/Onsiteability` 确认新文件名未占用后分步放回。原 `WindowSchedule` 是 `ControlSchedule` 的依赖，曾因重名出现导入环及异常内存占用，原源码、日志和缓存已恢复。不要用旧名字。先拆开 `sample_local` 的标签差异与可检测性，显式给出 `gate_on` 和 `window_schedule` 参数，避免展开大型定义。编译用原单锁、低优先、单线程和每次一个模块的 `../draft/serial`，已加普通导入预检和 2048 MiB 限制。不得撤销上限。
@@ -80,7 +80,7 @@ Owner 额度线已触及，本端和编译队列释放。**一般充分性仍未
 
 ## 早期记录
 
-2026-12-12 09:46 UTC，按 Owner 指令在此节点保存，09:50 UTC 获准继续。下文记录恢复前的状态。最新范围见[接续状态](STATE.md)。**整题未证**。正式工程截至本仓 `b096f7817e4b874ffc377b243d623f834917c988`。入口为 [题面](../output/Statement.md)、[Lean 根模块](../output/Onsiteability.lean)、[双语映射](../output/Mapping.md)和[已验收的根类型与传递公理](check/result.log)。后续保存只涉及本单元的说明和独立草稿。
+2026-12-12 09:46 UTC，按 Owner 指令在此节点保存，09:50 UTC 获准继续。下文记录恢复前的状态。最新范围见[接续状态](STATE.md)。**整题未证**。正式工程截至本仓 `926c3f6475af4bc4699da49ea15403bfe36cf658`。入口为 [题面](../output/Statement.md)、[Lean 根模块](../output/Onsiteability.lean)、[双语映射](../output/Mapping.md)和[已验收的根类型与传递公理](check/result.log)。后续保存只涉及本单元的说明和独立草稿。
 
 ## 口径
 
@@ -111,7 +111,7 @@ Owner 额度线已触及，本端和编译队列释放。**一般充分性仍未
 
 13:04 UTC。[格网余量](../output/Grid.md#residue--标签下的格网余量)已达 `Vanishing.grid_table`。`Face.GridEquations` 的[展开报告](check/grid-table-audit.log)含同一实际格网上的式 (8)、(9) 和 (10) 中段共轭、全群误差、固定标签传播界。正式模块 38,328 行，根审计 197 项。待从 `Mobile` 和 `strip` 推出开边窗口、环境共轭和指标乘法，再把 `Face.edge` 替换为有界偶电路。顶点、下降、盘匹配与一般充分性未完成。
 
-13:24 UTC。`efe8401` 的[面缺陷并行四层](check/grid-circuit-audit.log)和[环境共轭](check/ambient-flow-audit.log)已验。`Face.TileData.edge_index` 仍需一个坐标见证，其活动集为加宽格网，步长有界，周期足够大。当前 39,431 行，根审计在 197 项阶段。下一步让每条边的中段单独绕圆一周，其余支路收在同一坐标，再从开边四层构造取得中段实际实现。
+13:24 UTC。`ce27c69` 的[面缺陷并行四层](check/grid-circuit-audit.log)和[环境共轭](check/ambient-flow-audit.log)已验。`Face.TileData.edge_index` 仍需一个坐标见证，其活动集为加宽格网，步长有界，周期足够大。当前 39,431 行，根审计在 197 项阶段。下一步让每条边的中段单独绕圆一周，其余支路收在同一坐标，再从开边四层构造取得中段实际实现。
 
 13:34 UTC。[开边四层实现](../output/Grid.md#open-edge--真实开边上的四层偶电路)现已通过 `Vanishing.edge_table` 接到主候选。[展开报告](check/edge-table-audit.log)含实际矩形与新增分次正则槽。正式模块 40,215 行，根审计 210 项。`OpenGates` 中的选择依边及环面，仍需固定模式。下一步将相离的开边电路并放，按式 (10) 消去中段，处理顶点、控制、跨体积局域下降与原盘匹配。
 
@@ -119,34 +119,34 @@ Owner 额度线已触及，本端和编译队列释放。**一般充分性仍未
 
 13:57 UTC。已验 [`GradedTable`](../output/Onsiteability/GradedTable.lean)、[式 (11)](check/vertex-factor-audit.log)和[式 (12)](check/graded-table-audit.log)。正式 41,599 行，根报告 232 项。下一步处理固定标签光锥可读范围以及跨环面原型。此前 `EdgeTable` 允许各边独立实现，`Piece.read` 仅在同一命名代数且作用相同时给出字面相同的选择。仍需统一平移规则、量子控制、两次下降、原盘匹配和一般充分性。低优先级逐项编译保持单锁。
 
-14:16 UTC。`072c481` 的四相邻面读取和[开边固定原型](../output/Grid.md#uniform-edge--跨体积的开边原型)已验。正式 42,893 行，[根审计 243 项](check/result.log)。由 `UniformEdge` 提供 `Mesh.Installed` 的同一门表，下一步以 `FullShift`、`Window` 和 `Links.location` 比较基准顶点和目标顶点。要对新增正则表示选相容平移，并搬移基准 `Piece` 因子，注意仅限定共轭时有逐点相位。受控电路、下降、匹配和一般充分性仍待完成。
+14:16 UTC。`1420c62` 的四相邻面读取和[开边固定原型](../output/Grid.md#uniform-edge--跨体积的开边原型)已验。正式 42,893 行，[根审计 243 项](check/result.log)。由 `UniformEdge` 提供 `Mesh.Installed` 的同一门表，下一步以 `FullShift`、`Window` 和 `Links.location` 比较基准顶点和目标顶点。要对新增正则表示选相容平移，并搬移基准 `Piece` 因子，注意仅限定共轭时有逐点相位。受控电路、下降、匹配和一般充分性仍待完成。
 
-14:27 UTC。正式 43,710 行。`fff60c6` 的统一开边已延伸到 [`Vanishing.uniform_vertex`](check/uniform-vertex-audit.log)。每个足够大环面的顶点分次因子都是同一四标签原型的实际平移。通过 `Setup.Uses` 的乘积次数和 `RuleLaw` 的乘法求面标签密度，注意输出标签须先换为输入标签再调用 `Degree.Laws.lifts`。尚待盘匹配、实体受控电路、整体相位下降、最终一般充分性。
+14:27 UTC。正式 43,710 行。`f8a4e2a` 的统一开边已延伸到 [`Vanishing.uniform_vertex`](check/uniform-vertex-audit.log)。每个足够大环面的顶点分次因子都是同一四标签原型的实际平移。通过 `Setup.Uses` 的乘积次数和 `RuleLaw` 的乘法求面标签密度，注意输出标签须先换为输入标签再调用 `Degree.Laws.lifts`。尚待盘匹配、实体受控电路、整体相位下降、最终一般充分性。
 
-14:31 UTC。由 `a357381` 的统一顶点表接到 [`VertexDescent`](../output/Descent.md)，[根审计 254 项](check/result.log)，正式 43,877 行。实际次数按输入标签换元完成，尚需按补稿 match.md 式 (1) 去掉常值弱项并保留同一个三上闭链，再与实体边门、盘上端点次数比较。强三类消失、标量层、受控实现和稳定现场化待证。
+14:31 UTC。由 `f90be2b` 的统一顶点表接到 [`VertexDescent`](../output/Descent.md)，[根审计 254 项](check/result.log)，正式 43,877 行。实际次数按输入标签换元完成，尚需按补稿 match.md 式 (1) 去掉常值弱项并保留同一个三上闭链，再与实体边门、盘上端点次数比较。强三类消失、标量层、受控实现和稳定现场化待证。
 
-14:52 UTC。`4fffffb` 的实际分块和边门已接到 [`ParityReduction`](../output/Descent.md#conditional-scalar-step--条件性的标量化)。正式 44,982 行，[根报告 268 项](check/result.log)。有条件的 `Setup.ScalarStep` 在全部标签向量上给出实际标量与精确群律。继续时先具体实现末块门，检查 `Piece.unitary` 的局部依赖并把其相位固定在可平移的代表上，再组装控制层。仍需匹配盘次数、局部标量比和第四层。不得从当前结论直接认定整题。
+14:52 UTC。`0546408` 的实际分块和边门已接到 [`ParityReduction`](../output/Descent.md#conditional-scalar-step--条件性的标量化)。正式 44,982 行，[根报告 268 项](check/result.log)。有条件的 `Setup.ScalarStep` 在全部标签向量上给出实际标量与精确群律。继续时先具体实现末块门，检查 `Piece.unitary` 的局部依赖并把其相位固定在可平移的代表上，再组装控制层。仍需匹配盘次数、局部标量比和第四层。不得从当前结论直接认定整题。
 
-15:19 UTC。正式 46,475 行，[根报告 280 项](check/result.log)。由 `a8c2163` 的条件标量化接到[四段共轭](../output/Descent.md#quantum-reduction--量子标签与实际共轭)。原顶点表、强三类条件、全周期非零读出、统一开销和精确逐列公式已接在一起。下一步将 `Mesh.ref_all` 化为格点乘积，把三种辅助槽的真表示及参考态装到题面的设备，再处理标量比的平移局域性与盘比较。强三类消失及第四层消去仍未证。
+15:19 UTC。正式 46,475 行，[根报告 280 项](check/result.log)。由 `f3b1797` 的条件标量化接到[四段共轭](../output/Descent.md#quantum-reduction--量子标签与实际共轭)。原顶点表、强三类条件、全周期非零读出、统一开销和精确逐列公式已接在一起。下一步将 `Mesh.ref_all` 化为格点乘积，把三种辅助槽的真表示及参考态装到题面的设备，再处理标量比的平移局域性与盘比较。强三类消失及第四层消去仍未证。
 
-15:31 UTC。`cdc2c44` 的四段控制已接到 [`Potential.stable`](../output/Onsiteability/ProgramTail.lean)。正式 47,072 行，[根报告 290 项](check/result.log)。已解决带原系统的逐格点装配和单设备回填。下一步用标签二的既有分次正则表示实现 `Texture.Modes`，把第四层像条件接到 `Setup.QuantumAt.finish`。固定相位的局域增量、盘三类和四类比较仍待证明。`Potential` 是带跨体积同一原像的充分条件，不代替一般下降。
+15:31 UTC。`0099a54` 的四段控制已接到 [`Potential.stable`](../output/Onsiteability/ProgramTail.lean)。正式 47,072 行，[根报告 290 项](check/result.log)。已解决带原系统的逐格点装配和单设备回填。下一步用标签二的既有分次正则表示实现 `Texture.Modes`，把第四层像条件接到 `Setup.QuantumAt.finish`。固定相位的局域增量、盘三类和四类比较仍待证明。`Potential` 是带跨体积同一原像的充分条件，不代替一般下降。
 
-15:43 UTC。由 `a08ac71` 继续完成[第四层像条件](../output/Descent.md#scalar-image--第四层的像条件)，正式 47,816 行，[根报告 300 项](check/result.log)。`DensityTail.single` 在给定同一强四类提升的像检验下结到原题。要在 `UniformEdge` 后选 `regular_columns` 取得带实际投影的 `q`，再对这个 `q` 构造 `Setup` 与 `Erases`，不能从任意 `RegularCopy` 推出 `HasColumns`。下一步以粗场单点比值导出 `DensityTail`，另须证明原盘比较给出对应强三类消失和四类落像。盘见证尚未直接推出这些条件。
+15:43 UTC。由 `8e1289e` 继续完成[第四层像条件](../output/Descent.md#scalar-image--第四层的像条件)，正式 47,816 行，[根报告 300 项](check/result.log)。`DensityTail.single` 在给定同一强四类提升的像检验下结到原题。要在 `UniformEdge` 后选 `regular_columns` 取得带实际投影的 `q`，再对这个 `q` 构造 `Setup` 与 `Erases`，不能从任意 `RegularCopy` 推出 `HasColumns`。下一步以粗场单点比值导出 `DensityTail`，另须证明原盘比较给出对应强三类消失和四类落像。盘见证尚未直接推出这些条件。
 
-15:51 UTC。由 `0a6e19d` 继续完成[同一见证下的归约](../output/Descent.md#reset-comparison--单格点重置与原盘入口)。正式 48,238 行，[专项 27 项](check/reset-density-audit.log)，根报告停在 300 项。下一步证明 `Setup.ResetLocal`，从 `Face.vary_product` 逐层传递物理酉之商。需共用坐标变换。符号边门词用 `Texture.unit_mul` 只取改变的边和交叉符号。原盘强三类、四类匹配仍另待证明。
+15:51 UTC。由 `6c2055f` 继续完成[同一见证下的归约](../output/Descent.md#reset-comparison--单格点重置与原盘入口)。正式 48,238 行，[专项 27 项](check/reset-density-audit.log)，根报告停在 300 项。下一步证明 `Setup.ResetLocal`，从 `Face.vary_product` 逐层传递物理酉之商。需共用坐标变换。符号边门词用 `Texture.unit_mul` 只取改变的边和交叉符号。原盘强三类、四类匹配仍另待证明。
 
-16:00 UTC。由 `5afea90` 的重置归约推进到[跨体积逐层比较](../output/Onsiteability/SignedSandwich.lean)，正式 48,761 行。三段普通层用 `PairAt.parallel`，符号边门用 `PairAt.signed`。从局部算符 1 开始按末块、边词、开边、面门的方向递推，每层半径加 6，再用 `Admissible.patch` 及辅助作用的现场性证明 `Linked`。需选同一个大窗口的平移，对两组输入及其群移位都成立。`ResetLocal` 尚未完成。奇阶循环商群只差这一项，一般情形另缺两次盘匹配。
+16:00 UTC。由 `76e74f4` 的重置归约推进到[跨体积逐层比较](../output/Onsiteability/SignedSandwich.lean)，正式 48,761 行。三段普通层用 `PairAt.parallel`，符号边门用 `PairAt.signed`。从局部算符 1 开始按末块、边词、开边、面门的方向递推，每层半径加 6，再用 `Admissible.patch` 及辅助作用的现场性证明 `Linked`。需选同一个大窗口的平移，对两组输入及其群移位都成立。`ResetLocal` 尚未完成。奇阶循环商群只差这一项，一般情形另缺两次盘匹配。
 
-16:12 UTC。由 `2683c15` 的逐层比较得到[四层完整的求商和支撑](../output/Onsiteability/ControlVariation.lean)，正式 49,706 行。对来源足够大的基准环面，取中心 0，目标取 `L.W (Reset.center d o)`。`Reset.cells` 给出保留门的配对。还需在半径 `(2*n*d)*(a+d+25)` 的物理框上建立输入的 `Interlaces`。物理部分用 `Admissible.patch` 和 `Transports.covariant`，载体按 `tile_cases` 及 `Paired.carrier`，正则槽按 `RegularCopy`。然后代入 `Patch.linked`、`ResetLocal` 和 `InstalledTail.sufficient`。盘匹配仍待证。
+16:12 UTC。由 `79923bb` 的逐层比较得到[四层完整的求商和支撑](../output/Onsiteability/ControlVariation.lean)，正式 49,706 行。对来源足够大的基准环面，取中心 0，目标取 `L.W (Reset.center d o)`。`Reset.cells` 给出保留门的配对。还需在半径 `(2*n*d)*(a+d+25)` 的物理框上建立输入的 `Interlaces`。物理部分用 `Admissible.patch` 和 `Transports.covariant`，载体按 `tile_cases` 及 `Paired.carrier`，正则槽按 `RegularCopy`。然后代入 `Patch.linked`、`ResetLocal` 和 `InstalledTail.sufficient`。盘匹配仍待证。
 
-16:18 UTC。由 `ee4e16e` 的四层比较取得真正的 `ResetLocal` 和 `InstalledTail.common_density`。正式 50,115 行，[根审计 331 项](check/result.log)。[奇阶循环商群双向等价](../output/Onsiteability/OddCyclicResult.lean)已核，见[专项 18 项](check/odd-cyclic-audit.log)。一般充分性从 [`Vanishing.labelled_grid`](../output/Onsiteability/InstalledTail.lean) 和 [`InstalledTail.two_lifts`](../output/Onsiteability/TwoLifts.lean) 续接。剩余为 [match.md](../input/supplement/match.md) 上端点次数与强三类、标量四相位与强四类模修正像的两次匹配。不要复查已验主干。比较须作用于完整盘级真表示与同一组区间数据，先处理圈上有向边和截断关联子的次数。
+16:18 UTC。由 `aaf7de8` 的四层比较取得真正的 `ResetLocal` 和 `InstalledTail.common_density`。正式 50,115 行，[根审计 331 项](check/result.log)。[奇阶循环商群双向等价](../output/Onsiteability/OddCyclicResult.lean)已核，见[专项 18 项](check/odd-cyclic-audit.log)。一般充分性从 [`Vanishing.labelled_grid`](../output/Onsiteability/InstalledTail.lean) 和 [`InstalledTail.two_lifts`](../output/Onsiteability/TwoLifts.lean) 续接。剩余为 [match.md](../input/supplement/match.md) 上端点次数与强三类、标量四相位与强四类模修正像的两次匹配。不要复查已验主干。比较须作用于完整盘级真表示与同一组区间数据，先处理圈上有向边和截断关联子的次数。
 
-16:30 UTC。由 `b481c82` 接到[数字圆盘和端点次数](../output/Matching.md)，正式 50,617 行，[专项 37 项](check/measured-grade-audit.log)。`IntervalChoice.GradedColumns` 只涉及盘和区间，现有证明给出结合子次数与强三类。物理上要把分次门表示 (2) 截到内缩盘，证明 (4) 的实际边带电路并选一条半平面弧，运回原盘。标量层应继续作 (6)–(7) 以及同一半区间作用的精确四相位。
+16:30 UTC。由 `dfcf003` 接到[数字圆盘和端点次数](../output/Matching.md)，正式 50,617 行，[专项 37 项](check/measured-grade-audit.log)。`IntervalChoice.GradedColumns` 只涉及盘和区间，现有证明给出结合子次数与强三类。物理上要把分次门表示 (2) 截到内缩盘，证明 (4) 的实际边带电路并选一条半平面弧，运回原盘。标量层应继续作 (6)–(7) 以及同一半区间作用的精确四相位。
 
-16:41 UTC。由 `ef79875` 接到[标量端点和两次条件检验](../output/Matching.md#oriented-scalar-arc--标量层与有向长弧)。正式 51,223 行，根审计 347 项。两次检验已连到同一装配。续接请从 [ColumnReduction](../output/Onsiteability/ColumnReduction.lean) 和 [comparison](../input/supplement/comparison.md) 的扩大盘回到原盘。应先处理正则槽深部真表示的消去与盘级乘子，证明共轭把结合子、两半差异和四相位运回原盘。次数须在有余量的小帽上分解后用 `EndDegree.pair_transport`，不应假设整盘酉在固定题面帽上逐列齐次。实际 (2)、(4)、(7) 电路及弧几何、物理支撑和传播界仍待证。
+16:41 UTC。由 `37c0173` 接到[标量端点和两次条件检验](../output/Matching.md#oriented-scalar-arc--标量层与有向长弧)。正式 51,223 行，根审计 347 项。两次检验已连到同一装配。续接请从 [ColumnReduction](../output/Onsiteability/ColumnReduction.lean) 和 [comparison](../input/supplement/comparison.md) 的扩大盘回到原盘。应先处理正则槽深部真表示的消去与盘级乘子，证明共轭把结合子、两半差异和四相位运回原盘。次数须在有余量的小帽上分解后用 `EndDegree.pair_transport`，不应假设整盘酉在固定题面帽上逐列齐次。实际 (2)、(4)、(7) 电路及弧几何、物理支撑和传播界仍待证。
 
-16:48 UTC。由 `04db3e0` 接到 [LiftedReduction](../output/Onsiteability/LiftedReduction.lean)，正式 51,661 行。[专项 20 项](check/lifted-reduction-audit.log)已验。原盘与工作基的恒等式已接通，下一步在 `Blocking` 上用 `ancillary_restriction`、`region_split` 和 `cutoff_on_disk` 实现 `Cut.withoutBulk_agrees`。然后构造 (7) 的对角边带电路和截弧、(2)–(4) 的受控门。`GradeDisks`、`ScalarDisks` 仍是未证前提。
+16:48 UTC。由 `198e22d` 接到 [LiftedReduction](../output/Onsiteability/LiftedReduction.lean)，正式 51,661 行。[专项 20 项](check/lifted-reduction-audit.log)已验。原盘与工作基的恒等式已接通，下一步在 `Blocking` 上用 `ancillary_restriction`、`region_split` 和 `cutoff_on_disk` 实现 `Cut.withoutBulk_agrees`。然后构造 (7) 的对角边带电路和截弧、(2)–(4) 的受控门。`GradeDisks`、`ScalarDisks` 仍是未证前提。
 
-16:55 UTC。由 `cd83a7c` 推到 [Blocking.calculated_disk](../output/Onsiteability/CalculatedDisk.lean)。正式 51,951 行，根报告 364 项。续接在 [Matching](../output/Matching.md#calculated-disk--从环面电路截到物理圆盘)。把全缺陷写作补弧乘第一段乘第二段，用逆电路在弧中部的作用计算与按支撑截断所得酉的商，再以 `Cut.patch_factor` 获得题面端帽。工作盘及三段物理电路、原作用的内区比较仍待实现。
+16:55 UTC。由 `1116d06` 推到 [Blocking.calculated_disk](../output/Onsiteability/CalculatedDisk.lean)。正式 51,951 行，根报告 364 项。续接在 [Matching](../output/Matching.md#calculated-disk--从环面电路截到物理圆盘)。把全缺陷写作补弧乘第一段乘第二段，用逆电路在弧中部的作用计算与按支撑截断所得酉的商，再以 `Cut.patch_factor` 获得题面端帽。工作盘及三段物理电路、原作用的内区比较仍待实现。
 
-17:00 UTC。由 `705ea0a` 接到 [Blocking.sector_reading](../output/Onsiteability/SectorReading.lean)，正式 52,316 行。已解决同一盘电路的选弧、截断差与半区间。继续用 `Resolution.gate` 形成输出标记上的标量盘密度，合成真表示截面，再用 `defect_change` 和 `defect_phase` 算出三个扇区的精确乘积。要把测量时的标签投影局限在移位完整的读数区域。其后还需物理格点支撑、内区局域一致性及分次顶点版。
+17:00 UTC。由 `8af9034` 接到 [Blocking.sector_reading](../output/Onsiteability/SectorReading.lean)，正式 52,316 行。已解决同一盘电路的选弧、截断差与半区间。继续用 `Resolution.gate` 形成输出标记上的标量盘密度，合成真表示截面，再用 `defect_change` 和 `defect_phase` 算出三个扇区的精确乘积。要把测量时的标签投影局限在移位完整的读数区域。其后还需物理格点支撑、内区局域一致性及分次顶点版。

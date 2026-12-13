@@ -12,7 +12,7 @@ $\mathsf S$ 表示原文的稳定逐点化。按 [Atlas 上游 a722fedb](https:/
 | 检验 | 检验通过推出 $\mathsf S$ | $\mathsf S$ 推出检验通过 |
 | --- | --- | --- |
 | 原盘算出缺陷后，才以完整宇称和逐点真表示补位，$\mathsf Z_{\rm late}$ | 成立 | 一般不成立。[七量子位反例](wall.md) 只用玻色原格点 |
-| 盘提升时可在边带补矩阵，盘本身只需有界双向传播，$\mathsf Z_{\rm col}$ | 成立 | 成立，对应 `8c45322` 的盘级约定 |
+| 盘提升时可在边带补矩阵，盘本身只需有界双向传播，$\mathsf Z_{\rm col}$ | 成立 | 成立，对应 `37c54d6` 的盘级约定 |
 | 提前开放边带矩阵，但盘本身须在该系统上用统一偶电路实现 | 成立 | 与第一行相同 |
 | 每周期胞至少一复费米模式，检验全程不添矩阵，盘本身也用偶电路 | 成立 | [成立](native.md)，因而此输入范围的前三行也等价 |
 | 区间后加费米矩阵只作旁观因子，旧盘共轭补恒等且宇称不覆盖它们，$\mathsf Z_{\rm sp}$ | [不成立](spectator.md)，每点有费米模式仍可失败 | 零模式时仍有第一行反例 |
@@ -37,7 +37,7 @@ $\mathsf S$ 表示原文的稳定逐点化。按 [Atlas 上游 a722fedb](https:/
 本端为 **atlas-96**，与 t15w 的 Lean 和 t16n 的论文分开。下列工作均按只读证据使用。
 
 * 本机旧单元 `Topic/lattice-onsiteability/research/fermionic-lattice-onsiteability/` 的 [70cb5d3](https://github.com/ACACIA0047/lattice-onsiteability/tree/70cb5d33a3f1449119fd098a38658087bbb59876/research/fermionic-lattice-onsiteability) 提供正则辅助、面标签、局域散度与有限体积相位提升思路。`research-task/problem/fermionic-onsiteability-96/status.toml` 的原 Proof 登记未作前提。
-* `research-discussion/zoo/lean/review/onsite-update.md` 初审指出共同宇称、边界几何和四层相容问题。[8c45322](https://github.com/ACACIA0047/lattice-onsiteability/tree/8c4532267a4f6c09a9ef70d261653e6755ac1880/research/fermionic-lattice-onsiteability-lean) 的有限环面必要性在 [proof.md](proof.md) 重述。补审记录及本端增量见 [source.md](source.md)。
+* `research-discussion/zoo/lean/review/onsite-update.md` 初审指出共同宇称、边界几何和四层相容问题。[37c54d6](https://github.com/ACACIA0047/lattice-onsiteability--lean/tree/37c54d62f5ff21c66547c7eb8ddb7257e325e787/research/fermionic-lattice-onsiteability-lean) 的有限环面必要性在 [proof.md](proof.md) 重述。补审记录及本端增量见 [source.md](source.md)。
 * [t16n 的独立稿](https://github.com/ACACIA0047/lattice-onsiteability/tree/35bff4b5c928f6b83d2354a5f47a31084583ad02/sidecar/fermionic-onsiteability/article) 明取盘级扩充。两端独立得到 $C_4$ 拉回的分离，本端采用三价格七量子位实现。两种晚扩充互不蕴涵中的小群方向由 t16n 提示。旁观充分性反例及三对生成元的整数检测循环见 [spectator.md](spectator.md)。
 * Lacia 使用 GPT-6.3-Astra persistent 子端。source 查重，cut、pentagon、texture 分别独立撰写同名引理。adversary、walltest、stokestest、nativecheck、squareclass 只读核查相位、分离、实际截断、原生模式及整数循环。主端负责各步连接、几何、下降、两个反例、精确分界和复算代码。各子端未作 Git 提交。
 
