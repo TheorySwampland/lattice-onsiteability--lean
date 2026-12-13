@@ -10,7 +10,7 @@ lean-96 由 lean-96-next 接续。时间用 UTC，工作量只统计本单元。
 
 2026-12-12 03:22。12 个本地 Lean 模块共 1,318 行，另有 AuditFoundation.lean。已顺序生成 olean。两份上游源码原计 2,162 行，移植差异在 [port.patch](../output/PaperLib/port.patch)。[核验记录](check/foundation.log)中 24 个声明只使用标准三公理的子集。已证混合局域网中的 CAR 和偶门外部平凡性、无绕回单门相容、非分裂扩张的截面恒等式、全区间非交换恒等式及固定左因子的重定相公式。已定义周期精确规则、稳定化、有限环双侧重叠。单门相容尚需推广到整条光锥。未完成盘见证和等价证明。
 
-03:50 起由协调端的 research-task/.state/lock/lean.lock 全机串行化，只作必要短核验，暂停整套重放。实际命令前加 `/usr/bin/lockf -k $HOME/Project/Research/research-task/.state/lock/lean.lock /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1`，不在脚本内重复加锁。从 output 中运行 `../draft/serial Onsiteability/<模块>`，按导入顺序传文件，复用 `.lake/package-overrides.json`。该锁只用于本次共用主机。
+03:50 起由协调端的 ising.lock 全机串行化，只作必要短核验，暂停整套重放。实际命令前加 `/usr/bin/lockf -k /Users/Reiko/Project/Research/research-discussion/zoo/resource/ising.lock /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1`，不在脚本内重复加锁。从 output 中运行 `../draft/serial Onsiteability/<模块>`，按导入顺序传文件，复用 `.lake/package-overrides.json`。该锁只用于本次共用主机。
 
 ## 完整题面候选
 
@@ -174,7 +174,7 @@ lean-96 由 lean-96-next 接续。时间用 UTC，工作量只统计本单元。
 
 ## 恢复与第三层消去
 
-09:50–09:56 UTC。Owner 重新授权。本端低优先级、单线程，每次增量只编一个模块且逐项释放 research-task/.state/lock/lean.lock。恢复稿比对原 SHA-256 一致，直接复用其 [09:46 编译](check/degree-extension.log) 产物。新写五模块 282 行，连同原稿 60 行纳入正式工程，累计 26,994 行。`third_iff_even` 在盘级全宇称约定下闭合第三层余边界与偶端点选择的等价。[十二项专项审计](check/third-criterion-audit.log)、[一百一十六项根审计](check/result.log)均在标准三项公理内。下一步处理同盘不同区间代表之间的四相位比较。
+09:50–09:56 UTC。Owner 重新授权。本端低优先级、单线程，每次增量只编一个模块且逐项释放 ising.lock。恢复稿比对原 SHA-256 一致，直接复用其 [09:46 编译](check/degree-extension.log) 产物。新写五模块 282 行，连同原稿 60 行纳入正式工程，累计 26,994 行。`third_iff_even` 在盘级全宇称约定下闭合第三层余边界与偶端点选择的等价。[十二项专项审计](check/third-criterion-audit.log)、[一百一十六项根审计](check/result.log)均在标准三项公理内。下一步处理同盘不同区间代表之间的四相位比较。
 
 ## 同一盘提升的相位比较
 
