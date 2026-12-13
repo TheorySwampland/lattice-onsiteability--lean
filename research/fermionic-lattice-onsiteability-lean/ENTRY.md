@@ -29,3 +29,7 @@
 ## 交付
 
 [正式工程](output/)须含可独立恢复的源码、依赖锁定和第三方许可。保留原文到 Lean 的中英文对照、实际完整类型与传递公理报告。核验可适用的 Comparator 目标，明确范围。题意由 Owner 复核，证明由 Lean 核验。
+
+## 旧路径
+
+`input/` 保留读取时的原样，不随路径迁移改写；其中 research-discussion 的 `zoo/lean/` 已撤销，现为 research-task 的 `task/research-swarm/lean/`。
