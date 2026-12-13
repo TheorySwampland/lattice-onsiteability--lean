@@ -25,8 +25,8 @@
 从 `output/` 执行，每次一个模块。下列命令分别对应主定理和其独立导入。其他模块使用相同前置与各自的模块路径。每次退出即释放全机锁。
 
 ```sh
-/usr/bin/lockf -k /Users/Reiko/Project/Research/research-discussion/zoo/resource/ising.lock /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1 ../draft/serial Onsiteability/AtlasResult
-/usr/bin/lockf -k /Users/Reiko/Project/Research/research-discussion/zoo/resource/ising.lock /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1 ../draft/serial AuditAtlasResult
+/usr/bin/lockf -k $HOME/Project/Research/research-task/.state/lock/lean.lock /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1 ../draft/serial Onsiteability/AtlasResult
+/usr/bin/lockf -k $HOME/Project/Research/research-task/.state/lock/lean.lock /usr/bin/nice -n 12 /usr/bin/env LEAN_NUM_THREADS=1 ../draft/serial AuditAtlasResult
 ```
 
 [串行脚本](../draft/serial)先核查导入环，再用已选工具链和现有缓存执行 `lean -j1 -M 2048`。完整测试入口从 `Onsiteability.MatchedResult` 导入，包含主定理及扩充时点推论。历史聚合入口未改。

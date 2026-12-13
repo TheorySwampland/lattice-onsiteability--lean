@@ -2,7 +2,7 @@
 
 ## 查重范围
 
-2026-12-12 UTC。读过本机 research-discussion 的 `zoo/lean/review/solved-blocked.md`、`review/statement.md`、`review/upstream.md` 与 `screen/upstream.md`。初查时缺少的 `screen/core.md` 已于 02:56 补读，该轮覆盖 #102、#62、#61，未专门核对 #96。检索公开索引、题名、arXiv 号、模块名及专业文献，未定位到已覆盖锁定 #96 的完整 Lean 解答或相同全部约定的外部数学解答。查重范围有限，不能据此判定首创。下列版本均由 `git ls-remote` 对照默认分支 HEAD。
+2026-12-12 UTC。读过本机 research-task 的 `task/research-swarm/lean/review/solved-blocked.md`、`review/statement.md`、`review/upstream.md` 与 `screen/upstream.md`。初查时缺少的 `screen/core.md` 已于 02:56 补读，该轮覆盖 #102、#62、#61，未专门核对 #96。检索公开索引、题名、arXiv 号、模块名及专业文献，未定位到已覆盖锁定 #96 的完整 Lean 解答或相同全部约定的外部数学解答。查重范围有限，不能据此判定首创。下列版本均由 `git ls-remote` 对照默认分支 HEAD。
 
 | 项目 | 提交 | 核对范围 |
 | --- | --- | --- |
