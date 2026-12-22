@@ -24,7 +24,7 @@
 
 单线程直接调用 Lean 时，默认 `maxSynthPendingDepth = 1` 在原始 Fock 文件三处、区块两处和 CAR 文件多处报错。当前在前两份文件做过少量显式化并加入玻色寄存器接口。原包 [lakefile.toml](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/lakefile.toml) 设为 3，复核小例后本单元也采用 3。[原始 CARAlgebra](../draft/upstream/CARAlgebra.lean) 暂存于草稿，失败覆盖类型类超时与改写，不能把先前的另一端试编扩大到这个文件。完整局域网使用已移植的 Fock、registerAmplify 和 Mathlib 的星子代数闭包。
 
-费米指标改用 [Fidkowski–Po–Potter–Vishwanath](https://arxiv.org/pdf/1703.07360#page=6) 式 (26)、(28) 与附录 A 的有限环重叠表达式，按 [Shirley–Zhang–Ji–Levin 补充材料](../input/manuscript/input/arxiv-2507.21267v1/source/supplement.tex) 的双侧约定比较。该定义直接测试完整费米指标是否为一，避免依赖普通自旋链中只有正有理数值的定理。另一种支撑代数定义见 [Kwan–Long–Haah 式 (5.62)](https://arxiv.org/html/2609.09317v1#S5.SS5)，本工程不把两种表示的等价性当作已证引理。
+费米指标改用 [Fidkowski–Po–Potter–Vishwanath](https://arxiv.org/pdf/1703.07360#page=6) 式 (26)、(28) 与附录 A 的有限环重叠表达式，按 [Shirley–Zhang–Ji–Levin 补充材料](../input/manuscript/input/arxiv-2507.21267v1/README.md) 的双侧约定比较。该定义直接测试完整费米指标是否为一，避免依赖普通自旋链中只有正有理数值的定理。另一种支撑代数定义见 [Kwan–Long–Haah 式 (5.62)](https://arxiv.org/html/2609.09317v1#S5.SS5)，本工程不把两种表示的等价性当作已证引理。
 
 ## 后续模块
 

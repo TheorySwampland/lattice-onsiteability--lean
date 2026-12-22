@@ -28,7 +28,7 @@ lean-96 由 lean-96-next 接续。时间用 UTC，工作量只统计本单元。
 
 03:50。Adjoint、Product、DiskCone、BlockCut 已按模块通过，[后两项日志](check/block-cut.log)。用每个块的物理直径和 W 的传播界，把盘的截断定在整块并集上，不要求任意相邻的环面共用 W。已证 `Blocking.dressed_rep` 在所给网的截断内形成真表示，且中心元恰是所保留区域的宇称。它尚未除掉辅助因子。
 
-同一时段重读 [Shirley 等人的正文](../input/manuscript/input/arxiv-2507.21267v1/source/main.tex) 第 134、151、170 行。盘限制按严格 QCA 和内外作用定义，允许边界 QCA 改变。18e2b21 的盘级 FDQC 要求比这更强，正单独修订。原输入规则和区间所用缺陷电路仍须实际为 FDQC。后续以最新题面及其独立导入核验为准。
+同一时段重读 [Shirley 等人的正文](../input/manuscript/input/arxiv-2507.21267v1/README.md) 第 134、151、170 行。盘限制按严格 QCA 和内外作用定义，允许边界 QCA 改变。18e2b21 的盘级 FDQC 要求比这更强，正单独修订。原输入规则和区间所用缺陷电路仍须实际为 FDQC。后续以最新题面及其独立导入核验为准。
 
 ## 必要性成立于本题面候选
 

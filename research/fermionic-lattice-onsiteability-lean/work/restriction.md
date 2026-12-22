@@ -4,8 +4,8 @@
 
 [Atlas 题源](../input/atlas/source/entry.md) 先约束输入是一族固定周期的有限深偶门电路，再要求盘限制具有统一局域性，在深处与原作用一致，在远处恒等。它还要求使用两份来源的截断和指标演算。
 
-* [Chavda–Kobayashi §5.1](../input/manuscript/input/arxiv-2608.12455v3/source/draft.tex) 第 528 行允许截断因边界一维费米 QCA 改变。第 539–549 行在边界缺陷有电路代表后才截到区间。Atlas 禁止用该处叠加逆有理指标的办法满足条件。
-* [Shirley–Zhang–Ji–Levin](../input/manuscript/input/arxiv-2507.21267v1/source/main.tex) 第 134、151、170 行分别说明限制的局域含义、来自原电路的存在性、用边界 QCA 改变限制的自由。后一操作可以改变单个限制的输运指标。
+* [Chavda–Kobayashi §5.1](../input/manuscript/input/arxiv-2608.12455v3/README.md) 第 528 行允许截断因边界一维费米 QCA 改变。第 539–549 行在边界缺陷有电路代表后才截到区间。Atlas 禁止用该处叠加逆有理指标的办法满足条件。
+* [Shirley–Zhang–Ji–Levin](../input/manuscript/input/arxiv-2507.21267v1/README.md) 第 134、151、170 行分别说明限制的局域含义、来自原电路的存在性、用边界 QCA 改变限制的自由。后一操作可以改变单个限制的输运指标。
 * [原稿的必要性说明](../input/manuscript/work/necessity-route.md) 明确区分原系统、辅助系统和留在边带中的有限矩阵因子。原稿充分性部分还用到了面限制的传播界。后续调用面限制时应说明具体需要的是传播界还是盘上的电路分解。
 
 ## Correction
