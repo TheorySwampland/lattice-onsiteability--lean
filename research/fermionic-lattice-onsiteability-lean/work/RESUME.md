@@ -75,7 +75,7 @@ lean-96-next，Owner 指定主端单独接续，周余实测 2%。[ScalarLayout]
 Owner 额度线已触及，本端和编译队列释放。**一般充分性仍未证。** 最后完整专项为 `e74a849` 的 [Blocking.sector_reading](../output/Onsiteability/SectorReading.lean)，见[16 项专项](check/sector-reading-audit.log)。根报告为 `8af9034` 的 [364 项](check/result.log)。[奇阶循环商群等价](../output/Onsiteability/OddCyclicResult.lean)和任意有限群的必要性均已通过。主读法和锁定版本见下文。最近提交号可用 `git log -1 -- .` 取得。
 
 1. 三个新增模块单项已编到 [ScalarSectors](../output/Onsiteability/ScalarSectors.lean)，其中 `scalar_sectors` 和 `scalar_read` 给出对角盘的真实西、东南、东北三段分解。尚未加入根审计，先补这三个模块的 `#check` 和 `#print axioms`。
-2. [待验稿](../draft/next)依次为 `PlaquetteSchedule`、`WindowSample`、`RimCircuit`。在 `output/Onsiteability` 确认新文件名未占用后分步放回。原 `WindowSchedule` 是 `ControlSchedule` 的依赖，曾因重名出现导入环及异常内存占用，原源码、日志和缓存已恢复。不要用旧名字。先拆开 `sample_local` 的标签差异与可检测性，显式给出 `gate_on` 和 `window_schedule` 参数，避免展开大型定义。编译用原单锁、低优先、单线程和每次一个模块的 `../draft/serial`，已加普通导入预检和 2048 MiB 限制。不得撤销上限。
+2. [待验稿](https://github.com/TheorySwampland/lattice-onsiteability--lean/tree/d906ef2cca182d06e84cfa497e660a07626eb78e/research/fermionic-lattice-onsiteability-lean/draft/next)依次为 `PlaquetteSchedule`、`WindowSample`、`RimCircuit`。在 `output/Onsiteability` 确认新文件名未占用后分步放回。原 `WindowSchedule` 是 `ControlSchedule` 的依赖，曾因重名出现导入环及异常内存占用，原源码、日志和缓存已恢复。不要用旧名字。先拆开 `sample_local` 的标签差异与可检测性，显式给出 `gate_on` 和 `window_schedule` 参数，避免展开大型定义。编译用原单锁、低优先、单线程和每次一个模块的 `../draft/serial`，已加普通导入预检和 2048 MiB 限制。不得撤销上限。
 3. 由 `Interaction.Depends`、`Resolution.gate_on` 和 `joint_readout` 给读数区域和各扇区窗排程。然后证明数字圆盘到原盘的几何界和内区共轭一致性。分次侧仍须构造 (2)、(4) 的受控截断、电路和重排后的局域相位。将两套计算代入 [LiftedReduction](../output/Onsiteability/LiftedReduction.lean) 的 `GradeDisks`、`ScalarDisks`。不可把这些条件当作已取得的物理见证。
 
 ## 早期记录
